@@ -1,0 +1,173 @@
+{
+  "jvm": {
+    "core": {
+      "tests": 7,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "backup": {
+      "tests": 11,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "app": {
+      "tests": 142,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "phone": {
+      "tests": 20,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  },
+  "scope": "JVM execution only; Android integration and device results recorded separately",
+  "coverage": {
+    "INSTRUCTION": {
+      "covered": 22011,
+      "missed": 41456
+    },
+    "BRANCH": {
+      "covered": 1966,
+      "missed": 3458
+    },
+    "LINE": {
+      "covered": 2906,
+      "missed": 5306
+    },
+    "COMPLEXITY": {
+      "covered": 1196,
+      "missed": 3124
+    },
+    "METHOD": {
+      "covered": 600,
+      "missed": 1051
+    },
+    "CLASS": {
+      "covered": 139,
+      "missed": 268
+    }
+  },
+  "criticalClassCoverage": {
+    "dev/wilson/pacewatch/data/RunUploadContract": {
+      "BRANCH": {
+        "covered": 91,
+        "missed": 45
+      },
+      "LINE": {
+        "covered": 71,
+        "missed": 0
+      }
+    },
+    "dev/wilson/pacewatch/data/RecordingFiles": {
+      "BRANCH": {
+        "covered": 108,
+        "missed": 112
+      },
+      "LINE": {
+        "covered": 194,
+        "missed": 94
+      }
+    },
+    "dev/wilson/pacewatch/domain/CurrentPace": {
+      "BRANCH": {
+        "covered": 50,
+        "missed": 10
+      },
+      "LINE": {
+        "covered": 53,
+        "missed": 0
+      }
+    },
+    "dev/wilson/pacewatch/domain/DistanceLaps": {
+      "BRANCH": {
+        "covered": 31,
+        "missed": 7
+      },
+      "LINE": {
+        "covered": 39,
+        "missed": 1
+      }
+    },
+    "dev/wilson/pacewatch/domain/RunSession": {
+      "BRANCH": {
+        "covered": 255,
+        "missed": 105
+      },
+      "LINE": {
+        "covered": 295,
+        "missed": 11
+      }
+    },
+    "dev/wilson/pacewatch/domain/RouteReducer": {
+      "BRANCH": {
+        "covered": 87,
+        "missed": 29
+      },
+      "LINE": {
+        "covered": 99,
+        "missed": 1
+      }
+    },
+    "dev/wilson/pacewatch/presentation/RunViewModel": {
+      "BRANCH": {
+        "covered": 244,
+        "missed": 143
+      },
+      "LINE": {
+        "covered": 313,
+        "missed": 49
+      }
+    }
+  },
+  "date": "2026-09-11",
+  "baseCommit": "352843a8d5d7863b10979bd39ea9394fad6beaaa",
+  "watchEmulator": {
+    "serial": "emulator-5554",
+    "tests": 56,
+    "failures": 0,
+    "log": "build/verification/app-android.txt"
+  },
+  "randomized": {
+    "sessionSeeds": 64,
+    "sessionEventsPerSeed": 500,
+    "routeSeeds": 64,
+    "routeInputsPerSeed": 2000,
+    "uploadSeed": 74823,
+    "uploadEvents": 64
+  },
+  "processDeath": [
+    {
+      "scenario": "inside-transaction",
+      "processKilled": true,
+      "recoveryPassed": true
+    },
+    {
+      "scenario": "after-commit",
+      "processKilled": true,
+      "recoveryPassed": true
+    },
+    {
+      "scenario": "sealed-before-export",
+      "processKilled": true,
+      "recoveryPassed": true
+    }
+  ],
+  "storageFaults": [
+    "SQLiteFullException witnessed inside bounded database transaction; rollback, retry, reopen and export verified",
+    "IOException after 0, 1, 8192 and 32768 bytes; previous export preserved",
+    "Ledger write failure after POST, database reopen and eight concurrent processors; one POST"
+  ],
+  "productionFix": "Reject stale pause/resume/manual-lap/finish timestamps before mutating the session timeline",
+  "fullGate": "180 JVM tests, architecture, formatting, coverage, lint and both app builds passed; subsequent edits only corrected Android fault harnesses and documentation",
+  "watchApkSha256": "c0005289514b86858971771665ef07cb89bcad569166a8a218e73e87ed453616",
+  "sessionSourceSha256": "f2a94c0c5055c2b2e885523d81fd7ecf16da14e01c82a863ed33a46387214f14",
+  "crashSourceSha256": "1741a0404b170c07e46eced77b2677b0b53056e4b19e9c70af61b8c041ee4b41",
+  "crashDriverSha256": "6dc9542223f2a82807973112491817ead09419260453ced5f0af60654d915cce",
+  "physicalSamsung": "Deferred by user; no physical device or live Runna calls made",
+  "limitations": "Selected deterministic seeds and crash boundaries; SQLite size cap and injected file I/O failures do not simulate all flash failures or physical power loss"
+}

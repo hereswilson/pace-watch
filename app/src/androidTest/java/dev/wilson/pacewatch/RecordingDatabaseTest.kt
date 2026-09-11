@@ -166,6 +166,61 @@ class RecordingDatabaseTest {
     }
 
     @Test
+    fun databaseFullRollsBackSuffixAndRetryCommitsExactlyOnce() {
+        val s = session()
+        val journal = RecordingJournal(s)
+        repeat(10) { sample(s, it) }
+        val first = journal.capture(10000, 1.0, .9)
+        archive.append(first)
+        journal.acknowledge(first)
+        val sql = db.openHelper.writableDatabase
+        fun pragma(query: String): Long =
+            sql.query(query).use {
+                it.moveToFirst()
+                it.getLong(0)
+            }
+        val oldLimit = pragma("PRAGMA max_page_count")
+        repeat(2000) { sample(s, it + 10) }
+        val next = journal.capture(2010000, 1.0, .9)
+        var observedFull = false
+        try {
+            // Pin the PRAGMA and insert to the same pooled Android SQLite connection.
+            db.runInTransaction {
+                val pages = pragma("PRAGMA page_count")
+                assertEquals(pages, pragma("PRAGMA max_page_count=$pages"))
+                try {
+                    archive.append(next)
+                } catch (failure: android.database.sqlite.SQLiteFullException) {
+                    observedFull = true
+                    throw failure
+                }
+            }
+            fail("Expected SQLiteFullException from the bounded test database")
+        } catch (_: android.database.sqlite.SQLiteException) {
+            // SQLite auto-rolls back on FULL; Android's outer rollback can replace its exception.
+            assertTrue("Must observe SQLITE_FULL, not merely any SQL failure", observedFull)
+            assertEquals(first.run, db.recordings().run(s.id))
+            assertEquals(first.samples.size, db.recordings().sampleCount(s.id))
+            assertEquals("Unacknowledged samples must remain retryable", 2000, s.points.length())
+        } finally {
+            db.runInTransaction { pragma("PRAGMA max_page_count=$oldLimit") }
+        }
+        archive.append(next)
+        archive.append(next)
+        journal.acknowledge(next)
+        assertEquals(0, s.points.length())
+        db.close()
+        open()
+        assertEquals(2010 * 3, db.recordings().sampleCount(s.id))
+        assertEquals(next.run, db.recordings().run(s.id))
+        archive.recover(s.id)
+        val exported =
+            JSONObject(File(root, "outbox/${s.id}.json").readText()).getJSONObject("workout")
+        assertEquals(2010, exported.getJSONArray("waypoints").length())
+        assertEquals(s.distance, exported.getJSONObject("summary").getDouble("distance"), 0.0)
+    }
+
+    @Test
     fun failedTransactionRollsBackBothMetadataAndSamples() {
         db.openHelper.writableDatabase.execSQL(
             "CREATE TRIGGER reject_sample BEFORE INSERT ON recorded_samples WHEN NEW.sequence=3 BEGIN SELECT RAISE(ABORT,'test failure'); END"

@@ -16,7 +16,8 @@ android {
         versionCode = 1
         versionName = "0.1"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
-        testInstrumentationRunnerArguments["notAnnotation"] = "dev.wilson.pacewatch.Diagnostic"
+        testInstrumentationRunnerArguments["notAnnotation"] =
+            "dev.wilson.pacewatch.Diagnostic,dev.wilson.pacewatch.CrashProbe"
     }
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17

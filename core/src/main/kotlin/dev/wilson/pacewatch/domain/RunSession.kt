@@ -283,8 +283,13 @@ class RunSession(
         return total
     }
 
+    private fun validControlTime(at: Long): Boolean =
+        at >= start &&
+            at >= lapStart &&
+            (events.length() == 0 || at >= events.getJSONArray(events.length() - 1).getLong(0))
+
     fun pause(at: Long) {
-        if (!paused && !ended) {
+        if (!paused && !ended && validControlTime(at)) {
             events.put(JSONArray().put(at).put(0))
             paused = true
             speed = 0.0
@@ -294,7 +299,7 @@ class RunSession(
     }
 
     fun resume(at: Long) {
-        if (paused && !ended) {
+        if (paused && !ended && validControlTime(at)) {
             events.put(JSONArray().put(at).put(1))
             paused = false
         }
@@ -433,7 +438,9 @@ class RunSession(
             .put("averageSpeed", (distance - lapDistance) / (active / 1000.0))
     }
 
-    fun lap(at: Long) = lapAt(at, distance)
+    fun lap(at: Long) {
+        if (validControlTime(at)) lapAt(at, distance)
+    }
 
     private fun lapAt(at: Long, boundaryDistance: Double) {
         if (ended) return
@@ -453,7 +460,7 @@ class RunSession(
     }
 
     fun finish(at: Long) {
-        if (!ended) {
+        if (!ended && validControlTime(at)) {
             flushLocations()
             droppedRouteSamples += pendingLocations.size
             pendingLocations.clear()

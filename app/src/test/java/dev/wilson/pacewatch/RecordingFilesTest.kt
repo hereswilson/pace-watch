@@ -11,6 +11,36 @@ class RecordingFilesTest {
     @get:Rule val temp = TemporaryFolder()
 
     @Test
+    fun failedPartialExportKeepsLastGoodPayloadAndCanRetry() {
+        val files = RecordingFiles(temp.root)
+        val run = RunSession(1000, "SYNTHETIC")
+        run.metrics(100.0, 3.0)
+        run.finish(40000)
+        files.save(run, 40000, 1.0, .9)
+        val output = temp.root.resolve("outbox/${run.id}.json")
+        val original = output.readBytes()
+        val metrics = files.metricJson(run.id)
+        for (cut in listOf(0, 1, 8192, 32768)) {
+            try {
+                files.export(run.id, metrics) { writer ->
+                    writer.write("x".repeat(cut))
+                    writer.flush()
+                    throw java.io.IOException("Injected storage exhaustion after $cut bytes")
+                }
+                fail("Partial export published")
+            } catch (_: java.io.IOException) {}
+            assertArrayEquals("cut=$cut original must survive", original, output.readBytes())
+            assertFalse(
+                "cut=$cut temporary output cleaned",
+                temp.root.resolve("outbox/${run.id}.json.tmp").exists(),
+            )
+            assertTrue(files.run(run.id).readable)
+        }
+        files.export(run.id, metrics) { it.write(original.toString(Charsets.UTF_8)) }
+        assertArrayEquals(original, output.readBytes())
+    }
+
+    @Test
     fun unfinishedSaveIsRejectedWithoutPublishingARecording() {
         val files = RecordingFiles(temp.root)
         val run = RunSession(1000, "UNFINISHED")

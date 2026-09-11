@@ -73,3 +73,7 @@ Legacy exploratory Python scripts remain on disk and are locally excluded from t
 Step 9 remains deferred by the user. Hosted CI is prepared but has not run, no remote was created, no app was published, and no live Runna upload or physical-phone/watch change was made during this cleanup.
 
 Cleanup steps 1-8 and 10 are complete within the local scope described above. Final route acceptance passed for both saved-trace and empty-route screens at font scales 1.0 and 1.3. Corrected captions and layouts were visually inspected; route details and the Back action remain in the scrollable page. The consolidated machine-readable record is verification/engineering-cleanup.json. Step 9 is the remaining physical-device validation, explicitly deferred rather than counted as passed.
+
+## Adversarial follow-up (2026-09-11)
+
+The newer gate supersedes the earlier cleanup counts: 180 JVM tests and 56 watch-emulator tests pass, plus three opt-in actual process-death/recovery probes. Seeded sequences, real SQLite-full failures, partial exports and combined upload/storage/concurrency faults are documented in ADVERSARIAL-TESTING.md and verification/adversarial-testing.json. A red regression exposed stale controls rewriting the pause timeline; RunSession now validates control timestamps before mutation. These tests add no runtime dependencies. The process-death probe is excluded from ordinary instrumentation and explicitly refuses physical devices. Step 9 and hosted/live-service validation remain deferred or unrun as previously recorded.

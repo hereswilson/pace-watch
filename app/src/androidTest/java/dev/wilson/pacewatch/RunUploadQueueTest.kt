@@ -236,6 +236,76 @@ class RunUploadQueueTest {
     }
 
     @Test
+    fun ledgerWriteFailureAfterPostKeepsAmbiguousStateAcrossReopen() = runBlocking {
+        queue.enqueue(id)
+        db.openHelper.writableDatabase.execSQL(
+            "CREATE TRIGGER reject_delivery_update BEFORE UPDATE ON run_uploads WHEN OLD.phase='uploading' BEGIN SELECT RAISE(ABORT,'synthetic storage failure'); END"
+        )
+        try {
+            queue.process(id)
+            fail("Expected ledger write failure")
+        } catch (_: android.database.sqlite.SQLiteException) {}
+        assertEquals(1, posts)
+        assertEquals("uploading", queue.status(id)!!.phase)
+        assertTrue(files.file(id).exists())
+        db.close()
+        db = openRunUploadDatabase(context, dbName)
+        db.openHelper.writableDatabase.execSQL("DROP TRIGGER reject_delivery_update")
+        queue = RunUploadQueue(files, archive, db.uploads(), session, RunUploadTransport(client))
+        queue.retry(id)
+        coroutineScope { List(8) { async { queue.process(id) } }.awaitAll() }
+        assertEquals("Concurrent checks must not resend", 1, posts)
+        assertEquals("checking", queue.status(id)!!.phase)
+        remote = payload.getJSONObject("workout")
+        assertFalse(queue.process(id))
+        assertEquals("confirmed", queue.status(id)!!.phase)
+        assertEquals(1, posts)
+        assertTrue(File(root, "outbox/$id.json").exists())
+    }
+
+    @Test
+    fun seededRetriesReopensAndAccountLossNeverRepeatAnUncertainPost() = runBlocking {
+        queue.enqueue(id)
+        val original = File(root, "outbox/$id.json").readBytes()
+        loseResponse = true
+        queue.process(id)
+        assertEquals(1, posts)
+        val random = kotlin.random.Random(74823)
+        repeat(64) { event ->
+            when (random.nextInt(4)) {
+                0 -> queue.retry(id)
+                1 -> {
+                    db.close()
+                    db = openRunUploadDatabase(context, dbName)
+                    queue =
+                        RunUploadQueue(
+                            files,
+                            archive,
+                            db.uploads(),
+                            session,
+                            RunUploadTransport(client),
+                        )
+                }
+                2 -> {
+                    session.signOut()
+                    assertFalse(queue.process(id))
+                    session.acceptPhoneSession(auth()) { true }
+                }
+                else -> queue.process(id)
+            }
+            assertEquals("seed=74823 event=$event duplicate POST", 1, posts)
+            assertArrayEquals(original, File(root, "outbox/$id.json").readBytes())
+            assertNotEquals("confirmed", queue.status(id)!!.phase)
+        }
+        remote = payload.getJSONObject("workout")
+        queue.retry(id)
+        assertFalse(queue.process(id))
+        assertEquals("confirmed", queue.status(id)!!.phase)
+        assertEquals(1, posts)
+        assertArrayEquals(original, File(root, "outbox/$id.json").readBytes())
+    }
+
+    @Test
     fun freezesExactlyOnceAndLedgerSurvivesDatabaseReopen() = runBlocking {
         val first = queue.enqueue(id)
         val frozen = files.file(id).readBytes()

@@ -72,3 +72,5 @@ General activity types, a competing adaptive training-plan engine, medical/recov
 ## Engineering cleanup (2026-09-11)
 
 Steps 1–8 and 10 establish private Git history, a reproducible wrapper/build, formatter and architecture gates, stronger behavioral tests, JVM coverage, deliberate-fault checks and local verification records. Physical step 9 is deferred explicitly by the user. PW-007 now includes route review; no physical or Runna integration gate is closed by this cleanup. Current evidence is in ENGINEERING.md and verification/engineering-cleanup.json. Historical audit test totals should not be read as current counts.
+
+Adversarial follow-up: added seeded session/route events, database-full and partial-write faults, combined upload retry/storage/concurrency checks, and actual emulator process-death recovery. Fixed stale control timestamps corrupting pause history. Current evidence: ADVERSARIAL-TESTING.md and verification/adversarial-testing.json (180 JVM, 56 watch-emulator, three crash/recovery probes). This does not close physical-watch validation gates.
