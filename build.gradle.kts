@@ -1,6 +1,6 @@
+import org.gradle.api.tasks.testing.logging.TestExceptionFormat
 import org.gradle.testing.jacoco.plugins.JacocoPluginExtension
 import org.gradle.testing.jacoco.tasks.JacocoReport
-import org.gradle.api.tasks.testing.logging.TestExceptionFormat
 
 plugins {
     jacoco
@@ -12,36 +12,70 @@ plugins {
     id("org.jetbrains.kotlin.android") version "2.1.20" apply false
 }
 
-
 spotless {
-    kotlin { target("*/src/**/*.kt"); ktfmt("0.54").kotlinlangStyle() }
-    kotlinGradle { target("*.gradle.kts", "*/build.gradle.kts"); ktfmt("0.54").kotlinlangStyle() }
+    kotlin {
+        target("*/src/**/*.kt")
+        ktfmt("0.54").kotlinlangStyle()
+    }
+    kotlinGradle {
+        target("*.gradle.kts", "*/build.gradle.kts")
+        ktfmt("0.54").kotlinlangStyle()
+    }
 }
 
 subprojects {
     apply(plugin = "jacoco")
     extensions.configure<JacocoPluginExtension> { toolVersion = "0.8.13" }
     tasks.withType<Test>().configureEach {
-        testLogging { events("failed", "skipped"); exceptionFormat = TestExceptionFormat.FULL }
+        testLogging {
+            events("failed", "skipped")
+            exceptionFormat = TestExceptionFormat.FULL
+        }
         // Timing reports run explicitly; they are not correctness pass counts.
         if (!providers.gradleProperty("diagnostics").isPresent) exclude("**/PerformanceProbeTest*")
     }
 }
 
 jacoco { toolVersion = "0.8.13" }
+
 tasks.register<JacocoReport>("coverageReport") {
     dependsOn(":core:test", ":backup:test", ":app:testDebugUnitTest", ":phone:testDebugUnitTest")
     executionData(fileTree(rootDir) { include("*/build/jacoco/*.exec") })
-    sourceDirectories.setFrom(files("core/src/main/kotlin", "backup/src/main/kotlin", "app/src/main/java", "phone/src/main/java"))
-    classDirectories.setFrom(files(
-        fileTree("core/build/classes/kotlin/main"), fileTree("backup/build/classes/kotlin/main"),
-        fileTree("app/build/tmp/kotlin-classes/debug") { exclude("**/PreviewActivity*", "**/R.class", "**/R$*.class", "**/BuildConfig.class") },
-        fileTree("phone/build/tmp/kotlin-classes/debug") { exclude("**/PreviewActivity*", "**/R.class", "**/R$*.class", "**/BuildConfig.class") }
-    ))
-    reports { html.required.set(true); xml.required.set(true) }
+    sourceDirectories.setFrom(
+        files(
+            "core/src/main/kotlin",
+            "backup/src/main/kotlin",
+            "app/src/main/java",
+            "phone/src/main/java",
+        )
+    )
+    classDirectories.setFrom(
+        files(
+            fileTree("core/build/classes/kotlin/main"),
+            fileTree("backup/build/classes/kotlin/main"),
+            fileTree("app/build/tmp/kotlin-classes/debug") {
+                exclude("**/PreviewActivity*", "**/R.class", "**/R$*.class", "**/BuildConfig.class")
+            },
+            fileTree("phone/build/tmp/kotlin-classes/debug") {
+                exclude("**/PreviewActivity*", "**/R.class", "**/R$*.class", "**/BuildConfig.class")
+            },
+        )
+    )
+    reports {
+        html.required.set(true)
+        xml.required.set(true)
+    }
 }
+
 tasks.register("verify") {
     group = "verification"
     description = "Format, JVM correctness/boundaries, coverage, both APK builds and Android lint."
-    dependsOn("spotlessCheck", "coverageReport", ":app:assembleDebug", ":phone:assembleDebug", ":app:lintDebug", ":phone:lintDebug")
+    dependsOn(
+        "spotlessCheck",
+        "coverageReport",
+        ":app:assembleDebug",
+        ":phone:assembleDebug",
+        ":app:lintDebug",
+        ":phone:lintDebug",
+    )
 }

@@ -11,4 +11,13 @@ data class MusicState(
     val canNext: Boolean = false,
     val message: String = "",
 )
-enum class MusicAction { TOGGLE, PREVIOUS, NEXT, ACCESS, OPEN_PLAYER, SPOTIFY, YOUTUBE_MUSIC }
+
+enum class MusicAction {
+    TOGGLE,
+    PREVIOUS,
+    NEXT,
+    ACCESS,
+    OPEN_PLAYER,
+    SPOTIFY,
+    YOUTUBE_MUSIC,
+}

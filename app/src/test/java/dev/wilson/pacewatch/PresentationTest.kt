@@ -1,4 +1,5 @@
 package dev.wilson.pacewatch
+
 import dev.wilson.pacewatch.contracts.*
 import dev.wilson.pacewatch.presentation.*
 import kotlinx.coroutines.*
@@ -9,258 +10,845 @@ import org.junit.Assert.*
 
 @OptIn(ExperimentalCoroutinesApi::class)
 class PresentationTest {
-    private val dispatcher=UnconfinedTestDispatcher()
-    @Before fun before(){Dispatchers.setMain(dispatcher)}
-    @After fun after(){Dispatchers.resetMain()}
-    class Recorder:RecordingController {
-        override val state=MutableStateFlow(RecordingSnapshot(id="active",gps="GPS good"))
-        var reviewed:String?=null
-        override fun startReviewed(target:Int,revision:String){reviewed=revision;start(false,target)}
-        var cancelGate: CompletableDeferred<Unit>? = null
-        val calls=mutableListOf<String>()
-        override fun start(prepare:Boolean,target:Int){calls.add(if(prepare)"prepare" else "start")}
-        override fun command(action:String){calls.add(action)}
-        override fun cancelPreparation(){calls.add("cancelPreparation")}
-        override suspend fun awaitPreparationCancelled(){cancelGate?.await();cancelPreparation()}
-        override suspend fun releaseInterrupted(){calls.add("releaseInterrupted")}
+    private val dispatcher = UnconfinedTestDispatcher()
+
+    @Before
+    fun before() {
+        Dispatchers.setMain(dispatcher)
     }
-    class Store:WorkoutRepository {
-        var routeGate:CompletableDeferred<Unit>?=null
-        override suspend fun route(id:String):RoutePreview{routeGate?.await();return RoutePreview(listOf(RoutePoint(.5f,.5f)),1)}
-        var reviewGate:CompletableDeferred<Unit>?=null
-        override suspend fun review(id:String):RunReview{reviewGate?.await();return RunReview(listOf(RunSplit("Fast",1000.0,300000,3.0,4.0)))}
-        var readinessGate:CompletableDeferred<Unit>?=null
-        var ready=PlanReadiness()
-        override suspend fun readiness():PlanReadiness {readinessGate?.await();return ready}
-        var previewGate:CompletableDeferred<Unit>?=null
-        override suspend fun previewPlan(id:String?):WorkoutPreview {previewGate?.await();return WorkoutPreview(id,"Tempo",listOf(PreviewStage("Run",1000.0,0.0,3.0,4.0)),"revision")}
-        override suspend fun selectPreview(preview:WorkoutPreview){selected=preview.id}
 
-        var resumeGate:CompletableDeferred<Unit>?=null
-        override suspend fun resumeUploads(){resumeGate?.await()}
-        val upload=MutableStateFlow(UploadStatus());var uploadCalls=0;var uploadChecks=0
-        override fun uploadStatus(id:String)=upload
-        override suspend fun uploadRun(id:String){uploadCalls++;upload.value=UploadStatus("Queued for Runna",canSend=false,canCheck=true)}
-        override suspend fun checkUpload(id:String){uploadChecks++}
+    @After
+    fun after() {
+        Dispatchers.resetMain()
+    }
 
-        var phoneGate:CompletableDeferred<Unit>?=null;var phoneCalls=0;var phoneCancelled=false
-        override suspend fun sendToPhone(id:String):String {phoneCalls++;try{phoneGate?.await()}catch(e:CancellationException){phoneCancelled=true;throw e};return "Queued for phone"}
-        override suspend fun phoneBackupStatus(id:String)="Not sent to phone"
-        var writeGate: CompletableDeferred<Unit>? = null
-        var planGate:CompletableDeferred<Unit>?=null;var planOnline=false;var downloadedAt:Long?=null
-        var planCalls=0;var planCancelled=false;var planFailure=false
-        override suspend fun catalog()=PlanCatalog(plans(),downloadedAt,planOnline)
-        override suspend fun refreshPlans():PlanCatalog{
-            planCalls++
-            try{planGate?.await()}catch(e:CancellationException){planCancelled=true;throw e}
-            check(!planFailure){"Network unavailable"}
-            downloadedAt=System.currentTimeMillis();return catalog()
+    class Recorder : RecordingController {
+        override val state = MutableStateFlow(RecordingSnapshot(id = "active", gps = "GPS good"))
+        var reviewed: String? = null
+
+        override fun startReviewed(target: Int, revision: String) {
+            reviewed = revision
+            start(false, target)
         }
-        var recoverable=false;var recovered=false;var pages=mutableListOf<Int>();var paged=false;var unreadable=false;var deleted:String?=null;var selected:String?=null;var prefs=Preferences()
-        override suspend fun overview()=Overview(prefs)
-        override suspend fun plans()=listOf(PlanInfo("offline","Tempo",sections=3))
-        override suspend fun selectPlan(id:String?){selected=id}
-        override suspend fun history()=if(unreadable)listOf(SavedRun("saved","Unreadable recording",0,0.0,0,0.0,readable=false))else listOf(run("saved"))
-        override suspend fun run(id:String):SavedRun {check(!unreadable);return SavedRun(id,"Run",1000,100.0,10000,10.0,recoveryAvailable=recoverable)}
-        override suspend fun recover(id:String):SavedRun {recovered=true;recoverable=false;return run(id)}
-        override suspend fun historyPage(offset:Int,limit:Int):List<SavedRun>{if(!paged)return history();pages.add(offset);return (offset until minOf(offset+limit,75)).map{run("run-$it")}}
-        override suspend fun delete(id:String){deleted=id}
-        override suspend fun preferences(value:Preferences){writeGate?.await();prefs=value}
+
+        var cancelGate: CompletableDeferred<Unit>? = null
+        val calls = mutableListOf<String>()
+
+        override fun start(prepare: Boolean, target: Int) {
+            calls.add(if (prepare) "prepare" else "start")
+        }
+
+        override fun command(action: String) {
+            calls.add(action)
+        }
+
+        override fun cancelPreparation() {
+            calls.add("cancelPreparation")
+        }
+
+        override suspend fun awaitPreparationCancelled() {
+            cancelGate?.await()
+            cancelPreparation()
+        }
+
+        override suspend fun releaseInterrupted() {
+            calls.add("releaseInterrupted")
+        }
     }
-    class Account:ConnectionRepository {var gate:CompletableDeferred<Unit>?=null;var cancelled=false;var calls=0;override suspend fun status()="Offline";override suspend fun connect():String{calls++;try{gate?.await()}catch(e:CancellationException){cancelled=true;throw e};error("Offline")};override suspend fun check()=connect();override suspend fun signOut()="Signed out"}
-    @Test fun routeReviewReturnsToSummaryAndRejectsLateResults() {
-        val recorder=Recorder();recorder.state.value=RecordingSnapshot();val store=Store();val vm=RunViewModel(recorder,store,Account())
-        vm.dispatch(Action.OpenRun("saved"));vm.dispatch(Action.ReviewRoute)
-        assertEquals(Screen.ROUTE,vm.state.value.screen);assertEquals(1,vm.state.value.route!!.recordedPoints)
-        vm.dispatch(Action.Back);assertEquals(Screen.SUMMARY,vm.state.value.screen)
-        store.routeGate=CompletableDeferred();vm.dispatch(Action.ReviewRoute)
-        recorder.state.value=RecordingSnapshot(id="active");store.routeGate!!.complete(Unit)
-        assertEquals("Late route cannot hide recording",Screen.RUNNING,vm.state.value.screen)
+
+    class Store : WorkoutRepository {
+        var routeGate: CompletableDeferred<Unit>? = null
+
+        override suspend fun route(id: String): RoutePreview {
+            routeGate?.await()
+            return RoutePreview(listOf(RoutePoint(.5f, .5f)), 1)
+        }
+
+        var reviewGate: CompletableDeferred<Unit>? = null
+
+        override suspend fun review(id: String): RunReview {
+            reviewGate?.await()
+            return RunReview(listOf(RunSplit("Fast", 1000.0, 300000, 3.0, 4.0)))
+        }
+
+        var readinessGate: CompletableDeferred<Unit>? = null
+        var ready = PlanReadiness()
+
+        override suspend fun readiness(): PlanReadiness {
+            readinessGate?.await()
+            return ready
+        }
+
+        var previewGate: CompletableDeferred<Unit>? = null
+
+        override suspend fun previewPlan(id: String?): WorkoutPreview {
+            previewGate?.await()
+            return WorkoutPreview(
+                id,
+                "Tempo",
+                listOf(PreviewStage("Run", 1000.0, 0.0, 3.0, 4.0)),
+                "revision",
+            )
+        }
+
+        override suspend fun selectPreview(preview: WorkoutPreview) {
+            selected = preview.id
+        }
+
+        var resumeGate: CompletableDeferred<Unit>? = null
+
+        override suspend fun resumeUploads() {
+            resumeGate?.await()
+        }
+
+        val upload = MutableStateFlow(UploadStatus())
+        var uploadCalls = 0
+        var uploadChecks = 0
+
+        override fun uploadStatus(id: String) = upload
+
+        override suspend fun uploadRun(id: String) {
+            uploadCalls++
+            upload.value = UploadStatus("Queued for Runna", canSend = false, canCheck = true)
+        }
+
+        override suspend fun checkUpload(id: String) {
+            uploadChecks++
+        }
+
+        var phoneGate: CompletableDeferred<Unit>? = null
+        var phoneCalls = 0
+        var phoneCancelled = false
+
+        override suspend fun sendToPhone(id: String): String {
+            phoneCalls++
+            try {
+                phoneGate?.await()
+            } catch (e: CancellationException) {
+                phoneCancelled = true
+                throw e
+            }
+            return "Queued for phone"
+        }
+
+        override suspend fun phoneBackupStatus(id: String) = "Not sent to phone"
+
+        var writeGate: CompletableDeferred<Unit>? = null
+        var planGate: CompletableDeferred<Unit>? = null
+        var planOnline = false
+        var downloadedAt: Long? = null
+        var planCalls = 0
+        var planCancelled = false
+        var planFailure = false
+
+        override suspend fun catalog() = PlanCatalog(plans(), downloadedAt, planOnline)
+
+        override suspend fun refreshPlans(): PlanCatalog {
+            planCalls++
+            try {
+                planGate?.await()
+            } catch (e: CancellationException) {
+                planCancelled = true
+                throw e
+            }
+            check(!planFailure) { "Network unavailable" }
+            downloadedAt = System.currentTimeMillis()
+            return catalog()
+        }
+
+        var recoverable = false
+        var recovered = false
+        var pages = mutableListOf<Int>()
+        var paged = false
+        var unreadable = false
+        var deleted: String? = null
+        var selected: String? = null
+        var prefs = Preferences()
+
+        override suspend fun overview() = Overview(prefs)
+
+        override suspend fun plans() = listOf(PlanInfo("offline", "Tempo", sections = 3))
+
+        override suspend fun selectPlan(id: String?) {
+            selected = id
+        }
+
+        override suspend fun history() =
+            if (unreadable)
+                listOf(SavedRun("saved", "Unreadable recording", 0, 0.0, 0, 0.0, readable = false))
+            else listOf(run("saved"))
+
+        override suspend fun run(id: String): SavedRun {
+            check(!unreadable)
+            return SavedRun(id, "Run", 1000, 100.0, 10000, 10.0, recoveryAvailable = recoverable)
+        }
+
+        override suspend fun recover(id: String): SavedRun {
+            recovered = true
+            recoverable = false
+            return run(id)
+        }
+
+        override suspend fun historyPage(offset: Int, limit: Int): List<SavedRun> {
+            if (!paged) return history()
+            pages.add(offset)
+            return (offset until minOf(offset + limit, 75)).map { run("run-$it") }
+        }
+
+        override suspend fun delete(id: String) {
+            deleted = id
+        }
+
+        override suspend fun preferences(value: Preferences) {
+            writeGate?.await()
+            prefs = value
+        }
     }
-    @Test fun splitReviewReturnsToSummaryAndLateResultsCannotReplaceRecording(){
-        val r=Recorder();r.state.value=RecordingSnapshot();val store=Store();val vm=RunViewModel(r,store,Account())
-        vm.dispatch(Action.OpenRun("saved"));vm.dispatch(Action.ReviewRun);assertEquals(Screen.REVIEW,vm.state.value.screen)
-        assertEquals("Fast",vm.state.value.review!!.splits.single().title);vm.dispatch(Action.Back);assertEquals(Screen.SUMMARY,vm.state.value.screen)
-        store.reviewGate=CompletableDeferred();vm.dispatch(Action.ReviewRun);r.state.value=RecordingSnapshot(id="active");store.reviewGate!!.complete(Unit)
-        assertEquals(Screen.RUNNING,vm.state.value.screen)
+
+    class Account : ConnectionRepository {
+        var gate: CompletableDeferred<Unit>? = null
+        var cancelled = false
+        var calls = 0
+
+        override suspend fun status() = "Offline"
+
+        override suspend fun connect(): String {
+            calls++
+            try {
+                gate?.await()
+            } catch (e: CancellationException) {
+                cancelled = true
+                throw e
+            }
+            error("Offline")
+        }
+
+        override suspend fun check() = connect()
+
+        override suspend fun signOut() = "Signed out"
     }
-    @Test fun touchLockBlocksControlsButKeepsLiveMetricsAndClearsForAnotherRun(){
-        val r=Recorder();val vm=RunViewModel(r,Store(),Account());vm.dispatch(Action.LockTouch);assertTrue(vm.state.value.touchLocked)
-        for(action in listOf(Action.Pause,Action.Skip,Action.Discard,Action.Finish,Action.Confirm,Action.TogglePaceMute,Action.Back,Action.Navigate(Screen.SETTINGS)))vm.dispatch(action)
-        assertTrue(r.calls.isEmpty());assertNull(vm.state.value.confirmation);assertEquals(Screen.RUNNING,vm.state.value.screen)
-        r.state.value=r.state.value.copy(distance=1234.0,heart=155.0);assertEquals(1234.0,vm.state.value.live.distance,0.0);assertTrue(vm.state.value.touchLocked)
-        vm.dispatch(Action.UnlockTouch);vm.dispatch(Action.Pause);assertEquals(listOf("pause"),r.calls)
-        vm.dispatch(Action.LockTouch);r.state.value=RecordingSnapshot(id="next");assertFalse(vm.state.value.touchLocked)
-    }
-    @Test fun lockRequiresAnActiveRunAndDoesNotSilentlyDismissAnExistingConfirmation(){
-        val r=Recorder();r.state.value=RecordingSnapshot();val vm=RunViewModel(r,Store(),Account())
-        vm.dispatch(Action.LockTouch);assertFalse(vm.state.value.touchLocked)
-        r.state.value=RecordingSnapshot(id="active",paused=true);vm.dispatch(Action.Finish);vm.dispatch(Action.LockTouch)
-        assertFalse(vm.state.value.touchLocked);assertNotNull(vm.state.value.confirmation)
-        vm.dispatch(Action.Cancel);vm.dispatch(Action.LockTouch);assertTrue(vm.state.value.touchLocked)
-        r.state.value=RecordingSnapshot();assertFalse(vm.state.value.touchLocked)
-    }
-    class Preflight:ReadinessController {
-        var calls=0;var stopped=false;var cleanup=CompletableDeferred<Unit>();var entered=CompletableDeferred<Unit>()
-        override suspend fun inspect()=listOf(ReadinessCheck("Heart rate","Optional"))
-        override suspend fun testCue():String {calls++;entered.complete(Unit);try{awaitCancellation()}finally{withContext(NonCancellable){cleanup.await();stopped=true}}}
-    }
-    @Test fun readinessAndCueTestNeverStartAnExerciseAndStartWaitsForCleanup()=runTest(dispatcher){
-        val r=Recorder();r.state.value=RecordingSnapshot(gps="GPS good");val store=Store();val preflight=Preflight();val vm=RunViewModel(r,store,Account(),preflight)
-        vm.dispatch(Action.Navigate(Screen.READINESS));assertEquals(1,vm.state.value.readinessChecks.size);assertTrue(r.calls.isEmpty())
-        vm.dispatch(Action.TestCue);vm.dispatch(Action.TestCue);assertEquals(1,preflight.calls);assertTrue(vm.state.value.cueTesting);assertTrue(r.calls.isEmpty())
-        vm.dispatch(Action.Start);assertTrue(r.calls.isEmpty());preflight.cleanup.complete(Unit);runCurrent()
-        assertTrue(preflight.stopped);assertEquals(listOf("start"),r.calls);assertFalse(vm.state.value.cueTesting)
-    }
-    @Test fun leavingReadinessCancelsCueAndRejectsLateStatus()=runTest(dispatcher){
-        val r=Recorder();r.state.value=RecordingSnapshot();val preflight=Preflight();val vm=RunViewModel(r,Store(),Account(),preflight)
-        vm.dispatch(Action.Navigate(Screen.READINESS));vm.dispatch(Action.TestCue);vm.dispatch(Action.Navigate(Screen.SETTINGS));preflight.cleanup.complete(Unit);runCurrent()
-        assertTrue(preflight.stopped);assertEquals(Screen.SETTINGS,vm.state.value.screen);assertFalse(vm.state.value.cueTesting);assertTrue(r.calls.isEmpty())
-        vm.dispatch(Action.TestCue);assertEquals(1,preflight.calls)
-    }
-    @Test fun startCombinesWarningsAndRetainsTheReviewedRevision(){
-        val r=Recorder();r.state.value=RecordingSnapshot(gps="GPS weak");val store=Store();store.ready=PlanReadiness("Tempo","saved-revision","Workout changed")
-        val vm=RunViewModel(r,store,Account());vm.dispatch(Action.Start)
-        assertTrue(r.calls.isEmpty());assertTrue(vm.state.value.confirmation!!.message.contains("Workout changed"));assertTrue(vm.state.value.confirmation!!.message.contains("GPS weak"))
-        store.ready=PlanReadiness("Other","new-revision");vm.dispatch(Action.Confirm)
-        assertEquals("saved-revision",r.reviewed);assertEquals(listOf("start"),r.calls)
-    }
-    @Test fun pendingReadinessCannotStartAfterNavigationOrAnotherRecording(){
-        val r=Recorder();r.state.value=RecordingSnapshot(gps="GPS good");val store=Store();store.readinessGate=CompletableDeferred();val vm=RunViewModel(r,store,Account())
-        vm.dispatch(Action.Start);vm.dispatch(Action.Navigate(Screen.SETTINGS));store.readinessGate!!.complete(Unit)
-        assertTrue(r.calls.isEmpty());assertEquals(Screen.SETTINGS,vm.state.value.screen)
-        store.readinessGate=CompletableDeferred();vm.dispatch(Action.Start);r.state.value=RecordingSnapshot(id="active");store.readinessGate!!.complete(Unit)
-        assertTrue(r.calls.isEmpty());assertEquals(Screen.RUNNING,vm.state.value.screen)
-    }
-    @Test fun cueEditsSerializeAndTemporaryMuteUsesRecorderCommand(){
-        val r=Recorder();r.state.value=RecordingSnapshot();val store=Store();store.writeGate=CompletableDeferred();val vm=RunViewModel(r,store,Account())
-        vm.dispatch(Action.ToggleCue(CueFlag.PACE_VOICE));vm.dispatch(Action.ToggleCue(CueFlag.SECTION_VIBRATION));store.writeGate!!.complete(Unit)
-        assertFalse(store.prefs.cues.paceVoice);assertFalse(store.prefs.cues.sectionVibration);assertTrue(store.prefs.cues.sectionVoice);assertTrue(store.prefs.voice)
-        r.state.value=RecordingSnapshot(id="active");vm.dispatch(Action.TogglePaceMute);assertEquals(listOf("pace_mute"),r.calls)
-        assertFalse(vm.state.value.live.paceMuted);r.state.value=r.state.value.copy(paceMuted=true);assertTrue(vm.state.value.live.paceMuted)
-    }
-    @Test fun latePreviewCannotReplaceAnActiveRunScreen(){
-        val r=Recorder();r.state.value=RecordingSnapshot();val store=Store();store.previewGate=CompletableDeferred();val vm=RunViewModel(r,store,Account())
-        vm.dispatch(Action.PreviewPlan("offline"));r.state.value=RecordingSnapshot(id="active");store.previewGate!!.complete(Unit)
-        assertEquals(Screen.RUNNING,vm.state.value.screen);assertNull(vm.state.value.preview);assertNull(store.selected)
-    }
-    @Test fun browsingPreviewNeverSelectsOrPreparesBeforeExplicitUse(){
-        val r=Recorder();r.state.value=RecordingSnapshot();val store=Store();val vm=RunViewModel(r,store,Account())
-        vm.dispatch(Action.PreviewPlan("offline"));assertEquals(Screen.PREVIEW,vm.state.value.screen);assertNull(store.selected);assertTrue(r.calls.isEmpty())
-        vm.dispatch(Action.Back);assertEquals(Screen.PLANS,vm.state.value.screen);assertNull(store.selected)
-        vm.dispatch(Action.PreviewPlan("offline"));vm.dispatch(Action.UsePreview);assertEquals("offline",store.selected);assertEquals(Screen.READY,vm.state.value.screen)
-        assertEquals(listOf("cancelPreparation","prepare"),r.calls)
-        r.state.value=RecordingSnapshot(id="active");vm.dispatch(Action.PreviewPlan("other"));assertEquals(Screen.RUNNING,vm.state.value.screen)
-    }
-    @Test fun repairingBackgroundQueueDoesNotBlockStartingARun(){
-        val r=Recorder();r.state.value=RecordingSnapshot(gps="GPS good");val store=Store();store.resumeGate=CompletableDeferred()
-        val vm=RunViewModel(r,store,Account());assertFalse(vm.state.value.working)
-        vm.dispatch(Action.Start);assertEquals(listOf("start"),r.calls);store.resumeGate!!.complete(Unit)
-    }
-    @Test fun uploadNeedsConfirmationAndReceiptUpdatesWithoutSendingAgain(){
-        val r=Recorder();r.state.value=RecordingSnapshot();val store=Store();val vm=RunViewModel(r,store,Account())
-        vm.dispatch(Action.OpenRun("saved"));vm.dispatch(Action.UploadRun);assertEquals(0,store.uploadCalls)
-        vm.dispatch(Action.Cancel);assertEquals(0,store.uploadCalls)
-        vm.dispatch(Action.UploadRun);vm.dispatch(Action.Confirm);assertEquals(1,store.uploadCalls)
-        assertEquals("Queued for Runna",vm.state.value.uploadStatus.message)
-        vm.dispatch(Action.UploadRun);assertNull(vm.state.value.confirmation)
-        store.upload.value=UploadStatus("Received by Runna",canSend=false)
-        assertEquals("Received by Runna",vm.state.value.uploadStatus.message);assertEquals(1,store.uploadCalls)
-        vm.dispatch(Action.Navigate(Screen.READY));store.upload.value=UploadStatus("Late receipt",canSend=false)
-        assertNotEquals("Late receipt",vm.state.value.uploadStatus.message)
-    }
-    @Test fun interruptedAndActiveRunsCannotQueueUploads(){
-        val r=Recorder();r.state.value=RecordingSnapshot();val store=Store();store.recoverable=true;val vm=RunViewModel(r,store,Account())
-        vm.dispatch(Action.OpenRun("saved"));vm.dispatch(Action.UploadRun);assertNull(vm.state.value.confirmation)
-        store.recoverable=false;vm.dispatch(Action.OpenRun("saved"));vm.dispatch(Action.UploadRun)
-        r.state.value=RecordingSnapshot(id="new-run");vm.dispatch(Action.Confirm);assertEquals(0,store.uploadCalls)
-    }
-    @Test fun phoneTransferCoalescesAndNavigationDoesNotWaitForIt(){
-        val r=Recorder();r.state.value=RecordingSnapshot();val store=Store();val vm=RunViewModel(r,store,Account())
-        vm.dispatch(Action.OpenRun("saved"));store.phoneGate=CompletableDeferred()
-        vm.dispatch(Action.SendToPhone);vm.dispatch(Action.SendToPhone);assertEquals(1,store.phoneCalls);assertTrue(vm.state.value.phoneWorking)
-        vm.dispatch(Action.Navigate(Screen.READY));assertEquals(Screen.READY,vm.state.value.screen);assertTrue(store.phoneCancelled);assertFalse(vm.state.value.phoneWorking)
-        store.phoneGate!!.complete(Unit);assertEquals("",vm.state.value.phoneStatus)
-    }
-    @Test fun interruptedRunCannotBeSentAndQueuedIsNotReceived(){
-        val r=Recorder();r.state.value=RecordingSnapshot();val store=Store();store.recoverable=true;val vm=RunViewModel(r,store,Account())
-        vm.dispatch(Action.OpenRun("saved"));vm.dispatch(Action.SendToPhone);assertEquals(0,store.phoneCalls)
-        store.recoverable=false;vm.dispatch(Action.OpenRun("saved"));vm.dispatch(Action.SendToPhone)
-        assertEquals("Queued for phone",vm.state.value.phoneStatus);assertNull(store.deleted)
-    }
-    @Test fun serviceStateDrivesScreenAndPauseIsACommand(){val r=Recorder();val vm=RunViewModel(r,Store(),Account());assertEquals(Screen.RUNNING,vm.state.value.screen);vm.dispatch(Action.Pause);assertEquals(listOf("pause"),r.calls);assertEquals(Screen.RUNNING,vm.state.value.screen);r.state.value=r.state.value.copy(paused=true);assertEquals(Screen.PAUSED,vm.state.value.screen)}
-    @Test fun finishRequiresConfirmationAndDurableSaveReceipt(){val r=Recorder();r.state.value=r.state.value.copy(paused=true);val vm=RunViewModel(r,Store(),Account());vm.dispatch(Action.Finish);assertNotNull(vm.state.value.confirmation);assertTrue(r.calls.isEmpty());vm.dispatch(Action.Cancel);assertTrue(r.calls.isEmpty());vm.dispatch(Action.Finish);vm.dispatch(Action.Confirm);assertEquals(listOf("finish"),r.calls);assertEquals(Screen.PAUSED,vm.state.value.screen);r.state.value=RecordingSnapshot(savedId="saved",status="Saved on watch");assertEquals(Screen.SUMMARY,vm.state.value.screen);assertEquals("saved",vm.state.value.summary!!.id)}
-    @Test fun browsingHistoryNeverDeletesAndCancelIsSafe(){val r=Recorder();r.state.value=RecordingSnapshot();val store=Store();val vm=RunViewModel(r,store,Account());vm.dispatch(Action.OpenRun("saved"));assertEquals(Screen.SUMMARY,vm.state.value.screen);assertNull(store.deleted);vm.dispatch(Action.Delete);vm.dispatch(Action.Cancel);assertNull(store.deleted);vm.dispatch(Action.Delete);vm.dispatch(Action.Confirm);assertEquals("saved",store.deleted)}
-    @Test fun downloadedPlanDoesNotUseAuthentication(){val r=Recorder();r.state.value=RecordingSnapshot();val store=Store();val account=Account();val vm=RunViewModel(r,store,account);vm.dispatch(Action.SelectPlan("offline"));assertEquals("offline",store.selected);assertEquals(0,account.calls);assertTrue(r.calls.contains("prepare"))}
-    @Test fun badGpsRequiresExplicitStartAndZonesRejectBadInput(){val r=Recorder();r.state.value=RecordingSnapshot(gps="GPS weak");val store=Store();val vm=RunViewModel(r,store,Account());vm.dispatch(Action.Start);assertTrue(r.calls.isEmpty());vm.dispatch(Action.Confirm);assertEquals(listOf("start"),r.calls);vm.dispatch(Action.Zones("160,120,140,180"));vm.dispatch(Action.SaveZones);assertTrue(store.prefs.zones.isEmpty());assertTrue(vm.state.value.message.isNotBlank())}
-    @Test fun failedSaveNeverClaimsSuccessOrDropsPausedRecording(){val r=Recorder();r.state.value=r.state.value.copy(paused=true);val vm=RunViewModel(r,Store(),Account());vm.dispatch(Action.Finish);vm.dispatch(Action.Confirm);r.state.value=r.state.value.copy(status="Save failed; recording retained");assertEquals(Screen.PAUSED,vm.state.value.screen);assertEquals("active",vm.state.value.live.id);assertNull(vm.state.value.summary)}
-    @Test fun recreatedPresentationAttachesToExistingRecordingWithoutStartingAnother(){val r=Recorder();val store=Store();val account=Account();RunViewModel(r,store,account);val recreated=RunViewModel(r,store,account);assertEquals(Screen.RUNNING,recreated.state.value.screen);assertEquals("active",recreated.state.value.live.id);assertTrue(r.calls.isEmpty())}    @Test fun unreadableHistoryStillAllowsExplicitDeletion(){val r=Recorder();r.state.value=RecordingSnapshot();val store=Store();store.unreadable=true;val vm=RunViewModel(r,store,Account());vm.dispatch(Action.Navigate(Screen.HISTORY));vm.dispatch(Action.OpenRun("saved"));assertEquals(Screen.SUMMARY,vm.state.value.screen);assertFalse(vm.state.value.summary!!.readable);assertNull(store.deleted);vm.dispatch(Action.Delete);vm.dispatch(Action.Confirm);assertEquals("saved",store.deleted)}
-    @Test fun recoveryRequiresConfirmationAndReplacesTheSummaryOnlyAfterSave(){
-        val r=Recorder();r.state.value=RecordingSnapshot();val store=Store();store.recoverable=true;val vm=RunViewModel(r,store,Account())
-        vm.dispatch(Action.OpenRun("saved"));vm.dispatch(Action.Recover);assertFalse(store.recovered);vm.dispatch(Action.Cancel);assertFalse(store.recovered)
-        vm.dispatch(Action.Recover);vm.dispatch(Action.Confirm);assertTrue(store.recovered);assertFalse(vm.state.value.summary!!.recoveryAvailable);assertEquals(listOf("releaseInterrupted"),r.calls)
-    }
-    @Test fun historyLoadsBoundedPagesOnDemand(){
-        val r=Recorder();r.state.value=RecordingSnapshot();val store=Store();store.paged=true;val vm=RunViewModel(r,store,Account())
-        vm.dispatch(Action.Navigate(Screen.HISTORY));assertEquals(50,vm.state.value.runs.size);assertTrue(vm.state.value.hasMoreRuns);assertEquals(listOf(0),store.pages)
-        vm.dispatch(Action.LoadMoreHistory);assertEquals(75,vm.state.value.runs.size);assertFalse(vm.state.value.hasMoreRuns);assertEquals(listOf(0,50),store.pages)
-    }
-    @Test fun settingsUpdatesWaitAndApplyToLatestCommittedPreferences()=runTest {
-        val r=Recorder();r.state.value=RecordingSnapshot();val store=Store();val vm=RunViewModel(r,store,Account())
-        store.writeGate=CompletableDeferred()
-        vm.dispatch(Action.ToggleVoice);vm.dispatch(Action.ToggleMiles)
-        assertTrue(store.prefs.voice);assertTrue(store.prefs.miles)
-        store.writeGate!!.complete(Unit);runCurrent()
-        assertFalse(store.prefs.voice);assertFalse(store.prefs.miles)
-    }
-    @Test fun selectingWorkoutWaitsForPreparationCancellation()=runTest {
-        val r=Recorder();r.state.value=RecordingSnapshot();r.cancelGate=CompletableDeferred()
-        val store=Store();val vm=RunViewModel(r,store,Account());vm.dispatch(Action.SelectPlan("offline"))
-        assertNull(store.selected);assertTrue(r.calls.isEmpty())
-        r.cancelGate!!.complete(Unit);runCurrent()
-        assertEquals("offline",store.selected);assertEquals(listOf("cancelPreparation","prepare"),r.calls)
-    }
-    @Test fun backAndSettingsDoNotWaitForAccountNetwork()=runTest {
-        val r=Recorder();r.state.value=RecordingSnapshot();val store=Store();val account=Account();account.gate=CompletableDeferred()
-        val vm=RunViewModel(r,store,account);vm.dispatch(Action.Navigate(Screen.CONNECTION));vm.dispatch(Action.CheckConnection)
-        vm.dispatch(Action.Back);vm.dispatch(Action.ToggleVoice)
-        assertEquals(Screen.SETTINGS,vm.state.value.screen);assertFalse(store.prefs.voice)
-        assertTrue(account.cancelled);assertEquals("",vm.state.value.message)
-    }
-    @Test fun stalePlanRefreshDoesNotBlockNavigationOrLoseOfflinePlans()=runTest {
-        val r=Recorder();r.state.value=RecordingSnapshot()
-        val store=Store();store.planOnline=true;store.planGate=CompletableDeferred()
-        val vm=RunViewModel(r,store,Account());vm.dispatch(Action.Navigate(Screen.PLANS))
-        assertEquals(1,store.planCalls);assertTrue(vm.state.value.plansRefreshing);assertFalse(vm.state.value.working)
-        assertEquals("offline",vm.state.value.plans.single().id)
+
+    @Test
+    fun routeReviewReturnsToSummaryAndRejectsLateResults() {
+        val recorder = Recorder()
+        recorder.state.value = RecordingSnapshot()
+        val store = Store()
+        val vm = RunViewModel(recorder, store, Account())
+        vm.dispatch(Action.OpenRun("saved"))
+        vm.dispatch(Action.ReviewRoute)
+        assertEquals(Screen.ROUTE, vm.state.value.screen)
+        assertEquals(1, vm.state.value.route!!.recordedPoints)
         vm.dispatch(Action.Back)
-        assertEquals(Screen.READY,vm.state.value.screen);assertTrue(store.planCancelled);assertFalse(vm.state.value.plansRefreshing)
-        assertEquals("",vm.state.value.message)
-    }
-    @Test fun freshCatalogNeedsNoAutomaticFetchAndManualRefreshIsCoalesced()=runTest {
-        val r=Recorder();r.state.value=RecordingSnapshot()
-        val store=Store();store.planOnline=true;store.downloadedAt=System.currentTimeMillis();store.planGate=CompletableDeferred()
-        val vm=RunViewModel(r,store,Account());vm.dispatch(Action.Navigate(Screen.PLANS));assertEquals(0,store.planCalls)
-        vm.dispatch(Action.RefreshPlans);vm.dispatch(Action.RefreshPlans);assertEquals(1,store.planCalls)
-        store.planGate!!.complete(Unit);runCurrent();assertFalse(vm.state.value.plansRefreshing);assertNotNull(vm.state.value.planFetchedAt)
-    }
-    @Test fun refreshFailureRetainsOfflineCatalog()=runTest {
-        val r=Recorder();r.state.value=RecordingSnapshot()
-        val store=Store();store.planOnline=true;store.planFailure=true
-        val vm=RunViewModel(r,store,Account());vm.dispatch(Action.Navigate(Screen.PLANS))
-        assertEquals("offline",vm.state.value.plans.single().id);assertNull(vm.state.value.planFetchedAt)
-        assertTrue(vm.state.value.message.contains("Downloaded workouts are still available"));assertFalse(vm.state.value.plansRefreshing)
+        assertEquals(Screen.SUMMARY, vm.state.value.screen)
+        store.routeGate = CompletableDeferred()
+        vm.dispatch(Action.ReviewRoute)
+        recorder.state.value = RecordingSnapshot(id = "active")
+        store.routeGate!!.complete(Unit)
+        assertEquals("Late route cannot hide recording", Screen.RUNNING, vm.state.value.screen)
     }
 
-    @Test fun watchLinkIsCoalescedAndCancelledWhenRecordingStarts(){
-        val recorder=Recorder();recorder.state.value=RecordingSnapshot();val account=Account();account.gate=CompletableDeferred()
-        val vm=RunViewModel(recorder,Store(),account);vm.dispatch(Action.Navigate(Screen.CONNECTION))
-        vm.dispatch(Action.Connect);vm.dispatch(Action.Connect);assertEquals(1,account.calls)
-        recorder.state.value=RecordingSnapshot(id="new-run")
-        assertTrue(account.cancelled);assertFalse(vm.state.value.accountWorking)
-        vm.dispatch(Action.Connect);assertEquals(1,account.calls)
+    @Test
+    fun splitReviewReturnsToSummaryAndLateResultsCannotReplaceRecording() {
+        val r = Recorder()
+        r.state.value = RecordingSnapshot()
+        val store = Store()
+        val vm = RunViewModel(r, store, Account())
+        vm.dispatch(Action.OpenRun("saved"))
+        vm.dispatch(Action.ReviewRun)
+        assertEquals(Screen.REVIEW, vm.state.value.screen)
+        assertEquals("Fast", vm.state.value.review!!.splits.single().title)
+        vm.dispatch(Action.Back)
+        assertEquals(Screen.SUMMARY, vm.state.value.screen)
+        store.reviewGate = CompletableDeferred()
+        vm.dispatch(Action.ReviewRun)
+        r.state.value = RecordingSnapshot(id = "active")
+        store.reviewGate!!.complete(Unit)
+        assertEquals(Screen.RUNNING, vm.state.value.screen)
     }
 
+    @Test
+    fun touchLockBlocksControlsButKeepsLiveMetricsAndClearsForAnotherRun() {
+        val r = Recorder()
+        val vm = RunViewModel(r, Store(), Account())
+        vm.dispatch(Action.LockTouch)
+        assertTrue(vm.state.value.touchLocked)
+        for (action in
+            listOf(
+                Action.Pause,
+                Action.Skip,
+                Action.Discard,
+                Action.Finish,
+                Action.Confirm,
+                Action.TogglePaceMute,
+                Action.Back,
+                Action.Navigate(Screen.SETTINGS),
+            )) vm.dispatch(action)
+        assertTrue(r.calls.isEmpty())
+        assertNull(vm.state.value.confirmation)
+        assertEquals(Screen.RUNNING, vm.state.value.screen)
+        r.state.value = r.state.value.copy(distance = 1234.0, heart = 155.0)
+        assertEquals(1234.0, vm.state.value.live.distance, 0.0)
+        assertTrue(vm.state.value.touchLocked)
+        vm.dispatch(Action.UnlockTouch)
+        vm.dispatch(Action.Pause)
+        assertEquals(listOf("pause"), r.calls)
+        vm.dispatch(Action.LockTouch)
+        r.state.value = RecordingSnapshot(id = "next")
+        assertFalse(vm.state.value.touchLocked)
+    }
+
+    @Test
+    fun lockRequiresAnActiveRunAndDoesNotSilentlyDismissAnExistingConfirmation() {
+        val r = Recorder()
+        r.state.value = RecordingSnapshot()
+        val vm = RunViewModel(r, Store(), Account())
+        vm.dispatch(Action.LockTouch)
+        assertFalse(vm.state.value.touchLocked)
+        r.state.value = RecordingSnapshot(id = "active", paused = true)
+        vm.dispatch(Action.Finish)
+        vm.dispatch(Action.LockTouch)
+        assertFalse(vm.state.value.touchLocked)
+        assertNotNull(vm.state.value.confirmation)
+        vm.dispatch(Action.Cancel)
+        vm.dispatch(Action.LockTouch)
+        assertTrue(vm.state.value.touchLocked)
+        r.state.value = RecordingSnapshot()
+        assertFalse(vm.state.value.touchLocked)
+    }
+
+    class Preflight : ReadinessController {
+        var calls = 0
+        var stopped = false
+        var cleanup = CompletableDeferred<Unit>()
+        var entered = CompletableDeferred<Unit>()
+
+        override suspend fun inspect() = listOf(ReadinessCheck("Heart rate", "Optional"))
+
+        override suspend fun testCue(): String {
+            calls++
+            entered.complete(Unit)
+            try {
+                awaitCancellation()
+            } finally {
+                withContext(NonCancellable) {
+                    cleanup.await()
+                    stopped = true
+                }
+            }
+        }
+    }
+
+    @Test
+    fun readinessAndCueTestNeverStartAnExerciseAndStartWaitsForCleanup() =
+        runTest(dispatcher) {
+            val r = Recorder()
+            r.state.value = RecordingSnapshot(gps = "GPS good")
+            val store = Store()
+            val preflight = Preflight()
+            val vm = RunViewModel(r, store, Account(), preflight)
+            vm.dispatch(Action.Navigate(Screen.READINESS))
+            assertEquals(1, vm.state.value.readinessChecks.size)
+            assertTrue(r.calls.isEmpty())
+            vm.dispatch(Action.TestCue)
+            vm.dispatch(Action.TestCue)
+            assertEquals(1, preflight.calls)
+            assertTrue(vm.state.value.cueTesting)
+            assertTrue(r.calls.isEmpty())
+            vm.dispatch(Action.Start)
+            assertTrue(r.calls.isEmpty())
+            preflight.cleanup.complete(Unit)
+            runCurrent()
+            assertTrue(preflight.stopped)
+            assertEquals(listOf("start"), r.calls)
+            assertFalse(vm.state.value.cueTesting)
+        }
+
+    @Test
+    fun leavingReadinessCancelsCueAndRejectsLateStatus() =
+        runTest(dispatcher) {
+            val r = Recorder()
+            r.state.value = RecordingSnapshot()
+            val preflight = Preflight()
+            val vm = RunViewModel(r, Store(), Account(), preflight)
+            vm.dispatch(Action.Navigate(Screen.READINESS))
+            vm.dispatch(Action.TestCue)
+            vm.dispatch(Action.Navigate(Screen.SETTINGS))
+            preflight.cleanup.complete(Unit)
+            runCurrent()
+            assertTrue(preflight.stopped)
+            assertEquals(Screen.SETTINGS, vm.state.value.screen)
+            assertFalse(vm.state.value.cueTesting)
+            assertTrue(r.calls.isEmpty())
+            vm.dispatch(Action.TestCue)
+            assertEquals(1, preflight.calls)
+        }
+
+    @Test
+    fun startCombinesWarningsAndRetainsTheReviewedRevision() {
+        val r = Recorder()
+        r.state.value = RecordingSnapshot(gps = "GPS weak")
+        val store = Store()
+        store.ready = PlanReadiness("Tempo", "saved-revision", "Workout changed")
+        val vm = RunViewModel(r, store, Account())
+        vm.dispatch(Action.Start)
+        assertTrue(r.calls.isEmpty())
+        assertTrue(vm.state.value.confirmation!!.message.contains("Workout changed"))
+        assertTrue(vm.state.value.confirmation!!.message.contains("GPS weak"))
+        store.ready = PlanReadiness("Other", "new-revision")
+        vm.dispatch(Action.Confirm)
+        assertEquals("saved-revision", r.reviewed)
+        assertEquals(listOf("start"), r.calls)
+    }
+
+    @Test
+    fun pendingReadinessCannotStartAfterNavigationOrAnotherRecording() {
+        val r = Recorder()
+        r.state.value = RecordingSnapshot(gps = "GPS good")
+        val store = Store()
+        store.readinessGate = CompletableDeferred()
+        val vm = RunViewModel(r, store, Account())
+        vm.dispatch(Action.Start)
+        vm.dispatch(Action.Navigate(Screen.SETTINGS))
+        store.readinessGate!!.complete(Unit)
+        assertTrue(r.calls.isEmpty())
+        assertEquals(Screen.SETTINGS, vm.state.value.screen)
+        store.readinessGate = CompletableDeferred()
+        vm.dispatch(Action.Start)
+        r.state.value = RecordingSnapshot(id = "active")
+        store.readinessGate!!.complete(Unit)
+        assertTrue(r.calls.isEmpty())
+        assertEquals(Screen.RUNNING, vm.state.value.screen)
+    }
+
+    @Test
+    fun cueEditsSerializeAndTemporaryMuteUsesRecorderCommand() {
+        val r = Recorder()
+        r.state.value = RecordingSnapshot()
+        val store = Store()
+        store.writeGate = CompletableDeferred()
+        val vm = RunViewModel(r, store, Account())
+        vm.dispatch(Action.ToggleCue(CueFlag.PACE_VOICE))
+        vm.dispatch(Action.ToggleCue(CueFlag.SECTION_VIBRATION))
+        store.writeGate!!.complete(Unit)
+        assertFalse(store.prefs.cues.paceVoice)
+        assertFalse(store.prefs.cues.sectionVibration)
+        assertTrue(store.prefs.cues.sectionVoice)
+        assertTrue(store.prefs.voice)
+        r.state.value = RecordingSnapshot(id = "active")
+        vm.dispatch(Action.TogglePaceMute)
+        assertEquals(listOf("pace_mute"), r.calls)
+        assertFalse(vm.state.value.live.paceMuted)
+        r.state.value = r.state.value.copy(paceMuted = true)
+        assertTrue(vm.state.value.live.paceMuted)
+    }
+
+    @Test
+    fun latePreviewCannotReplaceAnActiveRunScreen() {
+        val r = Recorder()
+        r.state.value = RecordingSnapshot()
+        val store = Store()
+        store.previewGate = CompletableDeferred()
+        val vm = RunViewModel(r, store, Account())
+        vm.dispatch(Action.PreviewPlan("offline"))
+        r.state.value = RecordingSnapshot(id = "active")
+        store.previewGate!!.complete(Unit)
+        assertEquals(Screen.RUNNING, vm.state.value.screen)
+        assertNull(vm.state.value.preview)
+        assertNull(store.selected)
+    }
+
+    @Test
+    fun browsingPreviewNeverSelectsOrPreparesBeforeExplicitUse() {
+        val r = Recorder()
+        r.state.value = RecordingSnapshot()
+        val store = Store()
+        val vm = RunViewModel(r, store, Account())
+        vm.dispatch(Action.PreviewPlan("offline"))
+        assertEquals(Screen.PREVIEW, vm.state.value.screen)
+        assertNull(store.selected)
+        assertTrue(r.calls.isEmpty())
+        vm.dispatch(Action.Back)
+        assertEquals(Screen.PLANS, vm.state.value.screen)
+        assertNull(store.selected)
+        vm.dispatch(Action.PreviewPlan("offline"))
+        vm.dispatch(Action.UsePreview)
+        assertEquals("offline", store.selected)
+        assertEquals(Screen.READY, vm.state.value.screen)
+        assertEquals(listOf("cancelPreparation", "prepare"), r.calls)
+        r.state.value = RecordingSnapshot(id = "active")
+        vm.dispatch(Action.PreviewPlan("other"))
+        assertEquals(Screen.RUNNING, vm.state.value.screen)
+    }
+
+    @Test
+    fun repairingBackgroundQueueDoesNotBlockStartingARun() {
+        val r = Recorder()
+        r.state.value = RecordingSnapshot(gps = "GPS good")
+        val store = Store()
+        store.resumeGate = CompletableDeferred()
+        val vm = RunViewModel(r, store, Account())
+        assertFalse(vm.state.value.working)
+        vm.dispatch(Action.Start)
+        assertEquals(listOf("start"), r.calls)
+        store.resumeGate!!.complete(Unit)
+    }
+
+    @Test
+    fun uploadNeedsConfirmationAndReceiptUpdatesWithoutSendingAgain() {
+        val r = Recorder()
+        r.state.value = RecordingSnapshot()
+        val store = Store()
+        val vm = RunViewModel(r, store, Account())
+        vm.dispatch(Action.OpenRun("saved"))
+        vm.dispatch(Action.UploadRun)
+        assertEquals(0, store.uploadCalls)
+        vm.dispatch(Action.Cancel)
+        assertEquals(0, store.uploadCalls)
+        vm.dispatch(Action.UploadRun)
+        vm.dispatch(Action.Confirm)
+        assertEquals(1, store.uploadCalls)
+        assertEquals("Queued for Runna", vm.state.value.uploadStatus.message)
+        vm.dispatch(Action.UploadRun)
+        assertNull(vm.state.value.confirmation)
+        store.upload.value = UploadStatus("Received by Runna", canSend = false)
+        assertEquals("Received by Runna", vm.state.value.uploadStatus.message)
+        assertEquals(1, store.uploadCalls)
+        vm.dispatch(Action.Navigate(Screen.READY))
+        store.upload.value = UploadStatus("Late receipt", canSend = false)
+        assertNotEquals("Late receipt", vm.state.value.uploadStatus.message)
+    }
+
+    @Test
+    fun interruptedAndActiveRunsCannotQueueUploads() {
+        val r = Recorder()
+        r.state.value = RecordingSnapshot()
+        val store = Store()
+        store.recoverable = true
+        val vm = RunViewModel(r, store, Account())
+        vm.dispatch(Action.OpenRun("saved"))
+        vm.dispatch(Action.UploadRun)
+        assertNull(vm.state.value.confirmation)
+        store.recoverable = false
+        vm.dispatch(Action.OpenRun("saved"))
+        vm.dispatch(Action.UploadRun)
+        r.state.value = RecordingSnapshot(id = "new-run")
+        vm.dispatch(Action.Confirm)
+        assertEquals(0, store.uploadCalls)
+    }
+
+    @Test
+    fun phoneTransferCoalescesAndNavigationDoesNotWaitForIt() {
+        val r = Recorder()
+        r.state.value = RecordingSnapshot()
+        val store = Store()
+        val vm = RunViewModel(r, store, Account())
+        vm.dispatch(Action.OpenRun("saved"))
+        store.phoneGate = CompletableDeferred()
+        vm.dispatch(Action.SendToPhone)
+        vm.dispatch(Action.SendToPhone)
+        assertEquals(1, store.phoneCalls)
+        assertTrue(vm.state.value.phoneWorking)
+        vm.dispatch(Action.Navigate(Screen.READY))
+        assertEquals(Screen.READY, vm.state.value.screen)
+        assertTrue(store.phoneCancelled)
+        assertFalse(vm.state.value.phoneWorking)
+        store.phoneGate!!.complete(Unit)
+        assertEquals("", vm.state.value.phoneStatus)
+    }
+
+    @Test
+    fun interruptedRunCannotBeSentAndQueuedIsNotReceived() {
+        val r = Recorder()
+        r.state.value = RecordingSnapshot()
+        val store = Store()
+        store.recoverable = true
+        val vm = RunViewModel(r, store, Account())
+        vm.dispatch(Action.OpenRun("saved"))
+        vm.dispatch(Action.SendToPhone)
+        assertEquals(0, store.phoneCalls)
+        store.recoverable = false
+        vm.dispatch(Action.OpenRun("saved"))
+        vm.dispatch(Action.SendToPhone)
+        assertEquals("Queued for phone", vm.state.value.phoneStatus)
+        assertNull(store.deleted)
+    }
+
+    @Test
+    fun serviceStateDrivesScreenAndPauseIsACommand() {
+        val r = Recorder()
+        val vm = RunViewModel(r, Store(), Account())
+        assertEquals(Screen.RUNNING, vm.state.value.screen)
+        vm.dispatch(Action.Pause)
+        assertEquals(listOf("pause"), r.calls)
+        assertEquals(Screen.RUNNING, vm.state.value.screen)
+        r.state.value = r.state.value.copy(paused = true)
+        assertEquals(Screen.PAUSED, vm.state.value.screen)
+    }
+
+    @Test
+    fun finishRequiresConfirmationAndDurableSaveReceipt() {
+        val r = Recorder()
+        r.state.value = r.state.value.copy(paused = true)
+        val vm = RunViewModel(r, Store(), Account())
+        vm.dispatch(Action.Finish)
+        assertNotNull(vm.state.value.confirmation)
+        assertTrue(r.calls.isEmpty())
+        vm.dispatch(Action.Cancel)
+        assertTrue(r.calls.isEmpty())
+        vm.dispatch(Action.Finish)
+        vm.dispatch(Action.Confirm)
+        assertEquals(listOf("finish"), r.calls)
+        assertEquals(Screen.PAUSED, vm.state.value.screen)
+        r.state.value = RecordingSnapshot(savedId = "saved", status = "Saved on watch")
+        assertEquals(Screen.SUMMARY, vm.state.value.screen)
+        assertEquals("saved", vm.state.value.summary!!.id)
+    }
+
+    @Test
+    fun browsingHistoryNeverDeletesAndCancelIsSafe() {
+        val r = Recorder()
+        r.state.value = RecordingSnapshot()
+        val store = Store()
+        val vm = RunViewModel(r, store, Account())
+        vm.dispatch(Action.OpenRun("saved"))
+        assertEquals(Screen.SUMMARY, vm.state.value.screen)
+        assertNull(store.deleted)
+        vm.dispatch(Action.Delete)
+        vm.dispatch(Action.Cancel)
+        assertNull(store.deleted)
+        vm.dispatch(Action.Delete)
+        vm.dispatch(Action.Confirm)
+        assertEquals("saved", store.deleted)
+    }
+
+    @Test
+    fun downloadedPlanDoesNotUseAuthentication() {
+        val r = Recorder()
+        r.state.value = RecordingSnapshot()
+        val store = Store()
+        val account = Account()
+        val vm = RunViewModel(r, store, account)
+        vm.dispatch(Action.SelectPlan("offline"))
+        assertEquals("offline", store.selected)
+        assertEquals(0, account.calls)
+        assertTrue(r.calls.contains("prepare"))
+    }
+
+    @Test
+    fun badGpsRequiresExplicitStartAndZonesRejectBadInput() {
+        val r = Recorder()
+        r.state.value = RecordingSnapshot(gps = "GPS weak")
+        val store = Store()
+        val vm = RunViewModel(r, store, Account())
+        vm.dispatch(Action.Start)
+        assertTrue(r.calls.isEmpty())
+        vm.dispatch(Action.Confirm)
+        assertEquals(listOf("start"), r.calls)
+        vm.dispatch(Action.Zones("160,120,140,180"))
+        vm.dispatch(Action.SaveZones)
+        assertTrue(store.prefs.zones.isEmpty())
+        assertTrue(vm.state.value.message.isNotBlank())
+    }
+
+    @Test
+    fun failedSaveNeverClaimsSuccessOrDropsPausedRecording() {
+        val r = Recorder()
+        r.state.value = r.state.value.copy(paused = true)
+        val vm = RunViewModel(r, Store(), Account())
+        vm.dispatch(Action.Finish)
+        vm.dispatch(Action.Confirm)
+        r.state.value = r.state.value.copy(status = "Save failed; recording retained")
+        assertEquals(Screen.PAUSED, vm.state.value.screen)
+        assertEquals("active", vm.state.value.live.id)
+        assertNull(vm.state.value.summary)
+    }
+
+    @Test
+    fun recreatedPresentationAttachesToExistingRecordingWithoutStartingAnother() {
+        val r = Recorder()
+        val store = Store()
+        val account = Account()
+        RunViewModel(r, store, account)
+        val recreated = RunViewModel(r, store, account)
+        assertEquals(Screen.RUNNING, recreated.state.value.screen)
+        assertEquals("active", recreated.state.value.live.id)
+        assertTrue(r.calls.isEmpty())
+    }
+
+    @Test
+    fun unreadableHistoryStillAllowsExplicitDeletion() {
+        val r = Recorder()
+        r.state.value = RecordingSnapshot()
+        val store = Store()
+        store.unreadable = true
+        val vm = RunViewModel(r, store, Account())
+        vm.dispatch(Action.Navigate(Screen.HISTORY))
+        vm.dispatch(Action.OpenRun("saved"))
+        assertEquals(Screen.SUMMARY, vm.state.value.screen)
+        assertFalse(vm.state.value.summary!!.readable)
+        assertNull(store.deleted)
+        vm.dispatch(Action.Delete)
+        vm.dispatch(Action.Confirm)
+        assertEquals("saved", store.deleted)
+    }
+
+    @Test
+    fun recoveryRequiresConfirmationAndReplacesTheSummaryOnlyAfterSave() {
+        val r = Recorder()
+        r.state.value = RecordingSnapshot()
+        val store = Store()
+        store.recoverable = true
+        val vm = RunViewModel(r, store, Account())
+        vm.dispatch(Action.OpenRun("saved"))
+        vm.dispatch(Action.Recover)
+        assertFalse(store.recovered)
+        vm.dispatch(Action.Cancel)
+        assertFalse(store.recovered)
+        vm.dispatch(Action.Recover)
+        vm.dispatch(Action.Confirm)
+        assertTrue(store.recovered)
+        assertFalse(vm.state.value.summary!!.recoveryAvailable)
+        assertEquals(listOf("releaseInterrupted"), r.calls)
+    }
+
+    @Test
+    fun historyLoadsBoundedPagesOnDemand() {
+        val r = Recorder()
+        r.state.value = RecordingSnapshot()
+        val store = Store()
+        store.paged = true
+        val vm = RunViewModel(r, store, Account())
+        vm.dispatch(Action.Navigate(Screen.HISTORY))
+        assertEquals(50, vm.state.value.runs.size)
+        assertTrue(vm.state.value.hasMoreRuns)
+        assertEquals(listOf(0), store.pages)
+        vm.dispatch(Action.LoadMoreHistory)
+        assertEquals(75, vm.state.value.runs.size)
+        assertFalse(vm.state.value.hasMoreRuns)
+        assertEquals(listOf(0, 50), store.pages)
+    }
+
+    @Test
+    fun settingsUpdatesWaitAndApplyToLatestCommittedPreferences() = runTest {
+        val r = Recorder()
+        r.state.value = RecordingSnapshot()
+        val store = Store()
+        val vm = RunViewModel(r, store, Account())
+        store.writeGate = CompletableDeferred()
+        vm.dispatch(Action.ToggleVoice)
+        vm.dispatch(Action.ToggleMiles)
+        assertTrue(store.prefs.voice)
+        assertTrue(store.prefs.miles)
+        store.writeGate!!.complete(Unit)
+        runCurrent()
+        assertFalse(store.prefs.voice)
+        assertFalse(store.prefs.miles)
+    }
+
+    @Test
+    fun selectingWorkoutWaitsForPreparationCancellation() = runTest {
+        val r = Recorder()
+        r.state.value = RecordingSnapshot()
+        r.cancelGate = CompletableDeferred()
+        val store = Store()
+        val vm = RunViewModel(r, store, Account())
+        vm.dispatch(Action.SelectPlan("offline"))
+        assertNull(store.selected)
+        assertTrue(r.calls.isEmpty())
+        r.cancelGate!!.complete(Unit)
+        runCurrent()
+        assertEquals("offline", store.selected)
+        assertEquals(listOf("cancelPreparation", "prepare"), r.calls)
+    }
+
+    @Test
+    fun backAndSettingsDoNotWaitForAccountNetwork() = runTest {
+        val r = Recorder()
+        r.state.value = RecordingSnapshot()
+        val store = Store()
+        val account = Account()
+        account.gate = CompletableDeferred()
+        val vm = RunViewModel(r, store, account)
+        vm.dispatch(Action.Navigate(Screen.CONNECTION))
+        vm.dispatch(Action.CheckConnection)
+        vm.dispatch(Action.Back)
+        vm.dispatch(Action.ToggleVoice)
+        assertEquals(Screen.SETTINGS, vm.state.value.screen)
+        assertFalse(store.prefs.voice)
+        assertTrue(account.cancelled)
+        assertEquals("", vm.state.value.message)
+    }
+
+    @Test
+    fun stalePlanRefreshDoesNotBlockNavigationOrLoseOfflinePlans() = runTest {
+        val r = Recorder()
+        r.state.value = RecordingSnapshot()
+        val store = Store()
+        store.planOnline = true
+        store.planGate = CompletableDeferred()
+        val vm = RunViewModel(r, store, Account())
+        vm.dispatch(Action.Navigate(Screen.PLANS))
+        assertEquals(1, store.planCalls)
+        assertTrue(vm.state.value.plansRefreshing)
+        assertFalse(vm.state.value.working)
+        assertEquals("offline", vm.state.value.plans.single().id)
+        vm.dispatch(Action.Back)
+        assertEquals(Screen.READY, vm.state.value.screen)
+        assertTrue(store.planCancelled)
+        assertFalse(vm.state.value.plansRefreshing)
+        assertEquals("", vm.state.value.message)
+    }
+
+    @Test
+    fun freshCatalogNeedsNoAutomaticFetchAndManualRefreshIsCoalesced() = runTest {
+        val r = Recorder()
+        r.state.value = RecordingSnapshot()
+        val store = Store()
+        store.planOnline = true
+        store.downloadedAt = System.currentTimeMillis()
+        store.planGate = CompletableDeferred()
+        val vm = RunViewModel(r, store, Account())
+        vm.dispatch(Action.Navigate(Screen.PLANS))
+        assertEquals(0, store.planCalls)
+        vm.dispatch(Action.RefreshPlans)
+        vm.dispatch(Action.RefreshPlans)
+        assertEquals(1, store.planCalls)
+        store.planGate!!.complete(Unit)
+        runCurrent()
+        assertFalse(vm.state.value.plansRefreshing)
+        assertNotNull(vm.state.value.planFetchedAt)
+    }
+
+    @Test
+    fun refreshFailureRetainsOfflineCatalog() = runTest {
+        val r = Recorder()
+        r.state.value = RecordingSnapshot()
+        val store = Store()
+        store.planOnline = true
+        store.planFailure = true
+        val vm = RunViewModel(r, store, Account())
+        vm.dispatch(Action.Navigate(Screen.PLANS))
+        assertEquals("offline", vm.state.value.plans.single().id)
+        assertNull(vm.state.value.planFetchedAt)
+        assertTrue(vm.state.value.message.contains("Downloaded workouts are still available"))
+        assertFalse(vm.state.value.plansRefreshing)
+    }
+
+    @Test
+    fun watchLinkIsCoalescedAndCancelledWhenRecordingStarts() {
+        val recorder = Recorder()
+        recorder.state.value = RecordingSnapshot()
+        val account = Account()
+        account.gate = CompletableDeferred()
+        val vm = RunViewModel(recorder, Store(), account)
+        vm.dispatch(Action.Navigate(Screen.CONNECTION))
+        vm.dispatch(Action.Connect)
+        vm.dispatch(Action.Connect)
+        assertEquals(1, account.calls)
+        recorder.state.value = RecordingSnapshot(id = "new-run")
+        assertTrue(account.cancelled)
+        assertFalse(vm.state.value.accountWorking)
+        vm.dispatch(Action.Connect)
+        assertEquals(1, account.calls)
+    }
 }
-
-

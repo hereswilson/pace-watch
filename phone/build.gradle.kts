@@ -1,11 +1,26 @@
-plugins { id("com.android.application"); id("org.jetbrains.kotlin.android") }
-android {
-    namespace="dev.wilson.pacewatch.phone"
-    compileSdk=35
-    defaultConfig { applicationId="dev.wilson.pacewatch"; minSdk=30; targetSdk=35; versionCode=1; versionName="0.1"; testInstrumentationRunner="androidx.test.runner.AndroidJUnitRunner" }
-    compileOptions { sourceCompatibility=JavaVersion.VERSION_17; targetCompatibility=JavaVersion.VERSION_17 }
-    kotlinOptions { jvmTarget="17" }
+plugins {
+    id("com.android.application")
+    id("org.jetbrains.kotlin.android")
 }
+
+android {
+    namespace = "dev.wilson.pacewatch.phone"
+    compileSdk = 35
+    defaultConfig {
+        applicationId = "dev.wilson.pacewatch"
+        minSdk = 30
+        targetSdk = 35
+        versionCode = 1
+        versionName = "0.1"
+        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+    }
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
+    }
+    kotlinOptions { jvmTarget = "17" }
+}
+
 dependencies {
     implementation("com.squareup.okhttp3:okhttp:4.12.0")
     testImplementation("org.json:json:20240303")

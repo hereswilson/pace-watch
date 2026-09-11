@@ -1,12 +1,30 @@
-plugins { id("com.google.devtools.ksp"); id("com.android.application"); id("org.jetbrains.kotlin.android"); id("org.jetbrains.kotlin.plugin.compose") }
+plugins {
+    id("com.google.devtools.ksp")
+    id("com.android.application")
+    id("org.jetbrains.kotlin.android")
+    id("org.jetbrains.kotlin.plugin.compose")
+}
+
 android {
     buildFeatures { compose = true }
     namespace = "dev.wilson.pacewatch"
     compileSdk = 35
-    defaultConfig { applicationId = "dev.wilson.pacewatch"; minSdk = 30; targetSdk = 35; versionCode = 1; versionName = "0.1"; testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"; testInstrumentationRunnerArguments["notAnnotation"] = "dev.wilson.pacewatch.Diagnostic" }
-    compileOptions { sourceCompatibility = JavaVersion.VERSION_17; targetCompatibility = JavaVersion.VERSION_17 }
+    defaultConfig {
+        applicationId = "dev.wilson.pacewatch"
+        minSdk = 30
+        targetSdk = 35
+        versionCode = 1
+        versionName = "0.1"
+        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+        testInstrumentationRunnerArguments["notAnnotation"] = "dev.wilson.pacewatch.Diagnostic"
+    }
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
+    }
     kotlinOptions { jvmTarget = "17" }
 }
+
 dependencies {
     constraints { implementation("androidx.fragment:fragment:1.8.9") }
     implementation(project(":backup"))
@@ -38,8 +56,8 @@ dependencies {
     testImplementation("org.json:json:20240303")
 }
 
-tasks.matching { it.name == "testDebugUnitTest" }.configureEach { dependsOn(":core:test", ":backup:test") }
-
+tasks
+    .matching { it.name == "testDebugUnitTest" }
+    .configureEach { dependsOn(":core:test", ":backup:test") }
 
 ksp { arg("room.schemaLocation", "$projectDir/schemas") }
-
