@@ -77,3 +77,9 @@ Cleanup steps 1-8 and 10 are complete within the local scope described above. Fi
 ## Adversarial follow-up (2026-09-11)
 
 The newer gate supersedes the earlier cleanup counts: 180 JVM tests and 56 watch-emulator tests pass, plus three opt-in actual process-death/recovery probes. Seeded sequences, real SQLite-full failures, partial exports and combined upload/storage/concurrency faults are documented in ADVERSARIAL-TESTING.md and verification/adversarial-testing.json. A red regression exposed stale controls rewriting the pause timeline; RunSession now validates control timestamps before mutation. These tests add no runtime dependencies. The process-death probe is excluded from ordinary instrumentation and explicitly refuses physical devices. Step 9 and hosted/live-service validation remain deferred or unrun as previously recorded.
+
+## Platform acceptance follow-up (2026-09-11)
+
+PLATFORM-TESTING.md describes opt-in real Health Services workout, screen-off/lifecycle, permission/revocation and missing-heart-capability probes, plus a 192dp/227dp round-screen matrix at fonts 1.0/1.24/1.3 and an actual TalkBack-enabled accessibility flow. The screen matrix uses debug recording fixtures; the workout probes use real emulator Health Services. These tests are excluded from everyday instrumentation because they change emulator settings and deliberately terminate a process. The machine-readable evidence is verification/platform-testing.json. Physical step 9 remains deferred; no live Runna upload is part of this pass.
+
+The new checks exposed generic denial messaging and small-screen Pause reachability. The activity now explains denials and provides the system-settings path for permanent denial; the running page allows overflow scrolling and waits for it to finish before paging to totals. Tests required settling and direction-aware lookup for nested pagers. No runtime dependencies or recorder/storage formats were added or changed.

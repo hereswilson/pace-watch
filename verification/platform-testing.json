@@ -1,0 +1,157 @@
+{
+  "date": "2026-09-11",
+  "scope": "Local emulator acceptance for research priorities 1-4; physical step 9 deferred",
+  "jvm": {
+    "core": {
+      "tests": 7,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "backup": {
+      "tests": 11,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "app": {
+      "tests": 142,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "phone": {
+      "tests": 20,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  },
+  "watchAndroidCorrectness": {
+    "passed": 56,
+    "failed": 0
+  },
+  "fullGate": "passed: formatting, architecture, JVM coverage report, both debug builds and lint",
+  "finalFollowup": "After the full gate: test navigation settling/direction checks rebuilt and linted; final unused-import cleanup formatted and built, then real-workout smoke passed on the final installed APK.",
+  "workout": {
+    "distance": 61.40958023071289,
+    "points": 12,
+    "moving": 23924,
+    "heartCount": 26,
+    "noHeart": false,
+    "noSensor": false,
+    "ambient": true,
+    "recreated": true
+  },
+  "optionalPermissionsDeniedWorkout": {
+    "distance": 59.174381256103516,
+    "points": 12,
+    "moving": 24174,
+    "heartCount": 0,
+    "noHeart": true,
+    "noSensor": false,
+    "ambient": true,
+    "recreated": true
+  },
+  "missingHeartCapabilityWorkout": {
+    "distance": 61.40958023071289,
+    "points": 13,
+    "moving": 25180,
+    "heartCount": 0,
+    "noHeart": false,
+    "noSensor": true,
+    "ambient": true,
+    "recreated": true
+  },
+  "permissions": {
+    "passed": true,
+    "cases": [
+      "denial",
+      "permanent-denial-settings",
+      "system-location-off",
+      "workout-without-heart-or-notification-permission",
+      "actual-revocation-process-death-and-recovery"
+    ]
+  },
+  "actualPermissionRevocationRecovery": {
+    "passed": true,
+    "points": 2,
+    "distance": 43.52798843383789
+  },
+  "screenMatrix": [
+    {
+      "passed": true,
+      "talkback": false,
+      "widthDp": 192,
+      "fontScale": 1,
+      "label": "round-192-font-1-0"
+    },
+    {
+      "passed": true,
+      "talkback": false,
+      "widthDp": 192,
+      "fontScale": 1.24,
+      "label": "round-192-font-1-24"
+    },
+    {
+      "passed": true,
+      "talkback": false,
+      "widthDp": 192,
+      "fontScale": 1.3,
+      "label": "round-192-font-1-3"
+    },
+    {
+      "passed": true,
+      "talkback": false,
+      "widthDp": 227,
+      "fontScale": 1,
+      "label": "round-227-font-1-0"
+    },
+    {
+      "passed": true,
+      "talkback": false,
+      "widthDp": 227,
+      "fontScale": 1.24,
+      "label": "round-227-font-1-24"
+    },
+    {
+      "passed": true,
+      "talkback": false,
+      "widthDp": 227,
+      "fontScale": 1.3,
+      "label": "round-227-font-1-3"
+    },
+    {
+      "passed": true,
+      "talkback": true,
+      "widthDp": 227,
+      "fontScale": 1.3,
+      "label": "talkback"
+    }
+  ],
+  "screenshots": "35 local scene screenshots; small/enlarged running, confirmation, long-title and TalkBack paused examples visually inspected",
+  "device": {
+    "serial": "emulator-5554",
+    "api": "37",
+    "syntheticSensors": true
+  },
+  "finalWatchApkSha256": "d47dedf76f11b836a9ee3c5cfff801eb423504ee5dd6670815b3b2407b11caa3",
+  "finalTestApkSha256": "89ad2a2015f00145f629a4b2142c1002e63d45751f68c34b381a9c0dd3112a84",
+  "restoration": {
+    "fontScale": "1.0",
+    "syntheticConfig": "No result found."
+  },
+  "fixes": [
+    "Required-versus-optional permission denial guidance and permanent-denial Settings recovery",
+    "Running-page overflow scrolling at ordinary font size",
+    "Pace-page scrolling completes before subsequent paging to totals"
+  ],
+  "limits": [
+    "Synthetic emulator data does not validate outdoor accuracy or battery life",
+    "One missing-sensor capability case, not all hardware combinations",
+    "UI matrix uses preview recorder; real workout probes use production recorder",
+    "TalkBack focus/activation automation does not validate audible speech or human gesture usability",
+    "Long-duration, paired-phone interruption and release-migration priorities not part of this pass",
+    "No physical watch/phone or live Runna upload; step 9 remains deferred"
+  ]
+}

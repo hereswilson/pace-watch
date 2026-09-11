@@ -25,7 +25,6 @@ import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.rotary.onRotaryScrollEvent
-import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.*
@@ -599,14 +598,18 @@ private fun Running(state: UiState, onAction: (Action) -> Unit, visible: Boolean
     val pager = rememberPagerState { 2 }
     val scope = rememberCoroutineScope()
     val focus = remember { FocusRequester() }
-    val large = LocalDensity.current.fontScale > 1.05f
     LaunchedEffect(s.sectionIndex) { pager.scrollToPage(0) }
     LaunchedEffect(Unit) { focus.requestFocus() }
     BackHandler(enabled = visible && pager.currentPage != 0) {
         scope.launch { pager.animateScrollToPage(0) }
     }
+    val mainScroll = rememberScrollState()
     VerticalPager(
         state = pager,
+        // Finish scrolling the pace page before a later gesture can move to totals.
+        userScrollEnabled =
+            pager.currentPage != 0 ||
+                (!mainScroll.canScrollForward && !mainScroll.isScrollInProgress),
         modifier =
             Modifier.fillMaxSize()
                 .onRotaryScrollEvent {
@@ -619,10 +622,9 @@ private fun Running(state: UiState, onAction: (Action) -> Unit, visible: Boolean
                 .focusable(),
     ) { page ->
         if (page == 0) {
-            val scroll = rememberScrollState()
             Column(
                 Modifier.fillMaxSize()
-                    .verticalScroll(scroll, enabled = large)
+                    .verticalScroll(mainScroll)
                     .padding(horizontal = 26.dp)
                     .padding(top = 20.dp, bottom = 20.dp),
                 horizontalAlignment = Alignment.CenterHorizontally,

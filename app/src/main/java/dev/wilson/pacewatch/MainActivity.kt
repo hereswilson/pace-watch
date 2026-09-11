@@ -76,8 +76,28 @@ open class MainActivity : ComponentActivity() {
     // unused.
     @android.annotation.SuppressLint("InvalidFragmentVersionForActivityResult")
     private val permissions =
-        registerForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) {
-            model.dispatch(Action.Notice("Permissions updated. Tap Start run."))
+        registerForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) { result ->
+            val denied = result.filterValues { !it }.keys
+            val history = getSharedPreferences("required-permissions", MODE_PRIVATE)
+            val priorDenials = history.getStringSet("denied", emptySet()).orEmpty()
+            history.edit().putStringSet("denied", (priorDenials - result.keys) + denied).apply()
+            val message =
+                when {
+                    denied.any {
+                        it in
+                            setOf(
+                                Manifest.permission.ACCESS_FINE_LOCATION,
+                                Manifest.permission.ACTIVITY_RECOGNITION,
+                            )
+                    } ->
+                        "Run permissions denied. Precise Location and Physical activity are required. Tap Start run to try again or open app settings."
+                    Manifest.permission.BODY_SENSORS in denied ->
+                        "Heart rate access denied. You can still record your run. Tap Start run."
+                    Manifest.permission.POST_NOTIFICATIONS in denied ->
+                        "Notifications denied. You can still record your run. Tap Start run."
+                    else -> "Permissions updated. Tap Start run."
+                }
+            model.dispatch(Action.Notice(message))
         }
 
     protected open fun dispatch(action: Action) {
@@ -105,6 +125,22 @@ open class MainActivity : ComponentActivity() {
             val missing =
                 needed.filter { checkSelfPermission(it) != PackageManager.PERMISSION_GRANTED }
             if (missing.isNotEmpty()) {
+                val history = getSharedPreferences("required-permissions", MODE_PRIVATE)
+                val denied = history.getStringSet("denied", emptySet()).orEmpty()
+                if (missing.any { it in denied && !shouldShowRequestPermissionRationale(it) }) {
+                    model.dispatch(
+                        Action.Notice(
+                            "Enable Precise Location and Physical activity in app settings, then return and tap Start run."
+                        )
+                    )
+                    startActivity(
+                        android.content.Intent(
+                            android.provider.Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
+                            android.net.Uri.parse("package:$packageName"),
+                        )
+                    )
+                    return
+                }
                 permissions.launch(missing.toTypedArray())
                 return
             }

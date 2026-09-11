@@ -1,0 +1,162 @@
+"""Opt-in platform acceptance on a disposable Wear OS emulator. No physical devices.
+Build/install debug and androidTest APKs first. Results and screenshots stay under build/.
+"""
+import argparse
+import json
+import os
+from pathlib import Path
+import re
+import shutil
+import subprocess
+import time
+import uuid
+
+root = Path(__file__).resolve().parents[1]
+parser = argparse.ArgumentParser()
+parser.add_argument('--serial', required=True)
+parser.add_argument('--mode', choices=['workout', 'matrix', 'permissions', 'capabilities'], required=True)
+args = parser.parse_args()
+adb = os.environ.get('ADB') or shutil.which('adb')
+if not adb: raise SystemExit('Set ADB or put adb on PATH')
+package = 'dev.wilson.pacewatch'
+out = root / 'build/verification/platform'
+out.mkdir(parents=True, exist_ok=True)
+(out / (args.mode + ".json")).unlink(missing_ok=True)
+
+def call(*words, binary=False):
+    return subprocess.check_output([adb, '-s', args.serial, *words], text=not binary, timeout=180)
+
+if call('shell', 'getprop', 'ro.kernel.qemu').strip() != '1': raise SystemExit('Emulator only')
+if 'feature:android.hardware.type.watch' not in call('shell','pm','list','features'): raise SystemExit('Watch emulator required')
+
+def setting(table, name, value=None):
+    if value is None: return call('shell','settings','get',table,name).strip()
+    return call('shell','settings',*(['delete',table,name] if value == 'null' else ['put',table,name,value]))
+
+def instrument(method, **extras):
+    words = ['shell','am','instrument','-w','-e','class',f'{package}.PlatformFlowProbe#{method}', '-e','notAnnotation',f'{package}.Diagnostic']
+    for key, value in extras.items(): words += ['-e',key,str(value)]
+    text = call(*words, f'{package}.test/androidx.test.runner.AndroidJUnitRunner')
+    name = extras.get('matrixLabel', method)
+    (out / (name+'.txt')).write_text(text, encoding='utf-8')
+    if 'OK (1 test)' not in text: raise RuntimeError(f'{name} failed; inspect {out / (name+".txt")}')
+    print(name + ': passed', flush=True)
+
+def fetch(name):
+    data = call('exec-out','run-as',package,'cat','files/platform-probe/'+name,binary=True)
+    (out/name).write_bytes(data)
+    return data
+
+if args.mode == 'workout':
+    instrument('realWorkoutSurvivesAmbientBackgroundAndRecreation')
+    fetch('workout.json')
+elif args.mode == 'capabilities':
+    # Same synthetic-provider protocol used by Android Studio's Wear Health Services panel.
+    uri = 'content://com.google.android.wearable.healthservices.dev.synthetic/synthetic_config'
+    original = call('shell','content','query','--uri',uri).strip()
+    if original != 'No result found.':
+        raise RuntimeError('Capability probe requires the default empty synthetic configuration; existing overrides retained')
+    try:
+        call('shell','content','update','--uri',uri,'--bind','HEART_RATE_BPM:b:false')
+        actual = call('shell','content','query','--uri',uri)
+        if not re.search(r'data_type=HEART_RATE_BPM, is_enabled=false',actual):
+            raise RuntimeError('Synthetic provider did not disable heart capability')
+        instrument('realWorkoutSurvivesAmbientBackgroundAndRecreation',noSensor='true')
+        report = json.loads(fetch('workout.json'))
+        assert report['noSensor'] and report['heartCount'] == 0
+        (out/'capabilities.json').write_text(json.dumps(report,indent=2)+'\n',encoding='utf-8')
+    finally:
+        # The precondition above guarantees this probe created the entire override configuration.
+        call('shell','content','delete','--uri',uri)
+        assert call('shell','content','query','--uri',uri).strip() == original
+elif args.mode == 'permissions':
+    permissions = ['ACCESS_FINE_LOCATION','ACCESS_COARSE_LOCATION','ACTIVITY_RECOGNITION','BODY_SENSORS','POST_NOTIFICATIONS']
+    dump = call('shell','dumpsys','package',package)
+    original = {}
+    for permission in permissions:
+        match = re.search(r'android.permission.'+permission+r': granted=(true|false)(?:, flags=\[([^\]]*)\])?',dump)
+        if not match: raise RuntimeError('Cannot snapshot '+permission)
+        original[permission] = (match.group(1)=='true',match.group(2) or '')
+    try:
+        call('shell','am','force-stop',package)
+        for permission in permissions: call('shell','pm','grant',package,'android.permission.'+permission)
+        for permission in permissions[:2]:
+            call('shell','pm','revoke',package,'android.permission.'+permission)
+            call('shell','pm','clear-permission-flags',package,'android.permission.'+permission,'user-set','user-fixed')
+        instrument('requiredPermissionDenialExplainsRecovery')
+        for permission in permissions[:2]:
+            call('shell','pm','set-permission-flags',package,'android.permission.'+permission,'user-set','user-fixed')
+        instrument('permanentDenialProvidesSystemSettingsRecovery')
+        for permission in permissions[:2]: call('shell','pm','grant',package,'android.permission.'+permission)
+        instrument('disabledSystemLocationDoesNotStartRecording')
+        call('shell','pm','revoke',package,'android.permission.BODY_SENSORS')
+        call('shell','pm','revoke',package,'android.permission.POST_NOTIFICATIONS')
+        instrument('realWorkoutSurvivesAmbientBackgroundAndRecreation',noHeart='true')
+        (out/'workout-without-heart.json').write_bytes(fetch('workout.json'))
+        for permission in permissions: call('shell','pm','grant',package,'android.permission.'+permission)
+        token = str(uuid.uuid4())
+        with (out/'permission-revocation.txt').open('w',encoding='utf-8') as log:
+            process = subprocess.Popen([adb,'-s',args.serial,'shell','am','instrument','-w','-e','class',package+'.PlatformFlowProbe#realWorkoutSurvivesAmbientBackgroundAndRecreation','-e','notAnnotation',package+'.Diagnostic','-e','revokeToken',token,package+'.test/androidx.test.runner.AndroidJUnitRunner'],stdout=log,stderr=subprocess.STDOUT)
+            deadline = time.monotonic()+70
+            ready = False
+            while time.monotonic() < deadline and process.poll() is None:
+                result = subprocess.run([adb,'-s',args.serial,'exec-out','run-as',package,'cat','files/platform-probe/revoke-ready.json'],capture_output=True,timeout=10)
+                if result.returncode == 0:
+                    try: ready = json.loads(result.stdout).get('token') == token
+                    except ValueError: pass
+                if ready: break
+                time.sleep(.5)
+            if not ready:
+                process.wait(timeout=100)
+                raise RuntimeError('Revocation fixture did not create a committed checkpoint')
+            call('shell','pm','revoke',package,'android.permission.ACCESS_FINE_LOCATION')
+            process.wait(timeout=30)
+        if 'Process crashed' not in (out/'permission-revocation.txt').read_text(encoding='utf-8'):
+            raise RuntimeError('Expected process termination after real permission revocation')
+        instrument('recoverAfterPermissionRevocation',revokeToken=token)
+        fetch('permission-recovery.json')
+        (out/'permissions.json').write_text(json.dumps({'passed':True,'cases':['denial','permanent-denial-settings','system-location-off','workout-without-heart-or-notification-permission','actual-revocation-process-death-and-recovery']},indent=2)+'\n',encoding='utf-8')
+    finally:
+        call('shell','am','force-stop',package)
+        for permission,(granted,flags) in original.items():
+            full = 'android.permission.'+permission
+            call('shell','pm','grant' if granted else 'revoke',package,full)
+            call('shell','pm','clear-permission-flags',package,full,'user-set','user-fixed')
+            for flag in ['USER_SET','USER_FIXED']:
+                if flag in flags: call('shell','pm','set-permission-flags',package,full,flag.lower().replace('_','-'))
+else:
+    keys = [('system','font_scale'),('system','screen_off_timeout'),('secure','enabled_accessibility_services'),('secure','accessibility_enabled')]
+    original = {key:setting(*key) for key in keys}
+    sizes = call('shell','wm','size')
+    densities = call('shell','wm','density')
+    old_size = re.search(r'Override size: (\d+x\d+)',sizes)
+    old_density = re.search(r'Override density: (\d+)',densities)
+    results = []
+    try:
+        setting('system','screen_off_timeout','600000')
+        setting('secure','accessibility_enabled','0')
+        call('shell','wm','density','320')
+        for width in [192,227]:
+            call('shell','wm','size',f'{width*2}x{width*2}')
+            for font in ['1.0','1.24','1.3']:
+                setting('system','font_scale',font)
+                label = f'round-{width}-font-{font.replace(".","-")}'
+                instrument('accessibleScreenMatrix',matrixLabel=label)
+                result = json.loads(fetch(label+'.json'))
+                assert result['widthDp'] == width, result
+                assert abs(result['fontScale']-float(font)) < .001, result
+                results.append(result | {'label':label})
+                for scene in ['running','paused','save','discard','long-title']: fetch(label+'-'+scene+'.png')
+        # Actual TalkBack service plus accessibility-focus/activation journey, not only labels.
+        setting('secure','enabled_accessibility_services','com.google.android.marvin.talkback/.TalkBackService')
+        setting('secure','accessibility_enabled','1')
+        time.sleep(3)
+        instrument('accessibleScreenMatrix',matrixLabel='talkback',talkback='true')
+        results.append(json.loads(fetch('talkback.json')) | {'label':'talkback'})
+        for scene in ['running','paused','save','discard','long-title']: fetch('talkback-'+scene+'.png')
+        (out/'matrix.json').write_text(json.dumps(results,indent=2)+'\n',encoding='utf-8')
+    finally:
+        call('shell','am','force-stop',package)
+        call('shell','wm','size',old_size.group(1) if old_size else 'reset')
+        call('shell','wm','density',old_density.group(1) if old_density else 'reset')
+        for key,value in original.items(): setting(*key,value)

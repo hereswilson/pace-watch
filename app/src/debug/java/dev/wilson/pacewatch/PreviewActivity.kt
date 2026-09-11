@@ -75,8 +75,15 @@ class PreviewActivity : MainActivity() {
         val plan =
             WorkoutPlan(
                 JSONObject(
-                    """{"version":1,"title":"Tempo run","steps":[{"id":"warm","title":"Warm up","meters":1609.344},{"id":"tempo","title":"Tempo","meters":1609.344,"minSpeed":2.82,"maxSpeed":2.98},{"id":"cool","title":"Cool down","meters":1609.344}]}"""
-                )
+                        """{"version":1,"title":"Tempo run","steps":[{"id":"warm","title":"Warm up","meters":1609.344},{"id":"tempo","title":"Tempo","meters":1609.344,"minSpeed":2.82,"maxSpeed":2.98},{"id":"cool","title":"Cool down","meters":1609.344}]}"""
+                    )
+                    .apply {
+                        if (scenario == "ready-long")
+                            put(
+                                "title",
+                                "Long progression run with warm up, controlled intervals and a relaxed cool down",
+                            )
+                    }
             )
         val files = RecordingFiles(filesDir)
         val settings = LocalSettings(this)
@@ -344,7 +351,7 @@ class PreviewActivity : MainActivity() {
                         !scenario.startsWith("readiness") &&
                             !scenario.startsWith("account") &&
                             !scenario.startsWith("plans") &&
-                            scenario !in setOf("ready", "history-many")
+                            scenario !in setOf("ready", "ready-long", "history-many")
                     ) {
                         makeRun()
                         if (scenario == "last-section") sample!!.advanceStep(at, true)
