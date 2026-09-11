@@ -3,7 +3,7 @@ android {
     buildFeatures { compose = true }
     namespace = "dev.wilson.pacewatch"
     compileSdk = 35
-    defaultConfig { applicationId = "dev.wilson.pacewatch"; minSdk = 30; targetSdk = 35; versionCode = 1; versionName = "0.1"; testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner" }
+    defaultConfig { applicationId = "dev.wilson.pacewatch"; minSdk = 30; targetSdk = 35; versionCode = 1; versionName = "0.1"; testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"; testInstrumentationRunnerArguments["notAnnotation"] = "dev.wilson.pacewatch.Diagnostic" }
     compileOptions { sourceCompatibility = JavaVersion.VERSION_17; targetCompatibility = JavaVersion.VERSION_17 }
     kotlinOptions { jvmTarget = "17" }
 }

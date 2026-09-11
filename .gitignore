@@ -21,3 +21,5 @@ migration/
 storage-migration/
 *.png
 *.zip
+
+!phone/src/androidTest/assets/watch-backup.zip
