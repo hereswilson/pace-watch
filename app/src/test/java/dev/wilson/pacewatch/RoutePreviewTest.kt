@@ -6,6 +6,19 @@ import org.junit.Test
 
 class RoutePreviewTest {
     @Test
+    fun zeroMissingSamplesDoNotBreakContinuousRoutes() {
+        val reducer = RouteReducer(3, 1000, 5000, emptyList())
+        repeat(3) { i ->
+            reducer.missing(0)
+            reducer.add(1000 + i * 1000L, 40.0 + i * .001, -88.0)
+        }
+        reducer.missing(0)
+        val result = reducer.finish()
+        assertEquals("A contiguous source must remain one segment", 0, result.gaps)
+        assertTrue("No artificial segment breaks", result.points.none { it.breakBefore })
+    }
+
+    @Test
     fun pointBudgetAndGapPropagationHoldAcrossManyInputSizes() {
         for (count in listOf(0, 1, 2, 3, 19, 20, 21, 799, 800, 801, 10000)) for (budget in
             listOf(3, 20, 800)) {

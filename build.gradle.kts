@@ -40,7 +40,14 @@ jacoco { toolVersion = "0.8.13" }
 
 tasks.register<JacocoReport>("coverageReport") {
     dependsOn(":core:test", ":backup:test", ":app:testDebugUnitTest", ":phone:testDebugUnitTest")
-    executionData(fileTree(rootDir) { include("*/build/jacoco/*.exec") })
+    executionData(
+        files(
+            "core/build/jacoco/test.exec",
+            "backup/build/jacoco/test.exec",
+            "app/build/outputs/unit_test_code_coverage/debugUnitTest/testDebugUnitTest.exec",
+            "phone/build/outputs/unit_test_code_coverage/debugUnitTest/testDebugUnitTest.exec",
+        )
+    )
     sourceDirectories.setFrom(
         files(
             "core/src/main/kotlin",

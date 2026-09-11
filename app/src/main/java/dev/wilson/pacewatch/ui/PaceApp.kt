@@ -1287,27 +1287,31 @@ private fun SplitReviewPage(state: UiState, onAction: (Action) -> Unit) {
 private fun RoutePage(state: UiState, onAction: (Action) -> Unit) {
     val route = state.route ?: return
     Page {
-        Metric("RECORDED ROUTE", 16, height = 32)
-        Metric("North up · GPS trace", 12, color = Muted)
-        androidx.compose.foundation.Canvas(
-            Modifier.size(164.dp).semantics {
-                contentDescription =
-                    "Recorded GPS trace. ${route.recordedPoints} usable points, ${route.gaps} gaps. First point green, last point pink."
+        Metric("RECORDED ROUTE", 14, height = 32)
+        Metric("North up Â· GPS trace", 12, color = Muted)
+        if (route.points.isNotEmpty()) {
+            androidx.compose.foundation.Canvas(
+                Modifier.size(144.dp).semantics {
+                    contentDescription =
+                        "Recorded GPS trace. ${route.recordedPoints} usable points, ${route.gaps} gaps. First point green, last point pink."
+                }
+            ) {
+                fun at(point: RoutePoint) =
+                    androidx.compose.ui.geometry.Offset(
+                        8.dp.toPx() + point.x * (size.width - 16.dp.toPx()),
+                        8.dp.toPx() + point.y * (size.height - 16.dp.toPx()),
+                    )
+                for (i in 1 until route.points.size) {
+                    val a = route.points[i - 1]
+                    val b = route.points[i]
+                    if (!b.breakBefore) drawLine(Blue, at(a), at(b), 2.dp.toPx())
+                }
+                route.points.firstOrNull()?.let { drawCircle(Lime, 4.dp.toPx(), at(it)) }
+                route.points.lastOrNull()?.let { drawCircle(Coral, 3.dp.toPx(), at(it)) }
             }
-        ) {
-            fun at(point: RoutePoint) =
-                androidx.compose.ui.geometry.Offset(
-                    8.dp.toPx() + point.x * (size.width - 16.dp.toPx()),
-                    8.dp.toPx() + point.y * (size.height - 16.dp.toPx()),
-                )
-            route.points.zipWithNext().forEach { (a, b) ->
-                if (!b.breakBefore) drawLine(Blue, at(a), at(b), 2.dp.toPx())
-            }
-            route.points.firstOrNull()?.let { drawCircle(Lime, 4.dp.toPx(), at(it)) }
-            route.points.lastOrNull()?.let { drawCircle(Coral, 3.dp.toPx(), at(it)) }
+            Metric("${route.recordedPoints} GPS points", 13)
+            Metric("First point green Â· last pink", 12, color = Muted)
         }
-        Metric("${route.recordedPoints} GPS points", 13)
-        Metric("First point green · last pink", 12, color = Muted)
         if (route.notice.isNotBlank()) Metric(route.notice, 13, color = Amber)
         ActionButton("Back to summary") { onAction(Action.Back) }
     }

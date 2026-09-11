@@ -28,3 +28,31 @@ Record build SHA, watch model/OS, permissions, headphone/player setup and batter
 ## Review policy
 
 Small UI edits: build and local UI review. Isolated logic: targeted tests then related regressions. Recording/storage/auth/upload or architecture changes: full JVM gate, relevant Android tests, build and lint. Milestones: full Android suite and UI review. Re-run broad checks only after changes that invalidate their evidence.
+
+## Reproduce locally
+
+Install JDK 17, Android SDK platform 35 / build-tools 35.0.0 / platform-tools, Git and Python 3. Set JAVA_HOME and ANDROID_HOME (or use standard Android local.properties for sdk.dir). PowerShell 7 runs verify.ps1 on Windows. PACE_PYTHON optionally selects the Python executable. UI scripts accept ADB or use adb on PATH / ANDROID_HOME. No Codex-specific runtime location is required by tracked build scripts.
+
+- `./verify.ps1`: repository/wrapper guard, formatter check, JVM tests and architecture rules, coverage, both debug APK builds, lint and JSON test summary.
+- `./verify.ps1 -Mode targeted -Module core -Test dev.wilson.pacewatch.CurrentPaceTest`: focused JVM test; other module values are app, phone and backup.
+- `./gradlew.bat spotlessApply`: pinned ktfmt formatting (review its diff separately).
+- `python tools/mutation_smoke.py`: three deliberate faults, each restored byte-for-byte; run full verification afterward. Do not run concurrently with builds or edits.
+- `./verify.ps1 -Mode device -Serial emulator-5554`: watch Android correctness suite with a target-kind check. Gradle may replace the emulator APK/data during instrumentation. Use only the intended device.
+- `./verify.ps1 -Mode diagnostics`: desktop timing report, explicitly separate from correctness tests.
+- Device diagnostics: select the Diagnostic annotation with AndroidJUnitRunner. Default correctness runs exclude it; AsyncPerformanceTest's ownership/cancellation tests remain in the correctness suite.
+
+HTML/XML coverage is under build/reports/jacoco/coverageReport; JVM test reports are under each module's build/reports/tests. tools/report_tests.py emits build/verification/tests.json. Coverage includes all four JVM test execution files, including AGP's outputs/unit_test_code_coverage paths. These reports do not include the later physical Samsung test.
+
+The checked-in GitHub Actions workflow uses immutable action revisions and read-only repository permissions. It is prepared but not enabled: this local repository has no remote and nothing has been published. The local equivalent is verified here; a hosted run remains untested until a remote is chosen.
+
+Windows CLI builds use a single-use Gradle daemon and in-process Kotlin compilation. Repeated intentional rebuilds reproduced a compiler JAR handle lock with the old persistent process; isolating each invocation resolved it. This is build-tool behavior, not an application threading change. Compiler/lint deprecation and available-dependency-update warnings remain informational; errors still fail the gate.
+
+The local UI reader now rejects stale XML after an accessibility dump failure and retries a fresh dump at most three times. Screenshots remain private/local. A passing text assertion is supplemented by visual inspection of normal and enlarged layouts.
+
+## Test-quality findings addressed
+
+Pace smoothing now has an independently calculated numeric expectation and tests the exact freshness boundary, invalid readings and a long-gap reset. Cue tests assert the complete timestamped warning/recovery sequence, so extra cues cannot be hidden by overwriting a variable. An unfinished-save test checks both rejection and absence of published recording/metrics files. Route tests cover budgets across input sizes, zero missing counts, explicit missing rows, pause/gap preservation, cancellation and native/legacy agreement. Failure messages identify the boundary/point rather than dumping an entire route.
+
+Three deliberate faults were detected by the expected assertion failures: accepting stale pace for an extra second; missing an exact automatic-lap boundary; and allowing publication of an unfinished recording. An initial storage mutation run hit a compiler file lock and was explicitly rejected as unverified, then rerun successfully. This targeted mutation smoke test is not a whole-codebase mutation score.
+
+Coverage aggregation initially omitted Android-module execution files; the corrected report reads AGP's actual paths. The report checker now fails if expected exercised critical classes have zero coverage, guarding against silently incomplete aggregation. No arbitrary coverage percentage gate has been imposed.

@@ -9,6 +9,7 @@ try:
         for scenario in ["finished", "finished-old"]:
             u.launch(scenario);u.reveal("View route");u.tap("View route")
             assert "RECORDED ROUTE" in u.texts()
+            if scenario=="finished-old":assert "No usable GPS points were saved." in u.texts()
             u.shot("route-" + scenario + "-" + scale)
             u.reveal("Back to summary");u.tap("Back to summary")
             assert "SAVED ON WATCH" in u.texts()

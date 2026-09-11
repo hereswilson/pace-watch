@@ -16,6 +16,10 @@ if coverage.exists():
     for c in xml.findall("package/class"):
         if c.get("name").rsplit("/", 1)[-1] in {"CurrentPace", "DistanceLaps", "RouteReducer", "RunSession", "RecordingFiles", "RunUploadContract", "RunViewModel"}:
             report["criticalClassCoverage"][c.get("name")] = {r.get("type"): {"covered": int(r.get("covered")), "missed": int(r.get("missed"))} for r in c.findall("counter") if r.get("type") in {"BRANCH", "LINE"}}
+if "criticalClassCoverage" in report:
+    for name, counters in report["criticalClassCoverage"].items():
+        if counters.get("LINE", {}).get("covered", 0) == 0:
+            raise SystemExit("Expected exercised class missing from coverage: " + name)
 output = root/"build/verification/tests.json"
 output.parent.mkdir(parents=True, exist_ok=True)
 output.write_text(json.dumps(report, indent=2))

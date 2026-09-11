@@ -58,7 +58,7 @@ class RouteReducer(
         require(count >= 0 && count <= expectedPoints - seen)
         seen += count
         discarded += count
-        pendingBreak = true
+        if (count > 0) pendingBreak = true
     }
 
     fun add(at: Long, lat: Double, lon: Double) {

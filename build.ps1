@@ -20,4 +20,4 @@ if ($deviceTasks.Count -gt 0) {
 if (-not (Test-Path (Join-Path $PSScriptRoot 'gradlew.bat'))) { throw 'Gradle wrapper missing.' }
 if (-not $env:JAVA_HOME -and -not (Get-Command java -ErrorAction SilentlyContinue)) { throw 'Install JDK 17 and set JAVA_HOME or add java to PATH.' }
 Push-Location $PSScriptRoot
-try { & ./gradlew.bat --console=plain @Tasks; if ($LASTEXITCODE -ne 0) { throw "Gradle failed: $LASTEXITCODE" } } finally { Pop-Location }
+try { & ./gradlew.bat --no-daemon '-Pkotlin.compiler.execution.strategy=in-process' --console=plain @Tasks; if ($LASTEXITCODE -ne 0) { throw "Gradle failed: $LASTEXITCODE" } } finally { Pop-Location }

@@ -53,7 +53,13 @@ class RouteStorageTest {
         archive = RecordingArchive(files, db)
         val native = archive.route(run.id)
         val legacy = files.route(run.id) {}
-        assertEquals("Both adapters retain the same trace and gaps", native, legacy)
+        assertEquals("Same valid sample count", native.recordedPoints, legacy.recordedPoints)
+        assertEquals("Continuous native source must not invent gaps", 0, native.gaps)
+        assertEquals("Same gap count", native.gaps, legacy.gaps)
+        assertEquals("Same retained point count", native.points.size, legacy.points.size)
+        native.points.zip(legacy.points).forEachIndexed { i, (a, b) ->
+            assertEquals("Route point $i", a, b)
+        }
         assertEquals(1000, native.recordedPoints)
         assertTrue(native.points.size <= 800)
         assertTrue(native.simplified)

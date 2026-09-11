@@ -17,8 +17,14 @@ def launch(scenario):
     time.sleep(1.5)
 
 def hierarchy():
-    adb("shell", "uiautomator", "dump", "/sdcard/pace-ui.xml")
-    return ET.fromstring(adb("shell", "cat", "/sdcard/pace-ui.xml"))
+    # Never accept a stale XML file after a transient accessibility-dump failure.
+    for attempt in range(3):
+        adb("shell", "rm", "-f", "/sdcard/pace-ui.xml")
+        output=adb("shell", "uiautomator", "dump", "/sdcard/pace-ui.xml")
+        if b"dumped to" in output:
+            return ET.fromstring(adb("shell", "cat", "/sdcard/pace-ui.xml"))
+        time.sleep(.5)
+    raise AssertionError("Accessibility hierarchy unavailable after three fresh attempts")
 
 def texts():
     return [n.get("text") for n in hierarchy().iter("node") if n.get("text")]
