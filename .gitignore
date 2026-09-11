@@ -1,0 +1,23 @@
+# Private application repository. Local captures and research stay outside version control.
+.gradle/
+.kotlin/
+**/build/
+local.properties
+*.jks
+*.keystore
+*.pem
+*.dpapi
+*.enc
+.env*
+__pycache__/
+*.pyc
+recordings/
+runna-training-plan.json
+upload-test*.json
+audit/
+performance/
+ui-review/
+migration/
+storage-migration/
+*.png
+*.zip
