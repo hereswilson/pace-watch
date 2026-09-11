@@ -7,6 +7,7 @@ import kotlinx.coroutines.*
 import org.json.*
 import org.junit.*
 import org.junit.Assert.*
+@Diagnostic
 class AutomaticLapPerformanceTest {
     @Test fun recordingOwnerDiagnostic()=runBlocking<Unit>{
         Assume.assumeTrue(android.os.Build.PRODUCT.startsWith("sdk_gwear"))

@@ -25,6 +25,8 @@ class PresentationTest {
         override suspend fun releaseInterrupted(){calls.add("releaseInterrupted")}
     }
     class Store:WorkoutRepository {
+        var routeGate:CompletableDeferred<Unit>?=null
+        override suspend fun route(id:String):RoutePreview{routeGate?.await();return RoutePreview(listOf(RoutePoint(.5f,.5f)),1)}
         var reviewGate:CompletableDeferred<Unit>?=null
         override suspend fun review(id:String):RunReview{reviewGate?.await();return RunReview(listOf(RunSplit("Fast",1000.0,300000,3.0,4.0)))}
         var readinessGate:CompletableDeferred<Unit>?=null
@@ -66,6 +68,15 @@ class PresentationTest {
         override suspend fun preferences(value:Preferences){writeGate?.await();prefs=value}
     }
     class Account:ConnectionRepository {var gate:CompletableDeferred<Unit>?=null;var cancelled=false;var calls=0;override suspend fun status()="Offline";override suspend fun connect():String{calls++;try{gate?.await()}catch(e:CancellationException){cancelled=true;throw e};error("Offline")};override suspend fun check()=connect();override suspend fun signOut()="Signed out"}
+    @Test fun routeReviewReturnsToSummaryAndRejectsLateResults() {
+        val recorder=Recorder();recorder.state.value=RecordingSnapshot();val store=Store();val vm=RunViewModel(recorder,store,Account())
+        vm.dispatch(Action.OpenRun("saved"));vm.dispatch(Action.ReviewRoute)
+        assertEquals(Screen.ROUTE,vm.state.value.screen);assertEquals(1,vm.state.value.route!!.recordedPoints)
+        vm.dispatch(Action.Back);assertEquals(Screen.SUMMARY,vm.state.value.screen)
+        store.routeGate=CompletableDeferred();vm.dispatch(Action.ReviewRoute)
+        recorder.state.value=RecordingSnapshot(id="active");store.routeGate!!.complete(Unit)
+        assertEquals("Late route cannot hide recording",Screen.RUNNING,vm.state.value.screen)
+    }
     @Test fun splitReviewReturnsToSummaryAndLateResultsCannotReplaceRecording(){
         val r=Recorder();r.state.value=RecordingSnapshot();val store=Store();val vm=RunViewModel(r,store,Account())
         vm.dispatch(Action.OpenRun("saved"));vm.dispatch(Action.ReviewRun);assertEquals(Screen.REVIEW,vm.state.value.screen)

@@ -3,6 +3,18 @@ import dev.wilson.pacewatch.domain.*
 import org.junit.Test
 import org.junit.Assert.*
 class RoutePreviewTest {
+    @Test fun pointBudgetAndGapPropagationHoldAcrossManyInputSizes(){
+        for(count in listOf(0,1,2,3,19,20,21,799,800,801,10000))for(budget in listOf(3,20,800)){
+            val reducer=RouteReducer(count,1000,20000000,emptyList(),budget)
+            repeat(count){i->reducer.add(1000+i*1000L+(if(i>=count/2)30000 else 0),40.0+i*.00001,-88.0)}
+            val result=reducer.finish()
+            assertTrue("count=$count budget=$budget output=${result.points.size}",result.points.size<=budget)
+            assertEquals("All valid points accounted for",count,result.recordedPoints)
+            assertTrue("Projection remains finite and bounded",result.points.all{it.x.isFinite()&&it.y.isFinite()&&it.x in 0f..1f&&it.y in 0f..1f})
+            if(count>=2)assertEquals("Gap cannot disappear during simplification",1,result.gaps)
+        }
+    }
+
     @Test fun boundedSamplingKeepsEndpointsAndDoesNotBridgeHiddenGaps(){
         val route=RouteReducer(10000,1000,20000000,emptyList(),20)
         for(i in 0 until 10000)route.add(1000+i*1000L+(if(i>=5000)30000 else 0),40.0+i*.00001,-88.0)

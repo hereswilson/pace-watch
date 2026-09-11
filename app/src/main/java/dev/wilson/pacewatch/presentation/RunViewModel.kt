@@ -13,15 +13,16 @@ import dev.wilson.pacewatch.contracts.*
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 
-enum class Screen { READY, RUNNING, PAUSED, HISTORY, SUMMARY, SETTINGS, PLANS, CONNECTION, ZONES, TARGET, PREVIEW, CUES, READINESS, REVIEW }
+enum class Screen { READY, RUNNING, PAUSED, HISTORY, SUMMARY, SETTINGS, PLANS, CONNECTION, ZONES, TARGET, PREVIEW, CUES, READINESS, REVIEW, ROUTE }
 enum class Commit { START, FINISH, DISCARD, SKIP, DELETE, SIGN_OUT, RECOVER, UPLOAD }
 data class Confirmation(val commit:Commit,val title:String,val message:String,val label:String,val id:String?=null,val revision:String?=null,val target:Int?=null)
-data class UiState(val screen:Screen=Screen.READY,val live:RecordingSnapshot=RecordingSnapshot(),val preferences:Preferences=Preferences(),val selected:PlanInfo?=null,val plans:List<PlanInfo> = emptyList(),val runs:List<SavedRun> = emptyList(),val hasMoreRuns:Boolean=false,val summary:SavedRun?=null,val confirmation:Confirmation?=null,val message:String="",val working:Boolean=false,val connection:String="",val accountWorking:Boolean=false,val zonesDraft:String="",val plansRefreshing:Boolean=false,val planFetchedAt:Long?=null,val canRefreshPlans:Boolean=false,val phoneWorking:Boolean=false,val phoneStatus:String="",val uploadStatus:UploadStatus=UploadStatus(canSend=false),val uploadWorking:Boolean=false,val preview:WorkoutPreview?=null,val planReadiness:PlanReadiness?=null,val readinessChecks:List<ReadinessCheck> = emptyList(),val cueTesting:Boolean=false,val cueTestStatus:String="",val touchLocked:Boolean=false,val review:RunReview?=null)
+data class UiState(val screen:Screen=Screen.READY,val live:RecordingSnapshot=RecordingSnapshot(),val preferences:Preferences=Preferences(),val selected:PlanInfo?=null,val plans:List<PlanInfo> = emptyList(),val runs:List<SavedRun> = emptyList(),val hasMoreRuns:Boolean=false,val summary:SavedRun?=null,val confirmation:Confirmation?=null,val message:String="",val working:Boolean=false,val connection:String="",val accountWorking:Boolean=false,val zonesDraft:String="",val plansRefreshing:Boolean=false,val planFetchedAt:Long?=null,val canRefreshPlans:Boolean=false,val phoneWorking:Boolean=false,val phoneStatus:String="",val uploadStatus:UploadStatus=UploadStatus(canSend=false),val uploadWorking:Boolean=false,val preview:WorkoutPreview?=null,val planReadiness:PlanReadiness?=null,val readinessChecks:List<ReadinessCheck> = emptyList(),val cueTesting:Boolean=false,val cueTestStatus:String="",val touchLocked:Boolean=false,val review:RunReview?=null,val route:RoutePreview?=null)
 sealed interface Action {
     data class Navigate(val screen:Screen):Action
     data class ToggleCue(val flag:CueFlag):Action
     data object CycleCueDistance:Action;data object CycleCueTime:Action;data object CyclePaceRepeat:Action;data object TogglePaceMute:Action
     data class PreviewPlan(val id:String?):Action
+    data object ReviewRoute:Action
     data object ReviewRun:Action
     data object LockTouch:Action;data object UnlockTouch:Action
     data object CycleAutoLap:Action
@@ -219,6 +220,7 @@ class RunViewModel(private val recorder:RecordingController,private val reposito
         val value=mutable.value
         if(value.touchLocked&&action !in setOf(Action.UnlockTouch,Action.CancelCueTest)&&action !is Action.Notice)return
         when(action){
+            Action.ReviewRoute->value.summary?.takeIf{value.live.id==null&&value.screen==Screen.SUMMARY&&it.readable&&!it.recoveryAvailable}?.let{saved->navigation{val route=repository.route(saved.id);currentCoroutineContext().ensureActive();if(mutable.value.live.id==null)mutable.update{it.copy(route=route,screen=Screen.ROUTE)}}}
             Action.ReviewRun->value.summary?.takeIf{value.live.id==null&&value.screen==Screen.SUMMARY&&it.readable&&!it.recoveryAvailable}?.let{saved->navigation{val review=repository.review(saved.id);currentCoroutineContext().ensureActive();if(mutable.value.live.id==null)mutable.update{it.copy(review=review,screen=Screen.REVIEW)}}}
             Action.LockTouch->if(value.live.id!=null&&!value.live.busy&&value.confirmation==null)mutable.update{it.copy(touchLocked=true)}
             Action.UnlockTouch->mutable.update{it.copy(touchLocked=false)}
@@ -265,7 +267,7 @@ class RunViewModel(private val recorder:RecordingController,private val reposito
                     Commit.SIGN_OUT->accountWork{account.signOut()}
                 }
             }
-            Action.Back->if(value.confirmation!=null)dispatch(Action.Cancel)else if(value.live.id==null)navigation{navigate(when{value.screen==Screen.REVIEW->Screen.SUMMARY;value.screen==Screen.PREVIEW&&value.preview?.id!=null->Screen.PLANS;value.screen in setOf(Screen.ZONES,Screen.TARGET,Screen.CONNECTION,Screen.CUES)->Screen.SETTINGS;else->Screen.READY})}
+            Action.Back->if(value.confirmation!=null)dispatch(Action.Cancel)else if(value.live.id==null)navigation{navigate(when{value.screen in setOf(Screen.REVIEW,Screen.ROUTE)->Screen.SUMMARY;value.screen==Screen.PREVIEW&&value.preview?.id!=null->Screen.PLANS;value.screen in setOf(Screen.ZONES,Screen.TARGET,Screen.CONNECTION,Screen.CUES)->Screen.SETTINGS;else->Screen.READY})}
             is Action.Navigate->navigation{navigate(action.screen)}
             is Action.OpenRun->if(value.live.id==null)navigation{val saved=value.runs.firstOrNull{it.id==action.id&&!it.readable}?:repository.run(action.id);currentCoroutineContext().ensureActive();mutable.update{it.copy(summary=saved,screen=Screen.SUMMARY)};phoneWork(false);observeUpload()}
             is Action.SelectPlan->if(value.live.id==null)work{cancelPlanRefresh();recorder.awaitPreparationCancelled();repository.selectPlan(action.id);refresh();mutable.update{it.copy(screen=Screen.READY)};recorder.start(true,mutable.value.preferences.target)}

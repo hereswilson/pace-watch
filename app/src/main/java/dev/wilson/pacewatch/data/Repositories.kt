@@ -57,6 +57,7 @@ internal class LocalWorkoutRepository(private val files:RecordingFiles,private v
     override suspend fun history()=historyPage(0,50)
     override suspend fun historyPage(offset:Int,limit:Int)=withContext(Dispatchers.IO){archive.history(offset,limit)}
     override suspend fun recover(id:String)=withContext(Dispatchers.IO){archive.recover(id)}
+    override suspend fun route(id:String)=withContext(Dispatchers.IO){val context=currentCoroutineContext();archive.route(id){context.ensureActive()}}
     override suspend fun review(id:String)=withContext(Dispatchers.IO){archive.review(id)}
     override suspend fun run(id:String)=withContext(Dispatchers.IO){archive.run(id)}
     override suspend fun sendToPhone(id:String)=phone?.send(id)?:error("Phone transfer unavailable")

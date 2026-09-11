@@ -7,6 +7,7 @@ import kotlinx.coroutines.*
 import org.json.*
 import org.junit.*
 import org.junit.Assert.*
+@Diagnostic
 class ReviewPerformanceTest {
     @Test fun targetSnapshotCaptureIsBoundedOnRecorderOwner()=runBlocking<Unit>{
         Assume.assumeTrue(android.os.Build.PRODUCT.startsWith("sdk_gwear"))

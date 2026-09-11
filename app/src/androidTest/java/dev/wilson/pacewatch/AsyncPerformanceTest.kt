@@ -10,7 +10,7 @@ import kotlinx.coroutines.*
 import android.os.Looper
 import org.junit.Assert.*
 class AsyncPerformanceTest {
- @Test fun mainThreadStressDiagnostic(){
+ @Diagnostic @Test fun mainThreadStressDiagnostic(){
   val rows=JSONArray()
   for(count in listOf(5,300,1800)){
    val s=RunSession(1000,"ASYNC FIXTURE",biometrics=RunBiometrics(setOf("heart","cadence"),retainHistory=false),retainHistory=false,timestamped=true)

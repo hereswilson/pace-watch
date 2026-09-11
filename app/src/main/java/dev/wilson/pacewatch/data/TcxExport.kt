@@ -33,13 +33,14 @@ internal object TcxExport {
             else->error("Invalid recording value")
         }
     }
-    internal fun header(file:File):JSONObject {
+    internal fun header(file:File,checkCancelled:()->Unit={},countRoute:Boolean=false):JSONObject {
         require(file.length() in 1..134217728){"Recording exceeds review/export limit"}
         return JsonReader(file.bufferedReader()).use { r ->
         require(r.field("workout")){"Missing workout"};r.beginObject();val header=JSONObject()
         while(r.hasNext()){
-            val key=r.nextName()
-            if(key in setOf("summary","laps","events","name","id"))header.put(key,r.value()) else r.skipValue()
+            checkCancelled();val key=r.nextName()
+            if(key=="waypoints"&&countRoute){var count=0;r.beginArray();while(r.hasNext()){checkCancelled();require(++count<=1_000_000);r.skipValue()};r.endArray();header.put("routeCount",count)}
+            else if(key in setOf("summary","laps","events","name","id"))header.put(key,r.value()) else r.skipValue()
         }
         r.endObject();header
         }

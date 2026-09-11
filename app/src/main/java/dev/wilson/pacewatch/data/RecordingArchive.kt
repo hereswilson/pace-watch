@@ -98,6 +98,18 @@ class RecordingArchive(private val files:RecordingFiles,val database:RecordingDa
         require(offset>=0&&limit in 1..100)
         indexLegacy();return dao.history(offset,limit).map{listing(it)}
     }
+    @Synchronized fun route(id:String,checkCancelled:()->Unit={}):dev.wilson.pacewatch.contracts.RoutePreview {
+        checkCancelled();indexLegacy();val row=dao.run(id)?:error("Recording not found")
+        check(row.state=="saved"&&row.readable){"Save or recover the run before reviewing its route"}
+        if(row.legacy)return files.route(id,checkCancelled)
+        val reducer=RouteReader.reducer(JSONObject(row.envelope).getJSONObject("workout"),row.pointCount)
+        var after=-1;var next=0
+        while(true){checkCancelled();val page=dao.samples(id,0,after,128);if(page.isEmpty())break
+            for(sample in page){checkCancelled();check(sample.sequence>=next);reducer.missing(sample.sequence-next)
+                RouteReader.add(reducer,JSONObject(sample.json));next=sample.sequence+1;after=sample.sequence}
+        }
+        reducer.missing(row.pointCount-next);return reducer.finish()
+    }
     @Synchronized fun review(id:String):dev.wilson.pacewatch.contracts.RunReview {
         indexLegacy();val row=dao.run(id)?:error("Recording not found")
         check(row.state=="saved"&&row.readable){"Save or recover the run before reviewing splits"}

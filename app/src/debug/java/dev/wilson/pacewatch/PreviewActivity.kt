@@ -39,6 +39,12 @@ class PreviewActivity:MainActivity(){
             else->UploadStatus()
         })
         val repository=object:WorkoutRepository {
+            override suspend fun route(id:String):RoutePreview {
+                if(scenario=="finished-old")return RoutePreview(notice="No usable GPS points were saved.")
+                val route=RouteReducer(100,1000,200000,emptyList())
+                repeat(100){i->route.add(1000+i*1000L+(if(i>49)30000 else 0),40.0+kotlin.math.sin(i/15.0)*.01,-88.0+i*.0002)}
+                return route.finish()
+            }
             override suspend fun review(id:String)=if(scenario=="finished-old")RunReview(listOf(RunSplit("Lap 1",2500.0,900000)),notice="Targets were not saved with this recording.")else RunReview(listOf(RunSplit("Warm up",1000.0,400000),RunSplit("Fast",1000.0,300000,3.0,4.0),RunSplit("Recovery",500.0,240000),RunSplit("Fast",1000.0,400000,3.0,4.0),RunSplit("Finish",1000.0,220000,3.0,4.0)),listOf(RunSplit("Auto lap 1",1609.344,550000),RunSplit("Final remainder",890.656,300000)))
             override suspend fun readiness()=PlanReadiness(selected?.title?:"Free run",if(selected!=null)"demo" else "",if(scenario=="readiness-stale")"Workout changed. Start uses the saved version. Choose workout to update it." else "",System.currentTimeMillis())
             override suspend fun previewPlan(id:String?):WorkoutPreview {

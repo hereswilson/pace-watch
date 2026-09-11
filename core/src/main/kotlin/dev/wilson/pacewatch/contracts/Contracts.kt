@@ -48,7 +48,10 @@ data class WorkoutPreview(val id:String?,val title:String,val stages:List<Previe
 }
 data class RunSplit(val title:String,val distance:Double,val moving:Long,val slow:Double?=null,val fast:Double?=null)
 data class RunReview(val splits:List<RunSplit> = emptyList(),val automatic:List<RunSplit> = emptyList(),val notice:String="")
+data class RoutePoint(val x:Float,val y:Float,val breakBefore:Boolean=false)
+data class RoutePreview(val points:List<RoutePoint> = emptyList(),val recordedPoints:Int=0,val discardedPoints:Int=0,val gaps:Int=0,val simplified:Boolean=false,val notice:String="")
 interface WorkoutRepository {
+    suspend fun route(id:String):RoutePreview=error("Route review unavailable")
     suspend fun review(id:String):RunReview=error("Split review unavailable")
     suspend fun readiness():PlanReadiness=PlanReadiness()
     suspend fun previewPlan(id:String?):WorkoutPreview=error("Preview unavailable")

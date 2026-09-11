@@ -131,6 +131,7 @@ fun PaceApp(state:UiState,ambient:Boolean,clock:String,onAction:(Action)->Unit,m
                         ActionButton("Free run target"){onAction(Action.Navigate(Screen.TARGET))};ActionButton("Done"){onAction(Action.Navigate(Screen.READY))};Status(state)
                     }
                     Screen.HISTORY->History(state,onAction)
+                    Screen.ROUTE->RoutePage(state,onAction)
                     Screen.REVIEW->SplitReviewPage(state,onAction)
                     Screen.SUMMARY->Page{Summary(state,onAction)}
                     Screen.PLANS->Plans(state,onAction)
@@ -235,7 +236,7 @@ fun PaceApp(state:UiState,ambient:Boolean,clock:String,onAction:(Action)->Unit,m
     if(saved==null||!saved.readable)Metric("Could not read this recording. The file has been retained.",14,Amber,64)
     else{Metric(RunText.distance(saved.distance,p),27,height=40);Metric(RunText.duration(saved.moving),20,height=30);Metric("${RunText.pace(saved.averageSpeed,p)} /${RunText.unit(p)} average",13,Muted,28)}
     ActionButton("Done",primary=true){onAction(Action.Navigate(Screen.READY))}
-    if(state.summary?.let{it.readable&&!it.recoveryAvailable}==true)ActionButton("Review splits"){onAction(Action.ReviewRun)}
+    if(state.summary?.let{it.readable&&!it.recoveryAvailable}==true){ActionButton("Review splits"){onAction(Action.ReviewRun)};ActionButton("View route"){onAction(Action.ReviewRoute)}}
     Spacer(Modifier.height(24.dp))
     saved?.bio?.let{b->
         Metric("RUN METRICS",13,height=28);Metric("HR avg ${RunText.number(b.heartAverage)} / max ${RunText.number(b.heartMax)} bpm",14,Lavender,32)
@@ -431,4 +432,22 @@ fun PaceApp(state:UiState,ambient:Boolean,clock:String,onAction:(Action)->Unit,m
         if(review.automatic.isNotEmpty()){item{Metric("AUTOMATIC LAPS",14,Blue,32)};items(review.automatic){Split(it)}}
         item{ActionButton("Back"){onAction(Action.Back)}}
     }}
+}
+
+@Composable private fun RoutePage(state:UiState,onAction:(Action)->Unit){
+    val route=state.route?:return
+    Page {
+        Metric("RECORDED ROUTE",16,height=32)
+        Metric("North up · GPS trace",12,color=Muted)
+        androidx.compose.foundation.Canvas(Modifier.size(164.dp).semantics{contentDescription="Recorded GPS trace. ${route.recordedPoints} usable points, ${route.gaps} gaps. First point green, last point pink."}){
+            fun at(point:RoutePoint)=androidx.compose.ui.geometry.Offset(8.dp.toPx()+point.x*(size.width-16.dp.toPx()),8.dp.toPx()+point.y*(size.height-16.dp.toPx()))
+            route.points.zipWithNext().forEach{(a,b)->if(!b.breakBefore)drawLine(Blue,at(a),at(b),2.dp.toPx())}
+            route.points.firstOrNull()?.let{drawCircle(Lime,4.dp.toPx(),at(it))}
+            route.points.lastOrNull()?.let{drawCircle(Coral,3.dp.toPx(),at(it))}
+        }
+        Metric("${route.recordedPoints} GPS points",13)
+        Metric("First point green · last pink",12,color=Muted)
+        if(route.notice.isNotBlank())Metric(route.notice,13,color=Amber)
+        ActionButton("Back to summary"){onAction(Action.Back)}
+    }
 }

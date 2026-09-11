@@ -19,6 +19,7 @@ class RecordingFiles(private val directory:File){
         Files.move(temp.toPath(),file.toPath(),StandardCopyOption.ATOMIC_MOVE,StandardCopyOption.REPLACE_EXISTING)
     }
     fun exports():List<File> = File(directory,"outbox").listFiles()?.filter{it.isFile&&it.name.matches(Regex("[0-9a-fA-F-]{36}\\.json"))}?:emptyList()
+    fun route(id:String,checkCancelled:()->Unit):RoutePreview=RouteReader.read(record("outbox",id),checkCancelled)
     fun review(id:String):RunReview {
         val metrics=record("metrics",id);require(!metrics.exists()||metrics.length()<=4*1024*1024){"Metrics exceed review limit"}
         return splitReview(TcxExport.header(record("outbox",id)),if(metrics.exists())JSONObject(metrics.readText())else JSONObject())
