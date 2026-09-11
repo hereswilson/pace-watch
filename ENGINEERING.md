@@ -56,3 +56,20 @@ Pace smoothing now has an independently calculated numeric expectation and tests
 Three deliberate faults were detected by the expected assertion failures: accepting stale pace for an extra second; missing an exact automatic-lap boundary; and allowing publication of an unfinished recording. An initial storage mutation run hit a compiler file lock and was explicitly rejected as unverified, then rerun successfully. This targeted mutation smoke test is not a whole-codebase mutation score.
 
 Coverage aggregation initially omitted Android-module execution files; the corrected report reads AGP's actual paths. The report checker now fails if expected exercised critical classes have zero coverage, guarding against silently incomplete aggregation. No arbitrary coverage percentage gate has been imposed.
+
+## Current local evidence (2026-09-11)
+
+- Full local gate at source commit 3de9078: 176 JVM correctness tests (core 7, backup 11, watch app 138, phone 20), zero failures/errors/skips; architecture rules, formatting, coverage, both app builds and lint passed.
+- Watch emulator: 53 correctness tests passed, excluding three explicitly marked timing diagnostics. Phone emulator: six tests passed. These are local Android tests, not physical Samsung evidence.
+- All three targeted mutations were caught by assertions, and source was restored byte-for-byte before the clean full gate.
+- Both apps built from a fresh local checkout of 3de9078 without local.properties or developer captures. The check reused installed JDK/SDK and dependency caches; it does not claim a completely fresh machine/network provisioning test.
+- Main UI smoke scenes and pause/resume, save/cancel, history/delete/cancel, totals, discard/cancel and ambient-preview flows were verified in phases. Older fixed-swipe assumptions were replaced with bounded label lookup; those script failures were not reported as app failures or silently ignored.
+- The final caption-only follow-up replaces two corrupted separators. It is rebuilt and visually checked separately; unchanged recorder, account and persistence tests are not rerun solely for text. The detailed record identifies the suite commit and final APK hash.
+
+JVM line coverage is about 35% across all included production classes, including Android/UI classes that JVM tests do not exercise. Selected critical classes show CurrentPace 100% lines / 83% branches, DistanceLaps 98% / 82%, RunSession 96% / 66%, and RouteReducer 99% / 73%. These are execution measurements, not a promise of complete behavioral coverage. Android integration execution is reported separately, not merged into those percentages.
+
+Legacy exploratory Python scripts remain on disk and are locally excluded from this application's Git repository. The verified build, test/report tools, UI acceptance helpers, synthetic phone fixture and feature contracts are versioned. Repository ownership was repaired for the Windows owner; no global safe-directory bypass is required.
+
+Step 9 remains deferred by the user. Hosted CI is prepared but has not run, no remote was created, no app was published, and no live Runna upload or physical-phone/watch change was made during this cleanup.
+
+Cleanup steps 1-8 and 10 are complete within the local scope described above. Final route acceptance passed for both saved-trace and empty-route screens at font scales 1.0 and 1.3. Corrected captions and layouts were visually inspected; route details and the Back action remain in the scrollable page. The consolidated machine-readable record is verification/engineering-cleanup.json. Step 9 is the remaining physical-device validation, explicitly deferred rather than counted as passed.

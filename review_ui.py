@@ -31,6 +31,9 @@ def texts():
 
 def tap(label):
     nodes=[n for n in hierarchy().iter("node") if n.get("text", "").casefold()==label.casefold()]
+    if not nodes:
+        reveal(label)
+        nodes=[n for n in hierarchy().iter("node") if n.get("text", "").casefold()==label.casefold()]
     assert nodes, (label,texts())
     n=nodes[0]; x1,y1,x2,y2=map(int,re.findall(r"\d+",n.get("bounds")))
     adb("shell","input","tap",str((x1+x2)//2),str((y1+y2)//2));time.sleep(.35)
@@ -48,21 +51,24 @@ def reveal(label):
         swipe()
     raise AssertionError((label,texts()))
 
-def main():
+def main(smoke=True):
     assert adb("shell","getprop","ro.kernel.qemu").strip()==b"1", "Must be an emulator"
     adb("shell","settings","put","system","font_scale","1.0")
-    for scenario, expected in [("ready","Start run"),("running","On pace"),("fast","Slow down"),("slow","Speed up"),("stale","Waiting for speed"),("gps-low","Waiting for speed"),("paused","Resume"),("complete","Sections complete"),("finished","SAVED ON WATCH")]:
+    for scenario, expected in [("ready","Start run"),("running","On pace"),("fast","Slow down"),("slow","Speed up"),("stale","Waiting for speed"),("gps-low","Waiting for speed"),("paused","Resume"),("complete","Sections complete"),("finished","SAVED ON WATCH")] if smoke else []:
         launch(scenario);assert expected in texts(),(scenario,texts());shot(scenario);print("Checked",scenario,flush=True)
     launch("running");tap("Pause");assert "PAUSED" in texts();tap("Resume");assert "On pace" in texts()
     tap("Pause");tap("Finish & save");shot("finish-confirm");tap("Cancel");assert "PAUSED" in texts()
     tap("Finish & save");tap("Save");assert "SAVED ON WATCH" in texts();shot("saved-after-flow")
     tap("Done");assert "Start run" in texts()
-    swipe();shot("ready-menu");tap("Saved runs");shot("history")
+    reveal("Saved runs");shot("ready-menu");tap("Saved runs");shot("history")
     entries=[t for t in texts() if "Tempo run" in t];assert entries
     tap(entries[0]);assert "SAVED ON WATCH" in texts();reveal("Delete from watch");shot("saved-actions")
     tap("Delete from watch");tap("Cancel");assert "Delete from watch" in texts()
     tap("Delete from watch");tap("Delete");assert "SAVED RUNS" in texts()
-    launch("running");swipe();shot("totals");assert "148 bpm" in texts()
+    remaining_flows()
+
+def remaining_flows():
+    launch("running");reveal("148 bpm");shot("totals");assert "148 bpm" in texts()
     launch("paused");swipe();shot("paused-actions");tap("Discard recording");shot("discard-confirm");tap("Cancel")
     tap("Discard recording");tap("Discard");assert "Start run" in texts()
     launch("ambient");shot("ambient")
@@ -73,6 +79,17 @@ def main():
     OUT.joinpath("result.json").write_text(json.dumps({"passed":True,"device":SERIAL,"display":"498x498, 340dpi, round","android":"17 / Wear OS 7","fontScales":[1.0,1.3],"scope":"Actual UI with simulated recorder; no sensor or network validation"},indent=2))
     print("UI flow checks passed")
 
-if __name__=="__main__": main()
+if __name__=="__main__":
+    import sys
+    original=adb("shell","settings","get","system","screen_off_timeout").decode().strip()
+    try:
+        adb("shell","settings","put","system","screen_off_timeout","600000")
+        if "--tail" in sys.argv:remaining_flows()
+        else:main("--flows" not in sys.argv)
+        print("Main UI flows passed",flush=True)
+    finally:
+        adb("shell","settings","put","system","font_scale","1.0")
+        if original=="null":adb("shell","settings","delete","system","screen_off_timeout")
+        else:adb("shell","settings","put","system","screen_off_timeout",original)
 
 

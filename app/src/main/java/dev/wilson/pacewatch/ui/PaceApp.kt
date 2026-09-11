@@ -1288,7 +1288,7 @@ private fun RoutePage(state: UiState, onAction: (Action) -> Unit) {
     val route = state.route ?: return
     Page {
         Metric("RECORDED ROUTE", 14, height = 32)
-        Metric("North up Â· GPS trace", 12, color = Muted)
+        Metric("North up | GPS trace", 12, color = Muted)
         if (route.points.isNotEmpty()) {
             androidx.compose.foundation.Canvas(
                 Modifier.size(144.dp).semantics {
@@ -1310,7 +1310,7 @@ private fun RoutePage(state: UiState, onAction: (Action) -> Unit) {
                 route.points.lastOrNull()?.let { drawCircle(Coral, 3.dp.toPx(), at(it)) }
             }
             Metric("${route.recordedPoints} GPS points", 13)
-            Metric("First point green Â· last pink", 12, color = Muted)
+            Metric("First point green | last pink", 12, color = Muted)
         }
         if (route.notice.isNotBlank()) Metric(route.notice, 13, color = Amber)
         ActionButton("Back to summary") { onAction(Action.Back) }

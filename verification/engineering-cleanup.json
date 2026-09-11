@@ -1,0 +1,197 @@
+{
+  "jvm": {
+    "core": {
+      "tests": 7,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "backup": {
+      "tests": 11,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "app": {
+      "tests": 138,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "phone": {
+      "tests": 20,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  },
+  "scope": "JVM execution only; Android integration and device results recorded separately",
+  "coverage": {
+    "INSTRUCTION": {
+      "covered": 21824,
+      "missed": 41596
+    },
+    "BRANCH": {
+      "covered": 1933,
+      "missed": 3475
+    },
+    "LINE": {
+      "covered": 2881,
+      "missed": 5327
+    },
+    "COMPLEXITY": {
+      "covered": 1170,
+      "missed": 3141
+    },
+    "METHOD": {
+      "covered": 595,
+      "missed": 1055
+    },
+    "CLASS": {
+      "covered": 139,
+      "missed": 268
+    }
+  },
+  "criticalClassCoverage": {
+    "dev/wilson/pacewatch/data/RunUploadContract": {
+      "BRANCH": {
+        "covered": 91,
+        "missed": 45
+      },
+      "LINE": {
+        "covered": 71,
+        "missed": 0
+      }
+    },
+    "dev/wilson/pacewatch/data/RecordingFiles": {
+      "BRANCH": {
+        "covered": 104,
+        "missed": 116
+      },
+      "LINE": {
+        "covered": 174,
+        "missed": 114
+      }
+    },
+    "dev/wilson/pacewatch/domain/CurrentPace": {
+      "BRANCH": {
+        "covered": 50,
+        "missed": 10
+      },
+      "LINE": {
+        "covered": 53,
+        "missed": 0
+      }
+    },
+    "dev/wilson/pacewatch/domain/DistanceLaps": {
+      "BRANCH": {
+        "covered": 31,
+        "missed": 7
+      },
+      "LINE": {
+        "covered": 39,
+        "missed": 1
+      }
+    },
+    "dev/wilson/pacewatch/domain/RunSession": {
+      "BRANCH": {
+        "covered": 228,
+        "missed": 116
+      },
+      "LINE": {
+        "covered": 290,
+        "missed": 12
+      }
+    },
+    "dev/wilson/pacewatch/domain/RouteReducer": {
+      "BRANCH": {
+        "covered": 85,
+        "missed": 31
+      },
+      "LINE": {
+        "covered": 99,
+        "missed": 1
+      }
+    },
+    "dev/wilson/pacewatch/presentation/RunViewModel": {
+      "BRANCH": {
+        "covered": 244,
+        "missed": 143
+      },
+      "LINE": {
+        "covered": 313,
+        "missed": 49
+      }
+    }
+  },
+  "date": "2026-09-11",
+  "sourceCommit": "3de9078",
+  "watchEmulator": {
+    "api": 37,
+    "tests": 53,
+    "failures": 0,
+    "diagnosticsExcluded": 3
+  },
+  "phoneEmulator": {
+    "tests": 6,
+    "failures": 0
+  },
+  "mutations": [
+    {
+      "fault": "stale-pace",
+      "caughtByAssertions": true,
+      "failingTests": [
+        "invalidReadingsFreshnessBoundaryAndLongGapsAreExplicit",
+        "smoothsSpeedAndRejectsOldOrStaleSamples"
+      ]
+    },
+    {
+      "fault": "missed-lap-boundary",
+      "caughtByAssertions": true,
+      "failingTests": [
+        "oneThousandMileBoundariesDoNotLoseFloatingPointCrossings",
+        "staleRegressiveAndInvalidReadingsCannotDuplicateSplits",
+        "mileBoundariesRetainPrecisionAndDoNotAdvanceWorkoutSections",
+        "impossibleBatchIsRejectedWithoutAllocatingOrPartiallyAdvancing"
+      ]
+    },
+    {
+      "fault": "publish-unfinished-save",
+      "caughtByAssertions": true,
+      "failingTests": [
+        "unfinishedSaveIsRejectedWithoutPublishingARecording"
+      ]
+    }
+  ],
+  "freshCheckout": {
+    "commit": "3de9078",
+    "bothAppsBuild": true,
+    "localPropertiesPresent": false,
+    "log": "build/repro-build.txt"
+  },
+  "watchApkSha256": "3a08614390eb148c30a7d341d10965d876b5d76dd051dd78c75f37a1679a7a89",
+  "physicalSamsung": "Deferred by user; no physical-device or live Runna validation claimed",
+  "hostedCI": "Prepared, not run; repository has no remote",
+  "ui": {
+    "mainFlows": "Passed in phases; see ENGINEERING.md",
+    "routeFlows": "Passed for saved trace and empty route at font scales 1.0 and 1.3",
+    "visualReview": "Corrected captions, trace and empty state inspected; route details and Back action are scrollable",
+    "finalProductionFollowup": "Two caption separators only after sourceCommit; APK rebuilt and formatting checked, route UI rerun. Full suites refer to sourceCommit."
+  },
+  "cleanupSteps": {
+    "completed": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      10
+    ],
+    "deferredByUser": [
+      9
+    ]
+  }
+}

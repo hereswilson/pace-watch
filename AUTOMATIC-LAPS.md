@@ -1,0 +1,23 @@
+# Automatic distance laps (PW-012)
+
+> Current consolidated verification: see [ENGINEERING.md](ENGINEERING.md). Test totals and device evidence below describe the original feature milestone.
+
+
+Settings offers Off / 1 km / 1 mile. The choice is captured at recording start. Automatic splits never advance a workout section or replace manual/section laps. Run totals show completed automatic laps separately. Distance reminders remain a separate cue preference; enabling automatic laps does not silently enable voice.
+
+The domain consumes ordered cumulative timestamped distance. Each threshold is compared directly with the next multiple of the configured interval (mile = 1609.344 meters). A long-run regression exposed floor/division rounding at exact mile boundaries and verifies the fix over 1,000 miles. Repeated, older, regressive and nonfinite readings cannot create duplicate splits. Boundaries interpolate distance over moving time and binary-search the pause timeline for an estimated millisecond timestamp. These are interpolated crossings, not independently measured exact GPS fixes.
+
+Storage remains separate: native Runna `workout.laps` retains its existing manual/section meaning. Local metrics JSON contains `automaticLaps` version 1, `intervalMeters`, `completed` rows, a separate `partial` row or null, and an error or null. Rows contain startTimestamp, endTimestamp, distance and movingTime. The journal saves this report atomically alongside existing run metadata; recovery retains it through the committed checkpoint. Verified phone backup ZIPs include that metrics.json. TCX now exports validated automatic splits when this report exists. Complete laps use Distance triggers; the final partial/zero-distance tail uses Manual. Without an automatic report, existing section/manual TCX export is retained. Original recording.json continues to retain section/manual laps, independently of the automatic TCX and metrics.json.
+
+The tracker does work proportional to new boundaries, plus a binary search per crossing, and retains one small row per completed split. A 10,000-interval recording-size limit rejects pathological distance jumps before allocating/mutating the batch. The adapter stops optional automatic-lap collection with a report error if that limit is exceeded; core recording continues. This limit is not a supported-duration claim. Normal pause history is reused; there is no extra sensor subscription, timer, worker or network request.
+
+Validation: behavior tests cover batched multi-crossings, pause-aware pace, duplicate/stale/invalid samples, mile precision, partial splits, section independence, pathological batches and journal reports. Emulator tests cover preference persistence/defaults, database reopen/recovery and verified backup contents. The owner diagnostic includes timestamped metrics, existing section/pruning processing and metrics JSON capture every five ticks, with 3,000 ticks per round and three measured rounds after warmup. Median enabled costs were 10.60 microseconds/tick with no pauses and 24.93 with 100 pause pairs; disabled baselines were 5.27 and 5.45. These figures exclude disk, sensors and device energy.
+
+Remaining for PW-012: physical Samsung distance/pause/batch/long-run validation. Rich post-run split review remains tracked separately in PW-007. Local settings/count UI is tested with synthetic recording; no physical watch or private phone APK was changed.
+
+
+## Standard export verification
+
+The converter validates version, interval, row count, ordered boundaries, completed/partial distances and moving/elapsed totals against the sealed recording. Missing remainder or inconsistent reports fail before replacing a previous export. It never reconstructs automatic crossings from total distance alone. The final stationary/paused tail is retained explicitly, with per-lap elapsed and moving time in Notes. Report parsing is limited to 4 MiB. Original route/HR samples use the existing streaming merge; no synthetic points or coordinates are introduced.
+
+All 161 JVM tests, 51 emulator tests and builds/lint passed. Three automatic TCX fixtures pass the Garmin schema and independent python-tcxparser 2.4.0 lap/duration checks. The GPS case also confirms reader overall distance and preservation of six original GPS/HR samples. For GPS-free fixtures that reader's overall distance property is zero because it reads trackpoint distance only; its parsed lap distances remain correct. This compatibility limitation is explicit rather than hidden with fabricated coordinates. See audit/auto-tcx-verification.json and audit/check_automatic_tcx.py. No new UI, sensor or timer changes accompany this export step.
