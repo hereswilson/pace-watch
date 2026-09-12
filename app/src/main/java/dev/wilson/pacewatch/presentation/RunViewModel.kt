@@ -622,6 +622,7 @@ class RunViewModel(
             else -> Unit
         }
         currentCoroutineContext().ensureActive()
+        if (mutable.value.live.id != null) return
         mutable.update { it.copy(screen = screen, message = "") }
         if (screen == Screen.PLANS && mutable.value.canRefreshPlans) {
             val now = System.currentTimeMillis()

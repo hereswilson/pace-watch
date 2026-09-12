@@ -226,6 +226,7 @@ class PresentationTest {
 
         var recoverable = false
         var recovered = false
+        var historyGate: CompletableDeferred<Unit>? = null
         var pages = mutableListOf<Int>()
         var paged = false
         var unreadable = false
@@ -266,6 +267,7 @@ class PresentationTest {
         }
 
         override suspend fun historyPage(offset: Int, limit: Int): List<SavedRun> {
+            historyGate?.await()
             if (!paged) return history()
             pages.add(offset)
             return (offset until minOf(offset + limit, 75)).map { run("run-$it") }
@@ -785,6 +787,26 @@ class PresentationTest {
         assertTrue(store.recovered)
         assertFalse(vm.state.value.summary!!.recoveryAvailable)
         assertEquals(listOf("releaseInterrupted"), r.calls)
+    }
+
+    @Test
+    fun lateHistoryLoadCannotReplaceAnActiveRecordingScreen() {
+        for (paused in listOf(false, true)) {
+            val recorder = Recorder().apply { state.value = RecordingSnapshot() }
+            val gate = CompletableDeferred<Unit>()
+            val store = Store().apply { historyGate = gate }
+            val model = RunViewModel(recorder, store, Account())
+            model.dispatch(Action.Navigate(Screen.HISTORY))
+            assertTrue(model.state.value.working)
+            recorder.state.value =
+                RecordingSnapshot(id = "started-while-loading", distance = 12.0, paused = paused)
+            val expected = if (paused) Screen.PAUSED else Screen.RUNNING
+            assertEquals(expected, model.state.value.screen)
+            gate.complete(Unit)
+            assertEquals(expected, model.state.value.screen)
+            assertEquals("started-while-loading", model.state.value.live.id)
+            assertFalse(model.state.value.working)
+        }
     }
 
     @Test
