@@ -125,17 +125,23 @@ class PresentationTest {
     }
 
     class Store : WorkoutRepository {
+        var detailFailure = false
+        var detailIgnoresCancellation = false
         var routeGate: CompletableDeferred<Unit>? = null
 
         override suspend fun route(id: String): RoutePreview {
-            routeGate?.await()
+            if (detailIgnoresCancellation) withContext(NonCancellable) { routeGate?.await() }
+            else routeGate?.await()
+            check(!detailFailure) { "Saved detail unavailable. Try again." }
             return RoutePreview(listOf(RoutePoint(.5f, .5f)), 1)
         }
 
         var reviewGate: CompletableDeferred<Unit>? = null
 
         override suspend fun review(id: String): RunReview {
-            reviewGate?.await()
+            if (detailIgnoresCancellation) withContext(NonCancellable) { reviewGate?.await() }
+            else reviewGate?.await()
+            check(!detailFailure) { "Saved detail unavailable. Try again." }
             return RunReview(listOf(RunSplit("Fast", 1000.0, 300000, 3.0, 4.0)))
         }
 
@@ -312,6 +318,68 @@ class PresentationTest {
         override suspend fun check() = connect()
 
         override suspend fun signOut() = "Signed out"
+    }
+
+    @Test
+    fun savedDetailFailurePreservesSummaryAndCanRetry() {
+        for (action in listOf(Action.ReviewRoute, Action.ReviewRun)) {
+            val recorder = Recorder().apply { state.value = RecordingSnapshot() }
+            val store = Store()
+            val vm = RunViewModel(recorder, store, Account())
+            vm.dispatch(Action.OpenRun("saved"))
+            val summary = vm.state.value.summary
+            val gate = CompletableDeferred<Unit>()
+            store.routeGate = gate
+            store.reviewGate = gate
+            store.detailFailure = true
+            vm.dispatch(action)
+            assertTrue(vm.state.value.working)
+            assertEquals(Screen.SUMMARY, vm.state.value.screen)
+            assertEquals(summary, vm.state.value.summary)
+            gate.complete(Unit)
+            assertFalse(vm.state.value.working)
+            assertEquals(Screen.SUMMARY, vm.state.value.screen)
+            assertEquals(summary, vm.state.value.summary)
+            assertEquals("Saved detail unavailable. Try again.", vm.state.value.message)
+            store.detailFailure = false
+            vm.dispatch(action)
+            assertEquals(
+                if (action == Action.ReviewRoute) Screen.ROUTE else Screen.REVIEW,
+                vm.state.value.screen,
+            )
+            assertEquals("", vm.state.value.message)
+            assertFalse(vm.state.value.working)
+        }
+    }
+
+    @Test
+    fun cancelledDetailFailureCannotShowAnErrorOnTheNewScreen() {
+        for (action in listOf(Action.ReviewRoute, Action.ReviewRun)) {
+            for (startRecording in listOf(false, true)) {
+                val recorder = Recorder().apply { state.value = RecordingSnapshot() }
+                val store = Store()
+                val vm = RunViewModel(recorder, store, Account())
+                vm.dispatch(Action.OpenRun("saved"))
+                val gate = CompletableDeferred<Unit>()
+                store.routeGate = gate
+                store.reviewGate = gate
+                store.detailFailure = true
+                store.detailIgnoresCancellation = true
+                vm.dispatch(action)
+                if (startRecording) recorder.state.value = RecordingSnapshot(id = "active")
+                else vm.dispatch(Action.Back)
+                val expected = if (startRecording) Screen.RUNNING else Screen.READY
+                assertEquals(expected, vm.state.value.screen)
+                gate.complete(Unit)
+                assertEquals(expected, vm.state.value.screen)
+                assertEquals(
+                    "A cancelled read must not publish an error",
+                    "",
+                    vm.state.value.message,
+                )
+                assertFalse(vm.state.value.working)
+            }
+        }
     }
 
     @Test

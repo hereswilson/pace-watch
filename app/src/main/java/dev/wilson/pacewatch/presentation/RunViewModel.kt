@@ -289,6 +289,7 @@ class RunViewModel(
                 } catch (e: CancellationException) {
                     throw e
                 } catch (e: Exception) {
+                    currentCoroutineContext().ensureActive()
                     notice(e.message ?: "Could not complete action; recording retained")
                 } finally {
                     localJobs--

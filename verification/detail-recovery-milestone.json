@@ -1,0 +1,131 @@
+{
+  "jvm": {
+    "core": {
+      "tests": 7,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "backup": {
+      "tests": 11,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "app": {
+      "tests": 163,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "phone": {
+      "tests": 20,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  },
+  "scope": "Full local verify.ps1 gate after canceled detail-error fix; unchanged Gradle tasks reused. No new Android instrumentation, physical-watch, live-service or release-performance execution.",
+  "coverage": {
+    "INSTRUCTION": {
+      "covered": 22583,
+      "missed": 44707
+    },
+    "BRANCH": {
+      "covered": 2046,
+      "missed": 3632
+    },
+    "LINE": {
+      "covered": 2998,
+      "missed": 5789
+    },
+    "COMPLEXITY": {
+      "covered": 1251,
+      "missed": 3256
+    },
+    "METHOD": {
+      "covered": 610,
+      "missed": 1094
+    },
+    "CLASS": {
+      "covered": 140,
+      "missed": 282
+    }
+  },
+  "criticalClassCoverage": {
+    "dev/wilson/pacewatch/data/RunUploadContract": {
+      "BRANCH": {
+        "covered": 91,
+        "missed": 45
+      },
+      "LINE": {
+        "covered": 71,
+        "missed": 0
+      }
+    },
+    "dev/wilson/pacewatch/data/RecordingFiles": {
+      "BRANCH": {
+        "covered": 108,
+        "missed": 112
+      },
+      "LINE": {
+        "covered": 194,
+        "missed": 94
+      }
+    },
+    "dev/wilson/pacewatch/domain/CurrentPace": {
+      "BRANCH": {
+        "covered": 50,
+        "missed": 10
+      },
+      "LINE": {
+        "covered": 53,
+        "missed": 0
+      }
+    },
+    "dev/wilson/pacewatch/domain/DistanceLaps": {
+      "BRANCH": {
+        "covered": 31,
+        "missed": 7
+      },
+      "LINE": {
+        "covered": 39,
+        "missed": 1
+      }
+    },
+    "dev/wilson/pacewatch/domain/RunSession": {
+      "BRANCH": {
+        "covered": 293,
+        "missed": 91
+      },
+      "LINE": {
+        "covered": 337,
+        "missed": 9
+      }
+    },
+    "dev/wilson/pacewatch/domain/RouteReducer": {
+      "BRANCH": {
+        "covered": 87,
+        "missed": 29
+      },
+      "LINE": {
+        "covered": 99,
+        "missed": 1
+      }
+    },
+    "dev/wilson/pacewatch/presentation/RunViewModel": {
+      "BRANCH": {
+        "covered": 258,
+        "missed": 147
+      },
+      "LINE": {
+        "covered": 335,
+        "missed": 48
+      }
+    }
+  },
+  "verificationToolTests": 4,
+  "productionSourceSha256": "6b05ea932c25dec75c123c66d7a1a72a2780eae61f38b8aeb65cf032696e06e7",
+  "appDebugSha256": "4125a3536bce1f970268f671bc84c1bebbd2792e98995ba4b45b6737883b4b4a",
+  "phoneDebugSha256": "6889089ce7637486a441684983b3222ba65fdf67132ddfb825a49cab1eb96e69"
+}
