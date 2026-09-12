@@ -326,45 +326,59 @@ fun PaceApp(
                         Screen.READY ->
                             Page {
                                 Metric("PACE WATCH", MaterialTheme.typography.bodySmall, Muted, 22)
-                                Metric(
-                                    state.selected?.title ?: "Free run",
-                                    MaterialTheme.typography.titleLarge,
-                                    height = 34,
-                                )
-                                Metric(
-                                    state.selected?.let {
-                                        "${it.sections} sections | Available offline"
+                                if (!state.localContentReady) {
+                                    Metric(
+                                        if (state.working) "Loading workout"
+                                        else "Workout unavailable",
+                                        MaterialTheme.typography.titleLarge,
+                                        height = 34,
+                                    )
+                                    Status(state)
+                                    if (!state.working)
+                                        ActionButton("Retry loading", primary = true) {
+                                            onAction(Action.RetryLocalLoad)
+                                        }
+                                } else {
+                                    Metric(
+                                        state.selected?.title ?: "Free run",
+                                        MaterialTheme.typography.titleLarge,
+                                        height = 34,
+                                    )
+                                    Metric(
+                                        state.selected?.let {
+                                            "${it.sections} sections | Available offline"
+                                        }
+                                            ?: "Open distance | ${RunText.pace(1000.0/state.preferences.target,state.preferences)} /${RunText.unit(state.preferences)}",
+                                        MaterialTheme.typography.bodySmall,
+                                        Muted,
+                                        28,
+                                    )
+                                    Status(state)
+                                    ActionButton(
+                                        "Start run",
+                                        primary = true,
+                                        enabled = !state.working && !state.live.busy,
+                                    ) {
+                                        onAction(Action.Start)
                                     }
-                                        ?: "Open distance | ${RunText.pace(1000.0/state.preferences.target,state.preferences)} /${RunText.unit(state.preferences)}",
-                                    MaterialTheme.typography.bodySmall,
-                                    Muted,
-                                    28,
-                                )
-                                Status(state)
-                                ActionButton(
-                                    "Start run",
-                                    primary = true,
-                                    enabled = !state.working && !state.live.busy,
-                                ) {
-                                    onAction(Action.Start)
-                                }
-                                ActionButton(state.live.gps, enabled = !state.live.busy) {
-                                    onAction(Action.Prepare)
-                                }
-                                ActionButton("Pre-run checks") {
-                                    onAction(Action.Navigate(Screen.READINESS))
-                                }
-                                if (state.selected != null)
-                                    ActionButton("Preview workout") {
-                                        onAction(Action.PreviewPlan(null))
+                                    ActionButton(state.live.gps, enabled = !state.live.busy) {
+                                        onAction(Action.Prepare)
                                     }
-                                Metric(
-                                    "During a run, swipe up for totals or left for music.",
-                                    MaterialTheme.typography.bodySmall,
-                                    Muted,
-                                    40,
-                                )
-                                Spacer(Modifier.height(24.dp))
+                                    ActionButton("Pre-run checks") {
+                                        onAction(Action.Navigate(Screen.READINESS))
+                                    }
+                                    if (state.selected != null)
+                                        ActionButton("Preview workout") {
+                                            onAction(Action.PreviewPlan(null))
+                                        }
+                                    Metric(
+                                        "During a run, swipe up for totals or left for music.",
+                                        MaterialTheme.typography.bodySmall,
+                                        Muted,
+                                        40,
+                                    )
+                                    Spacer(Modifier.height(24.dp))
+                                }
                                 ActionButton("Music") { musicOpen = true }
                                 ActionButton("Choose workout") {
                                     onAction(Action.Navigate(Screen.PLANS))

@@ -6,7 +6,7 @@ For each destination, acceptance requires its applicable content/loading/empty/e
 
 | Watch destination | Applicable states and transitions | Existing check sources | Remaining evidence to reconcile or collect |
 |---|---|---|---|
-| READY | Free/selected run, preview, start, permission denial, restored initial overview | `review_ui.py`, `review_preview.py`, `PlatformFlowProbe` | Initial loading/failure and changed selected-plan readiness |
+| READY | Free/selected run, preview, start, permission denial, restored initial overview | `review_ui.py`, `review_preview.py`, `PlatformFlowProbe` | Loading/failure controls and saved-plan retry now have presentation regressions; collect normal/enlarged loading, failure and actual retry-touch evidence |
 | READINESS | Checks ready/warning/unavailable, start warning confirmation, Back | `review_readiness.py`, platform permission probes | Loading/error and disabled capabilities at enlarged layout |
 | RUNNING | In/fast/slow/stale pace; GPS poor/missing; current/section/total values; complete sections; sensor absence; storage warning; totals/music paging | `review_ui.py`, `review_section_guidance.py`, platform matrix, storage probe | Reconcile all status variants with screenshots; active-run frame workload |
 | PAUSED | Resume, finish, discard, skip/lap; sealed STOPPED with no resume | `review_ui.py`, buffer/storage UI probes | Failed finish/save recovery visibly remains actionable |

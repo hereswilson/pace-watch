@@ -48,9 +48,50 @@ class PresentationTest {
         assertEquals("Local storage unavailable", model.state.value.message)
     }
 
+    @Test
+    fun failedOrPendingOverviewCannotPrepareOrStartWithDefaults() {
+        for (pending in listOf(false, true)) {
+            val gate = CompletableDeferred<Unit>()
+            val store =
+                Store().apply {
+                    overviewFailure = !pending
+                    if (pending) overviewGate = gate
+                }
+            val recorder = Recorder().apply { state.value = RecordingSnapshot(gps = "GPS good") }
+            val model = RunViewModel(recorder, store, Account())
+            model.dispatch(Action.Prepare)
+            model.dispatch(Action.Start)
+            assertTrue(
+                "No recording command before local overview is ready",
+                recorder.calls.isEmpty(),
+            )
+            assertNull(model.state.value.confirmation)
+            gate.complete(Unit)
+        }
+    }
+
+    @Test
+    fun retryRestoresStoredWorkoutAndTargetBeforePreparation() {
+        val store = Store().apply { overviewFailure = true }
+        val recorder = Recorder().apply { state.value = RecordingSnapshot() }
+        val model = RunViewModel(recorder, store, Account())
+        store.overviewFailure = false
+        store.prefs = Preferences(target = 420, miles = false)
+        store.overviewSelected = PlanInfo("saved", "Saved tempo", sections = 4)
+        model.dispatch(Action.RetryLocalLoad)
+        assertTrue(model.state.value.localContentReady)
+        assertEquals("Saved tempo", model.state.value.selected?.title)
+        assertEquals(420, model.state.value.preferences.target)
+        assertEquals("", model.state.value.message)
+        model.dispatch(Action.Prepare)
+        assertEquals(listOf("prepare"), recorder.calls)
+        assertEquals(420, recorder.lastTarget)
+    }
+
     class Recorder : RecordingController {
         override val state = MutableStateFlow(RecordingSnapshot(id = "active", gps = "GPS good"))
         var reviewed: String? = null
+        var lastTarget: Int? = null
 
         override fun startReviewed(target: Int, revision: String) {
             reviewed = revision
@@ -61,6 +102,7 @@ class PresentationTest {
         val calls = mutableListOf<String>()
 
         override fun start(prepare: Boolean, target: Int) {
+            lastTarget = target
             calls.add(if (prepare) "prepare" else "start")
         }
 
@@ -193,11 +235,12 @@ class PresentationTest {
 
         var overviewGate: CompletableDeferred<Unit>? = null
         var overviewFailure = false
+        var overviewSelected: PlanInfo? = null
 
         override suspend fun overview(): Overview {
             overviewGate?.await()
             check(!overviewFailure) { "Local storage unavailable" }
-            return Overview(prefs)
+            return Overview(prefs, overviewSelected)
         }
 
         override suspend fun plans() = listOf(PlanInfo("offline", "Tempo", sections = 3))

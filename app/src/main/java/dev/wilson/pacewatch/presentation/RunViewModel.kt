@@ -135,6 +135,8 @@ sealed interface Action {
 
     data object Prepare : Action
 
+    data object RetryLocalLoad : Action
+
     data object Pause : Action
 
     data object Resume : Action
@@ -782,9 +784,24 @@ class RunViewModel(
             Action.Resume ->
                 if (value.live.id != null && value.live.paused) recorder.command("resume")
             Action.Start ->
-                if (value.live.id == null && !value.working && !value.live.busy) reviewStart()
+                if (
+                    value.localContentReady &&
+                        value.live.id == null &&
+                        !value.working &&
+                        !value.live.busy
+                )
+                    reviewStart()
             Action.Prepare ->
-                if (value.live.id == null) recorder.start(true, value.preferences.target)
+                if (
+                    value.localContentReady &&
+                        value.live.id == null &&
+                        !value.working &&
+                        !value.live.busy
+                )
+                    recorder.start(true, value.preferences.target)
+            Action.RetryLocalLoad ->
+                if (!value.localContentReady && !value.working && value.live.id == null)
+                    work { refresh() }
             Action.Finish ->
                 if (value.live.id != null && value.live.paused)
                     ask(
