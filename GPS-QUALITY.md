@@ -49,3 +49,11 @@ Vertical noise/spikes and confidence filtering remain separate unfinished M1 req
 A nullable prototype passed local tests but was replaced before commit after the historical upload evidence was inspected. The final canonical representation uses omission. Both sets of red evidence and the prototype results are retained so their scopes cannot be confused.
 
 Final checks: 17 core and 177 app JVM tests, 38 Android replay/storage/recovery/TCX tests, debug/release build and lint, and the isolated optimized normal recording/save/restart/reopen journey pass. [Source/artifact identities, red failures and scope](verification/missing-altitude.json). Existing archived files are not rewritten; invalid heights in old stored data remain an explicit M1 obligation.
+
+## Legacy TCX altitude
+
+Derived TCX export also treats the observed legacy Double.MAX_VALUE height as unavailable. This applies when old saved JSON still contains that sentinel: omit AltitudeMeters, retain position/time/native distance and leave the original file byte-for-byte unchanged. The export path regenerates TCX through an atomic temporary file on each request, so an old derived TCX is not reused as a cache hit. Null and omitted heights retain their existing handling; valid measured heights are retained, and non-finite invalid non-null values still fail validation.
+
+A native regression confirmed that the old exporter emitted two altitude elements instead of one when the first waypoint was unavailable and the second measured 102 metres. The same test verifies the source bytes and each trackpoint's position, altitude presence and exact distance. This is a derivative-export fix, not a migration of stored JSON. UploadFiles.snapshot still preserves source bytes and binds checksums to that immutable copy; legacy JSON upload treatment remains open separately.
+
+Legacy TCX checks pass: debug build/lint and 30 native storage/export tests. [Red failure, exact artifacts and validation scope](verification/legacy-altitude.json). Final optimized-release export acceptance remains part of G1.

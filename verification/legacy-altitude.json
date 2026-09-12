@@ -1,0 +1,35 @@
+{
+  "baseCommit": "a023313",
+  "status": "Legacy unavailable altitude omitted from derived TCX; M1 remains in progress",
+  "red": {
+    "directory": "build/verification/legacy-altitude",
+    "outputSha256": "34f304f7add6d80f348953412b74de8b12f8916945a313b24cdd74c277de37c0",
+    "artifacts": {
+      "dev.wilson.pacewatch": "068466969002af6e46c2057e0cc2c22a2f4c9eb3e11d55c5c3234ed93153360d",
+      "dev.wilson.pacewatch.test": "f7d4c9010ba6c8b895db630ba6b1de7f52f6982b3827bb08326d1190dd68dd0a"
+    },
+    "failure": "Expected one measured AltitudeMeters element; got two including legacy MAX_VALUE."
+  },
+  "final": {
+    "tests": 30,
+    "classes": [
+      "RecordingDatabaseTest",
+      "TcxExportTest"
+    ],
+    "outputSha256": "67c61615ff80a87a40da80106c5680f5a98e8773371a3ce0f66305f93aba1b8d",
+    "artifacts": {
+      "installedSha256": {
+        "dev.wilson.pacewatch": "2f6ceedd7264b9662f157a012d37eebdc9d7f4b700615669a7ad44358c653823",
+        "dev.wilson.pacewatch.test": "f7d4c9010ba6c8b895db630ba6b1de7f52f6982b3827bb08326d1190dd68dd0a"
+      },
+      "fingerprint": "google/sdk_gwear_x86_64/emu64xa:17/CP2A.260330.028.E2/15706224:user/release-keys"
+    },
+    "sourceSha256": {
+      "app/src/main/java/dev/wilson/pacewatch/data/TcxExport.kt": "79790132e747f9b18d61b06e803bfa2237e0b6149a97f2616f8d1b868b5e5310",
+      "app/src/androidTest/java/dev/wilson/pacewatch/TcxExportTest.kt": "6074a304c8a01566a7dfe3b6f57557b8b759af2bdf515cd5b8249d4168fd5345"
+    }
+  },
+  "acceptance": "Explicit null and legacy MAX_VALUE omit only altitude. Measured 102m, both positions and exact per-point distances remain. Each export preserves original source bytes. Normal storage/recovery/export regressions pass.",
+  "validationScope": "Debug app/test build and lint pass; 30 affected native tests pass. Unchanged core/biometric/JVM behavior reuses a023313 evidence. No full suite, performance run, or new optimized-release acceptance claimed for this exporter-only change; final release remains G1.",
+  "remaining": "Legacy upload JSON still follows the source-preserving snapshot path with checksum bindings. Its treatment remains open, along with vertical confidence and noise/spikes. No original recording rewritten, physical-watch or live Runna test, or grade increase."
+}

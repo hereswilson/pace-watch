@@ -270,7 +270,10 @@ internal object TcxExport {
                             val lon = point.getDouble("longitude")
                             val elevation =
                                 if (point.isNull("elevation")) null
-                                else point.getDouble("elevation")
+                                else
+                                    point.getDouble("elevation").takeUnless {
+                                        it == Double.MAX_VALUE
+                                    }
                             require(
                                 lat.isFinite() &&
                                     lat in -90.0..90.0 &&
