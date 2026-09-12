@@ -8,6 +8,7 @@ import org.json.JSONObject
 fun RunSession.metricsReport(at: Long): JSONObject {
     val result = biometrics.summary(at, ::moving, events.length() * 2 + if (ended) 1 else 0)
     if (bufferLimitReached) result.put("stopReason", "sample_buffer_limit")
+    if (sensorStopUnconfirmed) result.put("sensorStopUnconfirmed", true)
     result.put(
         "reviewPlan",
         JSONObject()

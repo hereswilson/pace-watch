@@ -439,5 +439,6 @@ internal fun bioReport(json: JSONObject): BioReport {
         number("calories"),
         (0 until (boundaries?.length() ?: 0)).map { boundaries!!.getInt(it) },
         (0 until (times?.length() ?: 0)).map { times!!.getLong(it) },
+        json.optBoolean("sensorStopUnconfirmed"),
     )
 }

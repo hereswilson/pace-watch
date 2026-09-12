@@ -26,6 +26,8 @@ class RunService : Service() {
     }
 
     private var status = "Ready"
+    private var failedCommand: String? = null
+    private var commandError: String? = null
     private var session: RunSession? = null
     private val owner = RecorderThread()
     @Volatile private var destroyed = false
@@ -49,13 +51,14 @@ class RunService : Service() {
             recordingSnapshot(
                 session,
                 now(),
-                status,
+                commandError ?: status,
                 gps.label(now()),
                 gps.accuracy,
                 preparing,
                 busy,
                 savedId,
                 persistence.storageFailed,
+                failedCommand,
             )
     }
 
@@ -516,6 +519,28 @@ class RunService : Service() {
                         updateTimedWakeLock()
                         status = "Recording"
                     }
+                    "save_local" -> {
+                        check(failedCommand != null) {
+                            "Local recovery is only available after a failed command"
+                        }
+                        bufferFinishPending = false
+                        s.sensorStopUnconfirmed = !platformEnded
+                        val stoppedAt = now()
+                        s.pause(stoppedAt)
+                        s.finish(stoppedAt)
+                        speech?.stop()
+                        cueFocus.close()
+                        updateTimedWakeLock()
+                        saveFinished()
+                        status =
+                            if (s.sensorStopUnconfirmed)
+                                "Saved locally; sensor stop was not confirmed"
+                            else "Saved on watch"
+                        failedCommand = null
+                        commandError = null
+                        session = null
+                        stopSelf()
+                    }
                     "discard" -> {
                         bufferFinishPending = false
                         if (!platformEnded) releaseOwnedExercise(client)
@@ -565,10 +590,21 @@ class RunService : Service() {
                     }
                 }
                 if (session != null && action != "pace_mute") checkpointNow()
+                if (action in setOf("pause", "resume", "finish", "discard")) {
+                    failedCommand = null
+                    commandError = null
+                }
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
-                status = e.message ?: "Action failed; recording retained"
+                status =
+                    if (action == "save_local")
+                        "Could not save locally. Your data is retained; try again."
+                    else e.message ?: "Action failed; recording retained"
+                if (action in setOf("pause", "resume", "finish", "discard", "save_local")) {
+                    if (action == "save_local" || !persistence.storageFailed) failedCommand = action
+                    commandError = status
+                }
             } finally {
                 busy = false
                 publish()
@@ -714,6 +750,8 @@ class RunService : Service() {
             try {
                 if (session != null) {
                     session = null
+                    commandError = null
+                    failedCommand = null
                     status = "Recording interrupted; open Saved runs to recover"
                 }
                 preparing = false

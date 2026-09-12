@@ -273,6 +273,34 @@ fun PaceApp(
                     }
                     ActionButton("Cancel", narrow = true) { onAction(Action.Cancel) }
                 }
+            } else if (state.live.id != null && state.live.failedCommand != null) {
+                Page {
+                    Metric(
+                        if (state.live.failedCommand == "save_local") "Local save failed"
+                        else "Run control failed",
+                        MaterialTheme.typography.titleMedium,
+                        Amber,
+                        28,
+                    )
+                    Status(state)
+                    ActionButton(
+                        if (state.live.failedCommand == "save_local") "Retry local save"
+                        else "Retry ${state.live.failedCommand}",
+                        enabled = !state.live.busy,
+                    ) {
+                        onAction(Action.RetryRecording)
+                    }
+                    if (state.live.failedCommand != "save_local")
+                        ActionButton("Save available data", enabled = !state.live.busy) {
+                            onAction(Action.SaveLocally)
+                        }
+                    Metric(
+                        "Your recorded data is retained.",
+                        MaterialTheme.typography.bodyMedium,
+                        Muted,
+                        40,
+                    )
+                }
             } else if (musicOpen) {
                 BackHandler { musicOpen = false }
                 MusicPage(music, onMusic) { musicOpen = false }
@@ -1027,6 +1055,14 @@ private fun ColumnScope.Summary(state: UiState, onAction: (Action) -> Unit) {
         if (saved?.recoveryAvailable == true) Amber else Lime,
         28,
     )
+    if (saved?.bio?.sensorStopUnconfirmed == true) {
+        Metric(
+            "Saved locally. Sensor stop was not confirmed.",
+            MaterialTheme.typography.bodyMedium,
+            Amber,
+            56,
+        )
+    }
     if (saved?.recoveryAvailable == true) {
         Metric(
             "Stored data is available to recover.",

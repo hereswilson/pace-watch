@@ -14,6 +14,7 @@ fun recordingSnapshot(
     busy: Boolean = false,
     savedId: String? = null,
     storageFailed: Boolean = false,
+    failedCommand: String? = null,
 ): RecordingSnapshot {
     if (s == null)
         return RecordingSnapshot(
@@ -69,5 +70,6 @@ fun recordingSnapshot(
         s.automaticLaps?.completed?.size ?: 0,
         storageFailed,
         s.ended,
+        failedCommand,
     )
 }

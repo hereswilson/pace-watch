@@ -653,6 +653,41 @@ class PlatformFlowProbe {
                         ?.pointCount
                         ?.let { count -> count > 0 } == true
                 }
+                if (it == "outage") {
+                    exerciseSustainedOutage(
+                        context,
+                        runId!!,
+                        InstrumentationRegistry.getArguments().getString("failLocalSave") == "true",
+                    ) { retry ->
+                        shell("input keyevent KEYCODE_WAKEUP")
+                        fun capture(name: String) {
+                            SystemClock.sleep(300)
+                            val bitmap = requireNotNull(automation.takeScreenshot())
+                            File(context.filesDir, "platform-probe")
+                                .apply { mkdirs() }
+                                .resolve("$name.png")
+                                .outputStream()
+                                .use {
+                                    bitmap.compress(
+                                        android.graphics.Bitmap.CompressFormat.PNG,
+                                        100,
+                                        it,
+                                    )
+                                }
+                            bitmap.recycle()
+                        }
+                        if (retry) {
+                            capture("outage-write-error")
+                            tap("Retry local save")
+                        } else {
+                            capture("outage-recovery")
+                            tap("Save available data")
+                            capture("outage-confirm")
+                            tap("Save locally")
+                        }
+                    }
+                    return
+                }
                 if (it == "goal") {
                     exerciseDistanceGoalFailure(
                         context,

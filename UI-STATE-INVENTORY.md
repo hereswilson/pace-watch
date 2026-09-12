@@ -24,7 +24,8 @@ For each destination, acceptance requires its applicable content/loading/empty/e
 
 ## Shared watch surfaces
 
-- Confirmations: START, FINISH, DISCARD, SKIP, DELETE, SIGN_OUT, RECOVER, UPLOAD. Existing scripts cover several confirm/cancel journeys; match each enum value to executed evidence before calling the set complete. Verify Back/cancel preserve data and busy actions cannot double-submit.
+- Confirmations: START, FINISH, SAVE_LOCAL, DISCARD, SKIP, DELETE, SIGN_OUT, RECOVER, UPLOAD. Existing scripts cover several confirm/cancel journeys; match each enum value to executed evidence before calling the set complete. Verify Back/cancel preserve data and busy actions cannot double-submit.
+- Recording recovery overlay: failed pause/resume/finish/discard, busy retry, confirmed local save, failed local write and retry. Two real-service outage UI journeys pass at 100% with inspected recovery/confirmation/write-error captures; consent cancellation, stale recording, busy and resolved-error guards pass JVM tests (verification/sustained-outage-recovery.json). Enlarged 130/200% layouts, actual UI Cancel/Back, and the persisted warning on reopening a saved run remain to verify.
 - Touch lock: `review_touch_lock.py` covers short touch/Back rejection and accessible long-unlock. Ambient/recreation has separate platform evidence; neither proves wet-touch usability.
 - Music page: empty player, available controls, track change, long metadata and permission/connection availability. Existing `review_music.py` and design matrix cover synthetic states. Other-player interoperability and cue audibility are separate from layout.
 - Generic status/progress: working, accountWorking, plansRefreshing, phoneWorking, uploadWorking and cueTesting. Associate each with the destination above; completion/error must restore the right enabled actions without losing the user's context.

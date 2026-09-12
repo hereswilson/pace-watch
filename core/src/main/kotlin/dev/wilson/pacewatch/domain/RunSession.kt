@@ -21,6 +21,8 @@ class RunSession(
         private const val ROUTE_METRIC_WINDOW_MS = 15000L
     }
 
+    var sensorStopUnconfirmed = false
+
     var bufferLimitReached = false
         private set
 

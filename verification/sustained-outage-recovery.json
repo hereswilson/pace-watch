@@ -1,0 +1,184 @@
+{
+  "passed": true,
+  "source_base": "fb8024a",
+  "scope": "R1c local recovery during sustained ExerciseClient response and callback loss. API37 emulator, font_scale 1.0, debug app; no physical watch or live account.",
+  "meaningful_red": {
+    "path": "build/verification/platform/sustained-outage-before.txt",
+    "sha256": "b2630d4670e203992b33f96556724da1c3736c3f790997d5726a8d7054734bb8",
+    "failure": "After two bounded pause failures with callbacks withheld, the actual UI had error feedback but no Save available data action.",
+    "artifacts": {
+      "app/build/outputs/apk/debug/app-debug.apk": "dcbc8c6a7309e32afae655f057769b795d420bce19c7e52cd153653b876e0283",
+      "app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk": "0e59f5d121d25cfc2d6f3b2d25be4da6f71a7bd927645433d22d0026984c54ab"
+    }
+  },
+  "changes": [
+    "Command failures retain an explicit recovery state and error message until a successful command",
+    "Confirmed Save available data pauses/finishes locally and commits through the existing journal, without awaiting a sensor response",
+    "sensorStopUnconfirmed is persisted in local metrics and mapped into saved summaries; it does not change the observed Runna workout payload",
+    "Failed local writes keep the ended, paused recording and expose Retry local save without resending sensor commands",
+    "Cues and timed-section wake lock are released for local stop; interruption cleanup clears obsolete command feedback",
+    "Consent is bound to the same idle recording and rechecked after cancellation, state changes and failure resolution"
+  ],
+  "native_cases": 6,
+  "results": {
+    "sustained-outage": {
+      "savedWhileProviderUnresponsive": true,
+      "writeFailureRetried": false,
+      "sensorStopUnconfirmed": true,
+      "suppressedUpdates": 27,
+      "committedSamplesPreserved": true,
+      "confirmedThroughUi": true,
+      "cleanupTimeoutDidNotBlockSave": true,
+      "heldFutureRequests": 3
+    },
+    "sustained-outage-write-retry": {
+      "savedWhileProviderUnresponsive": true,
+      "writeFailureRetried": true,
+      "sensorStopUnconfirmed": true,
+      "suppressedUpdates": 27,
+      "committedSamplesPreserved": true,
+      "confirmedThroughUi": true,
+      "cleanupTimeoutDidNotBlockSave": true,
+      "heldFutureRequests": 3
+    },
+    "hidden-completion-finish": {
+      "action": "finish",
+      "rejectedMethod": "endExerciseAsync",
+      "retainedId": true,
+      "pausedAfterError": true,
+      "responseLostAfterSuccess": true,
+      "responseStalled": true,
+      "requestNotForwarded": false,
+      "sensorUpdatesSuppressed": true,
+      "suppressedUpdateCount": 5,
+      "committedSamplesPreserved": true,
+      "retryPassed": true,
+      "saved": true
+    },
+    "hidden-completion-discard": {
+      "action": "discard",
+      "rejectedMethod": "endExerciseAsync",
+      "retainedId": true,
+      "pausedAfterError": false,
+      "responseLostAfterSuccess": true,
+      "responseStalled": true,
+      "requestNotForwarded": false,
+      "sensorUpdatesSuppressed": true,
+      "suppressedUpdateCount": 3,
+      "committedSamplesPreserved": true,
+      "retryPassed": true,
+      "saved": false
+    },
+    "hidden-completion-pause": {
+      "action": "pause",
+      "rejectedMethod": "pauseExerciseAsync",
+      "retainedId": true,
+      "pausedAfterError": false,
+      "responseLostAfterSuccess": true,
+      "responseStalled": true,
+      "requestNotForwarded": false,
+      "sensorUpdatesSuppressed": true,
+      "suppressedUpdateCount": 15,
+      "committedSamplesPreserved": true,
+      "retryPassed": true,
+      "saved": true
+    },
+    "hidden-completion-resume": {
+      "action": "resume",
+      "rejectedMethod": "resumeExerciseAsync",
+      "retainedId": true,
+      "pausedAfterError": true,
+      "responseLostAfterSuccess": true,
+      "responseStalled": true,
+      "requestNotForwarded": false,
+      "sensorUpdatesSuppressed": true,
+      "suppressedUpdateCount": 19,
+      "committedSamplesPreserved": true,
+      "retryPassed": true,
+      "saved": true
+    }
+  },
+  "fault_scope": "After the callback gate registers, every attempted ExerciseClient method returning ListenableFuture is withheld. Two pause requests and callback cleanup time out. The gate drops exercise/availability/lap updates independently of the recorder thread. No responses are restored before durable local save.",
+  "write_failure": "An emulator-only SQLite trigger rejects updates to the synthetic run. Failed commit leaves its recording row, data and retry path intact; trigger removal permits UI retry. Fixture removes the trigger and cleans up its own actual platform exercise after assertions.",
+  "not_claimed": "Fixture cleanup is not proof that production stopped the native exercise. The stored marker and confirmation explicitly retain that uncertainty.",
+  "jvm_results": {
+    "app": {
+      "tests": 175,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "phone": {
+      "tests": 20,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "core": {
+      "tests": 7,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "backup": {
+      "tests": 11,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  },
+  "builds": [
+    "Watch debug app/test, app JVM, watch lint, phone JVM and phone lint passed (124 tasks,35 executed,89 up-to-date;2m41s)",
+    "After test-only strengthening, watch test APK and lint passed (64 tasks,10 executed,54 up-to-date;1m)"
+  ],
+  "test_scope": "175 app JVM results pass, including five new consent/retry/metadata tests. Phone 20, core 7 and backup 11 results are passing; Gradle reused unchanged results where applicable. Four verification-tool tests pass. No full Android or optimized-release suite claimed.",
+  "visual_review": {
+    "font_scale": "1.0",
+    "inspected": [
+      "outage-recovery.png",
+      "outage-confirm.png",
+      "outage-write-error.png"
+    ],
+    "findings": "Recovery choices and confirmation are readable/reachable at 100%; Cancel continues below the scrollable viewport. The final local-write error is plain language with one retry action. Enlarged layouts and the saved-summary warning on actual reopen remain U2 acceptance.",
+    "sha256": {
+      "outage-recovery.png": "9ebbde3e640bcc99df398a6d10e7c1ed28cec064e93461f9adc21c676d76becd",
+      "outage-confirm.png": "049065adf450c59cbd814018c6aabdbe1e7f0bb77ab9403f2228e35e1c59f9a3",
+      "outage-write-error.png": "38caf3b47fba3eb057384b9a1f98b6959a685d12366c789062ceb3ecca839a9a"
+    }
+  },
+  "intermediate_failures": "An intermediate lint run failed while source edits overlapped analysis; the subsequent fixed-source builds pass. An intermediate inspected write-error screenshot exposed raw SQLite text, which the final UI replaces. Neither is omitted or counted as final acceptance.",
+  "source_sha256": {
+    "core/src/main/kotlin/dev/wilson/pacewatch/contracts/Contracts.kt": "324790bfaa7f75df254a36f12d98ba0b079ffa11bd41ccec952b304681b8325f",
+    "core/src/main/kotlin/dev/wilson/pacewatch/domain/RunSession.kt": "5443ce4ad9a7a513583416017d05ff134c365fcbdb193919d4c1c859daf2723a",
+    "app/src/main/java/dev/wilson/pacewatch/data/AutomaticLapReport.kt": "ea270863b25fc2753c64a9689c1dfe5626ca57e79814ac288fa78c2d93469988",
+    "app/src/main/java/dev/wilson/pacewatch/data/RecordingFiles.kt": "e2fe2df394a3da2f394b43fd3fdcdfbeecf69a1d43fc54d75981f69be88715eb",
+    "app/src/main/java/dev/wilson/pacewatch/data/RecordingSnapshotMapper.kt": "9c301950c47170009cf7ca3feccff9301d0bb11799cd0c854a601b452bdf1c24",
+    "app/src/main/java/dev/wilson/pacewatch/platform/RunService.kt": "42711d6794d631988ed9fd10d2d764adc6a52c0f97a18d8f42ddde4e4e194290",
+    "app/src/main/java/dev/wilson/pacewatch/presentation/RunViewModel.kt": "32d946813b1abdf853a89485b0afc3f9497ddecf732d3314972c734e59d92fac",
+    "app/src/main/java/dev/wilson/pacewatch/ui/PaceApp.kt": "057f9022853a543fe607f8f5cd9ce6952ebf354c5686283259f30c7a14f78930",
+    "app/src/androidTest/java/dev/wilson/pacewatch/SustainedOutageProbe.kt": "f76f41d3cc6607f4ae62cfeedf7549ecddc27c46845799f41fb8a750a786e66a",
+    "app/src/androidTest/java/dev/wilson/pacewatch/PlatformFlowProbe.kt": "c4f1ba12fb0d2d1b646445f60f25d7596bf2a936382ffabd5b707d2b092bcc96",
+    "app/src/test/java/dev/wilson/pacewatch/PresentationTest.kt": "24f991c2691dea4892c55eee49f9db8e0d6c3ca24acda277f31a4860403329e9",
+    "app/src/test/java/dev/wilson/pacewatch/LocalRecoveryReportTest.kt": "0cf5035c104c3212451e4574e83108b41a820f2fcf714f54e32bf97fadce4875",
+    "tools/platform_probe.py": "b1b8298272b0e3b45b88bcbb4bacdcaa39ea8ea58afd209fcb4f64a8af9a92df"
+  },
+  "installed_apk_sha256": {
+    "dev.wilson.pacewatch": "75f3a380409af32de5c110df17c73416c459f6813541528ebe0f0821ef1f23b2",
+    "dev.wilson.pacewatch.test": "37e9336e629cbf855a2e9d1b0fa8f260476dad15bc11e79a45810a6cc3538942"
+  },
+  "native_log_sha256": {
+    "sustained-outage": "cec4e688e2f41d7ef2f93c4163c957adf97b7ad4d57b8dfe0520fd5c6191b5df",
+    "sustained-outage-write-retry": "925fe9075d7179678b77a998137323a8ed8fe8902d310fe72623847fe211145e",
+    "hidden-completion-finish": "757a3b4998cc7d8c320562f8be31bd257f3226bed5fed728d62d7ffab19906c7",
+    "hidden-completion-discard": "2e28fe395cc7ce367ce8cf4c1aa7b154a7b2d49132630f46ebe24a24f3d0f51d",
+    "hidden-completion-pause": "df4c092e4f075246dc30ea5953e9d38fa0f4b8d273f0bbcfe4494f9f6d8aaeb5",
+    "hidden-completion-resume": "4d4bbd193fa1af8b872e744acdedf6d8ace3eddc3d7364e78f6c6837673d6ed0"
+  },
+  "final_services": "ACTIVITY MANAGER SERVICES (dumpsys activity services)\n  (nothing)",
+  "limits": [
+    "Native data assertions cover the committed GPS/distance prefix; existing journal conservation tests cover its batch/ack contract. Data deliberately withheld by the provider cannot be recovered",
+    "When local storage itself fails, recent uncommitted data remains in the live session and is not guaranteed across process death; the UI retains the storage warning",
+    "No Samsung battery/GPS/cue-perception, actual service process death, release compatibility, enlarged recovery layout or live Runna acceptance",
+    "No area grade is increased by this scoped milestone"
+  ]
+}

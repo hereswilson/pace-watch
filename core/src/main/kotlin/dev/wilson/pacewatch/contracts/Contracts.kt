@@ -96,6 +96,7 @@ data class BioReport(
     val calories: Double? = null,
     val boundaries: List<Int> = emptyList(),
     val zoneTimes: List<Long> = emptyList(),
+    val sensorStopUnconfirmed: Boolean = false,
 )
 
 data class SavedRun(
@@ -158,6 +159,7 @@ data class RecordingSnapshot(
     val automaticLapCount: Int = 0,
     val storageFailed: Boolean = false,
     val ended: Boolean = false,
+    val failedCommand: String? = null,
 )
 
 interface RecordingController {

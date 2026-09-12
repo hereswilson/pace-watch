@@ -35,6 +35,7 @@ enum class Screen {
 enum class Commit {
     START,
     FINISH,
+    SAVE_LOCAL,
     DISCARD,
     SKIP,
     DELETE,
@@ -88,6 +89,10 @@ data class UiState(
 )
 
 sealed interface Action {
+    data object SaveLocally : Action
+
+    data object RetryRecording : Action
+
     data class Navigate(val screen: Screen) : Action
 
     data class ToggleCue(val flag: CueFlag) : Action
@@ -809,6 +814,22 @@ class RunViewModel(
             Action.Cancel -> mutable.update { it.copy(confirmation = null, message = "") }
             is Action.Notice -> notice(action.value)
             is Action.Zones -> mutable.update { it.copy(zonesDraft = action.value, message = "") }
+            Action.RetryRecording ->
+                if (value.live.id != null && !value.live.busy)
+                    value.live.failedCommand
+                        ?.takeIf {
+                            it in setOf("pause", "resume", "finish", "discard", "save_local")
+                        }
+                        ?.let { recorder.command(it) }
+            Action.SaveLocally ->
+                if (value.live.id != null && !value.live.busy && value.live.failedCommand != null)
+                    ask(
+                        Commit.SAVE_LOCAL,
+                        "Save available data?",
+                        "Stop recording in Pace Watch and keep available data. Watch sensors may still be running. Restart the watch if they will not stop.",
+                        "Save locally",
+                        value.live.id,
+                    )
             Action.Pause ->
                 if (value.live.id != null && !value.live.paused) recorder.command("pause")
             Action.Resume ->
@@ -916,6 +937,14 @@ class RunViewModel(
                                     )
                             }
                         }
+                    Commit.SAVE_LOCAL ->
+                        if (
+                            value.live.id == pending.id &&
+                                value.live.id != null &&
+                                !value.live.busy &&
+                                value.live.failedCommand != null
+                        )
+                            recorder.command("save_local")
                     Commit.FINISH ->
                         if (value.live.id != null && value.live.paused) recorder.command("finish")
                     Commit.DISCARD ->

@@ -927,6 +927,73 @@ class PresentationTest {
     }
 
     @Test
+    fun localSaveRequiresFailureConsentAndTheSameIdleRecording() {
+        val r = Recorder()
+        val vm = RunViewModel(r, Store(), Account())
+        vm.dispatch(Action.SaveLocally)
+        assertNull(vm.state.value.confirmation)
+        r.state.value = r.state.value.copy(failedCommand = "pause")
+        vm.dispatch(Action.SaveLocally)
+        assertEquals(Commit.SAVE_LOCAL, vm.state.value.confirmation!!.commit)
+        assertTrue(vm.state.value.confirmation!!.message.contains("may still be running"))
+        assertTrue(r.calls.isEmpty())
+        vm.dispatch(Action.Cancel)
+        assertTrue(r.calls.isEmpty())
+        vm.dispatch(Action.SaveLocally)
+        r.state.value = r.state.value.copy(id = "different")
+        vm.dispatch(Action.Confirm)
+        assertTrue(r.calls.isEmpty())
+        vm.dispatch(Action.SaveLocally)
+        r.state.value = r.state.value.copy(busy = true)
+        vm.dispatch(Action.Confirm)
+        assertTrue(r.calls.isEmpty())
+        r.state.value = r.state.value.copy(busy = false)
+        vm.dispatch(Action.SaveLocally)
+        r.state.value = r.state.value.copy(failedCommand = null)
+        vm.dispatch(Action.Confirm)
+        assertTrue(r.calls.isEmpty())
+        r.state.value = r.state.value.copy(failedCommand = "pause")
+        vm.dispatch(Action.SaveLocally)
+        vm.dispatch(Action.Confirm)
+        assertEquals(listOf("save_local"), r.calls)
+        assertEquals(Screen.RUNNING, vm.state.value.screen)
+        r.state.value = RecordingSnapshot(savedId = "saved")
+        assertEquals(Screen.SUMMARY, vm.state.value.screen)
+    }
+
+    @Test
+    fun recordingRetryOnlyResendsAnIdleFailedCommand() {
+        val r = Recorder()
+        val vm = RunViewModel(r, Store(), Account())
+        vm.dispatch(Action.RetryRecording)
+        assertTrue(r.calls.isEmpty())
+        r.state.value = r.state.value.copy(failedCommand = "pause", busy = true)
+        vm.dispatch(Action.RetryRecording)
+        assertTrue(r.calls.isEmpty())
+        r.state.value = r.state.value.copy(busy = false)
+        vm.dispatch(Action.RetryRecording)
+        assertEquals(listOf("pause"), r.calls)
+        r.state.value = r.state.value.copy(failedCommand = "invalid")
+        vm.dispatch(Action.RetryRecording)
+        assertEquals(listOf("pause"), r.calls)
+    }
+
+    @Test
+    fun failedLocalWriteRetryDoesNotResendSensorCommand() {
+        val r = Recorder()
+        r.state.value =
+            r.state.value.copy(
+                paused = true,
+                ended = true,
+                failedCommand = "save_local",
+                storageFailed = true,
+            )
+        val vm = RunViewModel(r, Store(), Account())
+        vm.dispatch(Action.RetryRecording)
+        assertEquals(listOf("save_local"), r.calls)
+    }
+
+    @Test
     fun finishRequiresConfirmationAndDurableSaveReceipt() {
         val r = Recorder()
         r.state.value = r.state.value.copy(paused = true)
