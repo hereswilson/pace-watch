@@ -1,0 +1,13 @@
+# Start failure acceptance
+
+Before execution: reject the native start request before forwarding it, then separately complete the real emulator start and hold its response until native GPS samples have arrived before supplying an error. Use a synthetic plan and restore the prior plan. Never target physical devices or another app's exercise.
+
+A rejected start must leave neither a local recording nor an owned platform exercise. A successful start with a lost response must preserve its ID and accepted samples as a paused, durable, recoverable recording; Finish must save it and end the exercise. Cleanup of the synthetic fixture is separate from acceptance and cannot satisfy assertions. Initial checkpoint write failure, indefinite hangs, process death during start and warm-up-to-start ambiguity remain separate cases.
+
+The corrected pre-fix fixture passed rejection and failed lost-response retention on the intended assertion: the started recording ID became null after native GPS samples arrived (`build/verification/platform/start-before-true.txt`). An earlier fixture attempt supplied an invalid empty-step plan and did not exercise the start contract.
+
+RunService now checks platform ownership after a start error. Confirmed absence with no measurements clears the new session. An owned or uncertain exercise, or accepted measurements, retains the session; an owned exercise is asked to pause, then accepted data is checkpointed with a finish-or-discard message. Cancellation still propagates. A rejected-start regression caught the initial zero-distance anchor being mistaken for sensor data, and the guard now accounts for that anchor. Documented ownership constants use the same scoped Health Services 1.0.0 Kotlin-companion lint compatibility annotation as the existing ownership code.
+
+Both corrected cases pass on the final APKs. Lost-response recovery preserves the ID and nondecreasing accepted GPS count/distance through final save, then verifies no platform-owned exercise remains. The normal native workout lifecycle, all 68 ordinary watch Android tests and the full local gate (188 JVM tests, formatting, architecture, builds and lint) also pass. [Evidence](verification/start-failure.json). This does not certify ownership-query failure, failure of the recovery pause, first-checkpoint disk failure, warm-up transitions or process death.
+
+Reproduce after building/installing debug app and tests: `tools/platform_probe.py --serial emulator-5554 --mode start-failure`. The opt-in `StartFailureProbe` is excluded by the existing PlatformProbe annotation in the ordinary suite. The probe restores the selected plan and deletes only its synthetic recording; no account or physical watch is used.

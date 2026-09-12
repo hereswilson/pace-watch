@@ -1,0 +1,14 @@
+{
+  "acceptedScope": "Cold start rejection and successful cold start with a lost response after native GPS samples",
+  "serial": "emulator-5554",
+  "appSha256": "cbef6ea74c6e6b136a575a60f03a0d07e6da319660cc1a3f39ea5125ad6a7d47",
+  "testSha256": "318d66f19d15c9d00c89135a970616c8afbbf96a3b3ce8e803cbf20580586d9d",
+  "beforeFix": "Rejected start passed; successful start with lost response failed because recording ID became null",
+  "beforeEvidence": "build/verification/platform/start-before-true.txt",
+  "finalCasesPassed": ["rejected start has no recording or owned exercise", "lost start response retains ID, pauses, checkpoints and finishes without reducing accepted GPS count or distance"],
+  "normalWorkoutLifecycle": "passed; build/verification/platform/realWorkoutSurvivesAmbientBackgroundAndRecreation.txt",
+  "ordinaryWatchAndroid": "68 tests passed; build/verification/app-android.txt",
+  "fullLocalGate": {"jvmTests": 188, "failures": 0, "errors": 0, "skipped": 0, "buildsLintArchitectureFormatting": "passed"},
+  "rawEvidence": "build/verification/platform/start-{rejected,lost}.{txt,json}",
+  "notEstablished": ["ownership query failure", "recovery pause failure", "first checkpoint disk failure", "warm-up transitions", "process death during start", "indefinite hangs", "physical watch behavior"]
+}

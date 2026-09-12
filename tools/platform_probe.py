@@ -14,7 +14,7 @@ import uuid
 root = Path(__file__).resolve().parents[1]
 parser = argparse.ArgumentParser()
 parser.add_argument('--serial', required=True)
-parser.add_argument('--mode', choices=['workout', 'pressure', 'rejection', 'lost-response', 'matrix', 'permissions', 'capabilities', 'design'], required=True)
+parser.add_argument('--mode', choices=['workout', 'pressure', 'rejection', 'lost-response', 'start-failure', 'matrix', 'permissions', 'capabilities', 'design'], required=True)
 args = parser.parse_args()
 adb = os.environ.get('ADB') or shutil.which('adb')
 if not adb: raise SystemExit('Set ADB or put adb on PATH')
@@ -33,8 +33,8 @@ def setting(table, name, value=None):
     if value is None: return call('shell','settings','get',table,name).strip()
     return call('shell','settings',*(['delete',table,name] if value == 'null' else ['put',table,name,value]))
 
-def instrument(method, **extras):
-    words = ['shell','am','instrument','-w','-e','class',f'{package}.PlatformFlowProbe#{method}', '-e','notAnnotation',f'{package}.Diagnostic']
+def instrument(method, test_class='PlatformFlowProbe', **extras):
+    words = ['shell','am','instrument','-w','-e','class',f'{package}.{test_class}#{method}', '-e','notAnnotation',f'{package}.Diagnostic']
     for key, value in extras.items(): words += ['-e',key,str(value)]
     text = call(*words, f'{package}.test/androidx.test.runner.AndroidJUnitRunner')
     name = extras.get('matrixLabel', method)
@@ -47,7 +47,12 @@ def fetch(name):
     (out/name).write_bytes(data)
     return data
 
-if args.mode == 'lost-response':
+if args.mode == 'start-failure':
+    for lost, label in [('false', 'rejected'), ('true', 'lost')]:
+        instrument('rejectedOrUnconfirmedStartRemainsRecoverable', test_class='StartFailureProbe',
+                   loseResponse=lost, matrixLabel='start-'+label)
+        fetch('start-'+label+'.json')
+elif args.mode == 'lost-response':
     for action in ['finish', 'discard', 'pause', 'resume']:
         instrument('realWorkoutSurvivesAmbientBackgroundAndRecreation', pressureAction=action,
                    loseResponse='true', matrixLabel='lost-response-'+action)

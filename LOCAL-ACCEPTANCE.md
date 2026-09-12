@@ -35,6 +35,8 @@ Grade all 12 categories from the evaluation: running usefulness; measurement cor
 
 ## Progress
 
+- A successful cold start with a lost response previously cleared the session after GPS samples arrived. The regression failed on the lost ID. Recovery now checks ownership, pauses an uncertain run and checkpoints it; confirmed empty rejection still cleans up. Both emulator cases pass with retained ID and nondecreasing accepted GPS count/distance through save; the full local gate passes with 188 JVM tests. [Evidence](verification/start-failure.json). Warm-up and compounded failures remain separate open cases.
+
 - Lost successful platform responses exposed stale local pause state. RunService now reconciles confirmed paused/active/ended callbacks even while busy. The pause assertion failed before the fix; all four lost-response state/retry cases, four rejection cases, four pressure cases and 68 ordinary watch Android tests pass. The full local gate passes with 188 JVM tests. [Evidence](verification/lost-response.json). Start failures and arbitrary callback reorderings remain open.
 
 - Four native-service request rejection/retry cases pass on the Wear emulator: pause, resume, and end requests for finish/discard. The session ID, committed GPS count/distance and platform ownership survive rejection; busy clears and retry saves or deliberately discards. No production changes. [Evidence](verification/request-rejection.json). Initial start failures, lost-success responses and arbitrary repeated schedules remain open.

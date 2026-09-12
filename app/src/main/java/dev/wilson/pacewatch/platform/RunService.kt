@@ -371,12 +371,66 @@ class RunService : Service() {
             throw e
         } catch (e: Exception) {
             status = e.message ?: "Could not start"
-            session = null
-            stopSelf()
+            recoverUnconfirmedStart()
         } finally {
             busy = false
             publish()
             finishBufferStopWhenIdle()
+        }
+    }
+
+    // Same documented ownership constants as ensureExerciseAvailable; Kotlin companion is
+    // restricted in 1.0.0.
+    @android.annotation.SuppressLint("RestrictedApi")
+    private suspend fun recoverUnconfirmedStart() {
+        val s = session
+        if (s == null) {
+            stopSelf()
+            return
+        }
+        val ownership =
+            try {
+                client.getCurrentExerciseInfoAsync().await().exerciseTrackedStatus
+            } catch (e: CancellationException) {
+                throw e
+            } catch (_: Exception) {
+                null
+            }
+        val noOwnedExercise =
+            ownership == ExerciseTrackedStatus.NO_EXERCISE_IN_PROGRESS ||
+                ownership == ExerciseTrackedStatus.OTHER_APP_IN_PROGRESS
+        // A new session already contains its zero-distance timestamp anchor.
+        if (
+            noOwnedExercise &&
+                s.bufferedSampleEntries == 1 &&
+                s.distance == 0.0 &&
+                s.lastSample == 0L
+        ) {
+            session = null
+            stopSelf()
+            return
+        }
+        platformEnded = noOwnedExercise
+        if (ownership == ExerciseTrackedStatus.OWNED_EXERCISE_IN_PROGRESS) {
+            try {
+                client.pauseExerciseAsync().await()
+            } catch (e: CancellationException) {
+                throw e
+            } catch (_: Exception) {
+                // Keep accepted data even when the platform state cannot be confirmed.
+            }
+        }
+        s.pause(now())
+        speech?.stop()
+        cueFocus.close()
+        updateTimedWakeLock()
+        status = "Start not confirmed; finish or discard"
+        try {
+            checkpointNow()
+        } catch (e: CancellationException) {
+            throw e
+        } catch (_: Exception) {
+            // JournalPersistence keeps its storage-failure warning and accepted samples.
         }
     }
 
