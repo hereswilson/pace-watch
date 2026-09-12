@@ -1,0 +1,41 @@
+{
+  "serial": "emulator-5554",
+  "sdk": "37",
+  "product": "sdk_gwear_x86_64",
+  "screenSize": "Physical size: 498x498",
+  "screenDensity": "Physical density: 340",
+  "fontScale": "1.0",
+  "releaseApkSha256": "969c70bf8a5b12a217a20f0efa6825c5e4e000c2b28fc7cabb7f301482d026e6",
+  "debuggable": false,
+  "metric": "cold-process initial display, am start -S -W TotalTime",
+  "budgetsMs": {
+    "median": 1500,
+    "p90": 2500,
+    "maximum": 3000
+  },
+  "samplesMs": [
+    668,
+    596,
+    618,
+    624,
+    632,
+    592,
+    638,
+    616,
+    611,
+    605
+  ],
+  "passed": true,
+  "observedMs": {
+    "median": 617.0,
+    "p90": 638,
+    "maximum": 668
+  },
+  "baseline": "bf88614",
+  "limitations": [
+    "Initial display only, not full readiness or frame smoothness",
+    "Ten emulator observations, not a population percentile",
+    "Preserved app data, not controlled large-history or first-install workload",
+    "No physical Samsung performance claim"
+  ]
+}
