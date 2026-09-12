@@ -28,8 +28,10 @@ internal fun exerciseServicePressure(
     loseResponse: Boolean = false,
     stallResponse: Boolean = false,
     stallRequest: Boolean = false,
+    suppressCallbacks: Boolean = false,
 ) {
     check(android.os.Build.HARDWARE in setOf("ranchu", "goldfish"))
+    require(!suppressCallbacks || (loseResponse && stallResponse))
     require(!stallResponse || loseResponse)
     require(!stallRequest || (!reject && !loseResponse && !stallResponse))
     require(action in setOf("pause", "resume", "finish", "discard"))
@@ -99,7 +101,35 @@ internal fun exerciseServicePressure(
                 held
             } else result
         } as ExerciseClient
+    val callback = field("callback").get(service) as ExerciseUpdateCallback
+    val registered = CompletableFuture<Unit>()
+    val suppressedUpdates = AtomicInteger()
+    val gate =
+        object : ExerciseUpdateCallback by callback {
+            override fun onRegistered() {
+                callback.onRegistered()
+                registered.complete(Unit)
+            }
+
+            override fun onRegistrationFailed(throwable: Throwable) {
+                callback.onRegistrationFailed(throwable)
+                registered.completeExceptionally(throwable)
+            }
+
+            override fun onExerciseUpdateReceived(update: ExerciseUpdate) {
+                suppressedUpdates.incrementAndGet()
+            }
+        }
     try {
+        if (suppressCallbacks) {
+            client.clearUpdateCallbackAsync(callback).get(10, TimeUnit.SECONDS)
+            client.setUpdateCallback(owner.executor, gate)
+            registered.get(10, TimeUnit.SECONDS)
+            assertEquals(
+                ExerciseTrackedStatus.OWNED_EXERCISE_IN_PROGRESS,
+                client.getCurrentExerciseInfoAsync().get(10, TimeUnit.SECONDS).exerciseTrackedStatus,
+            )
+        }
         onOwner { delegateField.set(service, lazyOf(proxy)) }
         if (reject || loseResponse || stallRequest) {
             val before = requireNotNull(ArchiveProvider.get(context).database.recordings().run(id))
@@ -126,14 +156,17 @@ internal fun exerciseServicePressure(
                 )
                 assertTrue("Timed-out future must be cancelled", held.isCancelled)
             }
-            if (loseResponse)
+            if (loseResponse && !suppressCallbacks)
                 waitFor("Confirmed platform state after lost response") {
                     RecordingBus.mutable.value.paused == (action != "resume")
                 }
+            if (suppressCallbacks)
+                assertTrue("Gate must have intercepted native updates", suppressedUpdates.get() > 0)
             val retained = RecordingBus.mutable.value
             assertEquals(id, retained.id)
             assertFalse(retained.ended)
-            if (!loseResponse) assertEquals(action in setOf("resume", "finish"), retained.paused)
+            if (!loseResponse || suppressCallbacks)
+                assertEquals(action in setOf("resume", "finish"), retained.paused)
             else
                 assertEquals(
                     "Local pause state must follow the completed platform operation",
@@ -185,7 +218,7 @@ internal fun exerciseServicePressure(
             File(context.filesDir, "platform-probe")
                 .apply { mkdirs() }
                 .resolve(
-                    "${if (stallRequest) "stalled-request" else if (stallResponse) "stalled-response" else if (loseResponse) "lost-response" else "rejection"}-$action.json"
+                    "${if (suppressCallbacks) "hidden-completion" else if (stallRequest) "stalled-request" else if (stallResponse) "stalled-response" else if (loseResponse) "lost-response" else "rejection"}-$action.json"
                 )
                 .writeText(
                     JSONObject()
@@ -196,7 +229,8 @@ internal fun exerciseServicePressure(
                         .put("responseLostAfterSuccess", loseResponse)
                         .put("responseStalled", stallResponse)
                         .put("requestNotForwarded", stallRequest)
-                        .put("sensorUpdatesSuppressed", false)
+                        .put("sensorUpdatesSuppressed", suppressCallbacks)
+                        .put("suppressedUpdateCount", suppressedUpdates.get())
                         .put("committedSamplesPreserved", true)
                         .put("retryPassed", true)
                         .put("saved", action != "discard")
@@ -280,7 +314,9 @@ internal fun exerciseServicePressure(
     } finally {
         held.set(null)
         // The old service may already have shut its owner down after successful finalization.
+        if (suppressCallbacks) client.clearUpdateCallbackAsync(gate).get(10, TimeUnit.SECONDS)
         if (RunService.current === service) {
+            if (suppressCallbacks) client.setUpdateCallback(owner.executor, callback)
             onOwner { delegateField.set(service, original) }
             waitFor("Released held command before outer cleanup") {
                 !RecordingBus.mutable.value.busy

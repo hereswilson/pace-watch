@@ -518,7 +518,7 @@ class RunService : Service() {
                     }
                     "discard" -> {
                         bufferFinishPending = false
-                        if (!platformEnded) client.endExerciseAsync().awaitSensorResponse()
+                        if (!platformEnded) releaseOwnedExercise(client)
                         platformEnded = true
                         persistence.discard(s.id)
                         status = "Recording discarded"
@@ -549,7 +549,7 @@ class RunService : Service() {
                                 client.pauseExerciseAsync().awaitSensorResponse()
                                 s.pause(now())
                             }
-                            client.endExerciseAsync().awaitSensorResponse()
+                            releaseOwnedExercise(client)
                         }
                         platformEnded = true
                         s.finish(now())

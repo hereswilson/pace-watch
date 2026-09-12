@@ -1,0 +1,141 @@
+{
+  "passed": true,
+  "source_base": "0f1df81",
+  "scope": "R1c hidden completed-command response and exercise updates; R1d distance-milestone failure. Native debug API37 emulator, not physical/release/live-account acceptance.",
+  "production_change": "Finish/discard use the existing bounded ownership-aware cleanup helper. A confirmed no-owned exercise permits local finalization after a silently completed end; UNKNOWN still fails and OTHER is never ended.",
+  "meaningful_red": {
+    "path": "build/verification/platform/hidden-completion-finish-before.txt",
+    "sha256": "fd1cdd6d5f683c7b981df3caa7c87b74b431c516c8ccd5dd2eb81fd62ada4d65",
+    "failure": "Retry remained stuck with no active platform exercise; duplicate end was rejected. Callback-gate interception and timeout/data-retention assertions had passed first.",
+    "artifacts": {
+      "app/build/outputs/apk/debug/app-debug.apk": "338d916d0bbde6ddc349e536ca7ba9bf0ee2548f882e0e76ffe08121e0df138c",
+      "app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk": "64c401f083e0531c886e96d6384f4316b116c8651eb14115b45de19cef079bbf",
+      "app/src/androidTest/java/dev/wilson/pacewatch/ServicePressureProbe.kt": "1f0a50df1d897179b50729d79092dcd31a657605b90435ad27343c15e4fc1e1b"
+    }
+  },
+  "excluded_fixture_failures": {
+    "unregister_only": "Unregistering alone did not establish callback suppression; paused-state precondition failed. Its earlier finish pass is not acceptance.",
+    "concrete_field": "Attempting to replace the service callback field failed because Kotlin inferred its concrete anonymous type. No production change was made for this fixture.",
+    "final_gate": "Registered delegating callback drops/counts exercise updates, forwards registration/availability, and is explicitly cleared in fixture cleanup. App callback is restored on failed journeys. No field replacement remains."
+  },
+  "native_cases": 6,
+  "results": {
+    "hidden-completion-finish": {
+      "action": "finish",
+      "rejectedMethod": "endExerciseAsync",
+      "retainedId": true,
+      "pausedAfterError": true,
+      "responseLostAfterSuccess": true,
+      "responseStalled": true,
+      "requestNotForwarded": false,
+      "sensorUpdatesSuppressed": true,
+      "suppressedUpdateCount": 5,
+      "committedSamplesPreserved": true,
+      "retryPassed": true,
+      "saved": true
+    },
+    "hidden-completion-discard": {
+      "action": "discard",
+      "rejectedMethod": "endExerciseAsync",
+      "retainedId": true,
+      "pausedAfterError": false,
+      "responseLostAfterSuccess": true,
+      "responseStalled": true,
+      "requestNotForwarded": false,
+      "sensorUpdatesSuppressed": true,
+      "suppressedUpdateCount": 3,
+      "committedSamplesPreserved": true,
+      "retryPassed": true,
+      "saved": false
+    },
+    "hidden-completion-pause": {
+      "action": "pause",
+      "rejectedMethod": "pauseExerciseAsync",
+      "retainedId": true,
+      "pausedAfterError": false,
+      "responseLostAfterSuccess": true,
+      "responseStalled": true,
+      "requestNotForwarded": false,
+      "sensorUpdatesSuppressed": true,
+      "suppressedUpdateCount": 15,
+      "committedSamplesPreserved": true,
+      "retryPassed": true,
+      "saved": true
+    },
+    "hidden-completion-resume": {
+      "action": "resume",
+      "rejectedMethod": "resumeExerciseAsync",
+      "retainedId": true,
+      "pausedAfterError": true,
+      "responseLostAfterSuccess": true,
+      "responseStalled": true,
+      "requestNotForwarded": false,
+      "sensorUpdatesSuppressed": true,
+      "suppressedUpdateCount": 19,
+      "committedSamplesPreserved": true,
+      "retryPassed": true,
+      "saved": true
+    },
+    "distance-goal-rejected": {
+      "requestForwarded": false,
+      "rejected": true,
+      "futureCancelled": false,
+      "controlsRecoveredWithinFiveSeconds": true,
+      "automaticSectionIndex": 3,
+      "distanceBefore": 43.52798843383789,
+      "distanceAfter": 83.7615737915039,
+      "committedSamplesPreserved": true,
+      "saved": true
+    },
+    "distance-goal-stalled": {
+      "requestForwarded": false,
+      "rejected": false,
+      "futureCancelled": true,
+      "controlsRecoveredWithinFiveSeconds": true,
+      "automaticSectionIndex": 3,
+      "distanceBefore": 43.52798843383789,
+      "distanceAfter": 83.7615737915039,
+      "committedSamplesPreserved": true,
+      "saved": true
+    }
+  },
+  "app_jvm": {
+    "tests": 170,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "build": "spotlessApply :app:assembleDebug :app:assembleDebugAndroidTest :app:testDebugUnitTest :app:lintDebug passed; 2m35s,92 tasks (23 executed,69 up-to-date)",
+  "reused_evidence": "7 core and 11 backup JVM results were up-to-date. The unchanged ExerciseAccess helper has nine prior native tests in confirmed-preparation-cleanup.json; those were not rerun here.",
+  "verification_tool_tests": 4,
+  "source_sha256": {
+    "app/src/main/java/dev/wilson/pacewatch/platform/RunService.kt": "82eef36de8b55ed96291a5a0979a30335a98dc5c3f8e73bb1457f9a414c47589",
+    "app/src/main/java/dev/wilson/pacewatch/platform/ExerciseAccess.kt": "076dc717b57b1f7f2e5c539fc96cd1699ecf8b27ee7605988ed3a7b2f770ceb1",
+    "app/src/androidTest/java/dev/wilson/pacewatch/ServicePressureProbe.kt": "1f0a50df1d897179b50729d79092dcd31a657605b90435ad27343c15e4fc1e1b",
+    "app/src/androidTest/java/dev/wilson/pacewatch/PlatformFlowProbe.kt": "e445cc54de93e98adbe7011d20467c631639546078570fb8315b15e69297d7ed",
+    "app/src/androidTest/java/dev/wilson/pacewatch/DistanceGoalFailureProbe.kt": "cde4aac2091b34349f0e58a72565ad052503a074497ad3f3e6249d8f20ff0400",
+    "tools/platform_probe.py": "ff15d0dd95bb6f2c06a5359e3d49b20414e61e669b0e3ccff9617dd0a4665971"
+  },
+  "installed_apk_sha256": {
+    "dev.wilson.pacewatch": "dcbc8c6a7309e32afae655f057769b795d420bce19c7e52cd153653b876e0283",
+    "dev.wilson.pacewatch.test": "92a6c7eaa0c75988e68bd50d9e318fa8b6fa39cc7bcf6ed1f5a69e11103ab8bf"
+  },
+  "native_log_sha256": {
+    "build/verification/platform/hidden-completion-finish.txt": "f7169d5b4902625397985f4a1abb8e5d081bdb5882792c9ab32090771ac26b39",
+    "build/verification/platform/hidden-completion-discard.txt": "899a804d0d3eb064bcb349c6029863339dbed3a0cbc3f54c4141bd7a6741b36b",
+    "build/verification/platform/hidden-completion-pause.txt": "877b8044c72aaf3f8f6c59f6207237f49f6533bdc4f55c083a3fb8cb62ee260c",
+    "build/verification/platform/hidden-completion-resume.txt": "b7349a53c36d0fe34876a81d893d0e88b3df0109312783f22776f5ba831c9266",
+    "build/verification/platform/distance-goal-rejected.txt": "77a14c2d4d812dbb0b6871ac97b898094d851ed046ef398770f09b1982ccf790",
+    "build/verification/platform/distance-goal-stalled.txt": "5cd88a0ed1854a6c8ecb2fbfafae5a2fd37d76a3458d2b1ec8da6ae380900c86"
+  },
+  "final_services": "ACTIVITY MANAGER SERVICES (dumpsys activity services)\n  (nothing)",
+  "limits": [
+    "R1c remains open for sustained provider outage and actionable UI recovery; these tests restore command responses for retry, though the callback gate remains active until finalization",
+    "Command dispatch assertion is under 15 seconds in these cases; individual request helper is 10 seconds, not a universal whole-operation budget",
+    "Committed GPS counts and distance are preserved; this does not account for sensor data deliberately withheld by the gate or prove every in-flight sample",
+    "Distance-goal tests skip the long middle section once, then require real synthetic-provider distance to advance the final 40 m section without forwarding its milestone request; no test-injected metrics or further manual skips",
+    "Finalization is invoked through the service command API, not a new recovery-UI flow",
+    "No new distance-goal production defect was observed: tests verify the existing fallback",
+    "No category grades increased; no full Android suite, optimized release, physical accuracy/battery or live Runna result claimed"
+  ]
+}

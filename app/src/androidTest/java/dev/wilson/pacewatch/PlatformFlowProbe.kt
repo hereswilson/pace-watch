@@ -586,8 +586,11 @@ class PlatformFlowProbe {
                 prompts.edit().putBoolean("heartAsked", true).commit()
                 coaching.edit().putBoolean("notificationAsked", true).commit()
             }
+            val cooldownMeters =
+                if (InstrumentationRegistry.getArguments().getString("pressureAction") == "goal") 40
+                else 100000
             plan.writeText(
-                """{"version":1,"title":"SYNTHETIC platform workout","steps":[{"title":"Warm up","seconds":8},{"title":"Cruise","meters":100000},{"title":"Cool down","meters":100000}]}"""
+                """{"version":1,"title":"SYNTHETIC platform workout","steps":[{"title":"Warm up","seconds":8},{"title":"Cruise","meters":100000},{"title":"Cool down","meters":$cooldownMeters}]}"""
             )
             shell("input keyevent KEYCODE_WAKEUP")
             shell("settings put secure doze_enabled 1")
@@ -650,6 +653,14 @@ class PlatformFlowProbe {
                         ?.pointCount
                         ?.let { count -> count > 0 } == true
                 }
+                if (it == "goal") {
+                    exerciseDistanceGoalFailure(
+                        context,
+                        runId!!,
+                        InstrumentationRegistry.getArguments().getString("rejectRequest") == "true",
+                    )
+                    return
+                }
                 exerciseServicePressure(
                     context,
                     it,
@@ -658,6 +669,7 @@ class PlatformFlowProbe {
                     InstrumentationRegistry.getArguments().getString("loseResponse") == "true",
                     InstrumentationRegistry.getArguments().getString("stallResponse") == "true",
                     InstrumentationRegistry.getArguments().getString("stallRequest") == "true",
+                    InstrumentationRegistry.getArguments().getString("suppressCallbacks") == "true",
                 )
                 return
             }
