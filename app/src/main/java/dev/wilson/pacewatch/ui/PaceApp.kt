@@ -736,7 +736,7 @@ private fun Status(state: UiState) {
     if (message.isNotBlank()) {
         val requester = remember { BringIntoViewRequester() }
         var size by remember { mutableStateOf(IntSize.Zero) }
-        val clearance = with(LocalDensity.current) { 48.dp.toPx() }
+        val clearance = with(LocalDensity.current) { FeedbackClearance.toPx() }
         Box(
             Modifier.onSizeChanged { size = it }
                 .bringIntoViewRequester(requester)
@@ -1142,6 +1142,11 @@ private fun ColumnScope.Summary(state: UiState, onAction: (Action) -> Unit) {
 @Composable
 private fun History(state: UiState, onAction: (Action) -> Unit) {
     val list = rememberLazyListState()
+    val clearance = with(LocalDensity.current) { FeedbackClearance.roundToPx() }
+    LaunchedEffect(state.message) {
+        if (state.message.isNotBlank())
+            list.animateScrollToItem(1 + state.runs.size.coerceAtLeast(1), -clearance)
+    }
     val scope = rememberCoroutineScope()
     val focus = remember { FocusRequester() }
     LaunchedEffect(Unit) { focus.requestFocus() }
@@ -1178,16 +1183,14 @@ private fun History(state: UiState, onAction: (Action) -> Unit) {
                     onAction(Action.OpenRun(run.id))
                 }
             }
+            item(key = "feedback") { Status(state) }
             if (state.hasMoreRuns)
                 item(key = "more") {
                     ActionButton("More runs", enabled = !state.working) {
                         onAction(Action.LoadMoreHistory)
                     }
                 }
-            item(key = "back") {
-                ActionButton("Back") { onAction(Action.Back) }
-                Status(state)
-            }
+            item(key = "back") { ActionButton("Back") { onAction(Action.Back) } }
         }
     }
 }

@@ -254,6 +254,17 @@ class PreviewActivity : MainActivity() {
                 }
 
                 private var historyAttempts = 0
+                private var pageAttempts = 0
+
+                override suspend fun historyPage(offset: Int, limit: Int): List<SavedRun> {
+                    if (scenario != "ready-history-pages") return history().drop(offset).take(limit)
+                    check(offset != 50 || pageAttempts++ > 0) {
+                        "Could not load more runs. Try again."
+                    }
+                    return (offset until minOf(offset + limit, 75)).map {
+                        SavedRun("page-$it", "Run $it", at - it * 86400000L, 2650.0, 900000, 2.9)
+                    }
+                }
 
                 override suspend fun history(): List<SavedRun> =
                     if (scenario == "ready-history-retry") {

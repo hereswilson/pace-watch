@@ -48,6 +48,7 @@ internal val WatchColors =
 internal val WarningColor = Color(0xFFFFB964)
 internal val PageInset = 26.dp
 internal val PageBottomInset = 32.dp
+internal val FeedbackClearance = 48.dp
 internal val ControlHeight = 48.dp
 internal val ControlWidth = 164.dp
 

@@ -1,0 +1,12 @@
+{
+  "passed": true,
+  "apkSha256": "6096bf32ed49df9c3765a79b7f35710c668aaaf9040eb2379851c4edae0ec1cf",
+  "fontScales": [
+    "1.0",
+    "1.3",
+    "2.0"
+  ],
+  "scope": "Synthetic 75-row saved-runs paging, read failure and retry through production UI; no real recording or account",
+  "size": "Physical size: 498x498",
+  "density": "Physical density: 340"
+}
