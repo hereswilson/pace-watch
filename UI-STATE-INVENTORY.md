@@ -19,8 +19,8 @@ For each destination, acceptance requires its applicable content/loading/empty/e
 | TARGET | Units and target selections, save/Back | platform design matrix | Reconcile selected values and navigation persistence |
 | PREVIEW | Selected/candidate, locked, section list, use, Back | `review_preview.py` | Stale revision/reload failure presentation |
 | CUES | Toggles and cadence options, test idle/working/result, pace mute | `review_cues.py`, platform design matrix | Cue-test unavailable/failure presentation; audible quality remains hardware/human scope |
-| REVIEW | Splits and target comparisons, legacy missing targets, Back | `review_splits.py` | Delayed loading, read failure/retry and canceled late errors pass controller tests; actual error/loading visibility and long list evidence remain open |
-| ROUTE | Recorded segments, no usable GPS, explicit gaps, Back | `review_routes.py`, material route evidence | Delayed loading, read failure/retry and canceled late errors pass controller tests; actual error/loading visibility and release rendering workload remain open |
+| REVIEW | Splits and target comparisons, legacy missing targets, Back | `review_splits.py` | Delayed loading, read failure/retry and canceled late errors pass controller tests; actual failure visibility/retry pass at 100/130/200% with inspected captures and split-heading circle clearance (verification/detail-recovery-ui.json); loading visibility and long list evidence remain open |
+| ROUTE | Recorded segments, no usable GPS, explicit gaps, Back | `review_routes.py`, material route evidence | Delayed loading, read failure/retry and canceled late errors pass controller tests; actual failure visibility/retry pass at 100/130/200% with inspected captures (verification/detail-recovery-ui.json); loading visibility and release rendering workload remain open |
 
 ## Shared watch surfaces
 

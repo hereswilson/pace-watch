@@ -1,0 +1,20 @@
+{
+  "passed": true,
+  "apkSha256": "c63f9c0474e72e0ed19fbcd3539f7e6944368f347061ecd7e6ce90ada3f21d29",
+  "fontScales": [
+    "1.0",
+    "1.3",
+    "2.0"
+  ],
+  "journeys": [
+    "1.0:View route",
+    "1.0:Review splits",
+    "1.3:View route",
+    "1.3:Review splits",
+    "2.0:View route",
+    "2.0:Review splits"
+  ],
+  "scope": "Synthetic route and split read failure and retry through production UI; no real recording or account",
+  "size": "Physical size: 498x498",
+  "density": "Physical density: 340"
+}

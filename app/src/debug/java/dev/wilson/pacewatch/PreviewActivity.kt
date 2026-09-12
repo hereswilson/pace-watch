@@ -114,7 +114,16 @@ class PreviewActivity : MainActivity() {
             )
         val repository =
             object : WorkoutRepository {
+                private var detailAttempts = 0
+
+                private fun checkDetailRead() {
+                    check(scenario != "finished-detail-retry" || detailAttempts++ > 0) {
+                        "Could not load details. Try again."
+                    }
+                }
+
                 override suspend fun route(id: String): RoutePreview {
+                    checkDetailRead()
                     if (scenario == "finished-old")
                         return RoutePreview(notice = "No usable GPS points were saved.")
                     val route = RouteReducer(100, 1000, 200000, emptyList())
@@ -128,8 +137,9 @@ class PreviewActivity : MainActivity() {
                     return route.finish()
                 }
 
-                override suspend fun review(id: String) =
-                    if (scenario == "finished-old")
+                override suspend fun review(id: String): RunReview {
+                    checkDetailRead()
+                    return if (scenario == "finished-old")
                         RunReview(
                             listOf(RunSplit("Lap 1", 2500.0, 900000)),
                             notice = "Targets were not saved with this recording.",
@@ -148,6 +158,7 @@ class PreviewActivity : MainActivity() {
                                 RunSplit("Final remainder", 890.656, 300000),
                             ),
                         )
+                }
 
                 override suspend fun readiness() =
                     PlanReadiness(

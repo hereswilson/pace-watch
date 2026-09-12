@@ -746,7 +746,7 @@ private fun Status(state: UiState) {
         }
         LaunchedEffect(message, size, clearance) {
             if (
-                state.screen == Screen.READY &&
+                state.screen in setOf(Screen.READY, Screen.SUMMARY) &&
                     state.live.id == null &&
                     state.message.isNotBlank() &&
                     size.height > 0
@@ -1046,6 +1046,7 @@ private fun ColumnScope.Summary(state: UiState, onAction: (Action) -> Unit) {
         ActionButton("Review splits") { onAction(Action.ReviewRun) }
         ActionButton("View route") { onAction(Action.ReviewRoute) }
     }
+    Status(state)
     Spacer(Modifier.height(24.dp))
     saved?.bio?.let { b ->
         Metric("RUN METRICS", MaterialTheme.typography.bodyMedium, height = 28)
@@ -1136,7 +1137,6 @@ private fun ColumnScope.Summary(state: UiState, onAction: (Action) -> Unit) {
     ) {
         onAction(Action.Delete)
     }
-    Status(state)
 }
 
 @Composable
@@ -1620,7 +1620,9 @@ private fun SplitReviewPage(state: UiState, onAction: (Action) -> Unit) {
                     .focusable(),
         ) {
             item {
-                Metric("SPLIT REVIEW", MaterialTheme.typography.titleMedium, height = 32)
+                Box(Modifier.padding(horizontal = 16.dp)) {
+                    Metric("SPLIT REVIEW", MaterialTheme.typography.titleMedium, height = 32)
+                }
                 if (review.notice.isNotBlank())
                     Metric(review.notice, MaterialTheme.typography.bodyMedium, Amber, 40)
                 Metric("Sections / manual laps", MaterialTheme.typography.bodyMedium, Blue, 30)
