@@ -1,0 +1,251 @@
+{
+  "accepted": true,
+  "scope": "Warm-database archive history paging and six-hour JSON/TCX exports on the release Wear emulator",
+  "environment": {
+    "serial": "emulator-5554",
+    "sdk": "37",
+    "product": "sdk_gwear_x86_64",
+    "releaseApkSha256": "5f7ba09be316185400260497ab45eb7aff97454f46a753101f10b0400078da41",
+    "testApkSha256": "0392e0e4e9804787f272375ef65390f34332016b5746c523f74c2962515538bf",
+    "repetitionsRequested": 3
+  },
+  "budgets": {
+    "exportAllocatedBytes": 268435456,
+    "historyPageMilliseconds": 250,
+    "exportMilliseconds": 5000
+  },
+  "productionChanged": false,
+  "observations": [
+    {
+      "catalogRows": 10001,
+      "historyPages": [
+        {
+          "offset": 0,
+          "milliseconds": 20.5201
+        },
+        {
+          "offset": 0,
+          "milliseconds": 14.5464
+        },
+        {
+          "offset": 0,
+          "milliseconds": 14.4619
+        },
+        {
+          "offset": 0,
+          "milliseconds": 14.1064
+        },
+        {
+          "offset": 0,
+          "milliseconds": 14.9911
+        },
+        {
+          "offset": 5000,
+          "milliseconds": 17.7117
+        },
+        {
+          "offset": 5000,
+          "milliseconds": 18.8289
+        },
+        {
+          "offset": 5000,
+          "milliseconds": 14.7234
+        },
+        {
+          "offset": 5000,
+          "milliseconds": 16.3059
+        },
+        {
+          "offset": 5000,
+          "milliseconds": 16.8221
+        },
+        {
+          "offset": 9951,
+          "milliseconds": 16.3216
+        },
+        {
+          "offset": 9951,
+          "milliseconds": 16.7609
+        },
+        {
+          "offset": 9951,
+          "milliseconds": 21.3359
+        },
+        {
+          "offset": 9951,
+          "milliseconds": 16.8916
+        },
+        {
+          "offset": 9951,
+          "milliseconds": 17.0415
+        }
+      ],
+      "jsonMilliseconds": 321.4209,
+      "jsonAllocatedBytes": 43929632,
+      "jsonBytes": 3505222,
+      "tcxMilliseconds": 323.8876,
+      "tcxAllocatedBytes": 47272272,
+      "tcxBytes": 7685036,
+      "jsonWaypoints": 21600,
+      "jsonHeartSamples": 21600,
+      "tcxTrackpoints": 21600
+    },
+    {
+      "catalogRows": 10001,
+      "historyPages": [
+        {
+          "offset": 0,
+          "milliseconds": 16.9809
+        },
+        {
+          "offset": 0,
+          "milliseconds": 14.5218
+        },
+        {
+          "offset": 0,
+          "milliseconds": 16.5865
+        },
+        {
+          "offset": 0,
+          "milliseconds": 17.088
+        },
+        {
+          "offset": 0,
+          "milliseconds": 16.1566
+        },
+        {
+          "offset": 5000,
+          "milliseconds": 16.0149
+        },
+        {
+          "offset": 5000,
+          "milliseconds": 15.0703
+        },
+        {
+          "offset": 5000,
+          "milliseconds": 13.6799
+        },
+        {
+          "offset": 5000,
+          "milliseconds": 15.1843
+        },
+        {
+          "offset": 5000,
+          "milliseconds": 19.6603
+        },
+        {
+          "offset": 9951,
+          "milliseconds": 24.0703
+        },
+        {
+          "offset": 9951,
+          "milliseconds": 21.2534
+        },
+        {
+          "offset": 9951,
+          "milliseconds": 19.757
+        },
+        {
+          "offset": 9951,
+          "milliseconds": 17.5913
+        },
+        {
+          "offset": 9951,
+          "milliseconds": 17.1327
+        }
+      ],
+      "jsonMilliseconds": 355.0037,
+      "jsonAllocatedBytes": 43995168,
+      "jsonBytes": 3505222,
+      "tcxMilliseconds": 335.5417,
+      "tcxAllocatedBytes": 43942240,
+      "tcxBytes": 7685036,
+      "jsonWaypoints": 21600,
+      "jsonHeartSamples": 21600,
+      "tcxTrackpoints": 21600
+    },
+    {
+      "catalogRows": 10001,
+      "historyPages": [
+        {
+          "offset": 0,
+          "milliseconds": 16.9863
+        },
+        {
+          "offset": 0,
+          "milliseconds": 14.6078
+        },
+        {
+          "offset": 0,
+          "milliseconds": 15.0712
+        },
+        {
+          "offset": 0,
+          "milliseconds": 19.0421
+        },
+        {
+          "offset": 0,
+          "milliseconds": 14.3811
+        },
+        {
+          "offset": 5000,
+          "milliseconds": 15.3871
+        },
+        {
+          "offset": 5000,
+          "milliseconds": 14.3033
+        },
+        {
+          "offset": 5000,
+          "milliseconds": 14.6437
+        },
+        {
+          "offset": 5000,
+          "milliseconds": 15.1794
+        },
+        {
+          "offset": 5000,
+          "milliseconds": 18.2895
+        },
+        {
+          "offset": 9951,
+          "milliseconds": 17.6752
+        },
+        {
+          "offset": 9951,
+          "milliseconds": 14.9399
+        },
+        {
+          "offset": 9951,
+          "milliseconds": 14.5567
+        },
+        {
+          "offset": 9951,
+          "milliseconds": 15.3118
+        },
+        {
+          "offset": 9951,
+          "milliseconds": 14.9709
+        }
+      ],
+      "jsonMilliseconds": 343.066,
+      "jsonAllocatedBytes": 43962400,
+      "jsonBytes": 3505222,
+      "tcxMilliseconds": 348.6863,
+      "tcxAllocatedBytes": 44036448,
+      "tcxBytes": 7685036,
+      "jsonWaypoints": 21600,
+      "jsonHeartSamples": 21600,
+      "tcxTrackpoints": 21600
+    }
+  ],
+  "exactCounts": "21600 JSON GPS, JSON heart-rate and TCX trackpoints in every repetition",
+  "notEstablished": [
+    "UI rendering and frames",
+    "cold storage IO",
+    "peak or native memory",
+    "physical watch latency",
+    "route preview performance"
+  ],
+  "rawEvidence": "build/verification/memory/run-{1,2,3}.txt"
+}

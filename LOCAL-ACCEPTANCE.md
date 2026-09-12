@@ -35,6 +35,8 @@ Grade all 12 categories from the evaluation: running usefulness; measurement cor
 
 ## Progress
 
+- Large-history and export backend budgets pass three release repetitions: 45 history-page reads over 10,001 rows take 13.7–24.1 ms; six-hour JSON export 321–355 ms and TCX 324–349 ms. Independent parsers retain all 21,600 expected points/samples. [Evidence](verification/archive-performance.json). This closes the declared warm archive-operation workload, not UI frames, cold IO, route preview or process peaks.
+
 - Full-buffer release memory extension passes three repetitions: 640 KiB retained to fill the buffer, 244–248 KiB for a detached checkpoint, and 1,760 KiB allocated during first capture, within the predefined 8/8/16 MiB budgets. Exact row-count and post-stop checks pass. [Evidence](verification/full-buffer-memory.json). The harness accounts for biometric summary compaction; this establishes retained byte cost, not process/export peaks or physical memory behavior.
 
 - A successful cold start with a lost response previously cleared the session after GPS samples arrived. The regression failed on the lost ID. Recovery now checks ownership, pauses an uncertain run and checkpoints it; confirmed empty rejection still cleans up. Both emulator cases pass with retained ID and nondecreasing accepted GPS count/distance through save; the full local gate passes with 188 JVM tests. [Evidence](verification/start-failure.json). Warm-up and compounded failures remain separate open cases.

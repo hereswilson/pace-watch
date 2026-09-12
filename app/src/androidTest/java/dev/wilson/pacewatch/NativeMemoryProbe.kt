@@ -150,6 +150,10 @@ class NativeMemoryProbe {
                                     assertFalse(cursor.moveToNext())
                                 }
                         }
+                        val archiveReport =
+                            withContext(Dispatchers.IO) {
+                                archivePerformance(archive, db, root, row)
+                            }
                         val stalled = session()
                         val emptyBufferHeap = heap()
                         var stoppedAt = 0
@@ -206,6 +210,7 @@ class NativeMemoryProbe {
                         )
                         JSONObject()
                             .put("releaseDebuggable", false)
+                            .put("archive", archiveReport)
                             .put("simulatedSeconds", 21600)
                             .put("hours", hours)
                             .put("maxPostWarmupHeapGrowthBytes", maxGrowth)
@@ -245,6 +250,22 @@ class NativeMemoryProbe {
                 )
                 assertTrue(report.getInt("maxBufferedEntries") <= RunSession.SAMPLE_ENTRY_LIMIT)
                 assertTrue(report.getInt("stoppedEntries") <= RunSession.SAMPLE_ENTRY_LIMIT)
+                val archiveResult = report.getJSONObject("archive")
+                val pageTimings = archiveResult.getJSONArray("historyPages")
+                for (i in 0 until pageTimings.length()) assertTrue(
+                    "History page time: $archiveResult",
+                    pageTimings.getJSONObject(i).getDouble("milliseconds") <= 250,
+                )
+                for (format in listOf("json", "tcx")) {
+                    assertTrue(
+                        "Export time: $archiveResult",
+                        archiveResult.getDouble("${format}Milliseconds") <= 5000,
+                    )
+                    assertTrue(
+                        "Export allocation: $archiveResult",
+                        archiveResult.getLong("${format}AllocatedBytes") <= 256L * 1024 * 1024,
+                    )
+                }
                 assertTrue(
                     "Filled buffer retention: $report",
                     report.getLong("filledBufferHeapGrowthBytes") <= 8 * 1024 * 1024,
