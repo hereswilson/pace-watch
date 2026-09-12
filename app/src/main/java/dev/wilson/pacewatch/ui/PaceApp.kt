@@ -261,7 +261,9 @@ fun PaceApp(
                 val c = state.confirmation
                 BackHandler { onAction(Action.Cancel) }
                 Page {
-                    Metric(c.title, MaterialTheme.typography.titleMedium, height = 28)
+                    Box(Modifier.padding(horizontal = 16.dp)) {
+                        Metric(c.title, MaterialTheme.typography.titleMedium, height = 28)
+                    }
                     Metric(c.message, MaterialTheme.typography.bodyMedium, Muted, height = 44)
                     ActionButton(
                         c.label,

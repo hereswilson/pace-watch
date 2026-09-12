@@ -691,6 +691,21 @@ class PlatformFlowProbe {
                             capture("outage-recovery")
                             tap("Save available data")
                             capture("outage-confirm")
+                            val title =
+                                nodes().single { it.text?.toString() == "Save available data?" }
+                            val bounds = Rect().also(title::getBoundsInScreen)
+                            val metrics = context.resources.displayMetrics
+                            val radius = minOf(metrics.widthPixels, metrics.heightPixels) / 2.0 - 4
+                            assertTrue(
+                                "Confirmation heading must clear round edge: $bounds",
+                                listOf(bounds.left, bounds.right).all { x ->
+                                    listOf(bounds.top, bounds.bottom).all { y ->
+                                        val dx = x - metrics.widthPixels / 2.0
+                                        val dy = y - metrics.heightPixels / 2.0
+                                        dx * dx + dy * dy <= radius * radius
+                                    }
+                                },
+                            )
                             tap("Cancel")
                             assertEquals(runId, live.id)
                             assertFalse("Cancel must not save or end the run", live.ended)
@@ -705,6 +720,47 @@ class PlatformFlowProbe {
                             tap("Save locally")
                         }
                     }
+                    val saved =
+                        requireNotNull(
+                            ArchiveProvider.get(context).database.recordings().run(runId!!)
+                        )
+                    activity.close()
+                    activity = ActivityScenario.launch(MainActivity::class.java)
+                    waitFor("Saved summary after fresh activity") {
+                        nodes().any { it.text?.toString() == "SAVED ON WATCH" }
+                    }
+                    tap("Done")
+                    tap("Saved runs")
+                    val date =
+                        java.text
+                            .SimpleDateFormat("MMM d, HH:mm", java.util.Locale.getDefault())
+                            .format(java.util.Date(saved.start))
+                    tap("$date\n${saved.title}")
+                    waitFor("Persisted sensor warning after history reopen") {
+                        nodes().any {
+                            it.text?.toString() == "Saved locally. Sensor stop was not confirmed."
+                        }
+                    }
+                    val reportFile =
+                        File(
+                            context.filesDir,
+                            "platform-probe/sustained-outage" +
+                                if (probeArgs.getString("failLocalSave") == "true")
+                                    "-write-retry.json"
+                                else ".json",
+                        )
+                    reportFile.writeText(
+                        JSONObject(reportFile.readText())
+                            .put("warningReopenedFromHistory", true)
+                            .toString()
+                    )
+                    val reopened = requireNotNull(automation.takeScreenshot())
+                    File(context.filesDir, "platform-probe/outage-reopened.png")
+                        .outputStream()
+                        .use {
+                            reopened.compress(android.graphics.Bitmap.CompressFormat.PNG, 100, it)
+                        }
+                    reopened.recycle()
                     return
                 }
                 if (it == "goal") {

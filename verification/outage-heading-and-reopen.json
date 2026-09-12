@@ -1,0 +1,102 @@
+{
+  "passed": true,
+  "sourceBase": "077acacca472b1b957508cb5b10b7746a103f96b",
+  "scope": "U2 confirmation-heading clearance and saved outage warning after fresh Activity/history reopening. API37 Wear emulator, debug app, 100/130/200% text. Not complete scrolled visibility, process-death or optimized-release acceptance.",
+  "artifacts": {
+    "app/build/outputs/apk/debug/app-debug.apk": "a6d6037ac7440dcb37dfd505d19cd5d96f39be558a175a14e24345d233a52ca5",
+    "app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk": "371c9a8a3ca96c718968f1466fa888bb2b6400049e156f0c36676cca70f6293b"
+  },
+  "red": {
+    "directory": "build/verification/outage-enlarged/1789254220948897500",
+    "fontScale": 1.3,
+    "assertion": "Confirmation heading must clear round edge: Rect(57, 69 - 442, 119)",
+    "screenshot": "1.3/outage-confirm-red.png"
+  },
+  "fix": "Apply existing 16dp horizontal heading inset pattern to the shared confirmation title; natural wrapping preserves text and actions.",
+  "verification": {
+    "1.0": {
+      "savedWhileProviderUnresponsive": true,
+      "writeFailureRetried": true,
+      "sensorStopUnconfirmed": true,
+      "suppressedUpdates": 29,
+      "committedSamplesPreserved": true,
+      "confirmedThroughUi": true,
+      "cleanupTimeoutDidNotBlockSave": true,
+      "heldFutureRequests": 3,
+      "warningReopenedFromHistory": true,
+      "headingCircleClearance": true,
+      "cancelAndBackPreservedRun": true
+    },
+    "1.3": {
+      "savedWhileProviderUnresponsive": true,
+      "writeFailureRetried": true,
+      "sensorStopUnconfirmed": true,
+      "suppressedUpdates": 31,
+      "committedSamplesPreserved": true,
+      "confirmedThroughUi": true,
+      "cleanupTimeoutDidNotBlockSave": true,
+      "heldFutureRequests": 3,
+      "warningReopenedFromHistory": true,
+      "headingCircleClearance": true,
+      "cancelAndBackPreservedRun": true
+    },
+    "2.0": {
+      "savedWhileProviderUnresponsive": true,
+      "writeFailureRetried": true,
+      "sensorStopUnconfirmed": true,
+      "suppressedUpdates": 39,
+      "committedSamplesPreserved": true,
+      "confirmedThroughUi": true,
+      "cleanupTimeoutDidNotBlockSave": true,
+      "heldFutureRequests": 3,
+      "warningReopenedFromHistory": true,
+      "headingCircleClearance": true,
+      "cancelAndBackPreservedRun": true
+    }
+  },
+  "visualReview": {
+    "inspected": [
+      "1.0/outage-confirm.png",
+      "1.3/outage-confirm.png",
+      "2.0/outage-confirm.png",
+      "1.0/outage-reopened.png",
+      "1.3/outage-reopened.png",
+      "2.0/outage-reopened.png"
+    ],
+    "result": "Confirmation heading clears round edge at all scales. Reopened warning readable in initial 100/130% captures; 200% warning extends below the initial viewport and requires scrolling. Confirmation message/actions likewise require further scrolled coverage.",
+    "completeScrolledVisibility": false
+  },
+  "builds": [
+    "Debug app/test build and lint passed: 82 tasks, 16 executed, 66 up-to-date, 2m8s.",
+    "After test-only reopening assertions: test APK build passed, 55 tasks, 7 executed, 48 up-to-date, 54s."
+  ],
+  "fullSuiteRun": false,
+  "gradesChanged": false,
+  "sourceSha256": {
+    "app/src/main/java/dev/wilson/pacewatch/ui/PaceApp.kt": "a97f31a6584c7ffa216b609c6e98f151b49c0b2596f917c815c5bb4ff2d02bf6",
+    "app/src/androidTest/java/dev/wilson/pacewatch/PlatformFlowProbe.kt": "5b184c33629607e423bda4cbdccd20151464c55f1aacdd225ef326049466c90e"
+  },
+  "rawSha256": {
+    "build/verification/outage-enlarged/1789254808321586500/1.0/instrumentation.txt": "a2c3e77f3f6fe16e9bfe1fec5f25d75e49ab03c01275f41ddbf1f928875f877e",
+    "build/verification/outage-enlarged/1789254808321586500/1.0/outage-confirm.png": "049065adf450c59cbd814018c6aabdbe1e7f0bb77ab9403f2228e35e1c59f9a3",
+    "build/verification/outage-enlarged/1789254808321586500/1.0/outage-recovery.png": "9ebbde3e640bcc99df398a6d10e7c1ed28cec064e93461f9adc21c676d76becd",
+    "build/verification/outage-enlarged/1789254808321586500/1.0/outage-reopened.png": "0f6457e59ba83413bd89093e3996da0a5765d89a9694984f02ecdb88de4dfd83",
+    "build/verification/outage-enlarged/1789254808321586500/1.0/outage-write-error.png": "8573f4d670017e69e7c810a50d02c42c20af2572fd7df1b9a7326778e1d76dad",
+    "build/verification/outage-enlarged/1789254808321586500/1.0/sustained-outage-write-retry.json": "6ca37918973c7eeb5edd9693e52000f3379931b3f5582cc1000fd7d845f5d198",
+    "build/verification/outage-enlarged/1789254808321586500/1.3/instrumentation.txt": "9f1eec05564911ffb7ce85ef333057eae86c04c78a772d1323f8441caf7114da",
+    "build/verification/outage-enlarged/1789254808321586500/1.3/outage-confirm.png": "11a1e7d604640f416b86d67186ea000ebaef742f9d230223fa824a47c5987ba0",
+    "build/verification/outage-enlarged/1789254808321586500/1.3/outage-recovery.png": "06750b863cf45fe4b8bed721e9dbe2a6681277984fbf981571b8669eae0c1399",
+    "build/verification/outage-enlarged/1789254808321586500/1.3/outage-reopened.png": "bc1c8924512fa5ba98e726e89789de3102ad026f53c7da06453bfdc283f02043",
+    "build/verification/outage-enlarged/1789254808321586500/1.3/outage-write-error.png": "d6c22fd4538881f2529d528fe3bc267bf007066bf42f1b5d55881d60a7d76115",
+    "build/verification/outage-enlarged/1789254808321586500/1.3/sustained-outage-write-retry.json": "e887b2d93f61bdea6ed8a4a112e2c75a164e50e1943a25189369bbdab02c1c3c",
+    "build/verification/outage-enlarged/1789254808321586500/2.0/instrumentation.txt": "031878d56eafc6ab220ef5af2a58a4a90136915e5b391760de3dfef53c7311f9",
+    "build/verification/outage-enlarged/1789254808321586500/2.0/outage-confirm.png": "7da4dbc9d6d428c2243ca7706e9fd7040ad3d813cc9960ba3385aa45c4b0eea2",
+    "build/verification/outage-enlarged/1789254808321586500/2.0/outage-recovery.png": "ff1f05f2e0e0cf1725768bfdd7dd3d5425ebc60383d98a056b3ad5858817118c",
+    "build/verification/outage-enlarged/1789254808321586500/2.0/outage-reopened.png": "314a617039683390eb7dda2e2fe5509ce638661f690af52a8477e3cc340d6d0e",
+    "build/verification/outage-enlarged/1789254808321586500/2.0/outage-write-error.png": "5a928146e19c1ab72d8c583fe31c40ad4789367c2076baa9814f08572d3175a0",
+    "build/verification/outage-enlarged/1789254808321586500/2.0/sustained-outage-write-retry.json": "b93ab0ae8d94985575d8ef63ad3f86fe3a02a17f1057b76acc410957c43ce580",
+    "build/verification/outage-enlarged/1789254220948897500/1.3/instrumentation.txt": "41b3596a41d4fa0312b77c66e806d496a910bb91c859eb31a71a71039e5a7767",
+    "build/verification/outage-enlarged/1789254220948897500/1.3/outage-confirm-red.png": "3f1ae06ebf80c10ed970b6b4becb2c1e11bb6a2f010d671d91014727752df7d9",
+    "build/verification/outage-enlarged/1789254220948897500/artifacts.json": "7b0c96358e8e931049b12a865c765807c7ec798cdfe45293b8a7cc5b0356798e"
+  }
+}
