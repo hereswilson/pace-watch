@@ -1,0 +1,44 @@
+{
+  "serial": "emulator-5554",
+  "sdk": "37",
+  "screenSize": "Physical size: 498x498",
+  "screenDensity": "Physical density: 340",
+  "fontScale": "1.0",
+  "workload": "Settings: ten 400ms up/down gesture pairs per repetition after warm-up",
+  "budgets": {
+    "minimumFrames": 100,
+    "p95Ms": 34,
+    "jankPercent": 10
+  },
+  "runs": [
+    {
+      "frames": 545,
+      "jankyFrames": 8,
+      "jankPercent": 1.4678899082568808,
+      "p95Ms": 24,
+      "passed": true
+    },
+    {
+      "frames": 534,
+      "jankyFrames": 6,
+      "jankPercent": 1.1235955056179776,
+      "p95Ms": 18,
+      "passed": true
+    },
+    {
+      "frames": 537,
+      "jankyFrames": 6,
+      "jankPercent": 1.1173184357541899,
+      "p95Ms": 18,
+      "passed": true
+    }
+  ],
+  "passed": true,
+  "installedApkSha256": "969c70bf8a5b12a217a20f0efa6825c5e4e000c2b28fc7cabb7f301482d026e6",
+  "baseline": "e58eb88",
+  "limitations": [
+    "Settings scrolling only",
+    "Not active-run paging, route/history rendering, or full readiness",
+    "Emulator graphics timing, not physical Samsung evidence"
+  ]
+}
