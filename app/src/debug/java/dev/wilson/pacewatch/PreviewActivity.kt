@@ -214,11 +214,17 @@ class PreviewActivity : MainActivity() {
                 override suspend fun phoneBackupStatus(id: String) =
                     if (phoneSent) "Phone received this backup" else "Not sent to phone"
 
-                override suspend fun overview() =
-                    Overview(
+                private var overviewAttempts = 0
+
+                override suspend fun overview(): Overview {
+                    if (scenario == "ready-loading") kotlinx.coroutines.awaitCancellation()
+                    if (scenario == "ready-retry" && overviewAttempts++ == 0)
+                        error("Could not load saved workout. Try again.")
+                    return Overview(
                         settings.read(),
                         selected?.let { PlanInfo("demo", it.title, sections = it.steps.size) },
                     )
+                }
 
                 override suspend fun plans() =
                     if (scenario.startsWith("plans"))
@@ -355,7 +361,8 @@ class PreviewActivity : MainActivity() {
                             !scenario.startsWith("readiness") &&
                             !scenario.startsWith("account") &&
                             !scenario.startsWith("plans") &&
-                            scenario !in setOf("ready", "ready-long", "history-many")
+                            !scenario.startsWith("ready") &&
+                            scenario != "history-many"
                     ) {
                         makeRun()
                         if (scenario == "last-section") sample!!.advanceStep(at, true)
