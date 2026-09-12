@@ -342,7 +342,12 @@ class PreviewActivity : MainActivity() {
                 var currentTime = at
                 var message = "Ready"
                 var saved: String? = null
-                override val state = MutableStateFlow(RecordingSnapshot(gps = "GPS good"))
+                override val state =
+                    MutableStateFlow(
+                        RecordingSnapshot(
+                            gps = if (scenario == "readiness-unavailable") "GPS off" else "GPS good"
+                        )
+                    )
 
                 fun publish() {
                     state.value =
@@ -488,8 +493,25 @@ class PreviewActivity : MainActivity() {
             account,
             object : ReadinessController {
                 private var inspections = 0
+                private var cueAttempts = 0
 
                 override suspend fun inspect(): List<ReadinessCheck> {
+                    if (scenario == "readiness-unavailable")
+                        return listOf(
+                            ReadinessCheck(
+                                "Watch location",
+                                "Enable Location in watch Settings",
+                                false,
+                            ),
+                            ReadinessCheck(
+                                "Run permissions",
+                                "Tap GPS check or Start to grant access",
+                                false,
+                            ),
+                            ReadinessCheck("GPS & distance", "Not supported for running", false),
+                            ReadinessCheck("Heart rate", "Not supported"),
+                            ReadinessCheck("Vibration", "Not available", false),
+                        )
                     if (scenario == "ready-readiness-loading")
                         kotlinx.coroutines.awaitCancellation()
                     if (scenario == "ready-readiness-retry" && inspections++ == 0)
@@ -516,6 +538,8 @@ class PreviewActivity : MainActivity() {
                 }
 
                 override suspend fun testCue(): String {
+                    if (scenario == "readiness-unavailable" && cueAttempts++ == 0)
+                        error("Synthetic cue failure")
                     kotlinx.coroutines.delay(1200)
                     return "Preview only: cue test finished. No sound or vibration played."
                 }
