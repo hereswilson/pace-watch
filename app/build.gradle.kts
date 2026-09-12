@@ -24,6 +24,11 @@ android {
         targetCompatibility = JavaVersion.VERSION_17
     }
     kotlinOptions { jvmTarget = "17" }
+    buildTypes.getByName("release") {
+        isMinifyEnabled = true
+        isShrinkResources = true
+        proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"))
+    }
     if (providers.gradleProperty("localReleaseProbe").isPresent) {
         testBuildType = "release"
         buildTypes.getByName("release").signingConfig = signingConfigs.getByName("debug")

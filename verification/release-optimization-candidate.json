@@ -1,0 +1,36 @@
+{
+  "accepted": false,
+  "sourceBase": "52e2739",
+  "scope": "R8 optimized watch release candidate using standard Android optimize rules and resource shrinking. Local debug signing via existing localReleaseProbe property. No physical device or publication.",
+  "buildAndReleaseLintPassed": true,
+  "appSha256": "97ff185e7e67286c8c5cc2f4f97b2ef92615ff4adf0ab32f90664178e8047bb9",
+  "testApkSha256": "dcf235838c10e007a239319d88d3d5ec626f0f3d89e6a7aa132478e17879ce5b",
+  "appBytes": 3903250,
+  "packagedProfiles": [
+    "assets/dexopt/baseline.prof",
+    "assets/dexopt/baseline.profm"
+  ],
+  "previousRetainedRelease": {
+    "bytes": 27840947,
+    "sha256": "45a257d04c04cb1855a511307f53f7ebd18c92e475c9d8e8af60ab19ccf0121c",
+    "sameSourceControlledComparison": false
+  },
+  "ordinaryReleaseInstrumentation": {
+    "passed": false,
+    "testsExecuted": 0,
+    "reason": "AndroidJUnitRunner failed onCreate with NoClassDefFoundError androidx.tracing.Trace; app R8 usage report lists removed class. No broad keep rules added."
+  },
+  "ordinaryMainActivityLaunch": {
+    "status": "ok",
+    "launchState": "COLD",
+    "totalTimeMs": 414,
+    "ui": "PACE WATCH, Free run, enabled Start run, GPS not checked",
+    "scope": "One uninstrumented startup, not startup benchmark or workout acceptance"
+  },
+  "remaining": [
+    "Validate optimized recording/save/recovery with an external harness that does not depend on removed app internals",
+    "Resolve optimized test harness dependency ownership without blanket application keep rules",
+    "Re-measure frames on the optimized artifact",
+    "Verify profile installation/compilation, not just packaging"
+  ]
+}
