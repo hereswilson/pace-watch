@@ -490,6 +490,8 @@ class PreviewActivity : MainActivity() {
                 private var inspections = 0
 
                 override suspend fun inspect(): List<ReadinessCheck> {
+                    if (scenario == "ready-readiness-loading")
+                        kotlinx.coroutines.awaitCancellation()
                     if (scenario == "readiness-retry" && inspections++ == 1)
                         error("Unable to refresh checks. Try again.")
                     return listOf(

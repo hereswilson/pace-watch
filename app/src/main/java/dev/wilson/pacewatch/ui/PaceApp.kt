@@ -754,7 +754,9 @@ private fun Status(state: UiState) {
                 state.live.id == null &&
                     size.height > 0 &&
                     ((state.screen in setOf(Screen.READY, Screen.SUMMARY, Screen.READINESS) &&
-                        state.message.isNotBlank()) || (state.screen == Screen.SUMMARY && working))
+                        state.message.isNotBlank()) ||
+                        (state.screen in setOf(Screen.READY, Screen.SUMMARY, Screen.READINESS) &&
+                            working))
             )
                 requester.bringIntoView(
                     Rect(0f, -clearance, size.width.toFloat(), size.height + clearance)

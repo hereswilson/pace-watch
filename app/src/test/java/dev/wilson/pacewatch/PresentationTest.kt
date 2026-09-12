@@ -503,6 +503,25 @@ class PresentationTest {
     }
 
     @Test
+    fun backCancelsPendingInitialReadinessAndAllowsRetry() {
+        val recorder = Recorder().apply { state.value = RecordingSnapshot() }
+        val preflight = Preflight().apply { inspectionGate = CompletableDeferred() }
+        val vm = RunViewModel(recorder, Store(), Account(), preflight)
+        vm.dispatch(Action.Navigate(Screen.READINESS))
+        assertTrue(vm.state.value.working)
+        vm.dispatch(Action.Back)
+        assertEquals(Screen.READY, vm.state.value.screen)
+        assertFalse(vm.state.value.working)
+        assertTrue(vm.state.value.readinessChecks.isEmpty())
+        assertTrue(recorder.calls.isEmpty())
+        preflight.inspectionGate!!.complete(Unit)
+        assertEquals(Screen.READY, vm.state.value.screen)
+        vm.dispatch(Action.Navigate(Screen.READINESS))
+        assertEquals(Screen.READINESS, vm.state.value.screen)
+        assertEquals(1, vm.state.value.readinessChecks.size)
+    }
+
+    @Test
     fun initialReadinessFailureReleasesBusyAndRetryPublishesCompleteChecks() {
         val recorder = Recorder().apply { state.value = RecordingSnapshot() }
         val store = Store().apply { ready = PlanReadiness("Saved tempo", "saved-revision") }

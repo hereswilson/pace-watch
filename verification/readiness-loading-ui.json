@@ -1,0 +1,17 @@
+{
+  "passed": true,
+  "apkSha256": "4dd85fb1e8b970db0a2fc596704fdd2ac5830f4c77c5081bbd88bab174bd8882",
+  "fontScales": [
+    "1.0",
+    "1.3",
+    "2.0"
+  ],
+  "journeys": [
+    "1.0",
+    "1.3",
+    "2.0"
+  ],
+  "scope": "Synthetic pending inspection and Back cancellation through production UI; no real sensors or account",
+  "size": "Physical size: 498x498",
+  "density": "Physical density: 340"
+}

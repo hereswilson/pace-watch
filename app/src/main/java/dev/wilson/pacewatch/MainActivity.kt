@@ -172,7 +172,12 @@ open class MainActivity : ComponentActivity() {
         setContent {
             val state by model.state.collectAsStateWithLifecycle()
             ReportDrawnWhen { state.localContentReady && !state.working }
-            BackHandler(enabled = state.screen != Screen.READY || state.confirmation != null) {
+            BackHandler(
+                enabled =
+                    state.screen != Screen.READY ||
+                        state.confirmation != null ||
+                        (state.localContentReady && state.working)
+            ) {
                 if (state.live.id != null && state.confirmation == null) moveTaskToBack(true)
                 else dispatch(Action.Back)
             }
