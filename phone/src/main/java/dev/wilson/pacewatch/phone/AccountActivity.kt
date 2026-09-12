@@ -35,6 +35,7 @@ open class AccountActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        window.setDecorFitsSystemWindows(false)
         if (protectScreen) window.addFlags(WindowManager.LayoutParams.FLAG_SECURE)
         window.setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE)
         model =
@@ -143,7 +144,7 @@ open class AccountActivity : ComponentActivity() {
             14f,
         )
         button("Back") { finish() }
-        setContentView(
+        setInsetContent(
             ScrollView(this).apply {
                 isFillViewport = true
                 setBackgroundColor(Color.rgb(15, 19, 23))

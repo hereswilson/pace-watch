@@ -1,5 +1,7 @@
 # Companion layout acceptance
 
+Current result: the bounded inset/keyboard acceptance passes after the fix. Earlier failures below are retained as the reproduction history. This is not full phone UX certification.
+
 Scope: current phone emulator, portrait 1080x2400, text scale 1.0/1.3/2.0. Account screenshots use AccountPreviewActivity with its isolated synthetic repository; no real credentials are entered. The backup home is the actual MainActivity with the existing synthetic backup. Neither physical-watch behavior nor current Runna authentication is part of this check.
 
 Acceptance established before capture: the main account/transfer controls and account Sign in/Back controls must be reachable within bounded scrolling; password focus must open the keyboard; keyboard dismissal must allow continued access to the account actions. Retain screenshots of top/content/actions/keyboard for visual review. Look for clipped text, controls hidden by system bars, overlapping fields, and lost scroll access. A passing hierarchy lookup alone is not visual approval.
@@ -15,3 +17,13 @@ At source f383bdf, the 1.0 and 1.3 automated cases passed and inspected screensh
 The probe additionally stopped at `Control unreachable: Back`. Inspection found Back at `[63,2175][1017,2316]` on the 2400px screen, visibly above the navigation gesture area. Thus the probe's arbitrary 94%-height cutoff is too strict for this control; do not report Back as absent or inaccessible on that basis. Replace the percentage cutoff with actual window inset geometry while fixing and verifying the keyboard/status-bar issue. No complete results.json was produced for this failed run. Original font scale 1.0 was restored.
 
 Evidence: `build/verification/phone-layout/account-keyboard-2.0.png`, `account-actions-2.0.png`, and `ui-review/phone-account-bottom-2-failure.png`. The original normal/enlarged synthetic touch journeys passed separately. No production changes were made in this diagnostic pass.
+
+## Inset fix acceptance
+
+Two new Android regressions first failed on the expected missing left-cutout padding assertion in both production screen containers. The shared native container applies the union of system-bar, cutout and IME insets as padding around the ScrollView, without accumulating padding on repeated dispatch. Both activities explicitly use edge-to-edge layout consistently; scrolled content is clipped outside the usable viewport. When the keyboard opens, the focused field requests visibility after the viewport changes. No dependency or account/storage contract is added.
+
+An intermediate attempt padded the ScrollView itself. Its inset-value tests passed, but the 200% real-keyboard check still failed because the native scroll calculation continued using the full view height. The final structure therefore insets the parent container, shrinking the ScrollView's actual height. This is why the screenshot/geometry check is required in addition to injected-inset assertions.
+
+The corrected layout probe reads actual visible inset frames from the emulator window service instead of an arbitrary percentage. It also asserts that the focused input lies above the keyboard, beyond simply checking that the keyboard appeared. This follows [Google's Views inset guidance](https://developer.android.com/develop/ui/views/layout/edge-to-edge). Regression assertions cover repeated dispatch and keyboard dismissal; real screenshots must separately verify the focus/scroll result at all three text sizes.
+
+Final verification: 20 phone JVM tests and all 12 ordinary phone Android tests pass; phone debug/test builds, formatting and lint pass. The geometry/keyboard script passes at 1.0, 1.3 and 2.0. Inspected final keyboard and bottom screenshots confirm focused-field visibility, clipped status-bar content and reachable Back at 200%; normal/enlarged examples and the populated home remain readable. Sign in may require scrolling or keyboard dismissal at enlarged sizes, which the checked flow supports. Font scale restored to 1.0. The original failed captures were copied to `build/verification/phone-layout-before-insets` before rerunning. Exact APK identities and limitations are in [phone-layout.json](verification/phone-layout.json). Unchanged watch/recorder suites were not rerun for this companion-only layout change.

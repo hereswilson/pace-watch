@@ -35,7 +35,7 @@ Grade all 12 categories from the evaluation: running usefulness; measurement cor
 
 ## Progress
 
-- Companion visual review found a concrete open defect at 200% text: the keyboard obscures the focused password and scrolled text overlaps the status bar. Normal/130% cases and existing synthetic touch journeys pass. The separate Back lookup failure was a too-strict probe cutoff, not a missing control. [Phone layout findings](PHONE-LAYOUT.md) and [evidence](verification/phone-layout.json). Next: correct inset handling and probe geometry, then rerun. Full phone layout is not accepted.
+- Companion inset defects fixed: the focused password remains above the keyboard and scrolled text stays below system bars, including at 200% text. Native parent-container insets and an actual-inset geometry probe pass at 100/130/200%; 20 phone JVM and 12 ordinary phone Android tests pass, with build/format/lint. Two regression assertions failed before implementation. [Phone layout findings](PHONE-LAYOUT.md) and [evidence](verification/phone-layout.json). Signed-in/error/dialog enlarged layouts, TalkBack and remaining phone journeys stay open; this is bounded layout acceptance.
 
 - Phone discovery/link UI recovery now passes against the production error classification: empty/failed discovery, unconfirmed acknowledgement, pending cancellation warning and successful synthetic retry. Five targeted account UI tests, phone builds, formatting and lint pass. [Evidence](verification/phone-account-flows.json). Actual Data Layer transport and live authentication remain separate open criteria.
 

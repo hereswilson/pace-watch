@@ -33,6 +33,7 @@ class MainActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        window.setDecorFitsSystemWindows(false)
         pending =
             savedInstanceState?.let { bundle ->
                 bundle.getString("id")?.let { id ->
@@ -60,7 +61,7 @@ class MainActivity : ComponentActivity() {
                 orientation = LinearLayout.VERTICAL
                 setPadding(dp(24), dp(40), dp(24), dp(32))
             }
-        setContentView(
+        setInsetContent(
             ScrollView(this).apply {
                 isFillViewport = true
                 setBackgroundColor(Color.rgb(15, 19, 23))
