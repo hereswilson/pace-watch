@@ -202,9 +202,9 @@ open class AccountActivity : ComponentActivity() {
                 isEnabled = !state.busy
                 setOnClickListener {
                     android.app.AlertDialog.Builder(this@AccountActivity)
-                        .setTitle("Link ${target.name}?")
+                        .setTitle("Link this watch?")
                         .setMessage(
-                            "Transfers your Runna session to this watch so it can download your plan independently. This replaces any Runna account saved on that watch."
+                            "Watch: ${target.name}\n\nTransfers your Runna session to this watch so it can download your plan independently. This replaces any Runna account saved on that watch."
                         )
                         .setPositiveButton("Link watch") { _, _ -> model.linkWatch(target) }
                         .setNegativeButton("Cancel", null)

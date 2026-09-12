@@ -10,7 +10,11 @@ class AccountPreviewActivity : AccountActivity() {
 
     override fun repository(): PhoneAccountRepository =
         object : PhoneAccountRepository {
-            private var value = PhoneAccount()
+            private val longWatch = intent.getStringExtra("scenario") == "long-watch"
+            private val watchName =
+                if (longWatch) "Samsung Galaxy Watch Ultra - Wilson's marathon training watch"
+                else "Samsung test watch"
+            private var value = if (longWatch) PhoneAccount(true, 1789100000000) else PhoneAccount()
             private var discoveries = 0
             private var links = 0
 
@@ -21,7 +25,7 @@ class AccountPreviewActivity : AccountActivity() {
                         2 -> throw PhoneAccountFailure(PhoneAccountProblem.LINK_UNCONFIRMED)
                     }
                 }
-                return listOf(PhoneWatch("synthetic-watch", "Samsung test watch"))
+                return listOf(PhoneWatch("synthetic-watch", watchName))
             }
 
             override suspend fun linkWatch(id: String): String {
@@ -32,7 +36,7 @@ class AccountPreviewActivity : AccountActivity() {
                     }
                 }
                 delay(600)
-                return "Runna linked to Samsung test watch. The watch verified and saved the session."
+                return "Runna linked to $watchName. The watch verified and saved the session."
             }
 
             override suspend fun current() = value
