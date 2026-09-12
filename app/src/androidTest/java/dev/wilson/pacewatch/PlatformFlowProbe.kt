@@ -605,10 +605,10 @@ class PlatformFlowProbe {
                     return
                 tap("Done")
             }
-            waitFor("Start run button") { nodes().any { it.text?.toString() == "Start run" } }
+            waitFor("Ready screen") { nodes().any { it.text?.toString() == "PACE WATCH" } }
             tap("Start run")
             SystemClock.sleep(500)
-            if (nodes().any { it.text?.toString() == "Start" }) tap("Start")
+            if (nodes().any { it.text?.toString() == "Start this run?" }) tap("Start")
             waitFor("Health Services recording") { live.id != null && !live.busy }
             runId = live.id
             waitFor("Synthetic distance and current speed", 45) {
@@ -691,6 +691,17 @@ class PlatformFlowProbe {
                             capture("outage-recovery")
                             tap("Save available data")
                             capture("outage-confirm")
+                            tap("Cancel")
+                            assertEquals(runId, live.id)
+                            assertFalse("Cancel must not save or end the run", live.ended)
+                            tap("Save available data")
+                            shell("input keyevent KEYCODE_BACK")
+                            waitFor("Back returns to recovery") {
+                                nodes().any { it.text?.toString() == "Run control failed" }
+                            }
+                            assertEquals(runId, live.id)
+                            assertFalse("Back must not save or end the run", live.ended)
+                            tap("Save available data")
                             tap("Save locally")
                         }
                     }

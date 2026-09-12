@@ -1,0 +1,94 @@
+{
+  "passed": true,
+  "scope": "U2 scoped native outage behavior at system font scales 1.0, 1.3, 2.0 on API37 emulator debug app. Not complete visual acceptance or optimized release coverage.",
+  "sourceBase": "cfbb6ff22031ebdd7d857bfa9145d92216d05370",
+  "artifacts": {
+    "app/build/outputs/apk/debug/app-debug.apk": "06871a8b07a2fda7ab8d106bc48f53041d17facbe447c81b9d65ffd4d2391aac",
+    "app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk": "8436b4a23bc42dce2afb4d621489fe8873ecefa53fc8a157b5b75e546e9fe498"
+  },
+  "cases": {
+    "1.0": {
+      "savedWhileProviderUnresponsive": true,
+      "writeFailureRetried": true,
+      "sensorStopUnconfirmed": true,
+      "suppressedUpdates": 29,
+      "committedSamplesPreserved": true,
+      "confirmedThroughUi": true,
+      "cleanupTimeoutDidNotBlockSave": true,
+      "heldFutureRequests": 3,
+      "cancelAndSystemBackPreservedRun": true
+    },
+    "1.3": {
+      "savedWhileProviderUnresponsive": true,
+      "writeFailureRetried": true,
+      "sensorStopUnconfirmed": true,
+      "suppressedUpdates": 31,
+      "committedSamplesPreserved": true,
+      "confirmedThroughUi": true,
+      "cleanupTimeoutDidNotBlockSave": true,
+      "heldFutureRequests": 3,
+      "cancelAndSystemBackPreservedRun": true
+    },
+    "2.0": {
+      "savedWhileProviderUnresponsive": true,
+      "writeFailureRetried": true,
+      "sensorStopUnconfirmed": true,
+      "suppressedUpdates": 38,
+      "committedSamplesPreserved": true,
+      "confirmedThroughUi": true,
+      "cleanupTimeoutDidNotBlockSave": true,
+      "heldFutureRequests": 3,
+      "cancelAndSystemBackPreservedRun": true
+    }
+  },
+  "sourceSha256": {
+    "app/src/androidTest/java/dev/wilson/pacewatch/PlatformFlowProbe.kt": "89db2f06d290c00b46f772477ae10a5401d5458aeadd1882ac572f4e0ea8c3c4",
+    "app/src/androidTest/java/dev/wilson/pacewatch/SustainedOutageProbe.kt": "f76f41d3cc6607f4ae62cfeedf7549ecddc27c46845799f41fb8a750a786e66a",
+    "app/src/main/java/dev/wilson/pacewatch/ui/PaceApp.kt": "057f9022853a543fe607f8f5cd9ce6952ebf354c5686283259f30c7a14f78930"
+  },
+  "rawSha256": {
+    "build/verification/outage-enlarged/1789253827843164600/1.0/instrumentation.txt": "80fff9d39c9d41f6caf5af5f0b80e5d78cc243d13316e8e7977e147fdee0cb86",
+    "build/verification/outage-enlarged/1789253827843164600/1.0/outage-confirm.png": "049065adf450c59cbd814018c6aabdbe1e7f0bb77ab9403f2228e35e1c59f9a3",
+    "build/verification/outage-enlarged/1789253827843164600/1.0/outage-recovery.png": "9ebbde3e640bcc99df398a6d10e7c1ed28cec064e93461f9adc21c676d76becd",
+    "build/verification/outage-enlarged/1789253827843164600/1.0/outage-write-error.png": "a27929c1e30bab11d3130b97f1b371a52a8b221d95656812c4d61153af823d1a",
+    "build/verification/outage-enlarged/1789253827843164600/1.0/sustained-outage-write-retry.json": "89ad225640ef60d3e719c7155569a7ebeca7e6942028a363f2c0efc626fffc26",
+    "build/verification/outage-enlarged/1789253827843164600/1.3/instrumentation.txt": "d3a9545dac9917ff601cfbf6aa966fca0205d75b052e9023865d34604343e7ba",
+    "build/verification/outage-enlarged/1789253827843164600/1.3/outage-confirm.png": "3f1ae06ebf80c10ed970b6b4becb2c1e11bb6a2f010d671d91014727752df7d9",
+    "build/verification/outage-enlarged/1789253827843164600/1.3/outage-recovery.png": "06750b863cf45fe4b8bed721e9dbe2a6681277984fbf981571b8669eae0c1399",
+    "build/verification/outage-enlarged/1789253827843164600/1.3/outage-write-error.png": "0cff239f399e3ca1247f14acc6222ccfd96607379b7c5f3b9b031e3693516dde",
+    "build/verification/outage-enlarged/1789253827843164600/1.3/sustained-outage-write-retry.json": "029879acbfab2812bf579ff6889e84fb7901891b24761f929f82eba750504d34",
+    "build/verification/outage-enlarged/1789253827843164600/2.0/instrumentation.txt": "83e04407b293836674c23ec83a29edee4002635f06d8c44d660a92b975c12366",
+    "build/verification/outage-enlarged/1789253827843164600/2.0/outage-confirm.png": "9acedb99c061295b4664ca734f1542c64fa90583f76d41d6de0794de9cd98b9f",
+    "build/verification/outage-enlarged/1789253827843164600/2.0/outage-recovery.png": "ff1f05f2e0e0cf1725768bfdd7dd3d5425ebc60383d98a056b3ad5858817118c",
+    "build/verification/outage-enlarged/1789253827843164600/2.0/outage-write-error.png": "5fc548f1c11664299120dd485301b496cbfbfdf60acd964189386c3e53029378",
+    "build/verification/outage-enlarged/1789253827843164600/2.0/sustained-outage-write-retry.json": "451de3a327aa81f6ebf2738296112ef6ee32699fcbb685f1af3ac2fac734ffea",
+    "build/verification/outage-enlarged/1789253526971563700/instrumentation.txt": "7ee71d83a49a01f3b5ffb1c986bc11542722c1ca7845b53d0606bef2f18fb963",
+    "build/verification/outage-enlarged/1789253703717789700/2.0/instrumentation.txt": "a2e260fe05829bab956bfac389d4782f4d73b1777b37280547f1919b71f656ef"
+  },
+  "redEvidence": [
+    {
+      "path": "build/verification/outage-enlarged/1789253526971563700/instrumentation.txt",
+      "failure": "At 200%, driver waited for offscreen Start run. Screenshots fetched after this failed attempt may be stale and are excluded."
+    },
+    {
+      "path": "build/verification/outage-enlarged/1789253703717789700/2.0/instrumentation.txt",
+      "failure": "At 200%, driver skipped offscreen Start action because it checked for the action rather than the confirmation heading."
+    }
+  ],
+  "changes": [
+    "Ready-screen detection uses visible heading, then existing scrolling action helper.",
+    "Start confirmation recognized by heading, then existing scrolling action helper.",
+    "Actual Cancel and system Back must preserve recording ID and must not end the run before local save."
+  ],
+  "visualReview": {
+    "inspectedInitialCaptures": 9,
+    "limitations": [
+      "Initial screenshots do not cover all scrolled content/actions, especially 200% text.",
+      "130% confirmation heading appears tight/clipped near the round upper-right edge; verify complete text geometry and scroll positions before closing visual acceptance.",
+      "Persisted warning after reopening still needs UI evidence."
+    ]
+  },
+  "build": "spotlessApply and app:assembleDebugAndroidTest passed after final test-only edits; 55 tasks, 7 executed, 48 up-to-date.",
+  "fullSuiteRun": false,
+  "gradesChanged": false
+}
