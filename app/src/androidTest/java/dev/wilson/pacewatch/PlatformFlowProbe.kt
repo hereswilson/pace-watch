@@ -868,6 +868,9 @@ class PlatformFlowProbe {
                 3
             else InstrumentationRegistry.getArguments().getString("frameRepetitions")?.toInt() ?: 3
         require(repetitions in 3..12)
+        val capture =
+            InstrumentationRegistry.getArguments().getString("captureFrameFailure") == "true"
+        var captured = false
         repeat(repetitions) {
             val before = live
             shell("dumpsys gfxinfo ${context.packageName} reset")
@@ -896,8 +899,31 @@ class PlatformFlowProbe {
                 )
                 assertTrue(live.distance >= before.distance)
             }
+            val geometry = org.json.JSONArray()
+            if (capture && !control) {
+                nodes()
+                    .filter {
+                        it.isVisibleToUser &&
+                            it.text?.toString() in
+                                setOf("SECTION AVERAGE", "Pause", "RUN TOTALS", "Lock touch")
+                    }
+                    .forEach { node ->
+                        val bounds = Rect().also(node::getBoundsInScreen)
+                        geometry.put(
+                            JSONObject()
+                                .put("text", node.text.toString())
+                                .put("bounds", bounds.toShortString())
+                        )
+                    }
+                if (!captured && janky * 100.0 / maxOf(1, frames) > 10) {
+                    check(automation.rootInActiveWindow?.packageName == context.packageName)
+                    shell("screencap -p /data/local/tmp/pace-frame-failure.png")
+                    captured = true
+                }
+            }
             reports.put(
                 JSONObject()
+                    .put("endpointGeometry", geometry)
                     .put("frames", frames)
                     .put("jankyFrames", janky)
                     .put("jankPercent", janky * 100.0 / maxOf(1, frames))
@@ -910,6 +936,7 @@ class PlatformFlowProbe {
             JSONObject()
                 .put("releaseDebuggable", false)
                 .put("staticRecording", static)
+                .put("failureScreenshotCaptured", captured)
                 .put("runs", reports)
                 .put("width", metrics.widthPixels)
                 .put("height", metrics.heightPixels)

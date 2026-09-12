@@ -87,3 +87,5 @@ Grade all 12 categories from the evaluation: running usefulness; measurement cor
 - Host GPU repeatability failed on the third launch (84-99% jank). A frozen production running UI also reproduced 78-80% jank after the synthetic recorder was stopped, narrowing the remaining investigation to UI/gesture/rendering rather than requiring active sensor or storage work. See verification/static-running-frames.json.
 
 - Wear-specific pager substitution also failed the frozen-running frame test and was reverted. A twelve-window Settings-only control passes; host acceptance now checks all budgets and requested count. This narrows the remaining issue toward running UI gestures/layout. See verification/long-settings-frames.json.
+
+Failure geometry diagnostic: twelve frozen-running windows reproduce frame failures with identical endpoint heading/button bounds. Opt-in screenshot capture is retained; persistent layout shift is not supported by this evidence. See FRAME-ACCEPTANCE.md and verification/running-frame-geometry.json. Production unchanged; frame acceptance remains open.

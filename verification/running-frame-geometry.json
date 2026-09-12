@@ -1,0 +1,258 @@
+{
+  "releaseDebuggable": false,
+  "staticRecording": true,
+  "failureScreenshotCaptured": true,
+  "runs": [
+    {
+      "endpointGeometry": [
+        {
+          "text": "SECTION AVERAGE",
+          "bounds": "[140,60][358,90]"
+        },
+        {
+          "text": "Pause",
+          "bounds": "[143,396][356,431]"
+        }
+      ],
+      "frames": 493,
+      "jankyFrames": 10,
+      "jankPercent": 2.028397565922921,
+      "p95Ms": 18,
+      "movingDeltaMs": 0
+    },
+    {
+      "endpointGeometry": [
+        {
+          "text": "SECTION AVERAGE",
+          "bounds": "[140,60][358,90]"
+        },
+        {
+          "text": "Pause",
+          "bounds": "[143,396][356,431]"
+        }
+      ],
+      "frames": 493,
+      "jankyFrames": 10,
+      "jankPercent": 2.028397565922921,
+      "p95Ms": 19,
+      "movingDeltaMs": 0
+    },
+    {
+      "endpointGeometry": [
+        {
+          "text": "SECTION AVERAGE",
+          "bounds": "[140,60][358,90]"
+        },
+        {
+          "text": "Pause",
+          "bounds": "[143,396][356,431]"
+        }
+      ],
+      "frames": 492,
+      "jankyFrames": 10,
+      "jankPercent": 2.032520325203252,
+      "p95Ms": 18,
+      "movingDeltaMs": 0
+    },
+    {
+      "endpointGeometry": [
+        {
+          "text": "SECTION AVERAGE",
+          "bounds": "[140,60][358,90]"
+        },
+        {
+          "text": "Pause",
+          "bounds": "[143,396][356,431]"
+        }
+      ],
+      "frames": 460,
+      "jankyFrames": 40,
+      "jankPercent": 8.695652173913043,
+      "p95Ms": 19,
+      "movingDeltaMs": 0
+    },
+    {
+      "endpointGeometry": [
+        {
+          "text": "SECTION AVERAGE",
+          "bounds": "[140,60][358,90]"
+        },
+        {
+          "text": "Pause",
+          "bounds": "[143,396][356,431]"
+        }
+      ],
+      "frames": 276,
+      "jankyFrames": 204,
+      "jankPercent": 73.91304347826087,
+      "p95Ms": 19,
+      "movingDeltaMs": 0
+    },
+    {
+      "endpointGeometry": [
+        {
+          "text": "SECTION AVERAGE",
+          "bounds": "[140,60][358,90]"
+        },
+        {
+          "text": "Pause",
+          "bounds": "[143,396][356,431]"
+        }
+      ],
+      "frames": 489,
+      "jankyFrames": 11,
+      "jankPercent": 2.2494887525562373,
+      "p95Ms": 18,
+      "movingDeltaMs": 0
+    },
+    {
+      "endpointGeometry": [
+        {
+          "text": "SECTION AVERAGE",
+          "bounds": "[140,60][358,90]"
+        },
+        {
+          "text": "Pause",
+          "bounds": "[143,396][356,431]"
+        }
+      ],
+      "frames": 492,
+      "jankyFrames": 11,
+      "jankPercent": 2.2357723577235773,
+      "p95Ms": 18,
+      "movingDeltaMs": 0
+    },
+    {
+      "endpointGeometry": [
+        {
+          "text": "SECTION AVERAGE",
+          "bounds": "[140,60][358,90]"
+        },
+        {
+          "text": "Pause",
+          "bounds": "[143,396][356,431]"
+        }
+      ],
+      "frames": 495,
+      "jankyFrames": 10,
+      "jankPercent": 2.0202020202020203,
+      "p95Ms": 18,
+      "movingDeltaMs": 0
+    },
+    {
+      "endpointGeometry": [
+        {
+          "text": "SECTION AVERAGE",
+          "bounds": "[140,60][358,90]"
+        },
+        {
+          "text": "Pause",
+          "bounds": "[143,396][356,431]"
+        }
+      ],
+      "frames": 490,
+      "jankyFrames": 10,
+      "jankPercent": 2.0408163265306123,
+      "p95Ms": 18,
+      "movingDeltaMs": 0
+    },
+    {
+      "endpointGeometry": [
+        {
+          "text": "SECTION AVERAGE",
+          "bounds": "[140,60][358,90]"
+        },
+        {
+          "text": "Pause",
+          "bounds": "[143,396][356,431]"
+        }
+      ],
+      "frames": 493,
+      "jankyFrames": 10,
+      "jankPercent": 2.028397565922921,
+      "p95Ms": 18,
+      "movingDeltaMs": 0
+    },
+    {
+      "endpointGeometry": [
+        {
+          "text": "SECTION AVERAGE",
+          "bounds": "[140,60][358,90]"
+        },
+        {
+          "text": "Pause",
+          "bounds": "[143,396][356,431]"
+        }
+      ],
+      "frames": 442,
+      "jankyFrames": 57,
+      "jankPercent": 12.895927601809955,
+      "p95Ms": 18,
+      "movingDeltaMs": 0
+    },
+    {
+      "endpointGeometry": [
+        {
+          "text": "SECTION AVERAGE",
+          "bounds": "[140,60][358,90]"
+        },
+        {
+          "text": "Pause",
+          "bounds": "[143,396][356,431]"
+        }
+      ],
+      "frames": 271,
+      "jankyFrames": 220,
+      "jankPercent": 81.18081180811808,
+      "p95Ms": 18,
+      "movingDeltaMs": 0
+    }
+  ],
+  "width": 498,
+  "height": 498,
+  "fontScale": 1,
+  "settingsControl": {
+    "releaseDebuggable": false,
+    "staticRecording": false,
+    "failureScreenshotCaptured": false,
+    "runs": [
+      {
+        "endpointGeometry": [],
+        "frames": 512,
+        "jankyFrames": 0,
+        "jankPercent": 0,
+        "p95Ms": 22,
+        "movingDeltaMs": 0
+      },
+      {
+        "endpointGeometry": [],
+        "frames": 507,
+        "jankyFrames": 0,
+        "jankPercent": 0,
+        "p95Ms": 21,
+        "movingDeltaMs": 0
+      },
+      {
+        "endpointGeometry": [],
+        "frames": 508,
+        "jankyFrames": 0,
+        "jankPercent": 0,
+        "p95Ms": 21,
+        "movingDeltaMs": 0
+      }
+    ],
+    "width": 498,
+    "height": 498,
+    "fontScale": 1
+  },
+  "workload": "running",
+  "graphicsRenderer": "GLES: Google (Intel), Android Emulator OpenGL ES Translator (Intel(R) Arc(TM) Graphics), OpenGL ES 3.0 (4.5.0 - Build 32.0.101.8991)",
+  "passed": false,
+  "budgets": {
+    "minimumFrames": 100,
+    "p95Ms": 34,
+    "jankPercent": 10
+  },
+  "appSha256": "fb5a8bc697f0548f9a15c9074226a0191f8d893e99f184e9cd5bce67983fd4d3",
+  "testSha256": "e520c713813f2b78e2698f95f12206a2b8a73ae096f2694c70c05f5ad72067de"
+}

@@ -11,6 +11,7 @@ import argparse
 root = Path(__file__).resolve().parents[1]
 parser = argparse.ArgumentParser()
 parser.add_argument('--serial', required=True)
+parser.add_argument('--capture-failure', action='store_true', help='Capture geometry and one screenshot after the first failed window')
 modes = parser.add_mutually_exclusive_group()
 modes.add_argument('--settings-only', action='store_true', help='Diagnostic only: extended Settings control without recording')
 modes.add_argument('--static', action='store_true', help='Diagnostic only: frozen UI after recorder shutdown')
@@ -31,7 +32,7 @@ for apk in apks:
 out = root/'build/verification/running-frames'
 out.mkdir(parents=True, exist_ok=True)
 (out/'results.json').unlink(missing_ok=True)
-result = call('shell','am','instrument','-w','-e','class',package+'.PlatformFlowProbe#realWorkoutSurvivesAmbientBackgroundAndRecreation','-e','runningFrames','true','-e','frameRepetitions',str(args.repetitions),'-e','staticFrames',str(args.static).lower(),'-e','settingsFrames',str(args.settings_only).lower(),package+'.test/androidx.test.runner.AndroidJUnitRunner')
+result = call('shell','am','instrument','-w','-e','class',package+'.PlatformFlowProbe#realWorkoutSurvivesAmbientBackgroundAndRecreation','-e','runningFrames','true','-e','frameRepetitions',str(args.repetitions),'-e','staticFrames',str(args.static).lower(),'-e','settingsFrames',str(args.settings_only).lower(),'-e','captureFrameFailure',str(args.capture_failure).lower(),package+'.test/androidx.test.runner.AndroidJUnitRunner')
 (out/'instrumentation.txt').write_text(result, encoding='utf-8')
 states = [json.loads(m.group(1)) for m in re.finditer(r'INSTRUMENTATION_STATUS: frameState=(\{[^\r\n]*\})', result)]
 (out/'display-states.json').write_text(json.dumps(states,indent=2)+'\n',encoding='utf-8')
@@ -39,6 +40,8 @@ label = 'settingsControl' if args.settings_only else 'runningFrames'
 match = re.search(r'INSTRUMENTATION_STATUS: '+label+r'=(\{[^\r\n]*\})', result)
 if match:
     report = json.loads(match.group(1))
+    if report.get('failureScreenshotCaptured'):
+        call('pull','/data/local/tmp/pace-frame-failure.png',str(out/'failure.png'))
     for i, run in enumerate(report['runs'], 1):
         (out/f'run-{i}.txt').write_text(run.pop('raw'), encoding='utf-8')
     control = re.search(r'INSTRUMENTATION_STATUS: settingsControl=(\{[^\r\n]*\})', result)
