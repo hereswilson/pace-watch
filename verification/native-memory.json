@@ -1,0 +1,145 @@
+{
+  "baseline": "fd9a508",
+  "environment": {
+    "serial": "emulator-5554",
+    "sdk": "37",
+    "product": "sdk_gwear_x86_64",
+    "releaseApkSha256": "43618d3edb46d365b92420a87ef4d4be1d5539d593faccf7677c9e1fd6563816",
+    "repetitionsRequested": 3
+  },
+  "budgets": {
+    "postWarmupHeapGrowthBytes": 8388608,
+    "postStopHeapGrowthBytes": 8388608,
+    "meanAdapterMicroseconds": 1000,
+    "allocationBytesPerSimulatedSecond": 65536,
+    "retainedEntries": 4096
+  },
+  "checks": [
+    "runtime is not debuggable",
+    "64800 meters over 21600000 moving milliseconds",
+    "21600 real SQLite sample rows per kind: GPS, heart, cadence",
+    "sealed counts and distance after 100000 rejected callbacks"
+  ],
+  "runs": [
+    {
+      "releaseDebuggable": false,
+      "simulatedSeconds": 21600,
+      "hours": [
+        {
+          "hour": 1,
+          "managedHeapBytes": 2428320
+        },
+        {
+          "hour": 2,
+          "managedHeapBytes": 2436512
+        },
+        {
+          "hour": 3,
+          "managedHeapBytes": 2436512
+        },
+        {
+          "hour": 4,
+          "managedHeapBytes": 2436512
+        },
+        {
+          "hour": 5,
+          "managedHeapBytes": 2440608
+        },
+        {
+          "hour": 6,
+          "managedHeapBytes": 2440608
+        }
+      ],
+      "maxPostWarmupHeapGrowthBytes": 12288,
+      "allocationBytesPerSimulatedSecond": 15098.877037037037,
+      "meanAdapterMicroseconds": 25.32776388888889,
+      "maxBufferedEntries": 269,
+      "stoppedAtSecond": 771,
+      "stoppedEntries": 4092,
+      "postStopAttempts": 100000,
+      "postStopHeapGrowthBytes": 4096
+    },
+    {
+      "releaseDebuggable": false,
+      "simulatedSeconds": 21600,
+      "hours": [
+        {
+          "hour": 1,
+          "managedHeapBytes": 2087952
+        },
+        {
+          "hour": 2,
+          "managedHeapBytes": 2096144
+        },
+        {
+          "hour": 3,
+          "managedHeapBytes": 2096144
+        },
+        {
+          "hour": 4,
+          "managedHeapBytes": 2100240
+        },
+        {
+          "hour": 5,
+          "managedHeapBytes": 2100240
+        },
+        {
+          "hour": 6,
+          "managedHeapBytes": 2100240
+        }
+      ],
+      "maxPostWarmupHeapGrowthBytes": 12288,
+      "allocationBytesPerSimulatedSecond": 14738.043703703705,
+      "meanAdapterMicroseconds": 26.93985648148148,
+      "maxBufferedEntries": 269,
+      "stoppedAtSecond": 771,
+      "stoppedEntries": 4092,
+      "postStopAttempts": 100000,
+      "postStopHeapGrowthBytes": 0
+    },
+    {
+      "releaseDebuggable": false,
+      "simulatedSeconds": 21600,
+      "hours": [
+        {
+          "hour": 1,
+          "managedHeapBytes": 2087952
+        },
+        {
+          "hour": 2,
+          "managedHeapBytes": 2096144
+        },
+        {
+          "hour": 3,
+          "managedHeapBytes": 2096144
+        },
+        {
+          "hour": 4,
+          "managedHeapBytes": 2096144
+        },
+        {
+          "hour": 5,
+          "managedHeapBytes": 2100240
+        },
+        {
+          "hour": 6,
+          "managedHeapBytes": 2100240
+        }
+      ],
+      "maxPostWarmupHeapGrowthBytes": 12288,
+      "allocationBytesPerSimulatedSecond": 14769.901481481482,
+      "meanAdapterMicroseconds": 25.411555555555555,
+      "maxBufferedEntries": 269,
+      "stoppedAtSecond": 771,
+      "stoppedEntries": 4092,
+      "postStopAttempts": 100000,
+      "postStopHeapGrowthBytes": 0
+    }
+  ],
+  "limits": [
+    "Accelerated replay, not six wall-clock hours",
+    "Approximate process-wide ART counters including test overhead",
+    "Post-GC retention, not peak or filled-buffer byte cost",
+    "No UI, sensor accuracy, Samsung battery, or live Runna claim"
+  ]
+}
