@@ -753,7 +753,7 @@ private fun Status(state: UiState) {
             if (
                 state.live.id == null &&
                     size.height > 0 &&
-                    ((state.screen in setOf(Screen.READY, Screen.SUMMARY) &&
+                    ((state.screen in setOf(Screen.READY, Screen.SUMMARY, Screen.READINESS) &&
                         state.message.isNotBlank()) || (state.screen == Screen.SUMMARY && working))
             )
                 requester.bringIntoView(

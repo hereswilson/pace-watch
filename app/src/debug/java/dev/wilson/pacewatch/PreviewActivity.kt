@@ -487,8 +487,12 @@ class PreviewActivity : MainActivity() {
             repository,
             account,
             object : ReadinessController {
-                override suspend fun inspect() =
-                    listOf(
+                private var inspections = 0
+
+                override suspend fun inspect(): List<ReadinessCheck> {
+                    if (scenario == "readiness-retry" && inspections++ == 1)
+                        error("Unable to refresh checks. Try again.")
+                    return listOf(
                         ReadinessCheck(
                             "Watch location",
                             "Enabled; GPS fix is shown separately",
@@ -505,6 +509,7 @@ class PreviewActivity : MainActivity() {
                         ),
                         ReadinessCheck("Vibration", "Available; test to check what you feel", true),
                     )
+                }
 
                 override suspend fun testCue(): String {
                     kotlinx.coroutines.delay(1200)
