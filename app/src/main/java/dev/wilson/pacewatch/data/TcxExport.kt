@@ -268,13 +268,15 @@ internal object TcxExport {
                         if (point != null) {
                             val lat = point.getDouble("latitude")
                             val lon = point.getDouble("longitude")
-                            val elevation = point.getDouble("elevation")
+                            val elevation =
+                                if (point.isNull("elevation")) null
+                                else point.getDouble("elevation")
                             require(
                                 lat.isFinite() &&
                                     lat in -90.0..90.0 &&
                                     lon.isFinite() &&
                                     lon in -180.0..180.0 &&
-                                    elevation.isFinite()
+                                    (elevation == null || elevation.isFinite())
                             )
                             val meters = number(point.getDouble("distance"))
                             require(meters >= lastDistance && meters <= distance + .01)
@@ -283,7 +285,7 @@ internal object TcxExport {
                             text("LatitudeDegrees", lat)
                             text("LongitudeDegrees", if (lon == 180.0) -180.0 else lon)
                             close("Position")
-                            text("AltitudeMeters", elevation)
+                            elevation?.let { text("AltitudeMeters", it) }
                             text("DistanceMeters", meters)
                             lastGps = at
                         }

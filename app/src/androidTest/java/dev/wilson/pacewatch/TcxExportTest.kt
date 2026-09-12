@@ -40,6 +40,40 @@ class TcxExportTest {
             .parse(xml.byteInputStream())
 
     @Test
+    fun explicitMissingAltitudeExportsPositionWithoutAnAltitudeElement() {
+        val s = RunSession(1000, "SYNTHETIC")
+        s.metrics(3.0, 3.0)
+        s.location(2000, 40.0, -88.0, 100.0, 5.0)
+        s.metrics(6.0, 3.0)
+        s.location(3000, 40.00001, -88.0, 102.0, 5.0)
+        s.finish(3000)
+        val json = s.envelope(3000, 1.0, .9)
+        json
+            .getJSONObject("workout")
+            .getJSONArray("waypoints")
+            .getJSONObject(0)
+            .put("elevation", JSONObject.NULL)
+        val source = File(root, "missing-altitude.json")
+        source.writeText(json.toString())
+        val xml = StringWriter().also { TcxExport.write(source, it) }.toString()
+        val doc = parse(xml)
+        assertEquals(2, doc.getElementsByTagName("Position").length)
+        assertEquals(1, doc.getElementsByTagName("AltitudeMeters").length)
+        assertEquals("102.0", doc.getElementsByTagName("AltitudeMeters").item(0).textContent)
+        val trackpoints = doc.getElementsByTagName("Trackpoint")
+        assertEquals(2, trackpoints.length)
+        for (index in 0..1) {
+            val point = trackpoints.item(index) as org.w3c.dom.Element
+            assertEquals(1, point.getElementsByTagName("Position").length)
+            assertEquals(index, point.getElementsByTagName("AltitudeMeters").length)
+            assertEquals(
+                (3.0 * (index + 1)).toString(),
+                point.getElementsByTagName("DistanceMeters").item(0).textContent,
+            )
+        }
+    }
+
+    @Test
     fun rejectedGpsStillSavesSummarySplitsAndHeartRateWithoutInventingCoordinates() {
         val start = 1000000L
         val plan =

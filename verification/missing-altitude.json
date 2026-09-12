@@ -1,0 +1,70 @@
+{
+  "baseCommit": "232b3c4",
+  "status": "Missing-altitude retention and export locally verified; M1 remains in progress",
+  "policy": "Eligible coordinates survive SDK NaN or observed legacy Double.MAX_VALUE altitude, with the elevation field omitted. Missing height clears the ascent anchor and does not affect min/max. Missing summary elevation fields are omitted; native measured zero remains numeric. TCX accepts absent/null altitude and omits only AltitudeMeters. Infinite altitude and invalid horizontal values remain rejected.",
+  "redEvidence": {
+    "redCoreSha256": "4fc59520db7d5f142a15cde83cf12d47279ea9f86ab23787395fbdb8881e3dde",
+    "redOmissionCoreSha256": "45a4f41faa3f27ac92608f88ccf8a17ccb621a75769e6c76ca3e909a205de3a8",
+    "redNativeSha256": "04f8fcb28576f01d9bc440e5e6d0fe0b316e093631ad4729567b8ca2a524939b",
+    "tcxSchemaSha256": "ec392e16a33756df03d3e16fc12fd39f55601ec9e4e22cebb83243a8deb5a0dd",
+    "historicalEvidence": {
+      "payloadSha256": "71d75b000d1a2c7ad784081db55f5b5affff6ed07687b7d051aa98fa3af278d1",
+      "cacheSha256": "c7d939954ffb882edcd028834372e49621ba27359b08fdbf9f8e892015e957a3",
+      "waypoints": 1588,
+      "waypointElevationFields": 0,
+      "summaryElevationFields": [],
+      "matchingLinkedSummaryExists": true,
+      "matchingLinkedSummaryId": true,
+      "scope": "Historical captured upload and linked cache entry, not fresh service acceptance or current Pace Insights proof."
+    }
+  },
+  "localVerification": {
+    "jvm": {
+      "core": {
+        "tests": 17,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "app": {
+        "tests": 177,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    },
+    "sourceSha256": {
+      "core/src/main/kotlin/dev/wilson/pacewatch/domain/RunSession.kt": "a49f355114e688f320cad429980f6ea2282d315b32887caa3db9d1ce445ebc8d",
+      "core/src/test/kotlin/dev/wilson/pacewatch/RouteQualityTest.kt": "b58c3b8b8f182cbd133a994248dea375a0c97f198e2877d99fe7922b8415edb2",
+      "app/src/main/java/dev/wilson/pacewatch/data/RunnaPayload.kt": "fb852644af995c590798ab38f835a5a2f24dbc29a7845f0cc1b19231d67d3f6e",
+      "app/src/main/java/dev/wilson/pacewatch/data/TcxExport.kt": "36352767bd274877d7b908e0a13bf4a9aafce7c1020fd8762515773534c9fd35",
+      "app/src/androidTest/java/dev/wilson/pacewatch/TcxExportTest.kt": "60e71f4c157f22c9ebb44573e0285417871cee8fcd936e87aff88a43599346b6",
+      "app/src/androidTest/java/dev/wilson/pacewatch/RecordingDatabaseTest.kt": "9a39de0be085430162c653a55293217bfa9e3a7ad7abe77e37277087ded24a90"
+    },
+    "native": {
+      "installedSha256": {
+        "dev.wilson.pacewatch": "068466969002af6e46c2057e0cc2c22a2f4c9eb3e11d55c5c3234ed93153360d",
+        "dev.wilson.pacewatch.test": "9f57eae5083be6706cce4191ec49c3bdb6b6effe6cd3ce9161c83c55616ffc2d"
+      },
+      "fingerprint": "google/sdk_gwear_x86_64/emu64xa:17/CP2A.260330.028.E2/15706224:user/release-keys"
+    },
+    "nativeTests": 38
+  },
+  "prototype": "Initial explicit-null prototype passed 38 native tests and debug/release builds. Replaced before commit after inspecting historical accepted omission payload. Results and source retained with nullable-candidate prefix; not final-artifact evidence.",
+  "testReview": "TCX regression now checks each trackpoint position, optional altitude and exact native distance; a document-wide DistanceMeters count would also count the lap summary.",
+  "compatibility": "Historical payload omits waypoint and summary elevation and has matching linked-activity cache identity. This is corroborating historical evidence, not fresh acceptance or current Pace Insights.",
+  "remaining": "M1 vertical confidence, noise/spikes, and treatment of invalid legacy stored heights remain open. Old recording files are not rewritten. I1 live sign-in/upload/actual Pace Insights remains open; no physical watch test or grade increase.",
+  "optimizedRelease": {
+    "directory": "build/verification/release-instrumentation/1789246776935172600",
+    "passed": true,
+    "installedSha256": {
+      "dev.wilson.pacewatch": "5909b20b87ec1b79c6086444b4b79df4140357b303684e51535291f71f9a0172",
+      "dev.wilson.pacewatch.releaseprobe": "65e896fae00ac94a21d85f68b470e0cbe43b9c10c88eac88be36f238f5a95a48",
+      "dev.wilson.pacewatch.releaseprobe.test": "3d58a41da0baca9d5c6115f345cc50a25b002661f480874a51161033027d9cd7"
+    },
+    "mappingSha256": "e2dffcb6a9a0cf7169e9d57c037327c8a417ae32560a826976fd0b2898ffd31b",
+    "renamedProductionTypes": 373,
+    "scope": "Normal optimized recording/pause/resume/save/restart/reopen. Missing-value fault injection is exercised by core JVM and debug native tests, not injected into this release journey."
+  },
+  "builds": "Final debug/test and optimized release assemble/lint passed. 17 core and 177 app JVM tests plus 38 native tests passed. Unchanged 11 backup results reused; no unrelated full suite or performance rerun."
+}

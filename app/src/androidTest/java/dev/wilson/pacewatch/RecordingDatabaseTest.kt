@@ -65,6 +65,43 @@ class RecordingDatabaseTest {
     }
 
     @Test
+    fun unavailableSdkAltitudeSurvivesJournalRecoveryAndTcxExport() {
+        val s = session()
+        val boot = java.time.Duration.ofSeconds(10)
+        val metrics =
+            androidx.health.services.client.data.DataPointContainer(
+                listOf(
+                    androidx.health.services.client.data.SampleDataPoint(
+                        androidx.health.services.client.data.DataType.LOCATION,
+                        androidx.health.services.client.data.LocationData(40.0, -88.0),
+                        boot,
+                        accuracy = androidx.health.services.client.data.LocationAccuracy(5.0),
+                    )
+                )
+            )
+        s.metrics(3.0, 3.0)
+        assertTrue(dev.wilson.pacewatch.platform.ingestExerciseMetrics(s, metrics, 2000) { 2000 })
+        archive.append(RecordingJournal(s).capture(2000, 1.0, .9))
+        db.close()
+        open()
+        archive.recover(s.id)
+        val json = JSONObject(File(root, "outbox/" + s.id + ".json").readText())
+        val summary = json.getJSONObject("workout").getJSONObject("summary")
+        assertFalse(summary.has("minElevation"))
+        assertFalse(summary.has("maxElevation"))
+        assertFalse(summary.has("totalElevationGain"))
+        val points = json.getJSONObject("workout").getJSONArray("waypoints")
+        assertEquals(1, points.length())
+        assertFalse(points.getJSONObject(0).has("elevation"))
+        assertTrue(points.getJSONObject(0).isNull("elevation"))
+        assertEquals(40.0, points.getJSONObject(0).getDouble("latitude"), 0.0)
+        assertEquals(3.0, points.getJSONObject(0).getDouble("distance"), 0.0)
+        val xml = files.exportTcx(s.id).readText()
+        assertTrue(xml.contains("<Position>"))
+        assertFalse(xml.contains("<AltitudeMeters>"))
+    }
+
+    @Test
     fun splitReviewRetainsRecordedTargetsAndMarksCheckpointRecovery() {
         val plan =
             WorkoutPlan(

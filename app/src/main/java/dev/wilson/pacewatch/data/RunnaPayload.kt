@@ -33,9 +33,13 @@ fun RunSession.envelope(
             .put("distance", distance)
             .put("averageSpeed", if (duration > 0) distance / (duration / 1000.0) else 0.0)
             .put("maxSpeed", maxSpeed)
-            .put("minElevation", if (minElevation.isFinite()) minElevation.toInt() else 0)
-            .put("maxElevation", if (maxElevation.isFinite()) maxElevation.toInt() else 0)
-            .put("totalElevationGain", climb)
+            .put("minElevation", if (minElevation.isFinite()) minElevation.toInt() else null)
+            .put("maxElevation", if (maxElevation.isFinite()) maxElevation.toInt() else null)
+            .put(
+                "totalElevationGain",
+                if (minElevation.isFinite() || biometrics.nativeElevationGainMeters != null) climb
+                else null,
+            )
     val workout =
         JSONObject()
             .put("id", id)

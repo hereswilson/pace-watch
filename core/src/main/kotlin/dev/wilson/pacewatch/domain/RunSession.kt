@@ -432,7 +432,7 @@ class RunSession(
                 !lon.isFinite() ||
                 lat !in -90.0..90.0 ||
                 lon !in -180.0..180.0 ||
-                !elevation.isFinite() ||
+                elevation.isInfinite() ||
                 accuracy == null ||
                 !accuracy.isFinite() ||
                 accuracy !in 0.0..50.0
@@ -463,7 +463,7 @@ class RunSession(
                 lon !in -180.0..180.0
         )
             return
-        if (!elevation.isFinite() || !accuracy.isFinite() || accuracy < 0 || accuracy > 50) return
+        if (elevation.isInfinite() || !accuracy.isFinite() || accuracy < 0 || accuracy > 50) return
         // Historical batches use the recorded pause timeline, not callback arrival state.
         var active = true
         var pausedSincePreviousFix = false
@@ -496,11 +496,14 @@ class RunSession(
             }
         }
         lastSample = at
-        minElevation = minOf(minElevation, elevation)
-        maxElevation = max(maxElevation, elevation)
-        // Do not infer active ascent across a pause or a gap with no accepted route fixes.
-        if (continuousFix) lastElevation?.let { if (elevation > it) gpsClimb += elevation - it }
-        lastElevation = elevation
+        // SDK NaN and the observed legacy MAX_VALUE mean unavailable altitude.
+        val height = elevation.takeIf { it.isFinite() && it != Double.MAX_VALUE }
+        if (height != null) {
+            minElevation = minOf(minElevation, height)
+            maxElevation = max(maxElevation, height)
+            if (continuousFix) lastElevation?.let { if (height > it) gpsClimb += height - it }
+        }
+        lastElevation = height
         val point =
             JSONObject()
                 .put("timestamp", at)
@@ -509,7 +512,7 @@ class RunSession(
                 .put("longitude", lon)
                 .put("distance", pointDistance)
                 .put("speed", pointSpeed)
-                .put("elevation", elevation)
+                .put("elevation", height)
                 .put("accuracy", accuracy)
         if (totalPointCount == 0) {
             point.put("event", "start")

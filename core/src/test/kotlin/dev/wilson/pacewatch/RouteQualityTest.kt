@@ -6,6 +6,39 @@ import org.junit.Test
 
 class RouteQualityTest {
     @Test
+    fun legacyUnavailableAltitudeDoesNotBecomeAnEnormousMeasuredHeight() {
+        val s = RunSession(1000, "synthetic")
+        s.location(2000, 40.0, -88.0, Double.MAX_VALUE, 5.0)
+        assertEquals(1, s.points.length())
+        assertFalse(s.points.getJSONObject(0).has("elevation"))
+        assertFalse(s.minElevation.isFinite())
+        assertFalse(s.maxElevation.isFinite())
+        s.location(3000, 40.00001, -88.0, 100.0, 5.0)
+        assertEquals(100.0, s.minElevation, 0.0)
+        assertEquals(100.0, s.maxElevation, 0.0)
+        assertEquals(0.0, s.climb, 0.0)
+    }
+
+    @Test
+    fun missingAltitudeKeepsCoordinatesWithoutInventingHeightOrBridgingAscent() {
+        val s = RunSession(1000, "synthetic")
+        s.metrics(12.0, 3.0)
+        s.location(2000, 40.0, -88.0, 100.0, 5.0)
+        s.location(3000, 40.00001, -88.0, Double.NaN, 5.0)
+        assertEquals(2, s.points.length())
+        assertFalse(s.points.getJSONObject(1).has("elevation"))
+        assertTrue(s.points.getJSONObject(1).isNull("elevation"))
+        s.location(4000, 40.00002, -88.0, 150.0, 5.0)
+        assertEquals(0.0, s.climb, 0.0)
+        s.location(5000, 40.00003, -88.0, 152.0, 5.0)
+        assertEquals(2.0, s.climb, 0.0)
+        assertEquals(100.0, s.minElevation, 0.0)
+        assertEquals(152.0, s.maxElevation, 0.0)
+        assertEquals(12.0, s.distance, 0.0)
+        assertEquals(3.0, s.speed, 0.0)
+    }
+
+    @Test
     fun elevationDoesNotBridgePauseButResumesAccumulatingActiveAscent() {
         val s = RunSession(1000, "synthetic")
         s.location(2000, 40.0, -88.0, 100.0, 5.0)
