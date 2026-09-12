@@ -1,0 +1,438 @@
+{
+  "traceSha256": "89c2fd780c0258469ec16169db53b4dd21bbd666f39f7ec49bd358e2422164ec",
+  "traceErrors": [],
+  "windows": [
+    {
+      "workload": "settings",
+      "repetition": 1,
+      "startNs": 34976260345400,
+      "endNs": 34985279000000,
+      "frames": [
+        {
+          "jank_type": "Buffer Stuffing",
+          "present_type": "On-time Present",
+          "frames": "503",
+          "meanMs": "19.785000"
+        },
+        {
+          "jank_type": "PowerModeChange in progress",
+          "present_type": "Early Present",
+          "frames": "19",
+          "meanMs": "20.599000"
+        },
+        {
+          "jank_type": "PowerModeChange in progress",
+          "present_type": "Late Present",
+          "frames": "19",
+          "meanMs": "19.589000"
+        },
+        {
+          "jank_type": "Prediction Error",
+          "present_type": "Late Present",
+          "frames": "1",
+          "meanMs": "11.741000"
+        }
+      ],
+      "slices": [
+        {
+          "name": "Recomposer:animation",
+          "samples": "542",
+          "meanMs": "0.256000",
+          "maxMs": "1.306000"
+        },
+        {
+          "name": "Recomposer:recompose",
+          "samples": "542",
+          "meanMs": "0.198000",
+          "maxMs": "1.426000"
+        },
+        {
+          "name": "Record View#draw()",
+          "samples": "542",
+          "meanMs": "0.441000",
+          "maxMs": "1.957000"
+        },
+        {
+          "name": "dequeueBuffer",
+          "samples": "540",
+          "meanMs": "12.428000",
+          "maxMs": "18.818000"
+        },
+        {
+          "name": "waitForBufferRelease",
+          "samples": "540",
+          "meanMs": "12.335000",
+          "maxMs": "18.715000"
+        }
+      ]
+    },
+    {
+      "workload": "settings",
+      "repetition": 2,
+      "startNs": 34985342692700,
+      "endNs": 34994206000000,
+      "frames": [
+        {
+          "jank_type": "Buffer Stuffing",
+          "present_type": "On-time Present",
+          "frames": "501",
+          "meanMs": "14.388000"
+        },
+        {
+          "jank_type": "PowerModeChange in progress",
+          "present_type": "Early Present",
+          "frames": "15",
+          "meanMs": "16.298000"
+        },
+        {
+          "jank_type": "PowerModeChange in progress",
+          "present_type": "Late Present",
+          "frames": "13",
+          "meanMs": "16.556000"
+        },
+        {
+          "jank_type": "SurfaceFlinger Scheduling",
+          "present_type": "Late Present",
+          "frames": "3",
+          "meanMs": "14.450000"
+        }
+      ],
+      "slices": [
+        {
+          "name": "Recomposer:animation",
+          "samples": "532",
+          "meanMs": "0.227000",
+          "maxMs": "1.562000"
+        },
+        {
+          "name": "Recomposer:recompose",
+          "samples": "532",
+          "meanMs": "0.170000",
+          "maxMs": "1.530000"
+        },
+        {
+          "name": "Record View#draw()",
+          "samples": "532",
+          "meanMs": "0.405000",
+          "maxMs": "2.194000"
+        },
+        {
+          "name": "dequeueBuffer",
+          "samples": "531",
+          "meanMs": "12.110000",
+          "maxMs": "23.027000"
+        },
+        {
+          "name": "waitForBufferRelease",
+          "samples": "531",
+          "meanMs": "12.018000",
+          "maxMs": "22.954000"
+        }
+      ]
+    },
+    {
+      "workload": "settings",
+      "repetition": 3,
+      "startNs": 34994277248500,
+      "endNs": 35003098000000,
+      "frames": [
+        {
+          "jank_type": "Buffer Stuffing",
+          "present_type": "On-time Present",
+          "frames": "502",
+          "meanMs": "12.095000"
+        },
+        {
+          "jank_type": "Non Animating",
+          "present_type": "Unspecified Present",
+          "frames": "2",
+          "meanMs": "10.854000"
+        },
+        {
+          "jank_type": "PowerModeChange in progress",
+          "present_type": "Early Present",
+          "frames": "9",
+          "meanMs": "19.867000"
+        },
+        {
+          "jank_type": "PowerModeChange in progress",
+          "present_type": "Late Present",
+          "frames": "13",
+          "meanMs": "16.738000"
+        },
+        {
+          "jank_type": "PowerModeChange in progress",
+          "present_type": "On-time Present",
+          "frames": "1",
+          "meanMs": "16.884000"
+        },
+        {
+          "jank_type": "Prediction Error",
+          "present_type": "Late Present",
+          "frames": "1",
+          "meanMs": "9.746000"
+        }
+      ],
+      "slices": [
+        {
+          "name": "Recomposer:animation",
+          "samples": "528",
+          "meanMs": "0.207000",
+          "maxMs": "1.564000"
+        },
+        {
+          "name": "Recomposer:recompose",
+          "samples": "528",
+          "meanMs": "0.134000",
+          "maxMs": "1.667000"
+        },
+        {
+          "name": "Record View#draw()",
+          "samples": "528",
+          "meanMs": "0.355000",
+          "maxMs": "1.683000"
+        },
+        {
+          "name": "dequeueBuffer",
+          "samples": "527",
+          "meanMs": "12.057000",
+          "maxMs": "26.892000"
+        },
+        {
+          "name": "waitForBufferRelease",
+          "samples": "527",
+          "meanMs": "11.973000",
+          "maxMs": "26.357000"
+        }
+      ]
+    },
+    {
+      "workload": "running",
+      "repetition": 1,
+      "startNs": 35019915127200,
+      "endNs": 35028579000000,
+      "frames": [
+        {
+          "jank_type": "Buffer Stuffing",
+          "present_type": "On-time Present",
+          "frames": "238",
+          "meanMs": "5.600000"
+        },
+        {
+          "jank_type": "Non Animating",
+          "present_type": "Unspecified Present",
+          "frames": "1",
+          "meanMs": "10.832000"
+        },
+        {
+          "jank_type": "PowerModeChange in progress",
+          "present_type": "Early Present",
+          "frames": "1",
+          "meanMs": "13.366000"
+        },
+        {
+          "jank_type": "PowerModeChange in progress",
+          "present_type": "Unspecified Present",
+          "frames": "12",
+          "meanMs": "6.461000"
+        }
+      ],
+      "slices": [
+        {
+          "name": "Recomposer:animation",
+          "samples": "20",
+          "meanMs": "0.387000",
+          "maxMs": "0.640000"
+        },
+        {
+          "name": "Recomposer:recompose",
+          "samples": "82",
+          "meanMs": "0.582000",
+          "maxMs": "3.916000"
+        },
+        {
+          "name": "Record View#draw()",
+          "samples": "473",
+          "meanMs": "0.281000",
+          "maxMs": "8.442000"
+        },
+        {
+          "name": "dequeueBuffer",
+          "samples": "252",
+          "meanMs": "0.141000",
+          "maxMs": "19.071000"
+        },
+        {
+          "name": "waitForBufferRelease",
+          "samples": "3",
+          "meanMs": "6.678000",
+          "maxMs": "19.008000"
+        }
+      ]
+    },
+    {
+      "workload": "running",
+      "repetition": 2,
+      "startNs": 35028614562300,
+      "endNs": 35037258000000,
+      "frames": [
+        {
+          "jank_type": "App Deadline Missed",
+          "present_type": "Late Present",
+          "frames": "6",
+          "meanMs": "17.187000"
+        },
+        {
+          "jank_type": "Buffer Stuffing",
+          "present_type": "On-time Present",
+          "frames": "284",
+          "meanMs": "5.757000"
+        },
+        {
+          "jank_type": "Non Animating",
+          "present_type": "Unspecified Present",
+          "frames": "2",
+          "meanMs": "6.038000"
+        },
+        {
+          "jank_type": "PowerModeChange in progress",
+          "present_type": "Early Present",
+          "frames": "5",
+          "meanMs": "10.049000"
+        },
+        {
+          "jank_type": "PowerModeChange in progress",
+          "present_type": "Unspecified Present",
+          "frames": "3",
+          "meanMs": "6.026000"
+        },
+        {
+          "jank_type": "Prediction Error",
+          "present_type": "Early Present",
+          "frames": "7",
+          "meanMs": "6.408000"
+        },
+        {
+          "jank_type": "Prediction Error",
+          "present_type": "Late Present",
+          "frames": "3",
+          "meanMs": "14.748000"
+        }
+      ],
+      "slices": [
+        {
+          "name": "Recomposer:animation",
+          "samples": "50",
+          "meanMs": "0.248000",
+          "maxMs": "0.829000"
+        },
+        {
+          "name": "Recomposer:recompose",
+          "samples": "103",
+          "meanMs": "0.512000",
+          "maxMs": "3.506000"
+        },
+        {
+          "name": "Record View#draw()",
+          "samples": "506",
+          "meanMs": "0.266000",
+          "maxMs": "4.985000"
+        },
+        {
+          "name": "dequeueBuffer",
+          "samples": "310",
+          "meanMs": "1.769000",
+          "maxMs": "19.082000"
+        },
+        {
+          "name": "waitForBufferRelease",
+          "samples": "49",
+          "meanMs": "10.844000",
+          "maxMs": "19.032000"
+        }
+      ]
+    },
+    {
+      "workload": "running",
+      "repetition": 3,
+      "startNs": 35037276256400,
+      "endNs": 35045856000000,
+      "frames": [
+        {
+          "jank_type": "App Deadline Missed",
+          "present_type": "Late Present",
+          "frames": "6",
+          "meanMs": "15.873000"
+        },
+        {
+          "jank_type": "Buffer Stuffing",
+          "present_type": "On-time Present",
+          "frames": "301",
+          "meanMs": "5.902000"
+        },
+        {
+          "jank_type": "Non Animating",
+          "present_type": "Unspecified Present",
+          "frames": "2",
+          "meanMs": "6.232000"
+        },
+        {
+          "jank_type": "PowerModeChange in progress",
+          "present_type": "Early Present",
+          "frames": "3",
+          "meanMs": "8.721000"
+        },
+        {
+          "jank_type": "PowerModeChange in progress",
+          "present_type": "Late Present",
+          "frames": "1",
+          "meanMs": "5.961000"
+        },
+        {
+          "jank_type": "PowerModeChange in progress",
+          "present_type": "Unspecified Present",
+          "frames": "4",
+          "meanMs": "6.014000"
+        },
+        {
+          "jank_type": "Prediction Error",
+          "present_type": "Early Present",
+          "frames": "4",
+          "meanMs": "6.408000"
+        }
+      ],
+      "slices": [
+        {
+          "name": "Recomposer:animation",
+          "samples": "30",
+          "meanMs": "0.277000",
+          "maxMs": "0.947000"
+        },
+        {
+          "name": "Recomposer:recompose",
+          "samples": "83",
+          "meanMs": "0.624000",
+          "maxMs": "3.354000"
+        },
+        {
+          "name": "Record View#draw()",
+          "samples": "503",
+          "meanMs": "0.260000",
+          "maxMs": "4.146000"
+        },
+        {
+          "name": "dequeueBuffer",
+          "samples": "320",
+          "meanMs": "0.671000",
+          "maxMs": "22.082000"
+        },
+        {
+          "name": "waitForBufferRelease",
+          "samples": "32",
+          "meanMs": "6.151000",
+          "maxMs": "22.018000"
+        }
+      ]
+    }
+  ]
+}
