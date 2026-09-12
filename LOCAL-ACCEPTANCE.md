@@ -35,6 +35,8 @@ Grade all 12 categories from the evaluation: running usefulness; measurement cor
 
 ## Progress
 
+- Four native-service request rejection/retry cases pass on the Wear emulator: pause, resume, and end requests for finish/discard. The session ID, committed GPS count/distance and platform ownership survive rejection; busy clears and retry saves or deliberately discards. No production changes. [Evidence](verification/request-rejection.json). Initial start failures, lost-success responses and arbitrary repeated schedules remain open.
+
 - Actual phone TalkBack now passes a bounded account journey using virtual-touchscreen events: next-item swipe, Sign in activation with blank-input guidance, and Back activation. Two hardware runs pass and restore all settings; prior app-injected swipes did not move focus. No production change needed. [Evidence](verification/phone-talkback.json). Remaining screen-reader flows and spoken-output assessment stay open.
 
 - Companion accessibility headings added after two expected red regressions. Account label associations/focusability and polite feedback remain verified. All 14 ordinary phone Android tests and 20 phone JVM tests pass, with build/format/lint. [Evidence](verification/phone-accessibility.json). TalkBack is installed; actual phone navigation and announcements remain the next separate acceptance step.

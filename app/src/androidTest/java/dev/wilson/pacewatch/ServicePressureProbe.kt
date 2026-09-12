@@ -20,7 +20,12 @@ import org.json.JSONObject
 import org.junit.Assert.*
 
 /** Test-only interception: platform executes the command, but its completion is held for replay. */
-internal fun exerciseServicePressure(context: Context, action: String, id: String) {
+internal fun exerciseServicePressure(
+    context: Context,
+    action: String,
+    id: String,
+    reject: Boolean = false,
+) {
     check(android.os.Build.HARDWARE in setOf("ranchu", "goldfish"))
     require(action in setOf("pause", "resume", "finish", "discard"))
     val service = requireNotNull(RunService.current)
@@ -57,10 +62,12 @@ internal fun exerciseServicePressure(context: Context, action: String, id: Strin
     val held = SettableFuture.create<Void>()
     val requested = CompletableFuture<ListenableFuture<*>>()
     val ends = AtomicInteger()
+    val rejection = CompletableFuture<Unit>()
     val methodToHold =
         when (action) {
             "resume" -> "resumeExerciseAsync"
             "discard" -> "endExerciseAsync"
+            "finish" -> if (reject) "endExerciseAsync" else "pauseExerciseAsync"
             else -> "pauseExerciseAsync"
         }
     val proxy =
@@ -68,6 +75,12 @@ internal fun exerciseServicePressure(context: Context, action: String, id: Strin
             ExerciseClient::class.java.classLoader,
             arrayOf(ExerciseClient::class.java),
         ) { _, method, args ->
+            if (reject && method.name == methodToHold && !rejection.isDone) {
+                rejection.complete(Unit)
+                return@newProxyInstance SettableFuture.create<Void>().apply {
+                    setException(IllegalStateException("Synthetic request rejected"))
+                }
+            }
             if (method.name == "endExerciseAsync") ends.incrementAndGet()
             val result = method.invoke(client, *(args ?: emptyArray()))
             if (method.name == methodToHold && !requested.isDone) {
@@ -77,6 +90,68 @@ internal fun exerciseServicePressure(context: Context, action: String, id: Strin
         } as ExerciseClient
     try {
         onOwner { delegateField.set(service, lazyOf(proxy)) }
+        if (reject) {
+            val before = requireNotNull(ArchiveProvider.get(context).database.recordings().run(id))
+            service.command(action)
+            rejection.get(10, TimeUnit.SECONDS)
+            waitFor("Rejected command retained") {
+                RecordingBus.mutable.value.let {
+                    !it.busy && it.status.contains("Synthetic request rejected")
+                }
+            }
+            val retained = RecordingBus.mutable.value
+            assertEquals(id, retained.id)
+            assertFalse(retained.ended)
+            assertEquals(action in setOf("resume", "finish"), retained.paused)
+            val checkpoint =
+                requireNotNull(ArchiveProvider.get(context).database.recordings().run(id))
+            assertEquals(before.state, checkpoint.state)
+            assertTrue(checkpoint.pointCount >= before.pointCount)
+            assertTrue(checkpoint.distance >= before.distance)
+            assertEquals(0, ends.get())
+            assertEquals(
+                ExerciseTrackedStatus.OWNED_EXERCISE_IN_PROGRESS,
+                client.getCurrentExerciseInfoAsync().get(10, TimeUnit.SECONDS).exerciseTrackedStatus,
+            )
+            // Restore real responses for retry; no held-completion or pressure injection here.
+            onOwner { delegateField.set(service, original) }
+            service.command(action)
+            if (action in setOf("pause", "resume")) {
+                waitFor("Retry updates pause state") {
+                    RecordingBus.mutable.value.let { !it.busy && it.paused == (action == "pause") }
+                }
+                assertEquals(id, RecordingBus.mutable.value.id)
+                service.command("finish")
+            }
+            waitFor("Retry finalizes recording") { RecordingBus.mutable.value.id == null }
+            val row = ArchiveProvider.get(context).database.recordings().run(id)
+            if (action == "discard") assertNull(row)
+            else {
+                assertNotNull(row)
+                assertEquals("saved", row!!.state)
+                assertTrue(row.pointCount >= before.pointCount)
+                assertTrue(row.distance >= before.distance)
+                assertEquals(id, RecordingBus.mutable.value.savedId)
+            }
+            assertNotEquals(
+                ExerciseTrackedStatus.OWNED_EXERCISE_IN_PROGRESS,
+                client.getCurrentExerciseInfoAsync().get(10, TimeUnit.SECONDS).exerciseTrackedStatus,
+            )
+            File(context.filesDir, "platform-probe")
+                .apply { mkdirs() }
+                .resolve("rejection-$action.json")
+                .writeText(
+                    JSONObject()
+                        .put("action", action)
+                        .put("rejectedMethod", methodToHold)
+                        .put("retainedId", true)
+                        .put("committedSamplesPreserved", true)
+                        .put("retryPassed", true)
+                        .put("saved", action != "discard")
+                        .toString()
+                )
+            return
+        }
         service.command(action)
         requested.get(10, TimeUnit.SECONDS).get(10, TimeUnit.SECONDS)
         val accepted = onOwner {

@@ -619,7 +619,12 @@ class PlatformFlowProbe {
                         ?.pointCount
                         ?.let { count -> count > 0 } == true
                 }
-                exerciseServicePressure(context, it, runId!!)
+                exerciseServicePressure(
+                    context,
+                    it,
+                    runId!!,
+                    InstrumentationRegistry.getArguments().getString("rejectRequest") == "true",
+                )
                 return
             }
             if (revokeToken != null) {

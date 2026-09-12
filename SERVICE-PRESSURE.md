@@ -4,7 +4,15 @@ Before implementation: exercise the actual RunService on a Wear emulator, holdin
 
 While the response is held, the session must be sealed and paused, the command must remain busy, and accepted distance must not change. After release, save exactly once (or retain the explicit discard intent), end the platform exercise once, and leave no owned exercise running. Saved records must retain accepted GPS and the buffer-limit stop reason. Restore the test interception even on failure; preserve existing emulator data and clean up only the synthetic fixture. This is a deterministic injected interleaving, not evidence of physical callback timing or heap usage.
 
-## Result
+## Request rejection criteria (before execution)
+
+The `rejection` probe rejects one pause/resume request, or the end request for finish/discard, before forwarding that request to Health Services. The same real emulator workout fixture must retain its recording ID and committed GPS/distance, clear busy, expose the failure, and retain a platform-owned exercise. A rejected finish may already have successfully paused; it must remain paused and recoverable. Retrying against the real client must complete the action and then save (or intentionally discard) without leaving an owned exercise. This does not model a request that succeeds remotely but loses its response, initial start failures, or process death.
+
+Run with `tools/platform_probe.py --serial emulator-5554 --mode rejection` after installing the current debug app and test APKs.
+
+All four rejection/retry cases pass on emulator-5554. The check asserts the same recording ID and row state after rejection, nondecreasing committed GPS count/distance, cleared busy state, an explicit error, correct pause state and retained platform ownership. Retry reaches saved state (pause/resume/finish) or deletion (discard), leaving no owned platform exercise. This is bounded count/distance conservation, not a comparison of every stored sample's content. The production app is unchanged; see [request-rejection.json](verification/request-rejection.json). Both debug APK builds, formatting and watch lint pass. All four original pressure cases were rerun on this test APK and pass, checking the shared harness's existing path. No full production suite was rerun for this test-only change.
+
+## Pressure result
 
 All four command interleavings passed on emulator-5554. The production code is unchanged from 9f88343. The test forwards actual ExerciseClient requests to the emulator, holds the completion returned to RunService, and delivers 2,049 native heart samples through its real callback on RecorderThread. The whole-batch budget seals the session while the command is still busy.
 

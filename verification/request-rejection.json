@@ -1,0 +1,22 @@
+{
+  "accepted": true,
+  "scope": "Four one-shot platform request rejections before delegation, followed by real-client retry on a Wear emulator",
+  "serial": "emulator-5554",
+  "productionChanged": false,
+  "appSha256": "3aa5116d17812e9496a6c40c2bb8649dde976831287b628e2f4c85757a556c92",
+  "testSha256": "00ac75d4cf1696054a4a2c064ebc2629f17f01a869ea198b82543ba9d870d4a1",
+  "passedCases": ["pause", "resume", "finish-end", "discard-end"],
+  "sharedHarnessRegression": "All four original pressure cases rerun and pass on the same test APK",
+  "assertions": [
+    "same recording ID and row state after rejection",
+    "committed GPS count and distance do not decrease",
+    "busy clears and rejection is reported",
+    "finish end rejection retains successfully paused state",
+    "rejected operation is not forwarded to platform",
+    "retry saves or intentionally discards",
+    "no owned exercise remains after completion"
+  ],
+  "checks": ["spotlessApply", ":app:assembleDebug", ":app:assembleDebugAndroidTest", ":app:lintDebug"],
+  "rawEvidence": "build/verification/platform/rejection-{pause,resume,finish,discard}.{txt,json}",
+  "notEstablished": ["initial start failures", "successful operation with lost response", "arbitrary repeated failure schedules", "all sample content equality", "physical watch behavior"]
+}
