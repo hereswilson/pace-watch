@@ -1,10 +1,63 @@
 package dev.wilson.pacewatch
 
+import dev.wilson.pacewatch.data.envelope
 import dev.wilson.pacewatch.domain.*
 import org.junit.Assert.*
 import org.junit.Test
 
 class RoutePreviewTest {
+    @Test
+    fun rawGeographicJumpSurvivesEnvelopeAndPreviewWithoutChangingNativeMetrics() {
+        val session = RunSession(1000, "Coordinate policy", timestamped = true)
+        val latitudes = listOf(40.0, 41.0, 40.00002)
+        latitudes.forEachIndexed { i, lat ->
+            val at = 1000L + i * 1000
+            session.metricsAt(at, i * 3.0, 3.0)
+            session.location(at, lat, -88.0, 100.0, 5.0)
+        }
+        assertEquals(6.0, session.distance, 0.0)
+        assertEquals(3.0, session.speed, 0.0)
+        session.finish(3000)
+        val workout = session.envelope(3000, 1.0, .9).getJSONObject("workout")
+        val samples = workout.getJSONArray("waypoints")
+        assertEquals(3, samples.length())
+        val reducer = RouteReducer(3, 1000, 3000, emptyList())
+        repeat(3) { i ->
+            val point = samples.getJSONObject(i)
+            assertEquals(latitudes[i], point.getDouble("latitude"), 0.0)
+            assertEquals(i * 3.0, point.getDouble("distance"), 0.0)
+            assertEquals(3.0, point.getDouble("speed"), 0.0)
+            reducer.add(
+                point.getLong("timestamp"),
+                point.getDouble("latitude"),
+                point.getDouble("longitude"),
+            )
+        }
+        val preview = reducer.finish()
+        assertEquals(3, preview.recordedPoints)
+        assertEquals(0, preview.discardedPoints)
+        assertEquals(0, preview.gaps)
+        assertEquals(0f, preview.points[1].y, 0f)
+        assertEquals(1f, preview.points[0].y, 0f)
+    }
+
+    @Test
+    fun coordinateAndReportedAccuracyBoundariesRejectInvalidFixes() {
+        val session = RunSession(1000, "Coordinate boundaries")
+        session.metrics(12.0, 3.0)
+        session.location(1000, 90.0, 180.0, 0.0, 50.0)
+        session.location(2000, -90.0, -180.0, 0.0, 0.0)
+        session.location(3000, 90.00001, 0.0, 0.0, 1.0)
+        session.location(4000, 0.0, -180.00001, 0.0, 1.0)
+        session.location(5000, 0.0, 0.0, 0.0, 50.00001)
+        session.location(6000, Double.NaN, 0.0, 0.0, 1.0)
+        session.location(7000, 0.0, 0.0, Double.POSITIVE_INFINITY, 1.0)
+        session.location(8000, 0.0, 0.0, 0.0, -0.00001)
+        assertEquals(2, session.totalPointCount)
+        assertEquals(12.0, session.distance, 0.0)
+        assertEquals(3.0, session.speed, 0.0)
+    }
+
     @Test
     fun zeroMissingSamplesDoNotBreakContinuousRoutes() {
         val reducer = RouteReducer(3, 1000, 5000, emptyList())
