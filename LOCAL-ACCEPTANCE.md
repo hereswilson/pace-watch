@@ -35,6 +35,8 @@ Grade all 12 categories from the evaluation: running usefulness; measurement cor
 
 ## Progress
 
+- Phone discovery/link UI recovery now passes against the production error classification: empty/failed discovery, unconfirmed acknowledgement, pending cancellation warning and successful synthetic retry. Five targeted account UI tests, phone builds, formatting and lint pass. [Evidence](verification/phone-account-flows.json). Actual Data Layer transport and live authentication remain separate open criteria.
+
 - The [UI state inventory](UI-STATE-INVENTORY.md) maps all 15 current watch destinations, shared overlays and both companion destinations to existing checks and explicit remaining evidence. The phone error follow-up passes four targeted emulator UI tests, including eight failure types both signed out and connected. Build/format/lint pass; production behavior is unchanged. This closes that message/recovery coverage gap, not full visual or live acceptance.
 
 - Acceptance criteria recorded before implementation. Passes 1-4 remain in progress/not yet complete.

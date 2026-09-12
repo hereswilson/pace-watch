@@ -1,5 +1,6 @@
 package dev.wilson.pacewatch.phone
 
+import android.content.Intent
 import android.os.SystemClock
 import android.view.View
 import android.view.ViewGroup
@@ -10,6 +11,7 @@ import android.widget.EditText
 import android.widget.TextView
 import androidx.lifecycle.Lifecycle
 import androidx.test.core.app.ActivityScenario
+import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import org.junit.Assert.*
 import org.junit.Test
@@ -125,6 +127,52 @@ class PhoneAccountUiTest {
             }
             click(scenario, "Check connection")
             message(scenario, "Connection verified.")
+        }
+    }
+
+    @Test
+    fun discoveryAndUnconfirmedLinkRecoverWithoutClaimingAReceipt() {
+        val intent =
+            Intent(ApplicationProvider.getApplicationContext(), AccountPreviewActivity::class.java)
+                .putExtra("scenario", "link-recovery")
+        ActivityScenario.launch<AccountPreviewActivity>(intent).use { scenario ->
+            signIn(scenario, "success@example.com")
+            message(scenario, "Account saved on phone")
+            click(scenario, "Find watch")
+            message(scenario, "No watch is ready.")
+            click(scenario, "Find watch")
+            message(scenario, "Link not confirmed. Check the watch;")
+            click(scenario, "Find watch")
+            click(scenario, "Link Samsung test watch")
+            click(scenario, "Link watch")
+            message(scenario, "Link not confirmed. Check the watch;")
+            message(scenario, "Account saved on phone")
+            click(scenario, "Link Samsung test watch")
+            click(scenario, "Link watch")
+            message(scenario, "Working...")
+            scenario.onActivity {
+                assertTrue(fields(it.window.decorView).all { input -> !input.isEnabled })
+            }
+            click(scenario, "Cancel request")
+            message(scenario, "A transfer already sent may still finish; check the watch.")
+            scenario.onActivity {
+                assertFalse(
+                    views(it.window.decorView).filterIsInstance<TextView>().any { view ->
+                        view.isShown && view.text.contains("The watch verified and saved")
+                    }
+                )
+            }
+            click(scenario, "Find watch")
+            click(scenario, "Link Samsung test watch")
+            click(scenario, "Link watch")
+            message(scenario, "The watch verified and saved the session.")
+            scenario.onActivity {
+                assertFalse(
+                    views(it.window.decorView).filterIsInstance<Button>().any { view ->
+                        view.isShown && view.text == "Link Samsung test watch"
+                    }
+                )
+            }
         }
     }
 
