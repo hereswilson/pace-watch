@@ -228,6 +228,9 @@ class PresentationTest {
         var recovered = false
         var historyGate: CompletableDeferred<Unit>? = null
         var historyFailure = false
+        var historyPrefix = "run-"
+        var historyIgnoresCancellation = false
+        var runGate: CompletableDeferred<Unit>? = null
         var pages = mutableListOf<Int>()
         var paged = false
         var unreadable = false
@@ -257,6 +260,7 @@ class PresentationTest {
             else listOf(run("saved"))
 
         override suspend fun run(id: String): SavedRun {
+            runGate?.await()
             check(!unreadable)
             return SavedRun(id, "Run", 1000, 100.0, 10000, 10.0, recoveryAvailable = recoverable)
         }
@@ -268,11 +272,13 @@ class PresentationTest {
         }
 
         override suspend fun historyPage(offset: Int, limit: Int): List<SavedRun> {
-            historyGate?.await()
+            val prefix = historyPrefix
+            if (historyIgnoresCancellation) withContext(NonCancellable) { historyGate?.await() }
+            else historyGate?.await()
             if (paged) pages.add(offset)
             check(!historyFailure) { "Saved runs unavailable. Try again." }
             if (!paged) return history()
-            return (offset until minOf(offset + limit, 75)).map { run("run-$it") }
+            return (offset until minOf(offset + limit, 75)).map { run("$prefix$it") }
         }
 
         override suspend fun delete(id: String) {
@@ -852,6 +858,48 @@ class PresentationTest {
         assertFalse(model.state.value.hasMoreRuns)
         assertEquals("", model.state.value.message)
         assertEquals(listOf(0, 50, 50), store.pages)
+    }
+
+    @Test
+    fun oldPageCannotAppendToARefreshedHistoryEvenIfReadIgnoresCancellation() {
+        for (initial in listOf(false, true)) {
+            val recorder = Recorder().apply { state.value = RecordingSnapshot() }
+            val store = Store().apply { paged = true }
+            val model = RunViewModel(recorder, store, Account())
+            if (!initial) model.dispatch(Action.Navigate(Screen.HISTORY))
+            val gate = CompletableDeferred<Unit>()
+            store.historyGate = gate
+            store.historyIgnoresCancellation = true
+            model.dispatch(if (initial) Action.Navigate(Screen.HISTORY) else Action.LoadMoreHistory)
+            model.dispatch(Action.Back)
+            store.historyGate = null
+            store.historyPrefix = "fresh-"
+            model.dispatch(Action.Navigate(Screen.HISTORY))
+            gate.complete(Unit)
+            assertEquals(
+                "initial=$initial",
+                (0 until 50).map { "fresh-$it" },
+                model.state.value.runs.map { it.id },
+            )
+            assertTrue(model.state.value.hasMoreRuns)
+            assertFalse(model.state.value.working)
+        }
+    }
+
+    @Test
+    fun openingSavedRunCannotHideARecordingThatStartsWhileLoading() {
+        val recorder = Recorder().apply { state.value = RecordingSnapshot() }
+        val store = Store()
+        val model = RunViewModel(recorder, store, Account())
+        model.dispatch(Action.Navigate(Screen.HISTORY))
+        val gate = CompletableDeferred<Unit>()
+        store.runGate = gate
+        model.dispatch(Action.OpenRun("saved"))
+        recorder.state.value = RecordingSnapshot(id = "new-live")
+        gate.complete(Unit)
+        assertEquals(Screen.RUNNING, model.state.value.screen)
+        assertEquals("new-live", model.state.value.live.id)
+        assertFalse(model.state.value.working)
     }
 
     @Test

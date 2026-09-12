@@ -211,6 +211,7 @@ class RunViewModel(
     init {
         viewModelScope.launch {
             recorder.state.collect { live ->
+                if (live.id != null) navigationJob?.cancel()
                 if (live.id != null && cueJob != null) cancelCueTest()
                 if (live.id != null && accountJob?.isActive == true) {
                     accountRevision++
@@ -610,11 +611,17 @@ class RunViewModel(
             }
             Screen.HISTORY -> {
                 val runs = repository.historyPage(0, 50)
+                currentCoroutineContext().ensureActive()
                 mutable.update { it.copy(runs = runs, hasMoreRuns = runs.size == 50) }
             }
-            Screen.PLANS -> setCatalog(repository.catalog())
+            Screen.PLANS -> {
+                val catalog = repository.catalog()
+                currentCoroutineContext().ensureActive()
+                setCatalog(catalog)
+            }
             Screen.CONNECTION -> {
                 val status = account.status()
+                currentCoroutineContext().ensureActive()
                 mutable.update { it.copy(connection = status) }
             }
             Screen.ZONES ->
@@ -854,8 +861,9 @@ class RunViewModel(
                     }
             Action.LoadMoreHistory ->
                 if (value.screen == Screen.HISTORY && !value.working && value.hasMoreRuns)
-                    work {
+                    navigation {
                         val next = repository.historyPage(value.runs.size, 50)
+                        currentCoroutineContext().ensureActive()
                         mutable.update {
                             it.copy(
                                 runs = (it.runs + next).distinctBy { run -> run.id },
