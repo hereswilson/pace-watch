@@ -106,7 +106,8 @@
       "mappingSha256": "5c49b379e9afa89e23f0f1a449bafca6f0fbb2d94702efa6e5a7f0b221428563",
       "servicesAfter": "ACTIVITY MANAGER SERVICES (dumpsys activity services)\n  (nothing)\n"
     },
-    "visualInspection": "Running and saved screenshots correct. Automatic reopened screenshot incomplete again. Original retained; later wake/settled screenshot inspected and matched summary. U2 capture timing remains open."
+    "visualInspection": "Corrected by capture-pixel-correction.json: original saved/reopened PNGs are pixel-identical, including the complete summary. Earlier blank/incomplete assessment was incorrect; later recapture was unnecessary.",
+    "supersededVisualAssessment": "Running and saved screenshots correct. Automatic reopened screenshot incomplete again. Original retained; later wake/settled screenshot inspected and matched summary. U2 capture timing remains open."
   },
   "validation": "Formatting, debug APK/test APK and lint, release APK and lint passed. No phone suite or full Android suite rerun.",
   "contract": [

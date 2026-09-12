@@ -64,11 +64,16 @@ result = call("shell", "am", "instrument", "-w", "-e", "class",
 for name in ["result.json", "running.png", "saved.png", "reopened.png"]:
     fetched = call("exec-out", "run-as", host, "cat", "files/release-acceptance/" + name,
                    binary=True, check=False)
-    if fetched.returncode == 0:
+    valid_png = not name.endswith(".png") or fetched.stdout.startswith(b"\x89PNG\r\n\x1a\n")
+    if fetched.returncode == 0 and valid_png:
         (out / name).write_bytes(fetched.stdout)
+    else:
+        report.setdefault("fetchErrors", []).append(name)
+        (out / (name + ".fetch-error.txt")).write_bytes(fetched.stdout + fetched.stderr)
 if (out / "result.json").exists():
     report["journey"] = json.loads((out / "result.json").read_text(encoding="utf-8"))
-report["passed"] = "OK (1 test)" in result.stdout and report.get("journey", {}).get("passed") is True
+report["passed"] = ("OK (1 test)" in result.stdout and report.get("journey", {}).get("passed") is True
+                    and not report.get("fetchErrors"))
 report["mappingSha256"] = hashlib.sha256(mapping.read_bytes()).hexdigest()
 report["servicesAfter"] = call("shell", "dumpsys", "activity", "services", app).stdout
 (out / "report.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")

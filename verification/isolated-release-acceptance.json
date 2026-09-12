@@ -64,11 +64,13 @@
     },
     {
       "directory": "1789237173797714800",
-      "result": "Journey assertions pass; reopened screenshot captured before content drew"
+      "result": "Journey assertions pass. Raw reopened summary pixels exactly match saved reference; earlier blank/premature assessment was incorrect. See capture-pixel-correction.json.",
+      "supersededResult": "Journey assertions pass; reopened screenshot captured before content drew"
     },
     {
       "directory": "1789237293906116500",
-      "result": "Journey assertions pass; accessibility idle alone still captured blank content. Later ADB screenshot showed correct persisted summary."
+      "result": "Journey assertions pass. Raw reopened summary pixels exactly match saved reference; earlier blank/premature assessment was incorrect. See capture-pixel-correction.json.",
+      "supersededResult": "Journey assertions pass; accessibility idle alone still captured blank content. Later ADB screenshot showed correct persisted summary."
     }
   ],
   "visual_review": {
@@ -104,5 +106,6 @@
     "result.json": "0ccf10b59997daf5b8e4d7d7f4793b258aa13c5a1694a34cd30fd29db1028a27",
     "running.png": "81605dae68da604f9283b922b45e4aaeaaa8ca39af92a5faf2c5e07681f0e669",
     "saved.png": "71650ec0f66b4c138e796a9d7029bcbc0fd542fe63eae797812c5c2cf9934538"
-  }
+  },
+  "captureAssessmentCorrection": "verification/capture-pixel-correction.json"
 }

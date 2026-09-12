@@ -106,7 +106,8 @@
       "mappingSha256": "00b248f64fadd76061880169d2df2141682a120581ea55d7547db953db4978a2",
       "servicesAfter": "ACTIVITY MANAGER SERVICES (dumpsys activity services)\n  (nothing)\n"
     },
-    "visualInspection": "Running and saved inspected. Automatic reopened.png mostly blank/incomplete despite passing labels; retained. Later woke emulator, verified saved-summary labels, recaptured reopened-settled.png and visually inspected matching distance/duration/pace. U2 capture readiness remains open."
+    "visualInspection": "Corrected by capture-pixel-correction.json: original saved/reopened PNGs are pixel-identical, including the complete summary. Earlier blank/incomplete assessment was incorrect; later recapture was unnecessary.",
+    "supersededVisualAssessment": "Running and saved inspected. Automatic reopened.png mostly blank/incomplete despite passing labels; retained. Later woke emulator, verified saved-summary labels, recaptured reopened-settled.png and visually inspected matching distance/duration/pace. U2 capture readiness remains open."
   },
   "builds": "Formatting, debug build/test APK and lint, release build and lint passed. Phone and complete Android suites not rerun.",
   "policy": {

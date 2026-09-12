@@ -1,0 +1,155 @@
+{
+  "status": "Corrected false blank-capture assessments; no demonstrated app rendering defect in these files",
+  "baseCommit": "d8437c1",
+  "method": "Pillow decode to RGBA; compare saved and reopened pixels in a fixed region containing the four summary labels at the recorded 498x498 layout. Also compare whole images and count opaque nonblack pixels. This is historical capture analysis, not a general layout/OCR acceptance gate.",
+  "findings": [
+    {
+      "directory": "build/verification/release-instrumentation/1789237173797714800",
+      "savedSha256": "1e46d3dd35cd56ca12f44ab80f8d061a41d3d607b14c3de49ef352ac7ee28e65",
+      "reopenedSha256": "51604737971171b5ffa2d64977e346dada56c65fbe1945d697d9b5c6f0cfbaaa",
+      "dimensions": [
+        498,
+        498
+      ],
+      "wholeImageIdentical": false,
+      "summaryRegion": [
+        100,
+        60,
+        400,
+        340
+      ],
+      "summaryPixelsIdentical": true,
+      "reopenedOpaqueLitPixelsInSummary": 8775
+    },
+    {
+      "directory": "build/verification/release-instrumentation/1789237293906116500",
+      "savedSha256": "712fe083d2051eebc0e30cb7c6ece589e32ec04e505df74efede7e969b4e7f0f",
+      "reopenedSha256": "712fe083d2051eebc0e30cb7c6ece589e32ec04e505df74efede7e969b4e7f0f",
+      "dimensions": [
+        498,
+        498
+      ],
+      "wholeImageIdentical": true,
+      "summaryRegion": [
+        100,
+        60,
+        400,
+        340
+      ],
+      "summaryPixelsIdentical": true,
+      "reopenedOpaqueLitPixelsInSummary": 8851
+    },
+    {
+      "directory": "build/verification/release-instrumentation/1789237452567375800",
+      "savedSha256": "71650ec0f66b4c138e796a9d7029bcbc0fd542fe63eae797812c5c2cf9934538",
+      "reopenedSha256": "71650ec0f66b4c138e796a9d7029bcbc0fd542fe63eae797812c5c2cf9934538",
+      "dimensions": [
+        498,
+        498
+      ],
+      "wholeImageIdentical": true,
+      "summaryRegion": [
+        100,
+        60,
+        400,
+        340
+      ],
+      "summaryPixelsIdentical": true,
+      "reopenedOpaqueLitPixelsInSummary": 8884
+    },
+    {
+      "directory": "build/verification/release-instrumentation/1789242681849336100",
+      "savedSha256": "a95d7c39428f12d94342e96d195a9855e02c8082207d3d8a5bba0ef717f346b3",
+      "reopenedSha256": "a95d7c39428f12d94342e96d195a9855e02c8082207d3d8a5bba0ef717f346b3",
+      "dimensions": [
+        498,
+        498
+      ],
+      "wholeImageIdentical": true,
+      "summaryRegion": [
+        100,
+        60,
+        400,
+        340
+      ],
+      "summaryPixelsIdentical": true,
+      "reopenedOpaqueLitPixelsInSummary": 8817
+    },
+    {
+      "directory": "build/verification/release-instrumentation/1789243786046819900",
+      "savedSha256": "08f0d37db3af8def565fd7c73632143abc483b83b217aeda915abc3bbb076205",
+      "reopenedSha256": "08f0d37db3af8def565fd7c73632143abc483b83b217aeda915abc3bbb076205",
+      "dimensions": [
+        498,
+        498
+      ],
+      "wholeImageIdentical": true,
+      "summaryRegion": [
+        100,
+        60,
+        400,
+        340
+      ],
+      "summaryPixelsIdentical": true,
+      "reopenedOpaqueLitPixelsInSummary": 8831
+    },
+    {
+      "directory": "build/verification/release-instrumentation/1789244440898353100",
+      "savedSha256": "87ec13f959ef29bdec6cf98d33ea566a00a52bf45e518aacb498bb25e1b3d32f",
+      "reopenedSha256": "00d6cd3e8ff4ed9deb20c0dd10bd3d8f7a5ad612b165083f7a250e8fc021c4df",
+      "dimensions": [
+        498,
+        498
+      ],
+      "wholeImageIdentical": false,
+      "summaryRegion": [
+        100,
+        60,
+        400,
+        340
+      ],
+      "summaryPixelsIdentical": true,
+      "reopenedOpaqueLitPixelsInSummary": 8851
+    }
+  ],
+  "interpretation": "Earlier visual-preview assessments of blank/incomplete files were incorrect. All six reopened summary regions exactly match their saved references. No cause is assigned to the misleading preview impression.",
+  "discardedExperiment": "A bounded native pixel-check/retry experiment passed three generated bitmap checks and one journey. Removed after raw analysis contradicted the motivating failure. Candidate sources retained under build/verification/capture-readiness/candidate; no production changes.",
+  "collectorIssue": "Attempting to fetch absent optional rejected images returned cat error text with ADB exit 0. Candidate collector wrote these as .png. Optional rejected-file collection removed. Existing required-file collector now rejects non-PNG signatures and cannot report passed when a fetch failed.",
+  "remainingScope": "U2 inventory stays open for actual flow/accessibility cases; M1 GPS elevation fallback, P1/P2 performance and other tracker requirements remain unchanged. No grade increase.",
+  "finalVerification": {
+    "restoredHostJourney": "build/verification/release-instrumentation/1789245139380212600",
+    "passed": true,
+    "installedSha256": {
+      "dev.wilson.pacewatch": "160eec50a6ea586403b387761e13626846a25de76f583029a86c905fe86b7b78",
+      "dev.wilson.pacewatch.releaseprobe": "65e896fae00ac94a21d85f68b470e0cbe43b9c10c88eac88be36f238f5a95a48",
+      "dev.wilson.pacewatch.releaseprobe.test": "3d58a41da0baca9d5c6115f345cc50a25b002661f480874a51161033027d9cd7"
+    },
+    "fetchGuard": {
+      "sourceSha256": "ddcf7acc1776c26b1b16748751f8ade1a16de7fb397c0fe54a0669cfdd7c074b",
+      "cases": [
+        {
+          "case": "real_png",
+          "passed": true,
+          "acceptancePassed": true
+        },
+        {
+          "case": "shell_error_exit_zero",
+          "passed": true,
+          "acceptancePassed": false
+        },
+        {
+          "case": "empty",
+          "passed": true,
+          "acceptancePassed": false
+        },
+        {
+          "case": "truncated_header",
+          "passed": true,
+          "acceptancePassed": false
+        }
+      ],
+      "scope": "Executes actual collector loop and final pass assignment; PNG header validation only, not full PNG integrity."
+    },
+    "scope": "Restored original host; unchanged optimized production app. No full production suite rerun for documentation and collector-only changes."
+  }
+}

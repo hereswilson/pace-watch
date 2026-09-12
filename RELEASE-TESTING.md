@@ -33,7 +33,7 @@ This black-box journey does not repair or replace every internal app instrumenta
 
 ## Verified result
 
-Final run `1789237452567375800` passes all journey assertions. Running, saved and reopened screenshots were individually inspected; summary distance, duration and average match after restart. Earlier passing assertion runs had premature blank-content screenshots; accessibility idle alone did not resolve capture timing. The final helper waits an additional second for rendering before evidence capture. This delay is not a performance acceptance measurement. Native sensors are emulator-generated, not outdoor measurements. T2 and U2 retain broader rendered-visibility and UI acceptance work.
+Final run `1789237452567375800` passes all journey assertions. Running, saved and reopened screenshots were individually inspected; summary distance, duration and average match after restart. Correction: raw pixel analysis shows the earlier reopened summary regions exactly match the saved captures; prior claims of blank/premature screenshots were incorrect. See [capture correction](verification/capture-pixel-correction.json). The final helper waits an additional second for rendering before evidence capture. This delay is not a performance acceptance measurement. Native sensors are emulator-generated, not outdoor measurements. T2 and U2 retain broader rendered-visibility and UI acceptance work.
 
 ## Internal-runner investigation during P2
 
