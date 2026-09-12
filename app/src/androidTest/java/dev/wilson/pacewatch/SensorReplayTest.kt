@@ -69,6 +69,33 @@ class SensorReplayTest {
     }
 
     @Test
+    fun missingLocationAccuracyKeepsDistanceAndPaceWithoutInventingRouteQuality() {
+        val s = session()
+        val unknown =
+            (1..3).flatMap { second ->
+                listOf(
+                    delta(second),
+                    speed(second),
+                    SampleDataPoint(
+                        DataType.LOCATION,
+                        LocationData(40.0 + second * .00001, -88.0, 100.0, 0.0),
+                        time(second),
+                    ),
+                )
+            }
+        assertTrue(apply(s, 3, unknown))
+        assertEquals("Unknown accuracy must not be fabricated", 0, s.points.length())
+        assertEquals(9.0, s.distance, 0.0)
+        assertEquals(3.0, s.currentPace.speedAt(epoch + 3000)!!, 0.0)
+        assertTrue(apply(s, 4, listOf(delta(4), speed(4), location(4))))
+        assertEquals("A later qualified fix is still accepted", 1, s.points.length())
+        val point = s.points.getJSONObject(0)
+        assertEquals(epoch + 4000, point.getLong("timestamp"))
+        assertEquals(12.0, point.getDouble("distance"), 0.0)
+        assertEquals(5.0, point.getDouble("accuracy"), 0.0)
+    }
+
+    @Test
     fun delayedGpsAndDuplicateBatchesDoNotInventOrDuplicateSamples() {
         val s = session()
         assertTrue(apply(s, 3, (1..3).map { location(it) } + location(4, 99.0)))

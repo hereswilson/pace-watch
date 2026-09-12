@@ -1,0 +1,100 @@
+{
+  "sdk": 30,
+  "requestedLocation": true,
+  "batches": 51,
+  "locations": [
+    {
+      "latitudeFinite": true,
+      "longitudeFinite": true,
+      "altitudeFinite": true,
+      "accuracyType": "missing",
+      "horizontalError": null,
+      "relativeTimestampMs": 31
+    },
+    {
+      "latitudeFinite": true,
+      "longitudeFinite": true,
+      "altitudeFinite": true,
+      "accuracyType": "missing",
+      "horizontalError": null,
+      "relativeTimestampMs": 2031
+    },
+    {
+      "latitudeFinite": true,
+      "longitudeFinite": true,
+      "altitudeFinite": true,
+      "accuracyType": "missing",
+      "horizontalError": null,
+      "relativeTimestampMs": 4031
+    },
+    {
+      "latitudeFinite": true,
+      "longitudeFinite": true,
+      "altitudeFinite": true,
+      "accuracyType": "missing",
+      "horizontalError": null,
+      "relativeTimestampMs": 6032
+    },
+    {
+      "latitudeFinite": true,
+      "longitudeFinite": true,
+      "altitudeFinite": true,
+      "accuracyType": "missing",
+      "horizontalError": null,
+      "relativeTimestampMs": 8031
+    },
+    {
+      "latitudeFinite": true,
+      "longitudeFinite": true,
+      "altitudeFinite": true,
+      "accuracyType": "missing",
+      "horizontalError": null,
+      "relativeTimestampMs": 10030
+    },
+    {
+      "latitudeFinite": true,
+      "longitudeFinite": true,
+      "altitudeFinite": true,
+      "accuracyType": "missing",
+      "horizontalError": null,
+      "relativeTimestampMs": 12031
+    },
+    {
+      "latitudeFinite": true,
+      "longitudeFinite": true,
+      "altitudeFinite": true,
+      "accuracyType": "missing",
+      "horizontalError": null,
+      "relativeTimestampMs": 14031
+    },
+    {
+      "latitudeFinite": true,
+      "longitudeFinite": true,
+      "altitudeFinite": true,
+      "accuracyType": "missing",
+      "horizontalError": null,
+      "relativeTimestampMs": 16030
+    },
+    {
+      "latitudeFinite": true,
+      "longitudeFinite": true,
+      "altitudeFinite": true,
+      "accuracyType": "missing",
+      "horizontalError": null,
+      "relativeTimestampMs": 18031
+    }
+  ],
+  "acceptedPoints": 0,
+  "distance": 41.84242271882561,
+  "scope": "Observed API 30 synthetic Health Services samples passed through the production ingestExerciseMetrics adapter; diagnosis only, not full recording/lifecycle acceptance.",
+  "diagnosticTestPassed": true,
+  "diagnosticSourceSha256": "2299abed5083d4b07e361ee1cbee99998f855167e8f7568d3d251cd7f4008592",
+  "appSha256": "ffd032207ea54b7564570c8d805dde616a967ac4ec4bf966e29de1ad926a085c",
+  "nativeReplay": {
+    "tests": 7,
+    "failures": 0,
+    "testApkSha256": "10aed3e22d9109ca99e7ed8fd271784a653075144c98892c5d9bfacb2810fa52",
+    "scope": "Separate subsequent SensorReplayTest run on API 30; includes missing-accuracy case and later qualified fix"
+  },
+  "diagnosticTestApkHashCaptured": false
+}
