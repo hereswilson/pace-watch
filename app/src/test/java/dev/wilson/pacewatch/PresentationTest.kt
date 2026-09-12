@@ -227,6 +227,7 @@ class PresentationTest {
         var recoverable = false
         var recovered = false
         var historyGate: CompletableDeferred<Unit>? = null
+        var historyFailure = false
         var pages = mutableListOf<Int>()
         var paged = false
         var unreadable = false
@@ -268,8 +269,9 @@ class PresentationTest {
 
         override suspend fun historyPage(offset: Int, limit: Int): List<SavedRun> {
             historyGate?.await()
+            if (paged) pages.add(offset)
+            check(!historyFailure) { "Saved runs unavailable. Try again." }
             if (!paged) return history()
-            pages.add(offset)
             return (offset until minOf(offset + limit, 75)).map { run("run-$it") }
         }
 
@@ -807,6 +809,49 @@ class PresentationTest {
             assertEquals("started-while-loading", model.state.value.live.id)
             assertFalse(model.state.value.working)
         }
+    }
+
+    @Test
+    fun failedInitialHistoryLoadStaysOnOriginAndCanRetry() {
+        val recorder = Recorder().apply { state.value = RecordingSnapshot() }
+        val store =
+            Store().apply {
+                paged = true
+                historyFailure = true
+            }
+        val model = RunViewModel(recorder, store, Account())
+        model.dispatch(Action.Navigate(Screen.HISTORY))
+        assertEquals(Screen.READY, model.state.value.screen)
+        assertEquals("Saved runs unavailable. Try again.", model.state.value.message)
+        assertFalse(model.state.value.working)
+        store.historyFailure = false
+        model.dispatch(Action.Navigate(Screen.HISTORY))
+        assertEquals(Screen.HISTORY, model.state.value.screen)
+        assertEquals(50, model.state.value.runs.size)
+        assertEquals("", model.state.value.message)
+        assertEquals(listOf(0, 0), store.pages)
+    }
+
+    @Test
+    fun failedNextHistoryPagePreservesRowsAndRetriesSameOffset() {
+        val recorder = Recorder().apply { state.value = RecordingSnapshot() }
+        val store = Store().apply { paged = true }
+        val model = RunViewModel(recorder, store, Account())
+        model.dispatch(Action.Navigate(Screen.HISTORY))
+        val firstPage = model.state.value.runs
+        store.historyFailure = true
+        model.dispatch(Action.LoadMoreHistory)
+        assertEquals(firstPage, model.state.value.runs)
+        assertTrue(model.state.value.hasMoreRuns)
+        assertEquals(Screen.HISTORY, model.state.value.screen)
+        assertFalse(model.state.value.working)
+        assertEquals("Saved runs unavailable. Try again.", model.state.value.message)
+        store.historyFailure = false
+        model.dispatch(Action.LoadMoreHistory)
+        assertEquals((0 until 75).map { "run-$it" }, model.state.value.runs.map { it.id })
+        assertFalse(model.state.value.hasMoreRuns)
+        assertEquals("", model.state.value.message)
+        assertEquals(listOf(0, 50, 50), store.pages)
     }
 
     @Test
