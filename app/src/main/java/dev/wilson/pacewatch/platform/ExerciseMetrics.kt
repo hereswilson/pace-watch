@@ -69,6 +69,7 @@ internal fun ingestExerciseMetrics(
                 loc.longitude,
                 loc.altitude,
                 (point.accuracy as? LocationAccuracy)?.horizontalPositionErrorMeters,
+                (point.accuracy as? LocationAccuracy)?.verticalPositionErrorMeters,
             )
         }
     s.flushLocations()

@@ -51,7 +51,6 @@ class RoutePreviewTest {
                 doubleArrayOf(0.0, -180.00001, 0.0, 1.0),
                 doubleArrayOf(0.0, 0.0, 0.0, 50.00001),
                 doubleArrayOf(Double.NaN, 0.0, 0.0, 1.0),
-                doubleArrayOf(0.0, 0.0, Double.POSITIVE_INFINITY, 1.0),
                 doubleArrayOf(0.0, 0.0, 0.0, -0.00001),
             )
         cases.forEachIndexed { index, fix ->

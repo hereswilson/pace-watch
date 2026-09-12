@@ -1,6 +1,6 @@
 # Route quality policy
 
-M1 remains in progress. This increment addresses horizontal route outliers and explicit unknown accuracy. Elevation noise/spikes, persistence/export behavior and wider compatibility still need their own acceptance.
+M1 remains in progress. Horizontal outliers, unavailable altitude, vertical confidence, conservative ascent and scoped persistence/TCX behavior are locally verified below. Legacy JSON upload treatment and wider compatibility remain open. These policies do not certify physical sensor accuracy.
 
 ## Contract
 
@@ -57,3 +57,15 @@ Derived TCX export also treats the observed legacy Double.MAX_VALUE height as un
 A native regression confirmed that the old exporter emitted two altitude elements instead of one when the first waypoint was unavailable and the second measured 102 metres. The same test verifies the source bytes and each trackpoint's position, altitude presence and exact distance. This is a derivative-export fix, not a migration of stored JSON. UploadFiles.snapshot still preserves source bytes and binds checksums to that immutable copy; legacy JSON upload treatment remains open separately.
 
 Legacy TCX checks pass: debug build/lint and 30 native storage/export tests. [Red failure, exact artifacts and validation scope](verification/legacy-altitude.json). Final optimized-release export acceptance remains part of G1.
+
+## Vertical confidence and GPS ascent estimate
+
+This policy supersedes the earlier finite-height-only fallback and the whole-fix rejection of infinite altitude. Horizontal acceptance is independent of height quality. The adapter now passes the separate Health Services vertical error radius through pending timestamp alignment. Missing, non-finite, negative, sentinel or greater-than-20-metre vertical errors do not produce a recorded altitude. Exactly 20 metres is eligible. NaN, either infinity and legacy MAX_VALUE altitude omit height without removing eligible coordinates. No vertical confidence is invented from horizontal accuracy. See the [SDK LocationAccuracy contract](https://developer.android.com/reference/kotlin/androidx/health/services/client/data/LocationAccuracy).
+
+Among continuous accepted horizontal fixes, compare a candidate height with the last trusted height. Omit it when the absolute change exceeds 3 metres/second times elapsed time plus both reported vertical error radii. Rejected spikes do not update extrema or the trusted anchor, so a subsequent nearby valid height can recover. A pause or more than 15 seconds without a trusted height resets both references. Missing/unusable height/confidence or a rejected spike clears the ascent baseline, while retaining the trusted height for plausibility checks through a brief outage. The next plausible height starts a new ascent baseline without counting unobserved climbing.
+
+Cumulative GPS ascent uses a hysteresis band: move its baseline only when the absolute height change exceeds the larger of 3 metres and both error radii added together; count positive movement only. Accepted min/max and waypoint height still represent the eligible measurements, rather than the hysteresis baseline. Native cumulative elevation remains authoritative, including measured zero. Missing all usable GPS heights and native gain continues to omit elevation summary fields.
+
+The 20-metre ceiling, 3 m/s bound and 3-metre minimum band are explicit conservative local policies, not Google-prescribed limits or statistical accuracy guarantees. The bounded estimator can miss short hills and leave uncounted tails; correlated drift, inaccurate reported confidence and bad first/reacquired heights remain limitations. It uses constant state and no new threads, sampling requests or history buffers. Physical validation/tuning stays deferred, and final performance acceptance stays P2. The policy does not claim to repair archived JSON heights or prove fresh Runna acceptance.
+
+Vertical-policy verification: 24 core and 177 app JVM tests, 39 native replay/storage/export tests, debug/release builds and lint, and the isolated optimized normal recording/save/restart/reopen journey pass. The confidence-loss adversarial test initially exposed a bypass and now verifies rejection and recovery through the real SDK adapter as well. [Retained failures, final source/APK identities and limits](verification/elevation-quality.json). M1 remains open for legacy JSON upload handling; no category grade raised.

@@ -25,13 +25,13 @@ class RunBiometricsTest {
     @Test
     fun nativeZeroAndLaterGainReplaceGpsEstimateInRunnaSummary() {
         val s = RunSession(1000, "Synthetic elevation")
-        s.location(1000, 40.0, -88.0, 100.0, 5.0)
-        s.location(2000, 40.00001, -88.0, 150.0, 5.0)
-        assertEquals(50.0, s.climb, 0.0)
+        s.location(1000, 40.0, -88.0, 100.0, 5.0, 1.0)
+        s.location(2000, 40.00001, -88.0, 104.0, 5.0, 1.0)
+        assertEquals(4.0, s.climb, 0.0)
         s.biometrics.totals(null, null, 0.0)
         assertEquals(0.0, s.climb, 0.0)
         s.biometrics.totals(null, null, 12.0)
-        s.location(3000, 40.00002, -88.0, 500.0, 5.0)
+        s.location(3000, 40.00002, -88.0, 500.0, 5.0, 1.0)
         assertEquals(12.0, s.climb, 0.0)
         assertEquals(
             12.0,

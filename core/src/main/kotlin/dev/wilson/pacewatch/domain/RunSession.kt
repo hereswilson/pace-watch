@@ -294,18 +294,17 @@ class RunSession(
         private set
 
     private var lastHeart = 0L
-    var minElevation = Double.POSITIVE_INFINITY
-        private set
+    private val gpsElevation = GpsElevation()
+    val minElevation: Double
+        get() = gpsElevation.minimum
 
-    var maxElevation = Double.NEGATIVE_INFINITY
-        private set
+    val maxElevation: Double
+        get() = gpsElevation.maximum
 
-    private var gpsClimb = 0.0
     /** Native cumulative gain takes precedence, including a measured zero; never add the two. */
     val climb: Double
-        get() = biometrics.nativeElevationGainMeters ?: gpsClimb
+        get() = biometrics.nativeElevationGainMeters ?: gpsElevation.gain
 
-    private var lastElevation: Double? = null
     var endTime: Long? = null
         private set
 
@@ -372,6 +371,7 @@ class RunSession(
         val lon: Double,
         val elevation: Double,
         val accuracy: Double,
+        val verticalAccuracy: Double?,
     )
 
     private val pendingLocations = java.util.TreeMap<Long, Fix>()
@@ -418,12 +418,28 @@ class RunSession(
                 speedPoint
                     ?: if (duration > 0) (high!!.value - low!!.value) / (duration / 1000.0)
                     else if (fix.at == start) 0.0 else break
-            appendLocation(fix.at, fix.lat, fix.lon, fix.elevation, fix.accuracy, meters, rate)
+            appendLocation(
+                fix.at,
+                fix.lat,
+                fix.lon,
+                fix.elevation,
+                fix.accuracy,
+                meters,
+                rate,
+                fix.verticalAccuracy,
+            )
             iterator.remove()
         }
     }
 
-    fun location(at: Long, lat: Double, lon: Double, elevation: Double, accuracy: Double?) {
+    fun location(
+        at: Long,
+        lat: Double,
+        lon: Double,
+        elevation: Double,
+        accuracy: Double?,
+        verticalAccuracy: Double? = null,
+    ) {
         if (
             ended ||
                 at < start ||
@@ -432,16 +448,18 @@ class RunSession(
                 !lon.isFinite() ||
                 lat !in -90.0..90.0 ||
                 lon !in -180.0..180.0 ||
-                elevation.isInfinite() ||
                 accuracy == null ||
                 !accuracy.isFinite() ||
                 accuracy !in 0.0..50.0
         )
             return
         if (timestampedMetrics) {
-            pendingLocations.putIfAbsent(at, Fix(at, lat, lon, elevation, accuracy))
+            pendingLocations.putIfAbsent(
+                at,
+                Fix(at, lat, lon, elevation, accuracy, verticalAccuracy),
+            )
             flushLocations()
-        } else appendLocation(at, lat, lon, elevation, accuracy, distance, speed)
+        } else appendLocation(at, lat, lon, elevation, accuracy, distance, speed, verticalAccuracy)
     }
 
     private fun appendLocation(
@@ -452,6 +470,7 @@ class RunSession(
         accuracy: Double,
         pointDistance: Double,
         pointSpeed: Double,
+        verticalAccuracy: Double?,
     ) {
         if (
             ended ||
@@ -463,7 +482,7 @@ class RunSession(
                 lon !in -180.0..180.0
         )
             return
-        if (elevation.isInfinite() || !accuracy.isFinite() || accuracy < 0 || accuracy > 50) return
+        if (!accuracy.isFinite() || accuracy < 0 || accuracy > 50) return
         // Historical batches use the recorded pause timeline, not callback arrival state.
         var active = true
         var pausedSincePreviousFix = false
@@ -496,14 +515,7 @@ class RunSession(
             }
         }
         lastSample = at
-        // SDK NaN and the observed legacy MAX_VALUE mean unavailable altitude.
-        val height = elevation.takeIf { it.isFinite() && it != Double.MAX_VALUE }
-        if (height != null) {
-            minElevation = minOf(minElevation, height)
-            maxElevation = max(maxElevation, height)
-            if (continuousFix) lastElevation?.let { if (height > it) gpsClimb += height - it }
-        }
-        lastElevation = height
+        val height = gpsElevation.sample(at, elevation, verticalAccuracy, continuousFix)
         val point =
             JSONObject()
                 .put("timestamp", at)

@@ -1,0 +1,72 @@
+{
+  "baseCommit": "b5c61ad",
+  "status": "Vertical confidence, bounded spike filtering and conservative GPS ascent locally verified; M1 remains in progress",
+  "red": {
+    "directory": "build/verification/elevation-quality",
+    "initialFailures": 3,
+    "initialXmlSha256": "88c3e0a009b69709436d47e9891c087100a5797c01d5380f2279b175f85c4f54",
+    "flatJitterAscentBeforeMeters": 120,
+    "flatJitterExpectedMeters": 0,
+    "infiniteAltitudeFailure": "Expected four valid coordinate samples; received two.",
+    "infiniteXmlSha256": "0f531d2c68a80a7e1142fe22b9681165111bbaa84d47ca16edeef529f59e46a8",
+    "scope": "Optional unused vertical-accuracy argument was added to compile the initial tests; production behavior was not yet changed. Red source/test snapshots retained."
+  },
+  "finalLocal": {
+    "jvm": {
+      "core": {
+        "tests": 24,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "app": {
+        "tests": 177,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    },
+    "nativeTests": 39,
+    "nativeArtifacts": {
+      "installedSha256": {
+        "dev.wilson.pacewatch": "63345a241b8db4a24a8c5a18eff3671f9b39255cfc986e02af9ca11cdf36bf7c",
+        "dev.wilson.pacewatch.test": "c48ec20a8b0aabd07eb67dd0de097bfd2747e079ad56e4738f0859fd5263b50b"
+      },
+      "fingerprint": "google/sdk_gwear_x86_64/emu64xa:17/CP2A.260330.028.E2/15706224:user/release-keys"
+    },
+    "nativeOutputSha256": "34c76bd6c244b66b7de1fa62a3a36339dcdf5ecae066f96efd281694adcd93e2",
+    "sourceSha256": {
+      "core/src/main/kotlin/dev/wilson/pacewatch/domain/GpsElevation.kt": "251caae722a93cdcf25597c8d91f5a9be071cc9b3692d315e4f3796332a7d5d5",
+      "core/src/main/kotlin/dev/wilson/pacewatch/domain/RunSession.kt": "3ebc8f2690108bac08442e9e6489d10bd31904258882ae649a690f7845156092",
+      "core/src/test/kotlin/dev/wilson/pacewatch/ElevationQualityTest.kt": "0107127bb0e796126ebd70d304bedfc2662ba0c3543722ba99740e956d0cf621",
+      "core/src/test/kotlin/dev/wilson/pacewatch/RouteQualityTest.kt": "8a6092c3354fa51959f0cab025b581a89fca26e287b2a6a79070b1e81b002f14",
+      "app/src/main/java/dev/wilson/pacewatch/platform/ExerciseMetrics.kt": "734aa4306b2844d1bab491911feb1e435d1bc8dfabae67dbeecd7dae759bdfba",
+      "app/src/androidTest/java/dev/wilson/pacewatch/SensorReplayTest.kt": "4fb4c894bedbec068b3632b890ff8411e02f62b2eae7075be088354700c6a6bb",
+      "app/src/androidTest/java/dev/wilson/pacewatch/TcxExportTest.kt": "e399cd4be4fb9f74b474ed05b201b10e9fc5d65655c71daf70822eaa5500b4e4",
+      "app/src/test/java/dev/wilson/pacewatch/RunBiometricsTest.kt": "9bcf286e94f166ba952660560914761ce59bd1a7ed506f08b11701f91d926574",
+      "app/src/test/java/dev/wilson/pacewatch/RoutePreviewTest.kt": "76ceff864323d0e38aa5055122e3ae6be806e6b1fad23b17e7215fdd99ee2753"
+    }
+  },
+  "fixtureChanges": "Continuity tests now explicitly supply usable vertical accuracy and 4m increments above the documented deadband. Native-precedence test uses 4m/second instead of the old 50m jump. Infinite altitude moved from coordinate-invalid characterization to explicit horizontal-preservation tests; latitude/longitude/horizontal accuracy bounds are retained. TCX measured-height fixtures now supply vertical accuracy. Missing-altitude recovery fixture now uses a plausible 4m change across the gap instead of 50m, while preserving the no-inferred-ascent assertion; a separate adversarial test rejects the implausible post-gap spike.",
+  "policy": "Finite vertical error 0..20m required. Vertical jump limit is 3m/s times elapsed time plus both radii. Ascent hysteresis is max(3m, both baseline/current radii added). Pause or >15s without trusted height resets both references. Missing confidence/height or isolated spikes clear ascent baseline but preserve the trusted comparison reference through brief outages. Native gain overrides GPS.",
+  "limits": "Conservative local heuristics, not a Google prescription or actual-device accuracy certification. Can miss short hills and tails; drift and wrong confidence or bad first/reacquired heights remain possible. Constant-state code is not a final performance measurement. Legacy JSON uploads, current live Runna validation and other tracker obligations remain open.",
+  "verificationScope": "Final debug/test and optimized release builds and lint passed. 24 core + 177 app JVM and 39 Android replay/storage/export tests passed. Unchanged 11 backup results reused. No final performance, physical-watch or live Runna acceptance, and no grade increase.",
+  "adversarialFollowup": {
+    "failure": "A brief unknown-confidence sample cleared the trusted comparison height, allowing a following spike to be accepted.",
+    "xmlSha256": "41e91b09d5d5084dc8ed7ab3aaf6bce9d9e8611abb25f2bd70a395ae50b85a38",
+    "fix": "Only ascent baseline is cleared by missing/unusable data; trusted comparison height survives until pause or >15s gap.",
+    "evidence": "before-confidence-fix source/test/native/evidence snapshots retained under build/verification/elevation-quality. Final SDK test places a spike immediately after confidence loss."
+  },
+  "optimizedRelease": {
+    "directory": "build/verification/release-instrumentation/1789248832636711300",
+    "passed": true,
+    "installedSha256": {
+      "dev.wilson.pacewatch": "eef4d49235b188846b32d11e93fde4d83dd33a842d6d6f3cc6c0b43f88c92f7f",
+      "dev.wilson.pacewatch.releaseprobe": "65e896fae00ac94a21d85f68b470e0cbe43b9c10c88eac88be36f238f5a95a48",
+      "dev.wilson.pacewatch.releaseprobe.test": "3d58a41da0baca9d5c6115f345cc50a25b002661f480874a51161033027d9cd7"
+    },
+    "mappingSha256": "d4d56d3c18160501757d7b0fc94d7beda230bb7c832353dfd1ae06fbba26d7b0",
+    "renamedProductionTypes": 374,
+    "scope": "Normal native recording/pause/resume/save/restart/reopen on identified optimized app. Fault traces are covered by core and debug-native tests, not injected into this release journey."
+  }
+}

@@ -52,6 +52,47 @@ class SensorReplayTest {
         }
 
     @Test
+    fun verticalAccuracyAndSpikesAreHandledThroughTheSdkAdapterAndSave() {
+        val s = session()
+        val heights = listOf(100.0, 101.0, 1000.0, 100.0, 101.0)
+        heights.forEachIndexed { index, height ->
+            val second = index + 1
+            val error = if (second == 2) Double.MAX_VALUE else 1.0
+            val fix =
+                SampleDataPoint(
+                    DataType.LOCATION,
+                    LocationData(40.0 + second * .00001, -88.0, height, 0.0),
+                    time(second),
+                    accuracy = LocationAccuracy(5.0, error),
+                )
+            assertTrue(apply(s, second, listOf(delta(second), speed(second), fix)))
+        }
+        assertEquals(15.0, s.distance, 0.0)
+        assertEquals(3.0, s.speed, 0.0)
+        assertEquals(5, s.points.length())
+        s.finish(epoch + 5000)
+        val folder =
+            java.io.File(
+                androidx.test.platform.app.InstrumentationRegistry.getInstrumentation()
+                    .targetContext
+                    .cacheDir,
+                "vertical-quality-" + java.util.UUID.randomUUID(),
+            )
+        try {
+            dev.wilson.pacewatch.data.RecordingFiles(folder).save(s, epoch + 5000, 1.0, .9)
+            val workout =
+                JSONObject(java.io.File(folder, "outbox/" + s.id + ".json").readText())
+                    .getJSONObject("workout")
+            val points = workout.getJSONArray("waypoints")
+            for (i in 0..4) assertEquals(i != 1 && i != 2, points.getJSONObject(i).has("elevation"))
+            assertEquals(101.0, workout.getJSONObject("summary").getDouble("maxElevation"), 0.0)
+            assertEquals(0.0, workout.getJSONObject("summary").getDouble("totalElevationGain"), 0.0)
+        } finally {
+            folder.deleteRecursively()
+        }
+    }
+
+    @Test
     fun nativeElevationGainIsRequestedAndReplacesGpsNoiseWithoutDoubleCounting() {
         val supported = setOf<DataType<*, *>>(DataType.ELEVATION_GAIN_TOTAL)
         assertEquals(supported, dev.wilson.pacewatch.platform.recordingDataTypes(supported, false))

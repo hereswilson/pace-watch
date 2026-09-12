@@ -43,9 +43,9 @@ class TcxExportTest {
     fun missingAndLegacyUnavailableAltitudePreservePositionAndSourceBytes() {
         val s = RunSession(1000, "SYNTHETIC")
         s.metrics(3.0, 3.0)
-        s.location(2000, 40.0, -88.0, 100.0, 5.0)
+        s.location(2000, 40.0, -88.0, 100.0, 5.0, 1.0)
         s.metrics(6.0, 3.0)
-        s.location(3000, 40.00001, -88.0, 102.0, 5.0)
+        s.location(3000, 40.00001, -88.0, 102.0, 5.0, 1.0)
         s.finish(3000)
         for (missing in listOf(JSONObject.NULL, Double.MAX_VALUE)) {
             val json = s.envelope(3000, 1.0, .9)
