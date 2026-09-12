@@ -15,7 +15,7 @@
   "phoneApkSha256": "6889089ce7637486a441684983b3222ba65fdf67132ddfb825a49cab1eb96e69",
   "testApkSha256": "3bdd66924d6dd203bd5b52f34036568ebadece384defad8d06206b3227698440",
   "talkBackInstalled": true,
-  "talkBackNavigationVerified": false,
+  "talkBackNavigationVerified": "Bounded follow-up: account next-item swipe and Sign in/Back activation; see phone-talkback.json",
   "liveAccountUsed": false,
   "limits": "Native metadata assertions do not prove spoken output, focus traversal or announcement timing. Visual layout was unchanged and its previous scoped evidence was retained."
 }

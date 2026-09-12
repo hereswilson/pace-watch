@@ -35,7 +35,7 @@ Grade all 12 categories from the evaluation: running usefulness; measurement cor
 
 ## Progress
 
-- Actual phone TalkBack/touch exploration enabled successfully in an opt-in probe, but an injected next-item swipe left focus unchanged. Two attempts restored all prior accessibility/font settings. [Evidence](verification/phone-talkback.json). Gesture harness validation remains open; do not label this a production defect or passing navigation. Double-tap and speech acceptance are not yet reached.
+- Actual phone TalkBack now passes a bounded account journey using virtual-touchscreen events: next-item swipe, Sign in activation with blank-input guidance, and Back activation. Two hardware runs pass and restore all settings; prior app-injected swipes did not move focus. No production change needed. [Evidence](verification/phone-talkback.json). Remaining screen-reader flows and spoken-output assessment stay open.
 
 - Companion accessibility headings added after two expected red regressions. Account label associations/focusability and polite feedback remain verified. All 14 ordinary phone Android tests and 20 phone JVM tests pass, with build/format/lint. [Evidence](verification/phone-accessibility.json). TalkBack is installed; actual phone navigation and announcements remain the next separate acceptance step.
 

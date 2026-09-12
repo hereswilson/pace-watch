@@ -5,6 +5,8 @@ from pathlib import Path
 import shutil
 import subprocess
 import time
+import queue
+import threading
 
 root = Path(__file__).resolve().parents[1]
 adb = os.environ.get("ADB") or shutil.which("adb")
@@ -14,6 +16,50 @@ out.mkdir(parents=True, exist_ok=True)
 
 def call(*args, binary=False):
     return subprocess.check_output([adb, "-s", "emulator-5556", *args], text=not binary, timeout=120)
+
+def hardware_gesture(name):
+    def touch(x, down):
+        assert "OK" in call("emu", "event", "mouse", str(x), "1200", "0", str(down))
+    if name == "next":
+        try:
+            for x in range(350, 751, 50):
+                touch(x, 1)
+                time.sleep(.01)
+        finally: touch(750, 0)
+    elif name == "doubleTap":
+        for _ in range(2):
+            try: touch(540, 1)
+            finally: touch(540, 0)
+            time.sleep(.08)
+    else: raise AssertionError(f"Unknown gesture {name}")
+
+def instrument():
+    command = [adb, "-s", "emulator-5556", "shell", "am", "instrument", "-w", "-e", "class", "dev.wilson.pacewatch.phone.PhoneTalkBackTest", "dev.wilson.pacewatch.test/androidx.test.runner.AndroidJUnitRunner"]
+    process = subprocess.Popen(command, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+    lines = queue.Queue()
+    def read():
+        try:
+            for line in process.stdout: lines.put(line)
+        finally: lines.put(None)
+    threading.Thread(target=read, daemon=True).start()
+    output = []
+    try:
+        while True:
+            line = lines.get(timeout=120)
+            if line is None: break
+            output.append(line)
+            marker = "INSTRUMENTATION_STATUS: hardwareGesture="
+            if marker in line:
+                name = line.split(marker, 1)[1].strip()
+                hardware_gesture(name)
+                print(f"Sent hardware gesture: {name}", flush=True)
+        process.wait(timeout=5)
+        return "".join(output)
+    finally:
+        if process.poll() is None:
+            process.terminate()
+            process.wait(timeout=5)
+        (out / "instrumentation.txt").write_text("".join(output), encoding="utf-8")
 
 assert call("shell", "getprop", "ro.kernel.qemu").strip() == "1"
 assert "feature:android.hardware.type.watch" not in call("shell", "pm", "list", "features")
@@ -32,7 +78,7 @@ try:
     call("shell", "settings", "put", *keys[2], "1")
     call("shell", "settings", "put", *keys[3], "1.0")
     time.sleep(3)
-    result = call("shell", "am", "instrument", "-w", "-e", "class", "dev.wilson.pacewatch.phone.PhoneTalkBackTest", "dev.wilson.pacewatch.test/androidx.test.runner.AndroidJUnitRunner")
+    result = instrument()
     (out / "instrumentation.txt").write_text(result, encoding="utf-8")
     print(result, flush=True)
     assert "OK (1 test)" in result, "TalkBack acceptance failed"

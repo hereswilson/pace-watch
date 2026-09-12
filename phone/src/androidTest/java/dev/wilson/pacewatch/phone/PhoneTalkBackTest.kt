@@ -2,7 +2,6 @@ package dev.wilson.pacewatch.phone
 
 import android.app.UiAutomation
 import android.os.SystemClock
-import android.view.MotionEvent
 import android.view.accessibility.AccessibilityManager
 import android.view.accessibility.AccessibilityNodeInfo
 import androidx.lifecycle.Lifecycle
@@ -61,17 +60,10 @@ class PhoneTalkBackTest {
     }
 
     private fun doubleTap() {
-        repeat(2) {
-            val now = SystemClock.uptimeMillis()
-            for (action in listOf(MotionEvent.ACTION_DOWN, MotionEvent.ACTION_UP)) {
-                val event =
-                    MotionEvent.obtain(now, SystemClock.uptimeMillis(), action, 540f, 1200f, 0)
-                event.source = android.view.InputDevice.SOURCE_TOUCHSCREEN
-                assertTrue(automation.injectInputEvent(event, true))
-                event.recycle()
-            }
-            SystemClock.sleep(80)
-        }
+        instrumentation.sendStatus(
+            0,
+            android.os.Bundle().apply { putString("hardwareGesture", "doubleTap") },
+        )
     }
 
     @Test
@@ -86,9 +78,10 @@ class PhoneTalkBackTest {
         }
         ActivityScenario.launch(AccountPreviewActivity::class.java).use { scenario ->
             focus("Runna account")
-            automation.executeShellCommand("input swipe 350 1200 750 1200 180").use {
-                android.os.ParcelFileDescriptor.AutoCloseInputStream(it).readBytes()
-            }
+            instrumentation.sendStatus(
+                0,
+                android.os.Bundle().apply { putString("hardwareGesture", "next") },
+            )
             waitFor("TalkBack next-item swipe") {
                 automation.rootInActiveWindow
                     ?.findFocus(AccessibilityNodeInfo.FOCUS_ACCESSIBILITY)
@@ -100,6 +93,7 @@ class PhoneTalkBackTest {
             waitFor("Blank input feedback after TalkBack activation") {
                 nodes().any { it.text?.toString() == "Enter your Runna email and password." }
             }
+            automation.waitForIdle(250, 5000)
             val bitmap = requireNotNull(automation.takeScreenshot())
             File(context.filesDir, "phone-talkback.png").outputStream().use {
                 bitmap.compress(android.graphics.Bitmap.CompressFormat.PNG, 100, it)
