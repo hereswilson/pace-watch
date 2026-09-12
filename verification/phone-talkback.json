@@ -1,0 +1,19 @@
+{
+  "baseline": "e02e44e",
+  "accepted": false,
+  "emulator": "emulator-5556",
+  "talkBackEnabledAtTestStart": true,
+  "touchExplorationEnabledAtTestStart": true,
+  "programmaticHeadingFocus": "Runna account reached",
+  "nextItemSwipe": "Timed out; focus remained Runna account in dev.wilson.pacewatch",
+  "doubleTapActivation": "Not reached",
+  "speechQuality": "Not assessed",
+  "attempts": 2,
+  "settingsRestoredAfterBothAttempts": true,
+  "log": "build/verification/phone-talkback/instrumentation.txt",
+  "productionChanged": false,
+  "ordinaryPhoneSuite": "14 tests pass with opt-in probe excluded",
+  "build": "Phone test APK, formatting and lint passed; diagnostic-message follow-up rebuilt",
+  "interpretation": "Gesture harness is not validated; this result does not establish an application defect or passing TalkBack navigation",
+  "next": "Validate the injected gesture path against a known system control or emulator hardware-input path before changing app behavior"
+}

@@ -13,7 +13,7 @@ watch = "feature:android.hardware.type.watch" in call("shell","pm","list","featu
 assert watch == (args.module == "app"), "Wrong module for selected emulator"
 for relative in [f"{args.module}/build/outputs/apk/debug/{args.module}-debug.apk",f"{args.module}/build/outputs/apk/androidTest/debug/{args.module}-debug-androidTest.apk"]:
     assert "Success" in call("install","-r","-g",str(root/relative))
-options = ["-e","notAnnotation","dev.wilson.pacewatch.Diagnostic,dev.wilson.pacewatch.CrashProbe,dev.wilson.pacewatch.PlatformProbe,dev.wilson.pacewatch.UpgradeProbe"] if watch else ["-e", "notAnnotation", "dev.wilson.pacewatch.phone.UpgradeProbe"]
+options = ["-e","notAnnotation","dev.wilson.pacewatch.Diagnostic,dev.wilson.pacewatch.CrashProbe,dev.wilson.pacewatch.PlatformProbe,dev.wilson.pacewatch.UpgradeProbe"] if watch else ["-e", "notAnnotation", "dev.wilson.pacewatch.phone.UpgradeProbe,dev.wilson.pacewatch.phone.TalkBackProbe"]
 result = call("shell","am","instrument","-w",*options,"dev.wilson.pacewatch.test/androidx.test.runner.AndroidJUnitRunner")
 log = root/"build/verification"/(args.module+"-android.txt")
 log.parent.mkdir(parents=True,exist_ok=True);log.write_text(result,encoding="utf-8")

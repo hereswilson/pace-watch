@@ -2,6 +2,12 @@
 
 Accessibility semantics acceptance: screen/section titles must expose heading semantics, account inputs must keep explicit permanent label associations and focusability, and account feedback must retain its polite live region. These are native metadata checks, not proof of TalkBack speech or gesture navigation. Android documents these [heading and announcement attributes](https://developer.android.com/reference/android/R.attr). Actual phone TalkBack flow remains separately required.
 
+## TalkBack runtime probe (open)
+
+`tools/phone_talkback_probe.py` temporarily enables the actual phone TalkBack service and touch exploration, runs an explicitly selected instrumentation test, and restores all prior accessibility/font settings. It uses UiAutomation's documented `FLAG_DONT_SUPPRESS_ACCESSIBILITY_SERVICES` so the service is allowed to remain running ([API reference](https://developer.android.com/reference/android/app/UiAutomation)). The probe is excluded from ordinary Gradle/device gates via its TalkBackProbe annotation.
+
+Two initial attempts verified the enabled service, touch exploration and programmatic focus on the account heading, then timed out on the injected next-item swipe. The diagnostic attempt confirmed focus remained on "Runna account" in this app; double-tap activation was not reached. Settings restoration passed both times. [Evidence](verification/phone-talkback.json). This is neither a passing TalkBack journey nor sufficient evidence of a production defect: validate the input-injection harness against a known control or emulator hardware-input path next. Spoken-output quality remains unassessed. No production app behavior changed.
+
 The semantic review found missing headings on both phone screens. Native heading flags are now set on the account page/section and backup page/recording titles. Two new tests failed at the missing-heading assertions before the fix; all 14 ordinary phone Android tests now pass. The 20 phone JVM tests, phone builds, formatting and lint also pass. Existing explicit input labels and polite account-feedback region are verified and retained. [Evidence](verification/phone-accessibility.json). TalkBack is installed on the phone emulator, but its actual navigation/announcements remain open; metadata is not treated as that acceptance. No pixel layout, account or storage behavior changed.
 
 Current result: the bounded inset/keyboard acceptance passes after the fix. Earlier failures below are retained as the reproduction history. This is not full phone UX certification.

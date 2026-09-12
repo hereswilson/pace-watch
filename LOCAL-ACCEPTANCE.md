@@ -35,6 +35,8 @@ Grade all 12 categories from the evaluation: running usefulness; measurement cor
 
 ## Progress
 
+- Actual phone TalkBack/touch exploration enabled successfully in an opt-in probe, but an injected next-item swipe left focus unchanged. Two attempts restored all prior accessibility/font settings. [Evidence](verification/phone-talkback.json). Gesture harness validation remains open; do not label this a production defect or passing navigation. Double-tap and speech acceptance are not yet reached.
+
 - Companion accessibility headings added after two expected red regressions. Account label associations/focusability and polite feedback remain verified. All 14 ordinary phone Android tests and 20 phone JVM tests pass, with build/format/lint. [Evidence](verification/phone-accessibility.json). TalkBack is installed; actual phone navigation and announcements remain the next separate acceptance step.
 
 - Enlarged companion account journeys pass at 130/200% with actual taps: sign-in, failed replacement with retained-session guidance, connection check, link cancel/confirm and sign-out cancel/confirm. Representative screenshots inspected; native dialog buttons remain readable and reachable. [Evidence](verification/phone-account-layout.json). No production changes or live credentials; remaining dynamic variants and TalkBack remain open.

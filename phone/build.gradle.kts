@@ -14,7 +14,7 @@ android {
         versionName = "0.1.1"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         testInstrumentationRunnerArguments["notAnnotation"] =
-            "dev.wilson.pacewatch.phone.UpgradeProbe"
+            "dev.wilson.pacewatch.phone.UpgradeProbe,dev.wilson.pacewatch.phone.TalkBackProbe"
     }
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
