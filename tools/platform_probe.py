@@ -24,7 +24,7 @@ out.mkdir(parents=True, exist_ok=True)
 (out / (args.mode + ".json")).unlink(missing_ok=True)
 
 def call(*words, binary=False):
-    return subprocess.check_output([adb, '-s', args.serial, *words], text=not binary, timeout=180)
+    return subprocess.check_output([adb, '-s', args.serial, *words], text=not binary, encoding=None if binary else 'utf-8', timeout=180)
 
 if call('shell', 'getprop', 'ro.kernel.qemu').strip() != '1': raise SystemExit('Emulator only')
 if 'feature:android.hardware.type.watch' not in call('shell','pm','list','features'): raise SystemExit('Watch emulator required')

@@ -1,0 +1,45 @@
+{
+  "passed": false,
+  "scope": "API 30 minimum-version investigation; ordinary Android suite passed, full platform workout remains failed. No physical watch or live service.",
+  "sdk": "30",
+  "fingerprint": "google/sdk_gwear_x86/generic_x86_arm:11/RWDA.230114.008.S4/10486519:userdebug/dev-keys",
+  "abi": "x86",
+  "size": "Physical size: 454x454",
+  "density": "Physical density: 320",
+  "image": "system-images;android-30;android-wear;x86",
+  "imageRevision": 12,
+  "healthServicesVersion": "0.21.24.524244904",
+  "ordinaryAndroid": {
+    "tests": 68,
+    "failures": 0,
+    "ignored": 0
+  },
+  "platformTrials": [
+    {
+      "setup": "Default image, no Wear OS 3 synthetic-running broadcast",
+      "failure": "Synthetic distance and current speed timeout; output initially obscured by host cp1252 decoding, recovered from TestRunner log"
+    },
+    {
+      "setup": "Documented synthetic providers and START_RUNNING, charging",
+      "failure": "Workout returns to foreground timeout; distance/speed/heart/steps received"
+    },
+    {
+      "setup": "Same documented simulation, battery unplug override",
+      "failure": "Real callback samples persisted assertion: pointCount was zero",
+      "priorAssertionsPassed": [
+        "pause/resume",
+        "recording continuity during noninteractive period",
+        "workout foreground after wake",
+        "return from watch face",
+        "activity recreation",
+        "manual section change",
+        "durable save",
+        "positive saved distance"
+      ]
+    }
+  ],
+  "cleanup": "Platform probe cleaned its run; simulation stopped and sensor providers restored; developer setting and battery override restored; no RunService remains.",
+  "source": "https://developer.android.com/health-and-fitness/health-services/simulated-data",
+  "appSha256": "ffd032207ea54b7564570c8d805dde616a967ac4ec4bf966e29de1ad926a085c",
+  "testSha256": "86da8596a484a6c2d5a2241e716b422e56ee92729ee4fd0bc1251f8b06e60a45"
+}
