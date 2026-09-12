@@ -1,0 +1,1420 @@
+{
+  "graphics": {
+    "traceSha256": "3fc3fae2107916bce427d716de8d5211ecd404864c2a408a2c0f06052f000740",
+    "counters": {
+      "releaseDebuggable": false,
+      "runs": [
+        {
+          "frames": 502,
+          "jankyFrames": 0,
+          "jankPercent": 0,
+          "p95Ms": 10,
+          "movingDeltaMs": 8015
+        },
+        {
+          "frames": 297,
+          "jankyFrames": 1,
+          "jankPercent": 0.3367003367003367,
+          "p95Ms": 10,
+          "movingDeltaMs": 9022
+        },
+        {
+          "frames": 266,
+          "jankyFrames": 0,
+          "jankPercent": 0,
+          "p95Ms": 9,
+          "movingDeltaMs": 9021
+        },
+        {
+          "frames": 261,
+          "jankyFrames": 0,
+          "jankPercent": 0,
+          "p95Ms": 9,
+          "movingDeltaMs": 8018
+        },
+        {
+          "frames": 242,
+          "jankyFrames": 0,
+          "jankPercent": 0,
+          "p95Ms": 9,
+          "movingDeltaMs": 9017
+        },
+        {
+          "frames": 246,
+          "jankyFrames": 0,
+          "jankPercent": 0,
+          "p95Ms": 9,
+          "movingDeltaMs": 9017
+        },
+        {
+          "frames": 305,
+          "jankyFrames": 7,
+          "jankPercent": 2.2950819672131146,
+          "p95Ms": 21,
+          "movingDeltaMs": 8022
+        },
+        {
+          "frames": 334,
+          "jankyFrames": 4,
+          "jankPercent": 1.1976047904191616,
+          "p95Ms": 20,
+          "movingDeltaMs": 9022
+        },
+        {
+          "frames": 387,
+          "jankyFrames": 4,
+          "jankPercent": 1.0335917312661498,
+          "p95Ms": 13,
+          "movingDeltaMs": 9021
+        }
+      ],
+      "width": 498,
+      "height": 498,
+      "fontScale": 1,
+      "settingsControl": {
+        "releaseDebuggable": false,
+        "runs": [
+          {
+            "frames": 525,
+            "jankyFrames": 0,
+            "jankPercent": 0,
+            "p95Ms": 23,
+            "movingDeltaMs": 0
+          },
+          {
+            "frames": 524,
+            "jankyFrames": 0,
+            "jankPercent": 0,
+            "p95Ms": 23,
+            "movingDeltaMs": 0
+          },
+          {
+            "frames": 525,
+            "jankyFrames": 0,
+            "jankPercent": 0,
+            "p95Ms": 22,
+            "movingDeltaMs": 0
+          }
+        ],
+        "width": 498,
+        "height": 498,
+        "fontScale": 1
+      },
+      "passed": true,
+      "budgets": {
+        "minimumFrames": 100,
+        "p95Ms": 34,
+        "jankPercent": 10
+      },
+      "appSha256": "7db87069df8c283b3c39eb5c89efa00dfcdabbf7df574bfd0659389356834e7d",
+      "testSha256": "f43e4b6e82d4db742f2400564d314a19aeccf387bc887af2300cc5e013b26cb8"
+    },
+    "threadStates": [
+      {
+        "window": "1",
+        "name": "RenderThread",
+        "state": "D",
+        "samples": "3",
+        "totalMs": "1.915000",
+        "longestMs": "1.621000"
+      },
+      {
+        "window": "1",
+        "name": "RenderThread",
+        "state": "R",
+        "samples": "1852",
+        "totalMs": "230.248000",
+        "longestMs": "1.333000"
+      },
+      {
+        "window": "1",
+        "name": "RenderThread",
+        "state": "R+",
+        "samples": "180",
+        "totalMs": "26.550000",
+        "longestMs": "0.993000"
+      },
+      {
+        "window": "1",
+        "name": "RenderThread",
+        "state": "Running",
+        "samples": "2064",
+        "totalMs": "2052.237000",
+        "longestMs": "9.373000"
+      },
+      {
+        "window": "1",
+        "name": "RenderThread",
+        "state": "S",
+        "samples": "1846",
+        "totalMs": "6303.467000",
+        "longestMs": "18.625000"
+      },
+      {
+        "window": "1",
+        "name": "ilson.pacewatch",
+        "state": "D",
+        "samples": "6",
+        "totalMs": "6.336000",
+        "longestMs": "2.234000"
+      },
+      {
+        "window": "1",
+        "name": "ilson.pacewatch",
+        "state": "R",
+        "samples": "1205",
+        "totalMs": "329.957000",
+        "longestMs": "2.155000"
+      },
+      {
+        "window": "1",
+        "name": "ilson.pacewatch",
+        "state": "R+",
+        "samples": "548",
+        "totalMs": "84.580000",
+        "longestMs": "1.423000"
+      },
+      {
+        "window": "1",
+        "name": "ilson.pacewatch",
+        "state": "Running",
+        "samples": "1754",
+        "totalMs": "1263.034000",
+        "longestMs": "10.154000"
+      },
+      {
+        "window": "1",
+        "name": "ilson.pacewatch",
+        "state": "S",
+        "samples": "1113",
+        "totalMs": "6930.511000",
+        "longestMs": "18.314000"
+      },
+      {
+        "window": "2",
+        "name": "RenderThread",
+        "state": "R",
+        "samples": "1345",
+        "totalMs": "187.626000",
+        "longestMs": "3.754000"
+      },
+      {
+        "window": "2",
+        "name": "RenderThread",
+        "state": "R+",
+        "samples": "77",
+        "totalMs": "11.223000",
+        "longestMs": "0.690000"
+      },
+      {
+        "window": "2",
+        "name": "RenderThread",
+        "state": "Running",
+        "samples": "1435",
+        "totalMs": "1246.456000",
+        "longestMs": "7.479000"
+      },
+      {
+        "window": "2",
+        "name": "RenderThread",
+        "state": "S",
+        "samples": "1336",
+        "totalMs": "7227.123000",
+        "longestMs": "26.732000"
+      },
+      {
+        "window": "2",
+        "name": "ilson.pacewatch",
+        "state": "R",
+        "samples": "1174",
+        "totalMs": "235.581000",
+        "longestMs": "2.240000"
+      },
+      {
+        "window": "2",
+        "name": "ilson.pacewatch",
+        "state": "R+",
+        "samples": "316",
+        "totalMs": "65.467000",
+        "longestMs": "4.244000"
+      },
+      {
+        "window": "2",
+        "name": "ilson.pacewatch",
+        "state": "Running",
+        "samples": "1490",
+        "totalMs": "931.399000",
+        "longestMs": "10.402000"
+      },
+      {
+        "window": "2",
+        "name": "ilson.pacewatch",
+        "state": "S",
+        "samples": "1140",
+        "totalMs": "7439.981000",
+        "longestMs": "23.457000"
+      },
+      {
+        "window": "3",
+        "name": "RenderThread",
+        "state": "R",
+        "samples": "1328",
+        "totalMs": "176.281000",
+        "longestMs": "1.398000"
+      },
+      {
+        "window": "3",
+        "name": "RenderThread",
+        "state": "R+",
+        "samples": "41",
+        "totalMs": "5.767000",
+        "longestMs": "0.454000"
+      },
+      {
+        "window": "3",
+        "name": "RenderThread",
+        "state": "Running",
+        "samples": "1379",
+        "totalMs": "1067.200000",
+        "longestMs": "6.839000"
+      },
+      {
+        "window": "3",
+        "name": "RenderThread",
+        "state": "S",
+        "samples": "1307",
+        "totalMs": "7349.112000",
+        "longestMs": "26.492000"
+      },
+      {
+        "window": "3",
+        "name": "ilson.pacewatch",
+        "state": "R",
+        "samples": "1197",
+        "totalMs": "235.937000",
+        "longestMs": "1.586000"
+      },
+      {
+        "window": "3",
+        "name": "ilson.pacewatch",
+        "state": "R+",
+        "samples": "319",
+        "totalMs": "63.983000",
+        "longestMs": "0.915000"
+      },
+      {
+        "window": "3",
+        "name": "ilson.pacewatch",
+        "state": "Running",
+        "samples": "1516",
+        "totalMs": "872.981000",
+        "longestMs": "7.398000"
+      },
+      {
+        "window": "3",
+        "name": "ilson.pacewatch",
+        "state": "S",
+        "samples": "1161",
+        "totalMs": "7425.460000",
+        "longestMs": "18.379000"
+      },
+      {
+        "window": "4",
+        "name": "RenderThread",
+        "state": "R",
+        "samples": "1337",
+        "totalMs": "170.019000",
+        "longestMs": "0.826000"
+      },
+      {
+        "window": "4",
+        "name": "RenderThread",
+        "state": "R+",
+        "samples": "52",
+        "totalMs": "9.492000",
+        "longestMs": "0.697000"
+      },
+      {
+        "window": "4",
+        "name": "RenderThread",
+        "state": "Running",
+        "samples": "1400",
+        "totalMs": "1024.584000",
+        "longestMs": "6.340000"
+      },
+      {
+        "window": "4",
+        "name": "RenderThread",
+        "state": "S",
+        "samples": "1320",
+        "totalMs": "7388.377000",
+        "longestMs": "21.020000"
+      },
+      {
+        "window": "4",
+        "name": "ilson.pacewatch",
+        "state": "R",
+        "samples": "1193",
+        "totalMs": "234.624000",
+        "longestMs": "2.004000"
+      },
+      {
+        "window": "4",
+        "name": "ilson.pacewatch",
+        "state": "R+",
+        "samples": "311",
+        "totalMs": "63.754000",
+        "longestMs": "1.050000"
+      },
+      {
+        "window": "4",
+        "name": "ilson.pacewatch",
+        "state": "Running",
+        "samples": "1504",
+        "totalMs": "835.537000",
+        "longestMs": "7.217000"
+      },
+      {
+        "window": "4",
+        "name": "ilson.pacewatch",
+        "state": "S",
+        "samples": "1169",
+        "totalMs": "7458.558000",
+        "longestMs": "17.310000"
+      },
+      {
+        "window": "5",
+        "name": "RenderThread",
+        "state": "R",
+        "samples": "1313",
+        "totalMs": "166.578000",
+        "longestMs": "1.505000"
+      },
+      {
+        "window": "5",
+        "name": "RenderThread",
+        "state": "R+",
+        "samples": "23",
+        "totalMs": "3.597000",
+        "longestMs": "0.409000"
+      },
+      {
+        "window": "5",
+        "name": "RenderThread",
+        "state": "Running",
+        "samples": "1351",
+        "totalMs": "936.871000",
+        "longestMs": "7.976000"
+      },
+      {
+        "window": "5",
+        "name": "RenderThread",
+        "state": "S",
+        "samples": "1316",
+        "totalMs": "7540.447000",
+        "longestMs": "19.819000"
+      },
+      {
+        "window": "5",
+        "name": "ilson.pacewatch",
+        "state": "D",
+        "samples": "4",
+        "totalMs": "3.198000",
+        "longestMs": "1.098000"
+      },
+      {
+        "window": "5",
+        "name": "ilson.pacewatch",
+        "state": "R",
+        "samples": "1162",
+        "totalMs": "237.165000",
+        "longestMs": "2.537000"
+      },
+      {
+        "window": "5",
+        "name": "ilson.pacewatch",
+        "state": "R+",
+        "samples": "325",
+        "totalMs": "65.262000",
+        "longestMs": "0.980000"
+      },
+      {
+        "window": "5",
+        "name": "ilson.pacewatch",
+        "state": "Running",
+        "samples": "1488",
+        "totalMs": "872.864000",
+        "longestMs": "6.426000"
+      },
+      {
+        "window": "5",
+        "name": "ilson.pacewatch",
+        "state": "S",
+        "samples": "1133",
+        "totalMs": "7469.005000",
+        "longestMs": "18.191000"
+      },
+      {
+        "window": "6",
+        "name": "RenderThread",
+        "state": "R",
+        "samples": "1314",
+        "totalMs": "161.662000",
+        "longestMs": "0.980000"
+      },
+      {
+        "window": "6",
+        "name": "RenderThread",
+        "state": "R+",
+        "samples": "37",
+        "totalMs": "4.646000",
+        "longestMs": "0.424000"
+      },
+      {
+        "window": "6",
+        "name": "RenderThread",
+        "state": "Running",
+        "samples": "1366",
+        "totalMs": "945.829000",
+        "longestMs": "4.690000"
+      },
+      {
+        "window": "6",
+        "name": "RenderThread",
+        "state": "S",
+        "samples": "1315",
+        "totalMs": "7448.130000",
+        "longestMs": "20.076000"
+      },
+      {
+        "window": "6",
+        "name": "ilson.pacewatch",
+        "state": "R",
+        "samples": "1177",
+        "totalMs": "232.411000",
+        "longestMs": "1.750000"
+      },
+      {
+        "window": "6",
+        "name": "ilson.pacewatch",
+        "state": "R+",
+        "samples": "314",
+        "totalMs": "62.512000",
+        "longestMs": "0.925000"
+      },
+      {
+        "window": "6",
+        "name": "ilson.pacewatch",
+        "state": "Running",
+        "samples": "1492",
+        "totalMs": "826.789000",
+        "longestMs": "6.707000"
+      },
+      {
+        "window": "6",
+        "name": "ilson.pacewatch",
+        "state": "S",
+        "samples": "1147",
+        "totalMs": "7438.554000",
+        "longestMs": "18.896000"
+      },
+      {
+        "window": "7",
+        "name": "RenderThread",
+        "state": "R",
+        "samples": "1366",
+        "totalMs": "184.927000",
+        "longestMs": "1.591000"
+      },
+      {
+        "window": "7",
+        "name": "RenderThread",
+        "state": "R+",
+        "samples": "63",
+        "totalMs": "11.549000",
+        "longestMs": "1.054000"
+      },
+      {
+        "window": "7",
+        "name": "RenderThread",
+        "state": "Running",
+        "samples": "1436",
+        "totalMs": "1273.580000",
+        "longestMs": "7.014000"
+      },
+      {
+        "window": "7",
+        "name": "RenderThread",
+        "state": "S",
+        "samples": "1342",
+        "totalMs": "7210.768000",
+        "longestMs": "19.587000"
+      },
+      {
+        "window": "7",
+        "name": "ilson.pacewatch",
+        "state": "R",
+        "samples": "1217",
+        "totalMs": "239.557000",
+        "longestMs": "1.822000"
+      },
+      {
+        "window": "7",
+        "name": "ilson.pacewatch",
+        "state": "R+",
+        "samples": "322",
+        "totalMs": "67.813000",
+        "longestMs": "0.996000"
+      },
+      {
+        "window": "7",
+        "name": "ilson.pacewatch",
+        "state": "Running",
+        "samples": "1541",
+        "totalMs": "969.082000",
+        "longestMs": "11.763000"
+      },
+      {
+        "window": "7",
+        "name": "ilson.pacewatch",
+        "state": "S",
+        "samples": "1174",
+        "totalMs": "7404.372000",
+        "longestMs": "17.991000"
+      },
+      {
+        "window": "8",
+        "name": "RenderThread",
+        "state": "R",
+        "samples": "1335",
+        "totalMs": "188.708000",
+        "longestMs": "1.519000"
+      },
+      {
+        "window": "8",
+        "name": "RenderThread",
+        "state": "R+",
+        "samples": "57",
+        "totalMs": "8.860000",
+        "longestMs": "0.593000"
+      },
+      {
+        "window": "8",
+        "name": "RenderThread",
+        "state": "Running",
+        "samples": "1405",
+        "totalMs": "1461.322000",
+        "longestMs": "23.257000"
+      },
+      {
+        "window": "8",
+        "name": "RenderThread",
+        "state": "S",
+        "samples": "1308",
+        "totalMs": "6995.111000",
+        "longestMs": "22.723000"
+      },
+      {
+        "window": "8",
+        "name": "ilson.pacewatch",
+        "state": "R",
+        "samples": "1209",
+        "totalMs": "246.868000",
+        "longestMs": "2.391000"
+      },
+      {
+        "window": "8",
+        "name": "ilson.pacewatch",
+        "state": "R+",
+        "samples": "332",
+        "totalMs": "62.829000",
+        "longestMs": "0.875000"
+      },
+      {
+        "window": "8",
+        "name": "ilson.pacewatch",
+        "state": "Running",
+        "samples": "1541",
+        "totalMs": "974.601000",
+        "longestMs": "10.508000"
+      },
+      {
+        "window": "8",
+        "name": "ilson.pacewatch",
+        "state": "S",
+        "samples": "1138",
+        "totalMs": "7369.702000",
+        "longestMs": "17.728000"
+      },
+      {
+        "window": "9",
+        "name": "RenderThread",
+        "state": "R",
+        "samples": "1377",
+        "totalMs": "189.630000",
+        "longestMs": "1.483000"
+      },
+      {
+        "window": "9",
+        "name": "RenderThread",
+        "state": "R+",
+        "samples": "109",
+        "totalMs": "18.341000",
+        "longestMs": "0.743000"
+      },
+      {
+        "window": "9",
+        "name": "RenderThread",
+        "state": "Running",
+        "samples": "1506",
+        "totalMs": "1777.066000",
+        "longestMs": "9.359000"
+      },
+      {
+        "window": "9",
+        "name": "RenderThread",
+        "state": "S",
+        "samples": "1358",
+        "totalMs": "6677.013000",
+        "longestMs": "38.977000"
+      },
+      {
+        "window": "9",
+        "name": "ilson.pacewatch",
+        "state": "R",
+        "samples": "1196",
+        "totalMs": "254.811000",
+        "longestMs": "3.398000"
+      },
+      {
+        "window": "9",
+        "name": "ilson.pacewatch",
+        "state": "R+",
+        "samples": "317",
+        "totalMs": "52.896000",
+        "longestMs": "0.816000"
+      },
+      {
+        "window": "9",
+        "name": "ilson.pacewatch",
+        "state": "Running",
+        "samples": "1513",
+        "totalMs": "1047.812000",
+        "longestMs": "19.947000"
+      },
+      {
+        "window": "9",
+        "name": "ilson.pacewatch",
+        "state": "S",
+        "samples": "1128",
+        "totalMs": "7306.530000",
+        "longestMs": "17.580000"
+      }
+    ]
+  },
+  "noGraphics": {
+    "traceSha256": "4474958ec936275e8e63f07babe94d1f5c208e6a86af56728af530520e23a0e6",
+    "counters": {
+      "releaseDebuggable": false,
+      "runs": [
+        {
+          "frames": 399,
+          "jankyFrames": 41,
+          "jankPercent": 10.275689223057643,
+          "p95Ms": 18,
+          "movingDeltaMs": 9021
+        },
+        {
+          "frames": 247,
+          "jankyFrames": 60,
+          "jankPercent": 24.291497975708502,
+          "p95Ms": 18,
+          "movingDeltaMs": 8021
+        },
+        {
+          "frames": 249,
+          "jankyFrames": 55,
+          "jankPercent": 22.08835341365462,
+          "p95Ms": 18,
+          "movingDeltaMs": 9022
+        },
+        {
+          "frames": 243,
+          "jankyFrames": 89,
+          "jankPercent": 36.62551440329218,
+          "p95Ms": 19,
+          "movingDeltaMs": 8018
+        },
+        {
+          "frames": 322,
+          "jankyFrames": 53,
+          "jankPercent": 16.459627329192546,
+          "p95Ms": 19,
+          "movingDeltaMs": 9021
+        },
+        {
+          "frames": 362,
+          "jankyFrames": 54,
+          "jankPercent": 14.917127071823204,
+          "p95Ms": 19,
+          "movingDeltaMs": 9026
+        },
+        {
+          "frames": 369,
+          "jankyFrames": 49,
+          "jankPercent": 13.279132791327914,
+          "p95Ms": 19,
+          "movingDeltaMs": 8016
+        },
+        {
+          "frames": 379,
+          "jankyFrames": 33,
+          "jankPercent": 8.70712401055409,
+          "p95Ms": 18,
+          "movingDeltaMs": 9016
+        },
+        {
+          "frames": 390,
+          "jankyFrames": 31,
+          "jankPercent": 7.948717948717949,
+          "p95Ms": 19,
+          "movingDeltaMs": 9018
+        }
+      ],
+      "width": 498,
+      "height": 498,
+      "fontScale": 1,
+      "settingsControl": {
+        "releaseDebuggable": false,
+        "runs": [
+          {
+            "frames": 524,
+            "jankyFrames": 0,
+            "jankPercent": 0,
+            "p95Ms": 26,
+            "movingDeltaMs": 0
+          },
+          {
+            "frames": 523,
+            "jankyFrames": 0,
+            "jankPercent": 0,
+            "p95Ms": 26,
+            "movingDeltaMs": 0
+          },
+          {
+            "frames": 524,
+            "jankyFrames": 1,
+            "jankPercent": 0.19083969465648856,
+            "p95Ms": 26,
+            "movingDeltaMs": 0
+          }
+        ],
+        "width": 498,
+        "height": 498,
+        "fontScale": 1
+      },
+      "passed": false,
+      "budgets": {
+        "minimumFrames": 100,
+        "p95Ms": 34,
+        "jankPercent": 10
+      },
+      "appSha256": "7db87069df8c283b3c39eb5c89efa00dfcdabbf7df574bfd0659389356834e7d",
+      "testSha256": "f43e4b6e82d4db742f2400564d314a19aeccf387bc887af2300cc5e013b26cb8"
+    },
+    "threadStates": [
+      {
+        "window": "1",
+        "name": "RenderThread",
+        "state": "R",
+        "samples": "1363",
+        "totalMs": "248.023000",
+        "longestMs": "2.646000"
+      },
+      {
+        "window": "1",
+        "name": "RenderThread",
+        "state": "R+",
+        "samples": "55",
+        "totalMs": "8.490000",
+        "longestMs": "0.769000"
+      },
+      {
+        "window": "1",
+        "name": "RenderThread",
+        "state": "Running",
+        "samples": "1428",
+        "totalMs": "1412.745000",
+        "longestMs": "8.975000"
+      },
+      {
+        "window": "1",
+        "name": "RenderThread",
+        "state": "S",
+        "samples": "1325",
+        "totalMs": "7039.511000",
+        "longestMs": "37.981000"
+      },
+      {
+        "window": "1",
+        "name": "ilson.pacewatch",
+        "state": "R",
+        "samples": "1274",
+        "totalMs": "242.475000",
+        "longestMs": "7.534000"
+      },
+      {
+        "window": "1",
+        "name": "ilson.pacewatch",
+        "state": "R+",
+        "samples": "509",
+        "totalMs": "135.457000",
+        "longestMs": "26.483000"
+      },
+      {
+        "window": "1",
+        "name": "ilson.pacewatch",
+        "state": "Running",
+        "samples": "1785",
+        "totalMs": "1413.109000",
+        "longestMs": "10.168000"
+      },
+      {
+        "window": "1",
+        "name": "ilson.pacewatch",
+        "state": "S",
+        "samples": "1146",
+        "totalMs": "6917.728000",
+        "longestMs": "18.584000"
+      },
+      {
+        "window": "2",
+        "name": "RenderThread",
+        "state": "R",
+        "samples": "1326",
+        "totalMs": "165.917000",
+        "longestMs": "1.588000"
+      },
+      {
+        "window": "2",
+        "name": "RenderThread",
+        "state": "R+",
+        "samples": "11",
+        "totalMs": "1.188000",
+        "longestMs": "0.381000"
+      },
+      {
+        "window": "2",
+        "name": "RenderThread",
+        "state": "Running",
+        "samples": "1344",
+        "totalMs": "809.210000",
+        "longestMs": "21.995000"
+      },
+      {
+        "window": "2",
+        "name": "RenderThread",
+        "state": "S",
+        "samples": "1319",
+        "totalMs": "7567.243000",
+        "longestMs": "18.921000"
+      },
+      {
+        "window": "2",
+        "name": "ilson.pacewatch",
+        "state": "D",
+        "samples": "4",
+        "totalMs": "3.287000",
+        "longestMs": "1.027000"
+      },
+      {
+        "window": "2",
+        "name": "ilson.pacewatch",
+        "state": "R",
+        "samples": "1158",
+        "totalMs": "185.041000",
+        "longestMs": "4.599000"
+      },
+      {
+        "window": "2",
+        "name": "ilson.pacewatch",
+        "state": "R+",
+        "samples": "307",
+        "totalMs": "59.465000",
+        "longestMs": "1.104000"
+      },
+      {
+        "window": "2",
+        "name": "ilson.pacewatch",
+        "state": "Running",
+        "samples": "1465",
+        "totalMs": "907.856000",
+        "longestMs": "8.496000"
+      },
+      {
+        "window": "2",
+        "name": "ilson.pacewatch",
+        "state": "S",
+        "samples": "1140",
+        "totalMs": "7387.910000",
+        "longestMs": "20.600000"
+      },
+      {
+        "window": "3",
+        "name": "RenderThread",
+        "state": "R",
+        "samples": "1348",
+        "totalMs": "160.983000",
+        "longestMs": "1.604000"
+      },
+      {
+        "window": "3",
+        "name": "RenderThread",
+        "state": "R+",
+        "samples": "15",
+        "totalMs": "2.551000",
+        "longestMs": "0.444000"
+      },
+      {
+        "window": "3",
+        "name": "RenderThread",
+        "state": "Running",
+        "samples": "1373",
+        "totalMs": "800.301000",
+        "longestMs": "4.905000"
+      },
+      {
+        "window": "3",
+        "name": "RenderThread",
+        "state": "S",
+        "samples": "1347",
+        "totalMs": "7616.703000",
+        "longestMs": "27.692000"
+      },
+      {
+        "window": "3",
+        "name": "ilson.pacewatch",
+        "state": "R",
+        "samples": "1172",
+        "totalMs": "179.018000",
+        "longestMs": "1.541000"
+      },
+      {
+        "window": "3",
+        "name": "ilson.pacewatch",
+        "state": "R+",
+        "samples": "320",
+        "totalMs": "56.329000",
+        "longestMs": "0.912000"
+      },
+      {
+        "window": "3",
+        "name": "ilson.pacewatch",
+        "state": "Running",
+        "samples": "1492",
+        "totalMs": "846.698000",
+        "longestMs": "7.940000"
+      },
+      {
+        "window": "3",
+        "name": "ilson.pacewatch",
+        "state": "S",
+        "samples": "1147",
+        "totalMs": "7498.492000",
+        "longestMs": "17.892000"
+      },
+      {
+        "window": "4",
+        "name": "RenderThread",
+        "state": "R",
+        "samples": "1358",
+        "totalMs": "165.949000",
+        "longestMs": "1.141000"
+      },
+      {
+        "window": "4",
+        "name": "RenderThread",
+        "state": "R+",
+        "samples": "25",
+        "totalMs": "2.599000",
+        "longestMs": "0.370000"
+      },
+      {
+        "window": "4",
+        "name": "RenderThread",
+        "state": "Running",
+        "samples": "1391",
+        "totalMs": "864.278000",
+        "longestMs": "4.808000"
+      },
+      {
+        "window": "4",
+        "name": "RenderThread",
+        "state": "S",
+        "samples": "1350",
+        "totalMs": "7659.676000",
+        "longestMs": "19.789000"
+      },
+      {
+        "window": "4",
+        "name": "ilson.pacewatch",
+        "state": "R",
+        "samples": "1212",
+        "totalMs": "209.656000",
+        "longestMs": "2.237000"
+      },
+      {
+        "window": "4",
+        "name": "ilson.pacewatch",
+        "state": "R+",
+        "samples": "338",
+        "totalMs": "63.373000",
+        "longestMs": "1.063000"
+      },
+      {
+        "window": "4",
+        "name": "ilson.pacewatch",
+        "state": "Running",
+        "samples": "1551",
+        "totalMs": "884.578000",
+        "longestMs": "6.574000"
+      },
+      {
+        "window": "4",
+        "name": "ilson.pacewatch",
+        "state": "S",
+        "samples": "1170",
+        "totalMs": "7534.894000",
+        "longestMs": "18.141000"
+      },
+      {
+        "window": "5",
+        "name": "RenderThread",
+        "state": "R",
+        "samples": "1274",
+        "totalMs": "185.737000",
+        "longestMs": "2.082000"
+      },
+      {
+        "window": "5",
+        "name": "RenderThread",
+        "state": "R+",
+        "samples": "41",
+        "totalMs": "5.917000",
+        "longestMs": "0.623000"
+      },
+      {
+        "window": "5",
+        "name": "RenderThread",
+        "state": "Running",
+        "samples": "1327",
+        "totalMs": "1245.467000",
+        "longestMs": "5.990000"
+      },
+      {
+        "window": "5",
+        "name": "RenderThread",
+        "state": "S",
+        "samples": "1249",
+        "totalMs": "7207.570000",
+        "longestMs": "19.879000"
+      },
+      {
+        "window": "5",
+        "name": "ilson.pacewatch",
+        "state": "R",
+        "samples": "1225",
+        "totalMs": "211.169000",
+        "longestMs": "3.209000"
+      },
+      {
+        "window": "5",
+        "name": "ilson.pacewatch",
+        "state": "R+",
+        "samples": "337",
+        "totalMs": "74.534000",
+        "longestMs": "1.521000"
+      },
+      {
+        "window": "5",
+        "name": "ilson.pacewatch",
+        "state": "Running",
+        "samples": "1563",
+        "totalMs": "1086.407000",
+        "longestMs": "15.173000"
+      },
+      {
+        "window": "5",
+        "name": "ilson.pacewatch",
+        "state": "S",
+        "samples": "1169",
+        "totalMs": "7272.581000",
+        "longestMs": "17.829000"
+      },
+      {
+        "window": "6",
+        "name": "RenderThread",
+        "state": "R",
+        "samples": "1209",
+        "totalMs": "186.971000",
+        "longestMs": "1.752000"
+      },
+      {
+        "window": "6",
+        "name": "RenderThread",
+        "state": "R+",
+        "samples": "66",
+        "totalMs": "10.278000",
+        "longestMs": "0.465000"
+      },
+      {
+        "window": "6",
+        "name": "RenderThread",
+        "state": "Running",
+        "samples": "1294",
+        "totalMs": "1475.972000",
+        "longestMs": "6.614000"
+      },
+      {
+        "window": "6",
+        "name": "RenderThread",
+        "state": "S",
+        "samples": "1191",
+        "totalMs": "7007.199000",
+        "longestMs": "19.167000"
+      },
+      {
+        "window": "6",
+        "name": "ilson.pacewatch",
+        "state": "R",
+        "samples": "1243",
+        "totalMs": "218.931000",
+        "longestMs": "2.284000"
+      },
+      {
+        "window": "6",
+        "name": "ilson.pacewatch",
+        "state": "R+",
+        "samples": "364",
+        "totalMs": "76.732000",
+        "longestMs": "1.562000"
+      },
+      {
+        "window": "6",
+        "name": "ilson.pacewatch",
+        "state": "Running",
+        "samples": "1607",
+        "totalMs": "1148.355000",
+        "longestMs": "11.819000"
+      },
+      {
+        "window": "6",
+        "name": "ilson.pacewatch",
+        "state": "S",
+        "samples": "1163",
+        "totalMs": "7236.404000",
+        "longestMs": "18.009000"
+      },
+      {
+        "window": "7",
+        "name": "RenderThread",
+        "state": "R",
+        "samples": "1241",
+        "totalMs": "186.501000",
+        "longestMs": "1.727000"
+      },
+      {
+        "window": "7",
+        "name": "RenderThread",
+        "state": "R+",
+        "samples": "72",
+        "totalMs": "13.982000",
+        "longestMs": "0.944000"
+      },
+      {
+        "window": "7",
+        "name": "RenderThread",
+        "state": "Running",
+        "samples": "1320",
+        "totalMs": "1341.885000",
+        "longestMs": "5.447000"
+      },
+      {
+        "window": "7",
+        "name": "RenderThread",
+        "state": "S",
+        "samples": "1214",
+        "totalMs": "7054.117000",
+        "longestMs": "19.723000"
+      },
+      {
+        "window": "7",
+        "name": "ilson.pacewatch",
+        "state": "R",
+        "samples": "1254",
+        "totalMs": "203.002000",
+        "longestMs": "1.978000"
+      },
+      {
+        "window": "7",
+        "name": "ilson.pacewatch",
+        "state": "R+",
+        "samples": "381",
+        "totalMs": "92.442000",
+        "longestMs": "1.762000"
+      },
+      {
+        "window": "7",
+        "name": "ilson.pacewatch",
+        "state": "Running",
+        "samples": "1635",
+        "totalMs": "1047.655000",
+        "longestMs": "10.345000"
+      },
+      {
+        "window": "7",
+        "name": "ilson.pacewatch",
+        "state": "S",
+        "samples": "1147",
+        "totalMs": "7253.386000",
+        "longestMs": "19.128000"
+      },
+      {
+        "window": "8",
+        "name": "RenderThread",
+        "state": "R",
+        "samples": "1221",
+        "totalMs": "187.849000",
+        "longestMs": "1.263000"
+      },
+      {
+        "window": "8",
+        "name": "RenderThread",
+        "state": "R+",
+        "samples": "80",
+        "totalMs": "9.742000",
+        "longestMs": "0.556000"
+      },
+      {
+        "window": "8",
+        "name": "RenderThread",
+        "state": "Running",
+        "samples": "1310",
+        "totalMs": "1417.462000",
+        "longestMs": "6.099000"
+      },
+      {
+        "window": "8",
+        "name": "RenderThread",
+        "state": "S",
+        "samples": "1196",
+        "totalMs": "6986.079000",
+        "longestMs": "28.645000"
+      },
+      {
+        "window": "8",
+        "name": "ilson.pacewatch",
+        "state": "R",
+        "samples": "1232",
+        "totalMs": "199.449000",
+        "longestMs": "1.629000"
+      },
+      {
+        "window": "8",
+        "name": "ilson.pacewatch",
+        "state": "R+",
+        "samples": "364",
+        "totalMs": "71.511000",
+        "longestMs": "3.360000"
+      },
+      {
+        "window": "8",
+        "name": "ilson.pacewatch",
+        "state": "Running",
+        "samples": "1597",
+        "totalMs": "1050.178000",
+        "longestMs": "9.681000"
+      },
+      {
+        "window": "8",
+        "name": "ilson.pacewatch",
+        "state": "S",
+        "samples": "1155",
+        "totalMs": "7279.994000",
+        "longestMs": "17.171000"
+      },
+      {
+        "window": "9",
+        "name": "RenderThread",
+        "state": "R",
+        "samples": "1191",
+        "totalMs": "185.357000",
+        "longestMs": "1.936000"
+      },
+      {
+        "window": "9",
+        "name": "RenderThread",
+        "state": "R+",
+        "samples": "84",
+        "totalMs": "14.761000",
+        "longestMs": "0.778000"
+      },
+      {
+        "window": "9",
+        "name": "RenderThread",
+        "state": "Running",
+        "samples": "1295",
+        "totalMs": "1557.335000",
+        "longestMs": "6.813000"
+      },
+      {
+        "window": "9",
+        "name": "RenderThread",
+        "state": "S",
+        "samples": "1168",
+        "totalMs": "6892.380000",
+        "longestMs": "19.295000"
+      },
+      {
+        "window": "9",
+        "name": "ilson.pacewatch",
+        "state": "D",
+        "samples": "4",
+        "totalMs": "3.144000",
+        "longestMs": "0.916000"
+      },
+      {
+        "window": "9",
+        "name": "ilson.pacewatch",
+        "state": "R",
+        "samples": "1234",
+        "totalMs": "210.500000",
+        "longestMs": "1.879000"
+      },
+      {
+        "window": "9",
+        "name": "ilson.pacewatch",
+        "state": "R+",
+        "samples": "343",
+        "totalMs": "85.068000",
+        "longestMs": "1.758000"
+      },
+      {
+        "window": "9",
+        "name": "ilson.pacewatch",
+        "state": "Running",
+        "samples": "1581",
+        "totalMs": "1088.347000",
+        "longestMs": "9.832000"
+      },
+      {
+        "window": "9",
+        "name": "ilson.pacewatch",
+        "state": "S",
+        "samples": "1142",
+        "totalMs": "7262.775000",
+        "longestMs": "17.804000"
+      }
+    ]
+  }
+}

@@ -81,3 +81,5 @@ Grade all 12 categories from the evaluation: running usefulness; measurement cor
 - Corrected running-frame setup still fails repeatability: the third fresh launch rose to 16.0/33.9% jank. Removing the dynamic pager gate also failed (25.3%) and was reverted. All outcomes are retained in verification/running-repeatability.json; production source unchanged and performance remains B.
 
 - Nine continuous running-frame windows captured the actual performance transition under lightweight tracing: first three pass, remaining six report 37-48% jank. FrameTimeline completion and presentation classifications differ; detailed wait analysis remains open. Evidence: verification/running-continuous-trace.json. No production changes; performance B.
+
+- Identified software graphics (SwiftShader) in the Wear emulator; restarted it with verified Intel Arc host acceleration. Same APKs passed nine untraced windows at 1.8-2.3% jank with stable frame counts. Repeated host acceptance remains pending; software failures retained. Renderer is now recorded in future benchmark reports. See verification/running-host-gpu.json.

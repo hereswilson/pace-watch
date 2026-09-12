@@ -21,6 +21,7 @@ def call(*words):
 if call('shell','getprop','ro.kernel.qemu').strip() != '1': raise SystemExit('Emulator only')
 if 'feature:android.hardware.type.watch' not in call('shell','pm','list','features'): raise SystemExit('Wear emulator required')
 if '.platform.RunService' in call('shell','dumpsys','activity','services',package): raise SystemExit('Existing recorder must remain undisturbed')
+graphics_renderer = next((line.strip() for line in call('shell','dumpsys','SurfaceFlinger').splitlines() if line.startswith('GLES:')), 'Unavailable')
 apks = [root/'app/build/outputs/apk/release/app-release.apk', root/'app/build/outputs/apk/androidTest/release/app-release-androidTest.apk']
 for apk in apks:
     if 'Success' not in call('install','-r','-g',str(apk)): raise SystemExit('Install failed')
@@ -41,7 +42,7 @@ if match:
         report['settingsControl'] = json.loads(control.group(1))
         for i, run in enumerate(report['settingsControl']['runs'], 1):
             (out/f'control-{i}.txt').write_text(run.pop('raw'), encoding='utf-8')
-    report.update(passed='OK (1 test)' in result, budgets={'minimumFrames':100,'p95Ms':34,'jankPercent':10},
+    report.update(graphicsRenderer=graphics_renderer, passed='OK (1 test)' in result, budgets={'minimumFrames':100,'p95Ms':34,'jankPercent':10},
                   appSha256=hashlib.sha256(apks[0].read_bytes()).hexdigest(),testSha256=hashlib.sha256(apks[1].read_bytes()).hexdigest())
     (out/'results.json').write_text(json.dumps(report,indent=2)+'\n',encoding='utf-8')
     print(json.dumps(report,indent=2), flush=True)

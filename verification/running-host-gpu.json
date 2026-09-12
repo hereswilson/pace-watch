@@ -1,0 +1,113 @@
+{
+  "releaseDebuggable": false,
+  "runs": [
+    {
+      "frames": 494,
+      "jankyFrames": 11,
+      "jankPercent": 2.2267206477732793,
+      "p95Ms": 18,
+      "movingDeltaMs": 8013
+    },
+    {
+      "frames": 493,
+      "jankyFrames": 10,
+      "jankPercent": 2.028397565922921,
+      "p95Ms": 18,
+      "movingDeltaMs": 9013
+    },
+    {
+      "frames": 494,
+      "jankyFrames": 10,
+      "jankPercent": 2.0242914979757085,
+      "p95Ms": 18,
+      "movingDeltaMs": 8012
+    },
+    {
+      "frames": 492,
+      "jankyFrames": 11,
+      "jankPercent": 2.2357723577235773,
+      "p95Ms": 18,
+      "movingDeltaMs": 9014
+    },
+    {
+      "frames": 495,
+      "jankyFrames": 9,
+      "jankPercent": 1.8181818181818181,
+      "p95Ms": 18,
+      "movingDeltaMs": 8013
+    },
+    {
+      "frames": 493,
+      "jankyFrames": 10,
+      "jankPercent": 2.028397565922921,
+      "p95Ms": 18,
+      "movingDeltaMs": 8014
+    },
+    {
+      "frames": 492,
+      "jankyFrames": 10,
+      "jankPercent": 2.032520325203252,
+      "p95Ms": 18,
+      "movingDeltaMs": 9017
+    },
+    {
+      "frames": 494,
+      "jankyFrames": 10,
+      "jankPercent": 2.0242914979757085,
+      "p95Ms": 18,
+      "movingDeltaMs": 8014
+    },
+    {
+      "frames": 492,
+      "jankyFrames": 10,
+      "jankPercent": 2.032520325203252,
+      "p95Ms": 18,
+      "movingDeltaMs": 9014
+    }
+  ],
+  "width": 498,
+  "height": 498,
+  "fontScale": 1,
+  "settingsControl": {
+    "releaseDebuggable": false,
+    "runs": [
+      {
+        "frames": 506,
+        "jankyFrames": 0,
+        "jankPercent": 0,
+        "p95Ms": 22,
+        "movingDeltaMs": 0
+      },
+      {
+        "frames": 507,
+        "jankyFrames": 0,
+        "jankPercent": 0,
+        "p95Ms": 22,
+        "movingDeltaMs": 0
+      },
+      {
+        "frames": 503,
+        "jankyFrames": 0,
+        "jankPercent": 0,
+        "p95Ms": 21,
+        "movingDeltaMs": 0
+      }
+    ],
+    "width": 498,
+    "height": 498,
+    "fontScale": 1
+  },
+  "passed": true,
+  "budgets": {
+    "minimumFrames": 100,
+    "p95Ms": 34,
+    "jankPercent": 10
+  },
+  "appSha256": "7db87069df8c283b3c39eb5c89efa00dfcdabbf7df574bfd0659389356834e7d",
+  "testSha256": "f43e4b6e82d4db742f2400564d314a19aeccf387bc887af2300cc5e013b26cb8",
+  "graphicsRenderer": "GLES: Google (Intel), Android Emulator OpenGL ES Translator (Intel(R) Arc(TM) Graphics), OpenGL ES 3.0 (4.5.0 - Build 32.0.101.8991)",
+  "launchArguments": "-avd PaceWatchLocal -port 5554 -gpu host -no-window -no-audio -no-snapshot",
+  "scope": "One nine-window untraced launch on host graphics; repeated host acceptance remains pending.",
+  "previousRenderer": "Google SwiftShader 4.0.0.1",
+  "savedAvdGpuEnabled": false
+}
