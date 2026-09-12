@@ -1,5 +1,8 @@
 """Drive the installed optimized release through native emulator recording and save."""
-import hashlib,json,os,re,sys,time
+import argparse,hashlib,json,os,re,sys,time
+parser=argparse.ArgumentParser()
+parser.add_argument("--frame-repetitions",type=int,choices=(0,3,9,12),default=0)
+args=parser.parse_args()
 from pathlib import Path
 root=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(root))
@@ -7,7 +10,7 @@ import review_ui as u
 assert u.adb('shell','getprop','ro.kernel.qemu').strip()==b'1'
 assert b'feature:android.hardware.type.watch' in u.adb('shell','pm','list','features')
 assert b'RunService' not in u.adb('shell','dumpsys','activity','services','dev.wilson.pacewatch')
-u.OUT=root/'build/verification/optimized-release-ui';u.OUT.mkdir(parents=True,exist_ok=True)
+u.OUT=root/('build/verification/optimized-release-frames' if args.frame_repetitions else 'build/verification/optimized-release-ui');u.OUT.mkdir(parents=True,exist_ok=True)
 apk=root/'app/build/outputs/apk/release/app-release.apk'
 assert b'Success' in u.adb('install','-r','-g',str(apk))
 original=u.adb('shell','settings','get','system','screen_off_timeout').decode().strip()
@@ -30,6 +33,9 @@ try:
     u.shot('native-running')
     print('Native optimized recording started',flush=True)
     time.sleep(12)
+    if args.frame_repetitions:
+        from optimized_frame_workload import measure
+        report['frameWorkload']=measure(u,args.frame_repetitions)
     report['runningLabels']=u.texts()
     u.shot('native-metrics')
     u.tap('Pause')
@@ -52,8 +58,10 @@ try:
     assert all(t in labels for t in report['summaryLabels'][:4]),labels
     u.shot('native-reopened')
     report.update(reopenedAfterProcessRestart=True,historyEntry=entry,reopenedLabels=labels)
-    report['passed']=True
+    report['passed']=report.get('frameWorkload',{}).get('passed',True)
     print('Native optimized recording saved',flush=True)
 finally:
     u.adb('shell','settings','put','system','screen_off_timeout',original)
     (u.OUT/'recording-result.json').write_text(json.dumps(report,indent=2)+'\n')
+
+if not report['passed']:raise SystemExit('Frame acceptance failed; recording saved and report retained')

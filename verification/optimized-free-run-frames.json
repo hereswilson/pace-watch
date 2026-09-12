@@ -1,0 +1,108 @@
+{
+  "passed": true,
+  "appSha256": "44f363cd0744a2c55c4b3e19339b78e02d97e564c58312101c574027915f7e58",
+  "scope": "Normal release UI and native emulator Health Services, synthetic free run. No instrumentation runner, real sensors or account upload.",
+  "frameWorkload": {
+    "passed": true,
+    "runs": [
+      {
+        "frames": 543,
+        "jankPercent": 3.4990791896869244,
+        "p95Ms": 18
+      },
+      {
+        "frames": 545,
+        "jankPercent": 3.4862385321100917,
+        "p95Ms": 18
+      },
+      {
+        "frames": 544,
+        "jankPercent": 3.3088235294117645,
+        "p95Ms": 19
+      },
+      {
+        "frames": 544,
+        "jankPercent": 3.3088235294117645,
+        "p95Ms": 19
+      },
+      {
+        "frames": 544,
+        "jankPercent": 3.125,
+        "p95Ms": 19
+      },
+      {
+        "frames": 541,
+        "jankPercent": 3.142329020332717,
+        "p95Ms": 19
+      },
+      {
+        "frames": 546,
+        "jankPercent": 3.2967032967032965,
+        "p95Ms": 19
+      },
+      {
+        "frames": 546,
+        "jankPercent": 3.1135531135531136,
+        "p95Ms": 19
+      },
+      {
+        "frames": 547,
+        "jankPercent": 3.290676416819013,
+        "p95Ms": 19
+      },
+      {
+        "frames": 545,
+        "jankPercent": 2.7522935779816513,
+        "p95Ms": 19
+      },
+      {
+        "frames": 547,
+        "jankPercent": 3.1078610603290677,
+        "p95Ms": 19
+      },
+      {
+        "frames": 542,
+        "jankPercent": 3.690036900369004,
+        "p95Ms": 18
+      }
+    ],
+    "renderer": "GLES: Google (Intel), Android Emulator OpenGL ES Translator (Intel(R) Arc(TM) Graphics), OpenGL ES 3.0 (4.5.0 - Build 32.0.101.8991)",
+    "size": "Physical size: 498x498",
+    "budgets": {
+      "minimumFrames": 100,
+      "jankPercent": 10,
+      "p95Ms": 34
+    },
+    "scope": "External ADB free-run gestures, live native emulator recording, optimized release. Same gesture geometry/duration and budgets as earlier probe, different host orchestration and free-run content; not a controlled comparison to instrumented section runs."
+  },
+  "runningLabels": [
+    "Free run",
+    "RUN AVERAGE",
+    "11:49 /\u2060mi",
+    "Target 8:51 - 10:27 /\u2060mi",
+    "Now 12:00 /\u2060mi",
+    "0.21 mi so far",
+    "Speed up",
+    "Pause"
+  ],
+  "summaryLabels": [
+    "SAVED ON WATCH",
+    "0.22 mi",
+    "2:36",
+    "11:47 /\u2060mi average",
+    "Done",
+    "Review splits"
+  ],
+  "reopenedAfterProcessRestart": true,
+  "historyEntry": "Sep 12, 07:19\nPace Watch run",
+  "reopenedLabels": [
+    "SAVED ON WATCH",
+    "0.22 mi",
+    "2:36",
+    "11:47 /\u2060mi average",
+    "Done",
+    "Review splits"
+  ],
+  "postRunPackageFlags": "HAS_CODE ALLOW_CLEAR_USER_DATA",
+  "postRunDexopt": "status=verify, reason=install, x86_64"
+}
