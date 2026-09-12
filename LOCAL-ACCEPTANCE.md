@@ -35,6 +35,8 @@ Grade all 12 categories from the evaluation: running usefulness; measurement cor
 
 ## Progress
 
+- Companion visual review found a concrete open defect at 200% text: the keyboard obscures the focused password and scrolled text overlaps the status bar. Normal/130% cases and existing synthetic touch journeys pass. The separate Back lookup failure was a too-strict probe cutoff, not a missing control. [Phone layout findings](PHONE-LAYOUT.md) and [evidence](verification/phone-layout.json). Next: correct inset handling and probe geometry, then rerun. Full phone layout is not accepted.
+
 - Phone discovery/link UI recovery now passes against the production error classification: empty/failed discovery, unconfirmed acknowledgement, pending cancellation warning and successful synthetic retry. Five targeted account UI tests, phone builds, formatting and lint pass. [Evidence](verification/phone-account-flows.json). Actual Data Layer transport and live authentication remain separate open criteria.
 
 - The [UI state inventory](UI-STATE-INVENTORY.md) maps all 15 current watch destinations, shared overlays and both companion destinations to existing checks and explicit remaining evidence. The phone error follow-up passes four targeted emulator UI tests, including eight failure types both signed out and connected. Build/format/lint pass; production behavior is unchanged. This closes that message/recovery coverage gap, not full visual or live acceptance.
