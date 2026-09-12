@@ -1,0 +1,712 @@
+{
+  "passed": false,
+  "source_base": "71998e6",
+  "scope": "P1 frame-accounting reconciliation. Current reduced-trace workload passes, but prior current-APK untraced failure remains unresolved. No production changes or physical devices.",
+  "current_run": {
+    "passed": true,
+    "appSha256": "c95fd0a71780585f9c63f705289502cdfccf25df463731aa7e0ac519d92eccd5",
+    "scope": "Normal release UI and native emulator Health Services, synthetic free run. No instrumentation runner, real sensors or account upload.",
+    "frameWorkload": {
+      "passed": true,
+      "runs": [
+        {
+          "frames": 535,
+          "jankPercent": 3.177570093457944,
+          "p95Ms": 18
+        },
+        {
+          "frames": 525,
+          "jankPercent": 3.8095238095238093,
+          "p95Ms": 18
+        },
+        {
+          "frames": 523,
+          "jankPercent": 3.8240917782026767,
+          "p95Ms": 18
+        },
+        {
+          "frames": 525,
+          "jankPercent": 3.8095238095238093,
+          "p95Ms": 17
+        },
+        {
+          "frames": 524,
+          "jankPercent": 3.816793893129771,
+          "p95Ms": 18
+        },
+        {
+          "frames": 526,
+          "jankPercent": 3.4220532319391634,
+          "p95Ms": 18
+        },
+        {
+          "frames": 525,
+          "jankPercent": 3.619047619047619,
+          "p95Ms": 18
+        },
+        {
+          "frames": 523,
+          "jankPercent": 3.8240917782026767,
+          "p95Ms": 18
+        },
+        {
+          "frames": 528,
+          "jankPercent": 3.0303030303030303,
+          "p95Ms": 18
+        },
+        {
+          "frames": 525,
+          "jankPercent": 3.619047619047619,
+          "p95Ms": 18
+        },
+        {
+          "frames": 523,
+          "jankPercent": 3.8240917782026767,
+          "p95Ms": 18
+        },
+        {
+          "frames": 524,
+          "jankPercent": 3.816793893129771,
+          "p95Ms": 18
+        }
+      ],
+      "packageFlags": "HAS_CODE ALLOW_CLEAR_USER_DATA",
+      "renderer": "GLES: Google (Intel), Android Emulator OpenGL ES Translator (Intel(R) Arc(TM) Graphics), OpenGL ES 3.0 (4.5.0 - Build 32.0.101.8991)",
+      "size": "Physical size: 498x498",
+      "budgets": {
+        "minimumFrames": 100,
+        "jankPercent": 10,
+        "p95Ms": 34
+      },
+      "scope": "External ADB free-run gestures, live native emulator recording, optimized release. Same gesture geometry/duration and budgets as earlier probe, different host orchestration and free-run content; not a controlled comparison to instrumented section runs."
+    },
+    "runningLabels": [
+      "Free run",
+      "RUN AVERAGE",
+      "11:48 /\u2060mi",
+      "Target 8:51 - 10:27 /\u2060mi",
+      "Now 12:00 /\u2060mi",
+      "0.21 mi so far",
+      "Speed up",
+      "Pause"
+    ],
+    "summaryLabels": [
+      "SAVED ON WATCH",
+      "0.22 mi",
+      "2:32",
+      "11:45 /\u2060mi average",
+      "Done",
+      "Review splits"
+    ],
+    "reopenedAfterProcessRestart": true,
+    "historyEntry": "Sep 12, 15:05\nPace Watch run",
+    "reopenedLabels": [
+      "SAVED ON WATCH",
+      "0.22 mi",
+      "2:32",
+      "11:45 /\u2060mi average",
+      "Done",
+      "Review splits"
+    ]
+  },
+  "current_trace": {
+    "traceSha256": "2b363166ac837dc6781f7c9ae08836ae7d9ee36e500b773700cf66b39e9c91ae",
+    "matchedSamples": 1428,
+    "scope": "Exact process/token joins for retained framestats rows, not the complete gfxinfo frame population.",
+    "windows": [
+      {
+        "displayMatchedSamples": 119,
+        "medianDisplayEndFromIntendedMs": 19.073,
+        "medianDisplayEndFromGpuMs": 1.541,
+        "window": 1,
+        "matchedSamples": 119,
+        "presentTypes": {
+          "On-time Present": 119
+        },
+        "jankTypes": {
+          "Buffer Stuffing": 119
+        },
+        "onTimeFinish": {
+          "0": 118,
+          "1": 1
+        },
+        "medianRawDeadlineMs": 33.333,
+        "medianNativeDeadlineMs": 16.667,
+        "medianGpuToNativeEndMs": -0.0,
+        "maxAbsDeadlineDifferenceNs": 16666723
+      },
+      {
+        "displayMatchedSamples": 119,
+        "medianDisplayEndFromIntendedMs": 19.254,
+        "medianDisplayEndFromGpuMs": 1.5,
+        "window": 2,
+        "matchedSamples": 119,
+        "presentTypes": {
+          "On-time Present": 119
+        },
+        "jankTypes": {
+          "Buffer Stuffing": 119
+        },
+        "onTimeFinish": {
+          "0": 119
+        },
+        "medianRawDeadlineMs": 33.333,
+        "medianNativeDeadlineMs": 16.667,
+        "medianGpuToNativeEndMs": -0.0,
+        "maxAbsDeadlineDifferenceNs": 16666721
+      },
+      {
+        "displayMatchedSamples": 119,
+        "medianDisplayEndFromIntendedMs": 19.23,
+        "medianDisplayEndFromGpuMs": 1.596,
+        "window": 3,
+        "matchedSamples": 119,
+        "presentTypes": {
+          "On-time Present": 119
+        },
+        "jankTypes": {
+          "Buffer Stuffing": 119
+        },
+        "onTimeFinish": {
+          "0": 117,
+          "1": 2
+        },
+        "medianRawDeadlineMs": 33.333,
+        "medianNativeDeadlineMs": 16.667,
+        "medianGpuToNativeEndMs": -0.0,
+        "maxAbsDeadlineDifferenceNs": 16666717
+      },
+      {
+        "displayMatchedSamples": 119,
+        "medianDisplayEndFromIntendedMs": 18.916,
+        "medianDisplayEndFromGpuMs": 1.528,
+        "window": 4,
+        "matchedSamples": 119,
+        "presentTypes": {
+          "On-time Present": 119
+        },
+        "jankTypes": {
+          "Buffer Stuffing": 119
+        },
+        "onTimeFinish": {
+          "0": 115,
+          "1": 4
+        },
+        "medianRawDeadlineMs": 33.333,
+        "medianNativeDeadlineMs": 16.667,
+        "medianGpuToNativeEndMs": -0.0,
+        "maxAbsDeadlineDifferenceNs": 16666721
+      },
+      {
+        "displayMatchedSamples": 119,
+        "medianDisplayEndFromIntendedMs": 19.484,
+        "medianDisplayEndFromGpuMs": 1.572,
+        "window": 5,
+        "matchedSamples": 119,
+        "presentTypes": {
+          "On-time Present": 119
+        },
+        "jankTypes": {
+          "Buffer Stuffing": 119
+        },
+        "onTimeFinish": {
+          "0": 118,
+          "1": 1
+        },
+        "medianRawDeadlineMs": 33.333,
+        "medianNativeDeadlineMs": 16.667,
+        "medianGpuToNativeEndMs": -0.0,
+        "maxAbsDeadlineDifferenceNs": 16666746
+      },
+      {
+        "displayMatchedSamples": 119,
+        "medianDisplayEndFromIntendedMs": 19.601,
+        "medianDisplayEndFromGpuMs": 1.606,
+        "window": 6,
+        "matchedSamples": 119,
+        "presentTypes": {
+          "On-time Present": 119
+        },
+        "jankTypes": {
+          "Buffer Stuffing": 119
+        },
+        "onTimeFinish": {
+          "0": 117,
+          "1": 2
+        },
+        "medianRawDeadlineMs": 33.333,
+        "medianNativeDeadlineMs": 16.667,
+        "medianGpuToNativeEndMs": -0.0,
+        "maxAbsDeadlineDifferenceNs": 16666733
+      },
+      {
+        "displayMatchedSamples": 119,
+        "medianDisplayEndFromIntendedMs": 19.446,
+        "medianDisplayEndFromGpuMs": 1.605,
+        "window": 7,
+        "matchedSamples": 119,
+        "presentTypes": {
+          "On-time Present": 119
+        },
+        "jankTypes": {
+          "Buffer Stuffing": 119
+        },
+        "onTimeFinish": {
+          "1": 4,
+          "0": 115
+        },
+        "medianRawDeadlineMs": 33.333,
+        "medianNativeDeadlineMs": 16.667,
+        "medianGpuToNativeEndMs": -0.0,
+        "maxAbsDeadlineDifferenceNs": 16692331
+      },
+      {
+        "displayMatchedSamples": 119,
+        "medianDisplayEndFromIntendedMs": 19.325,
+        "medianDisplayEndFromGpuMs": 1.641,
+        "window": 8,
+        "matchedSamples": 119,
+        "presentTypes": {
+          "On-time Present": 119
+        },
+        "jankTypes": {
+          "Buffer Stuffing": 119
+        },
+        "onTimeFinish": {
+          "0": 117,
+          "1": 2
+        },
+        "medianRawDeadlineMs": 33.333,
+        "medianNativeDeadlineMs": 16.667,
+        "medianGpuToNativeEndMs": -0.0,
+        "maxAbsDeadlineDifferenceNs": 16666792
+      },
+      {
+        "displayMatchedSamples": 119,
+        "medianDisplayEndFromIntendedMs": 19.429,
+        "medianDisplayEndFromGpuMs": 1.692,
+        "window": 9,
+        "matchedSamples": 119,
+        "presentTypes": {
+          "On-time Present": 119
+        },
+        "jankTypes": {
+          "Buffer Stuffing": 119
+        },
+        "onTimeFinish": {
+          "0": 114,
+          "1": 5
+        },
+        "medianRawDeadlineMs": 33.333,
+        "medianNativeDeadlineMs": 16.667,
+        "medianGpuToNativeEndMs": -0.0,
+        "maxAbsDeadlineDifferenceNs": 16666730
+      },
+      {
+        "displayMatchedSamples": 119,
+        "medianDisplayEndFromIntendedMs": 19.7,
+        "medianDisplayEndFromGpuMs": 1.732,
+        "window": 10,
+        "matchedSamples": 119,
+        "presentTypes": {
+          "On-time Present": 119
+        },
+        "jankTypes": {
+          "Buffer Stuffing": 119
+        },
+        "onTimeFinish": {
+          "0": 115,
+          "1": 4
+        },
+        "medianRawDeadlineMs": 33.333,
+        "medianNativeDeadlineMs": 16.667,
+        "medianGpuToNativeEndMs": -0.0,
+        "maxAbsDeadlineDifferenceNs": 16666727
+      },
+      {
+        "displayMatchedSamples": 119,
+        "medianDisplayEndFromIntendedMs": 19.116,
+        "medianDisplayEndFromGpuMs": 1.558,
+        "window": 11,
+        "matchedSamples": 119,
+        "presentTypes": {
+          "On-time Present": 119
+        },
+        "jankTypes": {
+          "Buffer Stuffing": 119
+        },
+        "onTimeFinish": {
+          "0": 116,
+          "1": 3
+        },
+        "medianRawDeadlineMs": 33.333,
+        "medianNativeDeadlineMs": 16.667,
+        "medianGpuToNativeEndMs": -0.0,
+        "maxAbsDeadlineDifferenceNs": 16666730
+      },
+      {
+        "displayMatchedSamples": 119,
+        "medianDisplayEndFromIntendedMs": 19.384,
+        "medianDisplayEndFromGpuMs": 1.579,
+        "window": 12,
+        "matchedSamples": 119,
+        "presentTypes": {
+          "On-time Present": 119
+        },
+        "jankTypes": {
+          "Buffer Stuffing": 119
+        },
+        "onTimeFinish": {
+          "0": 116,
+          "1": 3
+        },
+        "medianRawDeadlineMs": 33.333,
+        "medianNativeDeadlineMs": 16.667,
+        "medianGpuToNativeEndMs": -0.0,
+        "maxAbsDeadlineDifferenceNs": 16666720
+      }
+    ]
+  },
+  "historical_trace": {
+    "traceSha256": "4474958ec936275e8e63f07babe94d1f5c208e6a86af56728af530520e23a0e6",
+    "matchedSamples": 1071,
+    "scope": "Exact process/token joins for retained framestats rows, not the complete gfxinfo frame population.",
+    "windows": [
+      {
+        "displayMatchedSamples": 119,
+        "medianDisplayEndFromIntendedMs": 20.902,
+        "medianDisplayEndFromGpuMs": 12.868,
+        "window": 1,
+        "matchedSamples": 119,
+        "presentTypes": {
+          "On-time Present": 107,
+          "Late Present": 1,
+          "Early Present": 3,
+          "Unspecified Present": 8
+        },
+        "jankTypes": {
+          "Buffer Stuffing": 106,
+          "PowerModeChange in progress": 7,
+          "Prediction Error, App Resynced Jitter": 1,
+          "Prediction Error": 2,
+          "Non Animating": 3
+        },
+        "onTimeFinish": {
+          "1": 78,
+          "0": 41
+        },
+        "medianRawDeadlineMs": 16.667,
+        "medianNativeDeadlineMs": 16.659,
+        "medianGpuToNativeEndMs": 0.051,
+        "maxAbsDeadlineDifferenceNs": 50008198
+      },
+      {
+        "displayMatchedSamples": 119,
+        "medianDisplayEndFromIntendedMs": 20.589,
+        "medianDisplayEndFromGpuMs": 13.897,
+        "window": 2,
+        "matchedSamples": 119,
+        "presentTypes": {
+          "On-time Present": 112,
+          "Unspecified Present": 6,
+          "Early Present": 1
+        },
+        "jankTypes": {
+          "Buffer Stuffing": 112,
+          "PowerModeChange in progress": 5,
+          "Non Animating": 1,
+          "Prediction Error": 1
+        },
+        "onTimeFinish": {
+          "1": 93,
+          "0": 26
+        },
+        "medianRawDeadlineMs": 16.667,
+        "medianNativeDeadlineMs": 16.661,
+        "medianGpuToNativeEndMs": 0.072,
+        "maxAbsDeadlineDifferenceNs": 16672666
+      },
+      {
+        "displayMatchedSamples": 119,
+        "medianDisplayEndFromIntendedMs": 21.036,
+        "medianDisplayEndFromGpuMs": 14.007,
+        "window": 3,
+        "matchedSamples": 119,
+        "presentTypes": {
+          "On-time Present": 115,
+          "Unspecified Present": 4
+        },
+        "jankTypes": {
+          "Buffer Stuffing": 115,
+          "PowerModeChange in progress": 4
+        },
+        "onTimeFinish": {
+          "1": 85,
+          "0": 34
+        },
+        "medianRawDeadlineMs": 16.667,
+        "medianNativeDeadlineMs": 16.661,
+        "medianGpuToNativeEndMs": 0.061,
+        "maxAbsDeadlineDifferenceNs": 33300
+      },
+      {
+        "displayMatchedSamples": 119,
+        "medianDisplayEndFromIntendedMs": 20.868,
+        "medianDisplayEndFromGpuMs": 13.622,
+        "window": 4,
+        "matchedSamples": 119,
+        "presentTypes": {
+          "On-time Present": 111,
+          "Unspecified Present": 8
+        },
+        "jankTypes": {
+          "Buffer Stuffing": 111,
+          "PowerModeChange in progress": 8
+        },
+        "onTimeFinish": {
+          "0": 33,
+          "1": 86
+        },
+        "medianRawDeadlineMs": 16.667,
+        "medianNativeDeadlineMs": 16.66,
+        "medianGpuToNativeEndMs": 0.062,
+        "maxAbsDeadlineDifferenceNs": 25500
+      },
+      {
+        "displayMatchedSamples": 119,
+        "medianDisplayEndFromIntendedMs": 20.746,
+        "medianDisplayEndFromGpuMs": 13.288,
+        "window": 5,
+        "matchedSamples": 119,
+        "presentTypes": {
+          "On-time Present": 111,
+          "Unspecified Present": 3,
+          "Late Present": 2,
+          "Early Present": 3
+        },
+        "jankTypes": {
+          "Buffer Stuffing": 111,
+          "PowerModeChange in progress": 2,
+          "App Deadline Missed": 2,
+          "Prediction Error": 3,
+          "Non Animating": 1
+        },
+        "onTimeFinish": {
+          "1": 93,
+          "0": 26
+        },
+        "medianRawDeadlineMs": 16.667,
+        "medianNativeDeadlineMs": 16.66,
+        "medianGpuToNativeEndMs": 0.071,
+        "maxAbsDeadlineDifferenceNs": 33347932
+      },
+      {
+        "displayMatchedSamples": 119,
+        "medianDisplayEndFromIntendedMs": 21.111,
+        "medianDisplayEndFromGpuMs": 11.713,
+        "window": 6,
+        "matchedSamples": 119,
+        "presentTypes": {
+          "On-time Present": 107,
+          "Unspecified Present": 4,
+          "Late Present": 3,
+          "Early Present": 5
+        },
+        "jankTypes": {
+          "Buffer Stuffing": 107,
+          "PowerModeChange in progress": 8,
+          "App Deadline Missed": 2,
+          "Prediction Error": 2
+        },
+        "onTimeFinish": {
+          "1": 76,
+          "0": 43
+        },
+        "medianRawDeadlineMs": 33.333,
+        "medianNativeDeadlineMs": 16.66,
+        "medianGpuToNativeEndMs": 0.044,
+        "maxAbsDeadlineDifferenceNs": 33343732
+      },
+      {
+        "displayMatchedSamples": 119,
+        "medianDisplayEndFromIntendedMs": 20.607,
+        "medianDisplayEndFromGpuMs": 12.634,
+        "window": 7,
+        "matchedSamples": 119,
+        "presentTypes": {
+          "On-time Present": 117,
+          "Late Present": 1,
+          "Early Present": 1
+        },
+        "jankTypes": {
+          "Buffer Stuffing": 117,
+          "App Deadline Missed": 1,
+          "Prediction Error": 1
+        },
+        "onTimeFinish": {
+          "1": 80,
+          "0": 39
+        },
+        "medianRawDeadlineMs": 33.333,
+        "medianNativeDeadlineMs": 16.66,
+        "medianGpuToNativeEndMs": 0.057,
+        "maxAbsDeadlineDifferenceNs": 16676366
+      },
+      {
+        "displayMatchedSamples": 119,
+        "medianDisplayEndFromIntendedMs": 20.503,
+        "medianDisplayEndFromGpuMs": 12.592,
+        "window": 8,
+        "matchedSamples": 119,
+        "presentTypes": {
+          "On-time Present": 117,
+          "Unspecified Present": 2
+        },
+        "jankTypes": {
+          "Buffer Stuffing": 117,
+          "PowerModeChange in progress": 2
+        },
+        "onTimeFinish": {
+          "1": 77,
+          "0": 42
+        },
+        "medianRawDeadlineMs": 16.667,
+        "medianNativeDeadlineMs": 16.66,
+        "medianGpuToNativeEndMs": 0.048,
+        "maxAbsDeadlineDifferenceNs": 16696066
+      },
+      {
+        "displayMatchedSamples": 119,
+        "medianDisplayEndFromIntendedMs": 20.849,
+        "medianDisplayEndFromGpuMs": 12.762,
+        "window": 9,
+        "matchedSamples": 119,
+        "presentTypes": {
+          "On-time Present": 112,
+          "Unspecified Present": 3,
+          "Early Present": 2,
+          "Late Present": 2
+        },
+        "jankTypes": {
+          "Buffer Stuffing": 112,
+          "PowerModeChange in progress": 3,
+          "Non Animating": 1,
+          "Prediction Error": 2,
+          "App Deadline Missed": 1
+        },
+        "onTimeFinish": {
+          "1": 87,
+          "0": 32
+        },
+        "medianRawDeadlineMs": 33.333,
+        "medianNativeDeadlineMs": 16.66,
+        "medianGpuToNativeEndMs": 0.058,
+        "maxAbsDeadlineDifferenceNs": 16966766
+      }
+    ]
+  },
+  "historical_provenance": {
+    "appSha256": "7db87069df8c283b3c39eb5c89efa00dfcdabbf7df574bfd0659389356834e7d",
+    "testSha256": "f43e4b6e82d4db742f2400564d314a19aeccf387bc887af2300cc5e013b26cb8",
+    "frameResultsPath": "build/verification/continuous-no-gfx-frames/results.json",
+    "traceSha256": "4474958ec936275e8e63f07babe94d1f5c208e6a86af56728af530520e23a0e6",
+    "windows": [
+      {
+        "repetition": 1,
+        "jankPercent": 10.28,
+        "medianGestureMs": 409.562
+      },
+      {
+        "repetition": 2,
+        "jankPercent": 24.29,
+        "medianGestureMs": 410.0
+      },
+      {
+        "repetition": 3,
+        "jankPercent": 22.09,
+        "medianGestureMs": 409.024
+      },
+      {
+        "repetition": 4,
+        "jankPercent": 36.63,
+        "medianGestureMs": 414.566
+      },
+      {
+        "repetition": 5,
+        "jankPercent": 16.46,
+        "medianGestureMs": 410.516
+      },
+      {
+        "repetition": 6,
+        "jankPercent": 14.92,
+        "medianGestureMs": 411.314
+      },
+      {
+        "repetition": 7,
+        "jankPercent": 13.28,
+        "medianGestureMs": 412.201
+      },
+      {
+        "repetition": 8,
+        "jankPercent": 8.71,
+        "medianGestureMs": 412.782
+      },
+      {
+        "repetition": 9,
+        "jankPercent": 7.95,
+        "medianGestureMs": 412.33
+      }
+    ]
+  },
+  "traceErrors": [],
+  "guardTests": [
+    {
+      "fixture": "duplicate",
+      "rejected": true,
+      "reason": "Ambiguous retained frame tokens"
+    },
+    {
+      "fixture": "unmatched",
+      "rejected": true,
+      "reason": "Some samples lack a native timeline match"
+    }
+  ],
+  "conclusions": [
+    "2499 retained samples match exactly one native actual and expected frame by process/vsync token; all also match a compositor display frame. They are not the full gfxinfo population.",
+    "In the current passing trace all 1428 matched samples are On-time Present and Buffer Stuffing, while almost all miss native on-time-finish; raw median deadline is 33.33ms but native expected deadline is 16.67ms.",
+    "This qualifies the preceding raw deadline-transition observation: raw gfxinfo deadline changes alone do not prove a changed native scheduling budget.",
+    "The historical failing trace likewise predominantly presents matched frames on time. Some actual late presentations and App Deadline Missed classifications occur, so no general absence-of-jank claim is supported.",
+    "Compositor display-end minus intended-vsync medians are about 18.9-19.7ms for current passing windows and 20.5-21.1ms for historical windows. These are frame-pipeline timings, not touch-to-photon measurements. Different APKs and orchestration prevent treating these as a controlled before/after comparison.",
+    "No threshold is changed. The latest reduced-trace pass cannot supersede current untraced failure, and on-time presentation does not by itself certify low latency."
+  ],
+  "remaining": "P1 remains in progress. Isolate input-to-presentation cadence and renderer/pacing behavior under controlled conditions on the same optimized APK. Other P2 performance workloads can proceed independently.",
+  "tool_scope": "New standalone join helper reads existing trace/frame files, rejects duplicate retained tokens, rejects ambiguous/missing native joins, and retains the exact SQL and matched CSV. No benchmark or product behavior changes.",
+  "source_sha256": {
+    "tools/join_frame_timelines.py": "d6fe43e993e969bf7a0fc42fd3c5e81d966ca69bbf991d2c87c01d1828d46b7a",
+    "tools/running_trace_no_gfx.pbtxt": "46f9a608d1e838a2b625f908950bf3f7fe2f70484967571a6a7057e709bf0960"
+  },
+  "evidence_sha256": {
+    "build/verification/optimized-release-frames/1789239896737922700/frames-1.txt": "2f21b8d49f0ac67ab4aba1f9727cdb8c5edeb1845ce58afed2272b20ad233177",
+    "build/verification/optimized-release-frames/1789239896737922700/frames-10.txt": "113ff411f6904de1309ef697759b5fbc24f880f2ddfd230c1c31b3dfef88b393",
+    "build/verification/optimized-release-frames/1789239896737922700/frames-11.txt": "e0a24f5efc466bdc378303223dd730c309e05dc4c34a9a42ab155641cde942d5",
+    "build/verification/optimized-release-frames/1789239896737922700/frames-12.txt": "28fcb336df3da4eb4b5671e4e3639f228aa729b6d1b002152e75a24c1c27f6d5",
+    "build/verification/optimized-release-frames/1789239896737922700/frames-2.txt": "f5fc41e87b7391d6fc58f89322a8fe0520d49e7550cdb2c73ea49499254a8e4d",
+    "build/verification/optimized-release-frames/1789239896737922700/frames-3.txt": "3f4f0ba7e2d963587670e2f9acd03447484f5920268045246bf14cbfa67dd279",
+    "build/verification/optimized-release-frames/1789239896737922700/frames-4.txt": "9d424d7e43410394eb3030dc11684e7373a2cbd412c693720753be2f9df597f4",
+    "build/verification/optimized-release-frames/1789239896737922700/frames-5.txt": "cb2b664f3370e23c4e2f16a04a7cee0900bc71213aea2fd99868d088fb39d321",
+    "build/verification/optimized-release-frames/1789239896737922700/frames-6.txt": "430c802d78491f785637ef2fec102f157f852a83c5b40889486dd1a082732d50",
+    "build/verification/optimized-release-frames/1789239896737922700/frames-7.txt": "34d0d6b9b467f953fe92435757cd1b194b1b18b3613c3efec273a38e6f8e4280",
+    "build/verification/optimized-release-frames/1789239896737922700/frames-8.txt": "ec9e7d9029f71289332bee2ba9a573a99aa07496299d8bf3998d16fea0ace157",
+    "build/verification/optimized-release-frames/1789239896737922700/frames-9.txt": "5285fad36a1828a7c99f11fe74e3a1decef1880f92c6409f7c1b7de1d0441b7b",
+    "build/verification/optimized-release-frames/1789239896737922700/recording-result.json": "1ddf5c8c3c487e6b40adb11969d7e5feb7f88a19d5adf47b5aeeefd6708e19d3",
+    "build/verification/frame-token-join/current-trace-errors.csv": "8a49ca9c77334df3b0eed7f945c7cada5cfb50e26f8c8ed8ea55bcb5458e0bae",
+    "build/verification/frame-token-join/guard-results.json": "f28c971eabe75fc8b7c7157d3e91c1020d354917066b707271b00758e04b4bdc",
+    "build/verification/frame-token-join/current-passing/join.sql": "492bac0ffa6829c350bb6438c4827ebfa449dc5ab3fce9561a2009cdaa31c895",
+    "build/verification/frame-token-join/current-passing/joined.csv": "d457e45af02f756115773ab2ce58756d2c4bf4b1d8b249eed041eb48dc4e7644",
+    "build/verification/frame-token-join/current-passing/report.json": "bed5153a9842bcc9df1d2fe0331ff00a62accffbbf81c8133f206d71108e163e",
+    "build/verification/frame-token-join/historical-failing/join.sql": "1a5ae5721a15a297b3525ceaa0d02159d204c287b19fb94c578679e188b5d29d",
+    "build/verification/frame-token-join/historical-failing/joined.csv": "eeb78351c2534eb1e77032927cf260e8b656ee6de1ccda7363f2cb403a6fc59f",
+    "build/verification/frame-token-join/historical-failing/report.json": "e28e99df3c798c1fab9a8afd4e35e85a1eff9d601b483b84c21426ef7314ee30"
+  },
+  "guardTestSourceSha256": "d6fe43e993e969bf7a0fc42fd3c5e81d966ca69bbf991d2c87c01d1828d46b7a"
+}
