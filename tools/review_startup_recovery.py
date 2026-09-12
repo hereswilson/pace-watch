@@ -2,6 +2,7 @@
 import hashlib
 import json
 import os
+import re
 from pathlib import Path
 import shutil
 import subprocess
@@ -39,6 +40,14 @@ try:
         assert 'Workout unavailable' in labels, labels
         assert 'Start run' not in labels and 'Free run' not in labels, labels
         ui.reveal('Retry loading')
+        height = int(re.findall(r'(\d+)x(\d+)', report['size'])[-1][1])
+        for _ in range(8):
+            node = next(n for n in ui.hierarchy().iter('node') if n.get('text') == 'Retry loading')
+            bounds = list(map(int, re.findall(r'\d+', node.get('bounds'))))
+            if bounds[1] >= height * .12 and bounds[3] <= height * .88:
+                break
+            ui.adb('shell', 'input', 'swipe', '249', '360', '249', '260', '300')
+        assert bounds[1] >= height * .12 and bounds[3] <= height * .88, bounds
         ui.shot('failure-'+scale)
         ui.tap('Retry loading')
         labels = ui.texts()

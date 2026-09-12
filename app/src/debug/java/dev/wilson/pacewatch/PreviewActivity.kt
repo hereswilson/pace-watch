@@ -253,33 +253,39 @@ class PreviewActivity : MainActivity() {
                     selected = if (id == null) null else plan
                 }
 
+                private var historyAttempts = 0
+
                 override suspend fun history(): List<SavedRun> =
-                    when {
-                        scenario == "history-many" ->
-                            (0 until 250).map {
-                                SavedRun(
-                                    "preview-$it",
-                                    "Run $it",
-                                    at - it * 86400000L,
-                                    2650.0,
-                                    900000,
-                                    2.9,
+                    if (scenario == "ready-history-retry") {
+                        check(historyAttempts++ > 0) { "Saved runs unavailable. Try again." }
+                        emptyList()
+                    } else
+                        when {
+                            scenario == "history-many" ->
+                                (0 until 250).map {
+                                    SavedRun(
+                                        "preview-$it",
+                                        "Run $it",
+                                        at - it * 86400000L,
+                                        2650.0,
+                                        900000,
+                                        2.9,
+                                    )
+                                }
+                            interrupted != null ->
+                                listOf(
+                                    SavedRun(
+                                        interrupted!!.id,
+                                        "Interrupted tempo",
+                                        at - 900000,
+                                        2650.0,
+                                        900000,
+                                        2.9,
+                                        recoveryAvailable = true,
+                                    )
                                 )
-                            }
-                        interrupted != null ->
-                            listOf(
-                                SavedRun(
-                                    interrupted!!.id,
-                                    "Interrupted tempo",
-                                    at - 900000,
-                                    2650.0,
-                                    900000,
-                                    2.9,
-                                    recoveryAvailable = true,
-                                )
-                            )
-                        else -> files.history()
-                    }
+                            else -> files.history()
+                        }
 
                 override suspend fun recover(id: String): SavedRun {
                     val s = interrupted ?: error("No interrupted fixture")

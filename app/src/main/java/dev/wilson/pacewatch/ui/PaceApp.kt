@@ -11,6 +11,8 @@ import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.VerticalPager
 import androidx.compose.foundation.pager.rememberPagerState
+import androidx.compose.foundation.relocation.BringIntoViewRequester
+import androidx.compose.foundation.relocation.bringIntoViewRequester
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.verticalScroll
@@ -23,9 +25,12 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.rotary.onRotaryScrollEvent
+import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.liveRegion
@@ -34,6 +39,7 @@ import androidx.compose.ui.text.*
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.wear.compose.material3.*
@@ -727,10 +733,29 @@ private fun Status(state: UiState) {
                     }
                     .orEmpty()
             }
-    if (message.isNotBlank())
-        Box(Modifier.semantics { liveRegion = LiveRegionMode.Polite }) {
+    if (message.isNotBlank()) {
+        val requester = remember { BringIntoViewRequester() }
+        var size by remember { mutableStateOf(IntSize.Zero) }
+        val clearance = with(LocalDensity.current) { 48.dp.toPx() }
+        Box(
+            Modifier.onSizeChanged { size = it }
+                .bringIntoViewRequester(requester)
+                .semantics { liveRegion = LiveRegionMode.Polite }
+        ) {
             Metric(message, MaterialTheme.typography.bodySmall, Amber, 24)
         }
+        LaunchedEffect(message, size, clearance) {
+            if (
+                state.screen == Screen.READY &&
+                    state.live.id == null &&
+                    state.message.isNotBlank() &&
+                    size.height > 0
+            )
+                requester.bringIntoView(
+                    Rect(0f, -clearance, size.width.toFloat(), size.height + clearance)
+                )
+        }
+    }
     if (state.working || state.accountWorking && state.screen == Screen.CONNECTION)
         Metric("Working...", MaterialTheme.typography.bodySmall, Muted, 24)
 }
