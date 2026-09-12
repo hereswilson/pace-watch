@@ -1,0 +1,85 @@
+{
+  "passed": true,
+  "sourceBase": "d5ff3154ea393f05c9a6db0cbd882ac85d4f7e03",
+  "scope": "S1 phone release exported BackupListener caller boundary: independent app UID, valid empty data-change parcels, pinned Wearable SDK 20.0.1. No production hooks or shared process.",
+  "result": {
+    "callerUid": 10209,
+    "targetUid": 10213,
+    "targetPid": "8301",
+    "rejectedCallbacks": 2,
+    "remoteBinder": true,
+    "sameTargetProcessAlive": true,
+    "scope": "Empty data-change parcels rejected by the SDK UID guard; no live Data Layer event, backup contents or account operation"
+  },
+  "artifacts": {
+    "devices": {
+      "emulator-5556": "Two data callbacks rejected for independent caller UID; same target process alive",
+      "emulator-5554": "Expected wrong-device guard failure before target lookup/bind"
+    },
+    "artifacts": {
+      "dev.wilson.pacewatch.releaseprobe": "671f04466efc13da403a4659097fb02608fc7a103902602d06de0cff44644929",
+      "dev.wilson.pacewatch.releaseprobe.test": "a7e6569f4945c791fec64d64054d6f208555d855cdc37b672275585d8848f6e8"
+    },
+    "targetInstalledSha256": "d7b8aa9d83ecf411b3e86775d9e15b6cef80ba04590ef8b5259d00491c6a9db3"
+  },
+  "initialArtifacts": {
+    "sourceBase": "d5ff3154ea393f05c9a6db0cbd882ac85d4f7e03",
+    "unsignedSha256": "830707b62f57b23ffd9892f6228382bcec2b36714ae5a90dc9613b9eb2b8c084",
+    "installed": {
+      "dev.wilson.pacewatch": {
+        "path": "build/verification/wearable-contract/phone-release.apk",
+        "sha256": "d7b8aa9d83ecf411b3e86775d9e15b6cef80ba04590ef8b5259d00491c6a9db3"
+      },
+      "dev.wilson.pacewatch.releaseprobe": {
+        "path": "release-probe/build/outputs/apk/debug/release-probe-debug.apk",
+        "sha256": "71cee4de4220d17f2c30b5aa00b0b2897e27284ba8c6033534bee38b454d21a4"
+      },
+      "dev.wilson.pacewatch.releaseprobe.test": {
+        "path": "release-probe/build/outputs/apk/androidTest/debug/release-probe-debug-androidTest.apk",
+        "sha256": "7fd33f82f3755a8ad7d70c7c6c44d017370e315b08bf5f772c5723ed78ffaa28"
+      }
+    }
+  },
+  "phoneReleaseOptimizedByR8": false,
+  "releaseQualification": "Current phone release is non-debuggable but has no minifyEnabled setting. Locally debug-signed copy matches every unsigned ZIP entry; installed bytes checked. Do not call this an optimized phone build.",
+  "contract": {
+    "sdk": "com.google.android.gms:play-services-wearable:20.0.1",
+    "binderDescriptor": "com.google.android.gms.wearable.internal.IWearableListener",
+    "transaction": 1,
+    "argument": "Present empty DataHolder SafeParcelable; empty column and CursorWindow arrays, status 0, version 1.",
+    "validation": "Actual SDK parsed both parcels far enough to log its explicit UID rejection. A null DataHolder would fail before the UID guard and is not used as evidence.",
+    "guard": "Pinned SDK checks Binder.getCallingUid against approved transport identities before posting the event. Runtime log must name the independent host UID twice; Binder remains alive in same target PID.",
+    "limits": "No claim that legitimate nonempty backup events succeed, arbitrary malformed parcels are harmless, or every inherited callback code was exercised."
+  },
+  "builds": [
+    "Current phone release plus host app/test build passed: 111 tasks, 28 executed, 83 up-to-date, 58s.",
+    "Host lint rejected optional watch uses-feature; removed device-specific declarations from UI-less test host rather than suppressing lint. Each probe enforces its device role.",
+    "Final host build/lint passed: 67 tasks, 13 executed, 54 up-to-date, 25s."
+  ],
+  "wrongDeviceGuard": "Final callback test on Wear emulator fails as expected before target lookup or bind; not counted as a passing functional test.",
+  "remaining": [
+    "Account replacement/sign-out and explicit export boundaries on final release.",
+    "Remaining exported/protected surface runtime reconciliation.",
+    "Legitimate Data Layer receipt and current private Runna journey are separate.",
+    "Existing watch optimized normal-recording acceptance was not rerun for this test-host manifest change; its test class and host entry-point device guard remain unchanged."
+  ],
+  "gradesChanged": false,
+  "rawSha256": {
+    "build/verification/callback-boundary/1789256886347960700/artifacts.json": "5ba047b437c6d16598f054a08bae8098e2cfac492555f37a6a77d3994c655fad",
+    "build/verification/callback-boundary/1789256886347960700/callback-boundary.json": "3cd73b73a885d2d818445737c5ed793c95cae2d12abdad56c26c251a9220825c",
+    "build/verification/callback-boundary/1789256886347960700/emulator-5554.txt": "1b3eb5c8f07fe54be883f28390d8ef28502dc177f82e58beb8e4cbc8ab986aaf",
+    "build/verification/callback-boundary/1789256886347960700/emulator-5556.txt": "416d34c3643d0b078a6117e64efed863166068febc356f92fd25bf9fcd4bd8b5",
+    "build/verification/wearable-contract/host-lint-before.txt": "a8fa21eafca7c16cf54aa45ae5b6fe78f07bba3e5d92a958affeee6f8b226fd9",
+    "build/verification/wearable-contract/listener.txt": "fb0e15d195b0e209697416248740eb98af4c1787eae082d386718a0524963d58",
+    "build/verification/wearable-contract/binder.txt": "5764af99eea8f3d509f0d2d8d97eae12770945f96b510fe33a83ccbed95b3da8",
+    "build/verification/wearable-contract/stub.txt": "195208cfb6b7479c3e198f71a01d6f7efe5718d2fbf5966dab8ed976b03cfed5"
+  },
+  "sourceSha256": {
+    "release-probe/src/main/AndroidManifest.xml": "b6412e488df4b58b287c6e8b8a91d706abcda0435a0087ca776d92398da614f2",
+    "release-probe/src/androidTest/java/dev/wilson/pacewatch/releaseprobe/CallbackBoundaryTest.kt": "a929dbbc8aaeb1dd8051cd58995104a1d2f1bfb7aa2cad6bf6578f5a6a2e8d4f",
+    "phone/src/main/AndroidManifest.xml": "8d59059d1e17e2c4779ed95fb5b2291a4b688f7afc78072f5e6cfb8f94152f41",
+    "phone/src/main/java/dev/wilson/pacewatch/phone/platform/BackupListener.kt": "f141344f545fbba10cc4ca2c632c78ba402097f63ebdfeb76ec59c30b9587102",
+    "phone/build.gradle.kts": "e3bc8e1840f3c17febdd05b5c7422b0c2b0d9702b3305b12b3644936bf6f369d"
+  },
+  "sdkAarSha256": "41976c694586ef58b3e50fb858248fa7e39aa7dde70eaaa132fe75082eca39d4"
+}

@@ -40,3 +40,16 @@ Final run `1789237452567375800` passes all journey assertions. Running, saved an
 Inspection at b03bd26 confirmed that the existing releaseAndroidTest configuration already applies the app's R8 mapping and disables optimization of the test code. RunSession is renamed in the app mapping; Trace has inlined method records but no retained class entry. The crash therefore cannot be treated as evidence that test mapping was simply never configured. Adding testProguardFiles alone does not recreate an app entry point removed by optimization. No speculative test rules, production keep rules or copied SDK classes were added.
 
 The preserved configuration and test mapping are under build/verification/route-quality/prior-release-test-configuration.txt and prior-release-test-mapping.txt, with the prior crash under release-instrumentation. This narrows the unresolved P2 fixture problem; it does not certify that every possible internal-test setup is impossible. The independent host remains the supported optimized UI test path.
+
+## Independent phone callback boundary
+
+The UI-less host also contains `CallbackBoundaryTest`. It refuses physical devices and Wear emulators; the existing `ReleaseFlowTest` still requires a Wear emulator. Neither test imports production code. The host manifest has no device-specific packaging declarations and is not a distributable product app.
+
+Build the phone release and host with `-PreleaseAcceptance`. Locally sign a copy of `phone-release-unsigned.apk` using the existing Android debug test key; preserve the unsigned artifact and verify that every original ZIP entry is unchanged. Install that copy plus both host APKs on the phone emulator and verify their installed SHA-256 values. Do not substitute the phone debug build: the test explicitly rejects a debuggable target.
+
+```powershell
+adb -s emulator-5556 shell am instrument -w -e class dev.wilson.pacewatch.releaseprobe.CallbackBoundaryTest dev.wilson.pacewatch.releaseprobe.test/androidx.test.runner.AndroidJUnitRunner
+adb -s emulator-5556 exec-out run-as dev.wilson.pacewatch.releaseprobe cat files/callback-boundary.json
+```
+
+The test binds the declared data-change service action and sends two valid empty DataHolder parcels using transaction 1 of the pinned Wearable 20.0.1 interface. It requires two explicit SDK rejection logs naming the host's non-shell UID, a distinct target UID, a remote Binder, and the same live target process afterward. This verifies rejection before callback posting; it does not prove legitimate backup delivery or all malformed/inherited transactions. Revalidate the parcel contract when updating the SDK. Current evidence and exact artifacts: [callback UID boundary](verification/callback-uid-boundary.json). The phone release is non-debuggable but is not configured for R8 minification; the optimized-watch qualification above does not apply to it.
