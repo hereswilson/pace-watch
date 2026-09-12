@@ -265,3 +265,7 @@ IMPROVEMENT-TRACKER.md now tracks ordered acceptance, status, evidence and remai
 ## Preparation terminal-callback recovery — 2026-09-12
 
 The recorder now consumes ended preparation callbacks without an active RunSession, fixing retry after a completed stop whose response is lost. Four native preparation cases, eight ownership/timeout helper tests, watch build/lint and 170 app JVM tests pass; see verification/preparation-response-recovery.json. R1b remains in progress for confirmed-stop status/service cleanup and UNKNOWN ownership; R1c remains open. No grades raised, full Android/release run, live account or physical testing claimed.
+
+## Confirmed preparation closure — 2026-09-12
+
+Five native preparation scenarios and nine ownership/timeout tests now pass after four meaningful red failures. Confirmed cancellation succeeds, asynchronous idle-service cleanup happens before fixture teardown, and unknown ownership blocks startup/recovery. Watch build/lint and 170 app JVM tests passed; 18 core/backup results reused. See verification/confirmed-preparation-cleanup.json. R1b is locally verified; its distance-milestone obligation is preserved as pending R1d, and active-run no-response/no-callback R1c remains open. No grades changed and the full A+ goal remains active.

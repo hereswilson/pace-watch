@@ -1,0 +1,65 @@
+{
+  "passed": true,
+  "source_base": "6c2eb89",
+  "scope": "Confirmed GPS preparation termination, idle service cleanup and unknown active-ownership rejection. API37 emulator; no physical device, live account or release acceptance.",
+  "native_preparation_scenarios": 5,
+  "native_helper_tests": 9,
+  "jvm_app_tests": 170,
+  "jvm_core_backup": "7 core and 11 backup results reused unchanged; phone not rerun",
+  "build": "spotlessApply :app:assembleDebug :app:assembleDebugAndroidTest :app:testDebugUnitTest :app:lintDebug passed; final build 92 tasks (18 executed, 74 up-to-date)",
+  "red_cases": {
+    "unknown-ownership-before": {
+      "path": "build\\verification\\platform\\unknown-ownership-before.txt",
+      "sha256": "9289419a9936a67bc63284ecefd8c5391204de167bcfffc59707a05fe5bb3294"
+    },
+    "confirmed-await-before": {
+      "path": "build\\verification\\platform\\confirmed-await-before.txt",
+      "sha256": "ae31334df99e5b76765510b4465d758b41b4f0bc0895f137f7988dab5fd0de88"
+    },
+    "confirmed-cancel-before": {
+      "path": "build\\verification\\platform\\confirmed-cancel-before.txt",
+      "sha256": "04ba82858247c7572ea03ba98105fd6141ac150766d85d13d2e273dd23c1793e"
+    },
+    "settled-cancellation-before": {
+      "path": "build\\verification\\platform\\settled-cancellation-before.txt",
+      "sha256": "f62cbaf718dfac86950b1728d073197cd61825104a462f8ce131f4b5d9ce8009"
+    }
+  },
+  "red_provenance": "First three expected failures preceded production fixes. The settled-cancellation failure was captured on the intermediate candidate after those fixes; its app hash is retained separately.",
+  "settled_red_app": {
+    "appSha256": "4ab0b2282edc6c60abbbb1b1a3bc41007449cb44ec018daeefe077a5325f264e"
+  },
+  "acceptance": [
+    "A confirmed terminal callback makes awaited cancellation succeed even when the end response was lost",
+    "Asynchronous confirmed cancellation publishes Ready and stops its service before fixture cleanup",
+    "Cancellation after an already-received terminal callback also closes the idle service before fixture cleanup",
+    "Unconfirmed timeout remains an error and can be retried",
+    "Caller cancellation remains cancellation",
+    "UNKNOWN and an unrecognized ownership value cannot authorize start or interrupted recovery",
+    "Known other-app ownership is not ended; startup still refuses it"
+  ],
+  "source_sha256": {
+    "app/src/main/java/dev/wilson/pacewatch/platform/ExerciseAccess.kt": "076dc717b57b1f7f2e5c539fc96cd1699ecf8b27ee7605988ed3a7b2f770ceb1",
+    "app/src/main/java/dev/wilson/pacewatch/platform/RunService.kt": "a07d0f86064477b9d76a074f1aeb405acd98ec2d16cb0eee8d459736d0f18ecd",
+    "app/src/androidTest/java/dev/wilson/pacewatch/ExerciseAccessTest.kt": "4d9cd2bca3e381938bd361e017251bae5661fa68a4a9f89def2e91b31ab3f2be",
+    "app/src/androidTest/java/dev/wilson/pacewatch/PreparationFailureProbe.kt": "634bf547995961a875a961ad99eeb33b11d42474d49861dde27790feccd69525",
+    "tools/platform_probe.py": "45b2f0d14d054857ecb828fb7caac37db8b987ce63b41c4c82d95420cbce3316"
+  },
+  "apk_sha256": {
+    "app/build/outputs/apk/debug/app-debug.apk": "338d916d0bbde6ddc349e536ca7ba9bf0ee2548f882e0e76ffe08121e0df138c",
+    "app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk": "1ec271db7d12c8aa6e087399812dcf8baff266f7eb80e2a00bc292c1b9ee12e3"
+  },
+  "log_sha256": {
+    "build\\verification\\platform\\preparation-true-true.txt": "a530db6aa1d017b1e930a29bac43a9528a7d8cfe8e0909d438eef1bb8191fd79",
+    "build\\verification\\platform\\preparation-true-false.txt": "6b6b3bbe31779222d45f401fb79b61c7535906d918853514d9dadaf34ef805db",
+    "build\\verification\\platform\\preparation-false-true.txt": "bbae925ff2e21a35e89c117020b7639a77f62528b10ab6a6e1a2ad2317b73e08",
+    "build\\verification\\platform\\preparation-false-false.txt": "a6a1f32f388c1a980a53c492b8cb1e45523528c94a4af44684d03bdc9074569b",
+    "build\\verification\\platform\\preparation-already-ended.txt": "95effcf0daae6a0bd19efe6b799f60ee6365dc65e36cae693713908e3ced1665",
+    "build\\verification\\platform\\confirmed-cleanup-helper-tests.txt": "0c458cc03b11882d72c2eda41cf502292cde3f2d349bbbfc416436135af4b902"
+  },
+  "remaining": [
+    "Active-run command outcome with neither response nor callback remains R1c",
+    "Distance-milestone request fault acceptance remains R1d; moved intact from R1b, not dropped",
+    "Full milestone/native-release/performance and live-service evidence remain open; grades unchanged"
+  ]
+}

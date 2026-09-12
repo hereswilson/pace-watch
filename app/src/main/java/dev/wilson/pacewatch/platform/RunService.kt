@@ -443,6 +443,12 @@ class RunService : Service() {
                 client.endExerciseAsync().awaitSensorResponse()
                 preparing = false
                 status = "Ready"
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                // A terminal callback can confirm the stop even if its response was lost.
+                if (preparing) throw e
+                status = "Ready"
             } finally {
                 busy = false
                 publish()
@@ -458,17 +464,21 @@ class RunService : Service() {
                     previous?.join()
                     // Only idle preparation is stopped here; replacement awaits cancellation
                     // directly.
-                    if (preparing && session == null) {
+                    if (session == null) {
                         busy = true
                         try {
-                            client.endExerciseAsync().awaitSensorResponse()
+                            if (preparing) client.endExerciseAsync().awaitSensorResponse()
                             preparing = false
                             status = "Ready"
                             stopSelf()
                         } catch (e: CancellationException) {
                             throw e
                         } catch (e: Exception) {
-                            status = "Could not stop GPS check"
+                            if (preparing) status = "Could not stop GPS check"
+                            else {
+                                status = "Ready"
+                                stopSelf()
+                            }
                         } finally {
                             busy = false
                             publish()

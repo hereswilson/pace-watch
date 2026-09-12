@@ -53,6 +53,9 @@ if args.mode == 'preparation-failure':
             instrument('cancelledPreparationCanRetryAfterMissingEndResponse',
                        test_class='PreparationFailureProbe', awaited=awaited, completePlatform=completed,
                        matrixLabel='preparation-'+awaited+'-'+completed)
+    instrument('cancelledPreparationCanRetryAfterMissingEndResponse',
+               test_class='PreparationFailureProbe', settled='true',
+               matrixLabel='preparation-already-ended')
 elif args.mode == 'start-failure':
     for lost, label in [('false', 'rejected'), ('true', 'lost')]:
         instrument('rejectedOrUnconfirmedStartRemainsRecoverable', test_class='StartFailureProbe',

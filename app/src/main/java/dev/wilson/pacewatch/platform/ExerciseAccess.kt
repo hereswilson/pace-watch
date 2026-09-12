@@ -15,10 +15,23 @@ suspend fun <T> ListenableFuture<T>.awaitSensorResponse(): T =
         throw IllegalStateException("Watch sensors did not respond. Try again.", e)
     }
 
+@android.annotation.SuppressLint("RestrictedApi")
+private suspend fun knownOwnership(client: ExerciseClient): Int {
+    val value = client.getCurrentExerciseInfoAsync().awaitSensorResponse().exerciseTrackedStatus
+    check(
+        value == ExerciseTrackedStatus.NO_EXERCISE_IN_PROGRESS ||
+            value == ExerciseTrackedStatus.OWNED_EXERCISE_IN_PROGRESS ||
+            value == ExerciseTrackedStatus.OTHER_APP_IN_PROGRESS
+    ) {
+        "Watch exercise ownership is unknown. Try again."
+    }
+    return value
+}
+
 /** Resolves only this app's orphan exercise; no saved-row precondition. */
 @android.annotation.SuppressLint("RestrictedApi")
 suspend fun ensureExerciseAvailable(client: ExerciseClient, preparing: Boolean) {
-    val ownership = client.getCurrentExerciseInfoAsync().awaitSensorResponse().exerciseTrackedStatus
+    val ownership = knownOwnership(client)
     check(ownership != ExerciseTrackedStatus.OTHER_APP_IN_PROGRESS) {
         "Another app has a workout active. End it there first."
     }
@@ -29,10 +42,7 @@ suspend fun ensureExerciseAvailable(client: ExerciseClient, preparing: Boolean) 
 /** Cleanup must not repeat an already-completed end or stop another app's exercise. */
 @android.annotation.SuppressLint("RestrictedApi")
 suspend fun releaseOwnedExercise(client: ExerciseClient) {
-    if (
-        client.getCurrentExerciseInfoAsync().awaitSensorResponse().exerciseTrackedStatus ==
-            ExerciseTrackedStatus.OWNED_EXERCISE_IN_PROGRESS
-    )
+    if (knownOwnership(client) == ExerciseTrackedStatus.OWNED_EXERCISE_IN_PROGRESS)
         client.endExerciseAsync().awaitSensorResponse()
 }
 

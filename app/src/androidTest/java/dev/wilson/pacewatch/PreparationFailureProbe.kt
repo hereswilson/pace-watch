@@ -52,6 +52,18 @@ class PreparationFailureProbe {
                     RecordingBus.mutable.value.let { it.preparing && !it.busy }
                 }
                 val service = requireNotNull(RunService.current)
+                if (InstrumentationRegistry.getArguments().getString("settled") == "true") {
+                    real.endExerciseAsync().get(10, TimeUnit.SECONDS)
+                    waitFor("Terminal preparation callback received") {
+                        !RecordingBus.mutable.value.preparing
+                    }
+                    service.cancelPreparation()
+                    waitFor("Already-ended preparation closes its idle service") {
+                        RunService.current == null
+                    }
+                    assertEquals("Ready", RecordingBus.mutable.value.status)
+                    return
+                }
                 fun field(name: String) =
                     RunService::class.java.getDeclaredField(name).apply { isAccessible = true }
                 val owner = field("owner").get(service) as RecorderThread
@@ -95,8 +107,12 @@ class PreparationFailureProbe {
                             runCatching { service.awaitPreparationCancelled() }.exceptionOrNull()
                         }
                     }
-                    assertTrue(error is IllegalStateException)
-                    assertEquals("Watch sensors did not respond. Try again.", error?.message)
+                    if (completePlatform)
+                        assertNull("Terminal callback confirms successful cancellation", error)
+                    else {
+                        assertTrue(error is IllegalStateException)
+                        assertEquals("Watch sensors did not respond. Try again.", error?.message)
+                    }
                 } else {
                     service.cancelPreparation()
                     requested.get(5, TimeUnit.SECONDS)
@@ -108,8 +124,15 @@ class PreparationFailureProbe {
                 assertTrue(held.isCancelled)
                 assertNull(RecordingBus.mutable.value.id)
                 assertFalse(RecordingBus.mutable.value.busy)
+                if (!awaited && completePlatform) {
+                    waitFor("Confirmed cancellation stops the idle service") {
+                        RunService.current == null
+                    }
+                    assertEquals("Ready", RecordingBus.mutable.value.status)
+                }
                 restore?.invoke()
-                runBlocking { withTimeout(15000) { service.awaitPreparationCancelled() } }
+                if (RunService.current === service)
+                    runBlocking { withTimeout(15000) { service.awaitPreparationCancelled() } }
                 assertFalse(RecordingBus.mutable.value.preparing)
                 assertNull(RecordingBus.mutable.value.id)
                 assertEquals(
