@@ -163,3 +163,5 @@ Optimized-release acceptance is still incomplete: instrumentation dependency own
 
 
 The startup deadline follow-up now bounds startup and unconfirmed-start recovery futures at ten seconds per response. The previously failing ownership/orphan deadline regression and five other ExerciseAccess tests pass on API30; caller cancellation is preserved (verification/exercise-response-timeout.json). This is debug native helper evidence. The optimized APK and recording evidence above predate the deadline change; they must not be described as its runtime validation.
+
+The optimized artifact including startup deadlines now has two normal-UI runtime checks: real API30 Health Services process suspension/time-out/restoration/Start retry/save, and API37 positive-metric recording/save/restart/reopen. See verification/optimized-timeout-ui.json and verification/optimized-recording-after-timeout.json. Both identify the same APK. Release assembly/lint pass; no optimized frame-performance acceptance or broad release instrumentation pass is implied.

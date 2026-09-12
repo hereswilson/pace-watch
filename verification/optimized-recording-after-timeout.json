@@ -1,0 +1,33 @@
+{
+  "passed": true,
+  "appSha256": "44f363cd0744a2c55c4b3e19339b78e02d97e564c58312101c574027915f7e58",
+  "scope": "Normal release UI and native emulator Health Services, synthetic free run. No instrumentation runner, real sensors or account upload.",
+  "runningLabels": [
+    "Free run",
+    "RUN AVERAGE",
+    "10:25 /\u2060mi",
+    "Target 8:51 - 10:27 /\u2060mi",
+    "Now 12:00 /\u2060mi",
+    "0.03 mi so far",
+    "Speed up",
+    "Pause"
+  ],
+  "summaryLabels": [
+    "SAVED ON WATCH",
+    "0.04 mi",
+    "0:23",
+    "10:32 /\u2060mi average",
+    "Done",
+    "Review splits"
+  ],
+  "reopenedAfterProcessRestart": true,
+  "historyEntry": "Sep 12, 07:16\nPace Watch run",
+  "reopenedLabels": [
+    "SAVED ON WATCH",
+    "0.04 mi",
+    "0:23",
+    "10:32 /\u2060mi average",
+    "Done",
+    "Review splits"
+  ]
+}
