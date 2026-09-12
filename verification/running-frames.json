@@ -1,0 +1,269 @@
+{
+  "accepted": false,
+  "scope": "Active native recording vertical gestures on non-debuggable Wear emulator",
+  "current": {
+    "releaseDebuggable": false,
+    "runs": [
+      {
+        "frames": 260,
+        "jankyFrames": 89,
+        "jankPercent": 34.23076923076923,
+        "p95Ms": 18,
+        "movingDeltaMs": 8017
+      },
+      {
+        "frames": 246,
+        "jankyFrames": 98,
+        "jankPercent": 39.83739837398374,
+        "p95Ms": 18,
+        "movingDeltaMs": 9017
+      },
+      {
+        "frames": 246,
+        "jankyFrames": 107,
+        "jankPercent": 43.49593495934959,
+        "p95Ms": 18,
+        "movingDeltaMs": 8016
+      }
+    ],
+    "width": 498,
+    "height": 498,
+    "fontScale": 1,
+    "settingsControl": {
+      "releaseDebuggable": false,
+      "runs": [
+        {
+          "frames": 520,
+          "jankyFrames": 0,
+          "jankPercent": 0,
+          "p95Ms": 25,
+          "movingDeltaMs": 0
+        },
+        {
+          "frames": 518,
+          "jankyFrames": 0,
+          "jankPercent": 0,
+          "p95Ms": 25,
+          "movingDeltaMs": 0
+        },
+        {
+          "frames": 522,
+          "jankyFrames": 1,
+          "jankPercent": 0.19157088122605365,
+          "p95Ms": 25,
+          "movingDeltaMs": 0
+        }
+      ],
+      "width": 498,
+      "height": 498,
+      "fontScale": 1
+    },
+    "passed": false,
+    "budgets": {
+      "minimumFrames": 100,
+      "p95Ms": 34,
+      "jankPercent": 10
+    },
+    "appSha256": "5f7ba09be316185400260497ab45eb7aff97454f46a753101f10b0400078da41",
+    "testSha256": "7f68e3a62d893dcdaff60636a6885aedc8aeb0b9d66c15b57c30c6fb5e74cac3"
+  },
+  "retainedFrameStages": [
+    {
+      "workload": "running",
+      "repetition": 1,
+      "retainedSamples": 119,
+      "deadlineMs": {
+        "median": 16.666666,
+        "p95": 33.333332
+      },
+      "cpuSubmissionMs": {
+        "median": 3.925726,
+        "p95": 5.884904
+      },
+      "afterSubmissionToGpuCompleteMs": {
+        "median": 1.6873,
+        "p95": 15.0565
+      },
+      "totalMs": {
+        "median": 6.51325,
+        "p95": 18.5691
+      }
+    },
+    {
+      "workload": "running",
+      "repetition": 2,
+      "retainedSamples": 119,
+      "deadlineMs": {
+        "median": 16.666666,
+        "p95": 16.666666
+      },
+      "cpuSubmissionMs": {
+        "median": 3.771792,
+        "p95": 5.283978
+      },
+      "afterSubmissionToGpuCompleteMs": {
+        "median": 1.7279,
+        "p95": 15.3213
+      },
+      "totalMs": {
+        "median": 8.579134,
+        "p95": 18.723822
+      }
+    },
+    {
+      "workload": "running",
+      "repetition": 3,
+      "retainedSamples": 119,
+      "deadlineMs": {
+        "median": 16.666666,
+        "p95": 16.666666
+      },
+      "cpuSubmissionMs": {
+        "median": 4.087742,
+        "p95": 5.958696
+      },
+      "afterSubmissionToGpuCompleteMs": {
+        "median": 1.5767,
+        "p95": 15.4164
+      },
+      "totalMs": {
+        "median": 6.73766,
+        "p95": 19.107074
+      }
+    },
+    {
+      "workload": "settings",
+      "repetition": 1,
+      "retainedSamples": 119,
+      "deadlineMs": {
+        "median": 33.333332,
+        "p95": 33.333332
+      },
+      "cpuSubmissionMs": {
+        "median": 5.311454,
+        "p95": 7.37252
+      },
+      "afterSubmissionToGpuCompleteMs": {
+        "median": 1.8952,
+        "p95": 14.1229
+      },
+      "totalMs": {
+        "median": 7.894974,
+        "p95": 18.824334
+      }
+    },
+    {
+      "workload": "settings",
+      "repetition": 2,
+      "retainedSamples": 119,
+      "deadlineMs": {
+        "median": 33.333332,
+        "p95": 33.333332
+      },
+      "cpuSubmissionMs": {
+        "median": 5.275478,
+        "p95": 7.082296
+      },
+      "afterSubmissionToGpuCompleteMs": {
+        "median": 2.1386,
+        "p95": 14.272
+      },
+      "totalMs": {
+        "median": 8.506858,
+        "p95": 18.659224
+      }
+    },
+    {
+      "workload": "settings",
+      "repetition": 3,
+      "retainedSamples": 118,
+      "deadlineMs": {
+        "median": 33.333332,
+        "p95": 33.333332
+      },
+      "cpuSubmissionMs": {
+        "median": 5.005645,
+        "p95": 6.850598
+      },
+      "afterSubmissionToGpuCompleteMs": {
+        "median": 1.89805,
+        "p95": 14.4243
+      },
+      "totalMs": {
+        "median": 8.135932,
+        "p95": 18.769412
+      }
+    },
+    {
+      "workload": "instrumented-settings",
+      "repetition": 1,
+      "retainedSamples": 119,
+      "deadlineMs": {
+        "median": 33.333332,
+        "p95": 33.333332
+      },
+      "cpuSubmissionMs": {
+        "median": 6.232558,
+        "p95": 7.799792
+      },
+      "afterSubmissionToGpuCompleteMs": {
+        "median": 2.2129,
+        "p95": 20.3933
+      },
+      "totalMs": {
+        "median": 21.720194,
+        "p95": 26.120478
+      }
+    },
+    {
+      "workload": "instrumented-settings",
+      "repetition": 2,
+      "retainedSamples": 119,
+      "deadlineMs": {
+        "median": 33.333332,
+        "p95": 33.333332
+      },
+      "cpuSubmissionMs": {
+        "median": 5.66034,
+        "p95": 7.312874
+      },
+      "afterSubmissionToGpuCompleteMs": {
+        "median": 17.9081,
+        "p95": 20.4442
+      },
+      "totalMs": {
+        "median": 23.744204,
+        "p95": 25.65187
+      }
+    },
+    {
+      "workload": "instrumented-settings",
+      "repetition": 3,
+      "retainedSamples": 119,
+      "deadlineMs": {
+        "median": 33.333332,
+        "p95": 50.005536
+      },
+      "cpuSubmissionMs": {
+        "median": 6.69085,
+        "p95": 22.927442
+      },
+      "afterSubmissionToGpuCompleteMs": {
+        "median": 16.8626,
+        "p95": 19.5129
+      },
+      "totalMs": {
+        "median": 24.800376,
+        "p95": 41.036042
+      }
+    }
+  ],
+  "controlConclusion": "Settings passes within the same instrumentation/input path; active-run jank fails the unchanged 10% limit",
+  "rootCause": "Unproven; rendering/scheduling trace required",
+  "notEstablished": [
+    "physical watch performance",
+    "cause of differing deadlines",
+    "every running UI state"
+  ],
+  "productionChanged": false
+}

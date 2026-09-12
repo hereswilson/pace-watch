@@ -591,6 +591,11 @@ class PlatformFlowProbe {
             shell("input keyevent KEYCODE_WAKEUP")
             shell("settings put secure doze_enabled 1")
             activity = ActivityScenario.launch(MainActivity::class.java)
+            if (InstrumentationRegistry.getArguments().getString("runningFrames") == "true") {
+                tap("Settings")
+                runningFrames(control = true)
+                tap("Done")
+            }
             waitFor("Start run button") { nodes().any { it.text?.toString() == "Start run" } }
             tap("Start run")
             SystemClock.sleep(500)
@@ -610,6 +615,10 @@ class PlatformFlowProbe {
                     .exerciseTrackedStatus,
             )
             waitFor("Timed section transition") { live.sectionIndex == 1 }
+            if (InstrumentationRegistry.getArguments().getString("runningFrames") == "true") {
+                runningFrames()
+                return
+            }
             InstrumentationRegistry.getArguments().getString("pressureAction")?.let {
                 waitFor("Accepted GPS checkpoint before pressure") {
                     ArchiveProvider.get(context)
@@ -744,6 +753,88 @@ class PlatformFlowProbe {
             if (previousAod == "null") shell("settings delete secure doze_enabled")
             else shell("settings put secure doze_enabled $previousAod")
             shell("input keyevent KEYCODE_WAKEUP")
+        }
+    }
+
+    private fun runningFrames(control: Boolean = false) {
+        assertEquals(
+            0,
+            context.applicationInfo.flags and android.content.pm.ApplicationInfo.FLAG_DEBUGGABLE,
+        )
+        val metrics = context.resources.displayMetrics
+        fun swipe(up: Boolean) {
+            val top = (metrics.heightPixels * .25).toInt()
+            val bottom = (metrics.heightPixels * .65).toInt()
+            shell(
+                "input swipe ${metrics.widthPixels / 2} ${if (up) bottom else top} ${metrics.widthPixels / 2} ${if (up) top else bottom} 400"
+            )
+        }
+        fun visible(label: String) =
+            nodes().any { it.isVisibleToUser && it.text?.toString() == label }
+        if (!control) {
+            repeat(6) { if (!visible("RUN TOTALS")) swipe(true) }
+            assertTrue("Running totals must be reachable", visible("RUN TOTALS"))
+            repeat(6) { if (!visible("SECTION AVERAGE")) swipe(false) }
+            assertTrue("Pace page must remain reachable", visible("SECTION AVERAGE"))
+        }
+        repeat(2) {
+            swipe(true)
+            swipe(false)
+        }
+        val reports = org.json.JSONArray()
+        repeat(3) {
+            val before = live
+            shell("dumpsys gfxinfo ${context.packageName} reset")
+            repeat(10) {
+                swipe(true)
+                swipe(false)
+            }
+            val raw = shell("dumpsys gfxinfo ${context.packageName} framestats")
+            fun number(pattern: String) =
+                requireNotNull(Regex(pattern, RegexOption.MULTILINE).find(raw))
+                    .groupValues[1]
+                    .toInt()
+            val frames = number("^Total frames rendered:\\s*(\\d+)")
+            val janky = number("^Janky frames:\\s*(\\d+)")
+            val p95 = number("^95th percentile:\\s*(\\d+)ms")
+            assertEquals(before.id, live.id)
+            if (!control) {
+                assertFalse(live.paused || live.ended)
+                assertTrue(
+                    "Moving clock must advance during rendering",
+                    live.moving > before.moving,
+                )
+                assertTrue(live.distance >= before.distance)
+            }
+            reports.put(
+                JSONObject()
+                    .put("frames", frames)
+                    .put("jankyFrames", janky)
+                    .put("jankPercent", janky * 100.0 / maxOf(1, frames))
+                    .put("p95Ms", p95)
+                    .put("movingDeltaMs", live.moving - before.moving)
+                    .put("raw", raw)
+            )
+        }
+        val report =
+            JSONObject()
+                .put("releaseDebuggable", false)
+                .put("runs", reports)
+                .put("width", metrics.widthPixels)
+                .put("height", metrics.heightPixels)
+                .put("fontScale", context.resources.configuration.fontScale)
+        instrumentation.sendStatus(
+            2,
+            android.os.Bundle().apply {
+                putString(if (control) "settingsControl" else "runningFrames", report.toString())
+            },
+        )
+        if (control) return
+        for (i in 0 until reports.length()) {
+            val run = reports.getJSONObject(i)
+            assertTrue("Frame count: $run", run.getInt("frames") >= 100)
+            assertTrue("p95 frame time: $run", run.getInt("p95Ms") <= 34)
+            assertTrue("Janky frames: $run", run.getDouble("jankPercent") <= 10)
         }
     }
 

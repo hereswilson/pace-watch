@@ -35,6 +35,8 @@ Grade all 12 categories from the evaluation: running usefulness; measurement cor
 
 ## Progress
 
+- Active-run frame acceptance now has a reproducible failure: 34–43% reported jank against the unchanged 10% limit, despite 18 ms p95 and continuous recording. Settings in the same instrumentation/input path passes at 0–0.2%. [Evidence](verification/running-frames.json). Differing frame deadlines and submission/GPU timing narrow the investigation, but root cause and fix remain unproven. Performance is provisionally B; this criterion is not complete.
+
 - Large-history and export backend budgets pass three release repetitions: 45 history-page reads over 10,001 rows take 13.7–24.1 ms; six-hour JSON export 321–355 ms and TCX 324–349 ms. Independent parsers retain all 21,600 expected points/samples. [Evidence](verification/archive-performance.json). This closes the declared warm archive-operation workload, not UI frames, cold IO, route preview or process peaks.
 
 - Full-buffer release memory extension passes three repetitions: 640 KiB retained to fill the buffer, 244–248 KiB for a detached checkpoint, and 1,760 KiB allocated during first capture, within the predefined 8/8/16 MiB budgets. Exact row-count and post-stop checks pass. [Evidence](verification/full-buffer-memory.json). The harness accounts for biometric summary compaction; this establishes retained byte cost, not process/export peaks or physical memory behavior.
