@@ -1,0 +1,19 @@
+{
+  "scope": "API 30 targeted native TcxExportTest, deterministic SDK sample replay through production ingestion, saving, review and export. No live service or physical hardware.",
+  "passed": true,
+  "tests": 9,
+  "failures": 0,
+  "sourceBase": "e59474c",
+  "appSha256": "ffd032207ea54b7564570c8d805dde616a967ac4ec4bf966e29de1ad926a085c",
+  "testApkSha256": "d762155089ed4a7971f42d4007dcb97fdeb31c2b85ee51deaf41649aa62fa26d",
+  "rawResult": "build/verification/api30/tcx-preservation-tests.txt",
+  "assertions": [
+    "Six missing-accuracy locations rejected without invented coordinates",
+    "18 meters and 6 seconds persisted with average speed 3 m/s",
+    "Two named 9-meter 3-second sections retain pace targets",
+    "Six heart-rate samples retained in JSON and TCX",
+    "Route preview reports unavailable route",
+    "TCX export leaves authoritative JSON unchanged"
+  ],
+  "limitation": "Per-sample speed is currently carried by GPS waypoints; summary and split preservation does not establish a retained GPS-free speed series or Runna Pace Insights acceptance."
+}

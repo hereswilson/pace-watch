@@ -40,6 +40,94 @@ class TcxExportTest {
             .parse(xml.byteInputStream())
 
     @Test
+    fun rejectedGpsStillSavesSummarySplitsAndHeartRateWithoutInventingCoordinates() {
+        val start = 1000000L
+        val plan =
+            WorkoutPlan(
+                JSONObject(
+                    """{"version":1,"title":"SYNTHETIC no accuracy","steps":[{"title":"First","seconds":3,"minSpeed":2.5,"maxSpeed":3.5},{"title":"Second","seconds":3,"minSpeed":2.5,"maxSpeed":3.5}]}"""
+                )
+            )
+        val s = RunSession(start, "SYNTHETIC", plan = plan, timestamped = true)
+        for (second in 1..6) {
+            val boot = java.time.Duration.ofMillis(10000L + second * 1000L)
+            val points =
+                listOf(
+                    androidx.health.services.client.data.IntervalDataPoint(
+                        androidx.health.services.client.data.DataType.DISTANCE,
+                        3.0,
+                        boot.minusSeconds(1),
+                        boot,
+                    ),
+                    androidx.health.services.client.data.SampleDataPoint(
+                        androidx.health.services.client.data.DataType.SPEED,
+                        3.0,
+                        boot,
+                    ),
+                    androidx.health.services.client.data.SampleDataPoint(
+                        androidx.health.services.client.data.DataType.HEART_RATE_BPM,
+                        140.0,
+                        boot,
+                    ),
+                    androidx.health.services.client.data.SampleDataPoint(
+                        androidx.health.services.client.data.DataType.LOCATION,
+                        androidx.health.services.client.data.LocationData(40.0, -88.0, 100.0, 0.0),
+                        boot,
+                    ),
+                )
+            assertTrue(
+                dev.wilson.pacewatch.platform.ingestExerciseMetrics(
+                    s,
+                    androidx.health.services.client.data.DataPointContainer(points),
+                    start + second * 1000L,
+                ) {
+                    start + it.toMillis() - 10000L
+                }
+            )
+            s.advanceStep(start + second * 1000L)
+        }
+        s.finish(start + 6000L)
+        val files = RecordingFiles(root)
+        files.save(s, start + 6000L, 1.0, .9)
+        val saved = files.run(s.id)
+        assertEquals(18.0, saved.distance, 0.0)
+        assertEquals(6000L, saved.moving)
+        assertEquals(3.0, saved.averageSpeed, 0.0)
+        val review = files.review(s.id)
+        assertEquals(listOf("First", "Second"), review.splits.map { it.title })
+        for (split in review.splits) {
+            assertEquals(9.0, split.distance, 0.0)
+            assertEquals(3000L, split.moving)
+            assertEquals(2.5, split.slow!!, 0.0)
+            assertEquals(3.5, split.fast!!, 0.0)
+        }
+        val source = File(root, "outbox/${s.id}.json")
+        val original = source.readBytes()
+        val workout = JSONObject(source.readText()).getJSONObject("workout")
+        assertEquals(0, workout.getJSONArray("waypoints").length())
+        assertEquals(6, workout.getJSONArray("hkHeartRate").length())
+        assertTrue(workout.getJSONObject("summary").isNull("startCoordinate"))
+        assertTrue(workout.getJSONObject("summary").isNull("endCoordinate"))
+        val route = files.route(s.id) {}
+        assertTrue(route.points.isEmpty())
+        assertTrue(route.notice.isNotBlank())
+        val doc = parse(files.exportTcx(s.id).readText())
+        assertEquals(2, doc.getElementsByTagName("Lap").length)
+        assertEquals(6, doc.getElementsByTagName("HeartRateBpm").length)
+        assertEquals(0, doc.getElementsByTagName("Position").length)
+        assertEquals(
+            listOf("9.0", "9.0"),
+            (0..1).map {
+                (doc.getElementsByTagName("Lap").item(it) as org.w3c.dom.Element)
+                    .getElementsByTagName("DistanceMeters")
+                    .item(0)
+                    .textContent
+            },
+        )
+        assertArrayEquals(original, source.readBytes())
+    }
+
+    @Test
     fun automaticBoundariesKeepOriginalGpsAndHeartSamples() {
         val s = RunSession(1000, "Automatic GPS TCX", timestamped = true, autoLapMeters = 1000.0)
         for (i in 0..5) {
