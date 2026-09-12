@@ -11,6 +11,8 @@ def call(*words):return subprocess.check_output([adb,"-s",args.serial,*words],te
 assert call("shell","getprop","ro.kernel.qemu").strip()=="1", "Local gate only: select an emulator"
 watch = "feature:android.hardware.type.watch" in call("shell","pm","list","features")
 assert watch == (args.module == "app"), "Wrong module for selected emulator"
+if watch and '.platform.RunService' in call('shell','dumpsys','activity','services','dev.wilson.pacewatch'):
+    raise SystemExit('Existing recorder/preparation service must be left undisturbed')
 for relative in [f"{args.module}/build/outputs/apk/debug/{args.module}-debug.apk",f"{args.module}/build/outputs/apk/androidTest/debug/{args.module}-debug-androidTest.apk"]:
     assert "Success" in call("install","-r","-g",str(root/relative))
 options = ["-e","notAnnotation","dev.wilson.pacewatch.Diagnostic,dev.wilson.pacewatch.CrashProbe,dev.wilson.pacewatch.PlatformProbe,dev.wilson.pacewatch.UpgradeProbe"] if watch else ["-e", "notAnnotation", "dev.wilson.pacewatch.phone.UpgradeProbe,dev.wilson.pacewatch.phone.TalkBackProbe"]

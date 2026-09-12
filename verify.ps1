@@ -7,6 +7,8 @@ try {
             $pythonTool = if ($env:PACE_PYTHON) { $env:PACE_PYTHON } else { (Get-Command python -ErrorAction Stop).Source }
             & $pythonTool tools/check_repository.py
             if ($LASTEXITCODE -ne 0) { throw 'Repository guard failed.' }
+            & $pythonTool -m unittest discover -s tools -p 'test_*.py'
+            if ($LASTEXITCODE -ne 0) { throw 'Verification tool tests failed.' }
             & ./build.ps1 -Tasks verify
             & $pythonTool tools/report_tests.py
             if ($LASTEXITCODE -ne 0) { throw 'Test reporting failed.' }

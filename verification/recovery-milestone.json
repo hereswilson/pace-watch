@@ -1,0 +1,135 @@
+{
+  "jvm": {
+    "core": {
+      "tests": 7,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "backup": {
+      "tests": 11,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "app": {
+      "tests": 159,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "phone": {
+      "tests": 20,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  },
+  "scope": "JVM execution only; Android integration and device results recorded separately",
+  "coverage": {
+    "INSTRUCTION": {
+      "covered": 22565,
+      "missed": 44595
+    },
+    "BRANCH": {
+      "covered": 2045,
+      "missed": 3625
+    },
+    "LINE": {
+      "covered": 2991,
+      "missed": 5784
+    },
+    "COMPLEXITY": {
+      "covered": 1252,
+      "missed": 3248
+    },
+    "METHOD": {
+      "covered": 610,
+      "missed": 1091
+    },
+    "CLASS": {
+      "covered": 140,
+      "missed": 280
+    }
+  },
+  "criticalClassCoverage": {
+    "dev/wilson/pacewatch/data/RunUploadContract": {
+      "BRANCH": {
+        "covered": 91,
+        "missed": 45
+      },
+      "LINE": {
+        "covered": 71,
+        "missed": 0
+      }
+    },
+    "dev/wilson/pacewatch/data/RecordingFiles": {
+      "BRANCH": {
+        "covered": 108,
+        "missed": 112
+      },
+      "LINE": {
+        "covered": 194,
+        "missed": 94
+      }
+    },
+    "dev/wilson/pacewatch/domain/CurrentPace": {
+      "BRANCH": {
+        "covered": 50,
+        "missed": 10
+      },
+      "LINE": {
+        "covered": 53,
+        "missed": 0
+      }
+    },
+    "dev/wilson/pacewatch/domain/DistanceLaps": {
+      "BRANCH": {
+        "covered": 31,
+        "missed": 7
+      },
+      "LINE": {
+        "covered": 39,
+        "missed": 1
+      }
+    },
+    "dev/wilson/pacewatch/domain/RunSession": {
+      "BRANCH": {
+        "covered": 293,
+        "missed": 91
+      },
+      "LINE": {
+        "covered": 337,
+        "missed": 9
+      }
+    },
+    "dev/wilson/pacewatch/domain/RouteReducer": {
+      "BRANCH": {
+        "covered": 87,
+        "missed": 29
+      },
+      "LINE": {
+        "covered": 99,
+        "missed": 1
+      }
+    },
+    "dev/wilson/pacewatch/presentation/RunViewModel": {
+      "BRANCH": {
+        "covered": 259,
+        "missed": 146
+      },
+      "LINE": {
+        "covered": 331,
+        "missed": 48
+      }
+    }
+  },
+  "verificationToolTests": 4,
+  "watchAndroid": {
+    "tests": 68,
+    "scope": "Ordinary Wear emulator suite; diagnostic, crash, platform and upgrade probes excluded",
+    "result": "OK (68 tests)",
+    "testSha256": "86da8596a484a6c2d5a2241e716b422e56ee92729ee4fd0bc1251f8b06e60a45",
+    "appSha256": "1f039f3b9109296b0b1edf2f6e3cd0869cb6a26ad3898d65f3562c7f1bbf904e"
+  }
+}
