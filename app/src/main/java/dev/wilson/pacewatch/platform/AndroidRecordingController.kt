@@ -3,7 +3,6 @@ package dev.wilson.pacewatch.platform
 import android.content.Context
 import android.content.Intent
 import androidx.health.services.client.HealthServices
-import androidx.health.services.client.data.ExerciseTrackedStatus
 import dev.wilson.pacewatch.contracts.*
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -46,18 +45,10 @@ class AndroidRecordingController(context: Context) : RecordingController {
         RunService.current?.command(action)
     }
 
-    // Publicly documented exercise status constants have a restricted companion in Health Services
-    // 1.0.0.
-    @android.annotation.SuppressLint("RestrictedApi")
     override suspend fun releaseInterrupted() {
         check(state.value.id == null && !state.value.busy) { "A recording is active" }
         RunService.current?.awaitPreparationCancelled()
-        val client = HealthServices.getClient(app).exerciseClient
-        if (
-            client.getCurrentExerciseInfoAsync().awaitSensorResponse().exerciseTrackedStatus ==
-                ExerciseTrackedStatus.OWNED_EXERCISE_IN_PROGRESS
-        )
-            client.endExerciseAsync().awaitSensorResponse()
+        releaseOwnedExercise(HealthServices.getClient(app).exerciseClient)
     }
 
     override suspend fun awaitPreparationCancelled() {

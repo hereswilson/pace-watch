@@ -261,3 +261,7 @@ Fresh category-level source and evidence review of 6ee1e59 is recorded in CURREN
 ## Systematic improvement tracker and first timeout milestone — 2026-09-12
 
 IMPROVEMENT-TRACKER.md now tracks ordered acceptance, status, evidence and remaining work from the current-code review. R1a passes four native stalled-response command/retry cases plus six helper tests after the bounded-wait fix; meaningful red failure and test cleanup correction retained. Targeted watch build/lint and 169 app JVM tests passed, with 18 unchanged core/backup results reused. R1b preparation/recovery fault evidence and R1c absent-response/absent-callback recovery remain open. See verification/command-response-timeouts.json. No category was raised and the all-category A+ goal remains active.
+
+## Preparation terminal-callback recovery — 2026-09-12
+
+The recorder now consumes ended preparation callbacks without an active RunSession, fixing retry after a completed stop whose response is lost. Four native preparation cases, eight ownership/timeout helper tests, watch build/lint and 170 app JVM tests pass; see verification/preparation-response-recovery.json. R1b remains in progress for confirmed-stop status/service cleanup and UNKNOWN ownership; R1c remains open. No grades raised, full Android/release run, live account or physical testing claimed.

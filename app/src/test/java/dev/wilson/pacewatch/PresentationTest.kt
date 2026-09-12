@@ -98,6 +98,7 @@ class PresentationTest {
             start(false, target)
         }
 
+        var releaseFailure = false
         var cancelGate: CompletableDeferred<Unit>? = null
         val calls = mutableListOf<String>()
 
@@ -121,6 +122,7 @@ class PresentationTest {
 
         override suspend fun releaseInterrupted() {
             calls.add("releaseInterrupted")
+            if (releaseFailure) error("Watch sensors did not respond. Try again.")
         }
     }
 
@@ -1048,6 +1050,33 @@ class PresentationTest {
         assertTrue(store.recovered)
         assertFalse(vm.state.value.summary!!.recoveryAvailable)
         assertEquals(listOf("releaseInterrupted"), r.calls)
+    }
+
+    @Test
+    fun failedInterruptedCleanupKeepsRecoveryAvailableAndRetryCanSave() {
+        val recorder =
+            Recorder().apply {
+                state.value = RecordingSnapshot()
+                releaseFailure = true
+            }
+        val store = Store().apply { recoverable = true }
+        val model = RunViewModel(recorder, store, Account())
+        model.dispatch(Action.OpenRun("saved"))
+        model.dispatch(Action.Recover)
+        model.dispatch(Action.Confirm)
+        assertFalse(store.recovered)
+        assertTrue(model.state.value.summary!!.recoveryAvailable)
+        assertEquals("saved", model.state.value.summary!!.id)
+        assertEquals(Screen.SUMMARY, model.state.value.screen)
+        assertFalse(model.state.value.working)
+        assertEquals("Watch sensors did not respond. Try again.", model.state.value.message)
+        recorder.releaseFailure = false
+        model.dispatch(Action.Recover)
+        model.dispatch(Action.Confirm)
+        assertTrue(store.recovered)
+        assertFalse(model.state.value.summary!!.recoveryAvailable)
+        assertFalse(model.state.value.working)
+        assertEquals(listOf("releaseInterrupted", "releaseInterrupted"), recorder.calls)
     }
 
     @Test

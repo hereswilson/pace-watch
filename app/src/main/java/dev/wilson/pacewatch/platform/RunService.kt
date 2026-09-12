@@ -606,7 +606,18 @@ class RunService : Service() {
                         (it.accuracy as? LocationAccuracy)?.horizontalPositionErrorMeters,
                     )
                 }
-                val s = session ?: return
+                val s =
+                    session
+                        ?: run {
+                            // Preparation is not an owned active exercise. Its terminal callback is
+                            // authoritative even if the end request's response is lost.
+                            if (preparing && update.exerciseStateInfo.state.isEnded) {
+                                preparing = false
+                                status = "GPS check ended"
+                                publish()
+                            }
+                            return
+                        }
                 if (s.ended) return
                 if (!ingestExerciseMetrics(s, metrics, now(), ::timestamp)) {
                     bufferFinishPending = true

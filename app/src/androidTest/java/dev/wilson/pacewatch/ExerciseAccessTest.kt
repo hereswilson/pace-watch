@@ -124,6 +124,69 @@ class ExerciseAccessTest {
     }
 
     @Test
+    fun cleanupOnlyEndsAnOwnedExercise() = runBlocking {
+        for (status in
+            listOf(
+                ExerciseTrackedStatus.NO_EXERCISE_IN_PROGRESS,
+                ExerciseTrackedStatus.OTHER_APP_IN_PROGRESS,
+                ExerciseTrackedStatus.OWNED_EXERCISE_IN_PROGRESS,
+            )) {
+            var calls = 0
+            releaseOwnedExercise(
+                client(status) {
+                    calls++
+                    Futures.immediateFuture(null)
+                }
+            )
+            assertEquals(
+                if (status == ExerciseTrackedStatus.OWNED_EXERCISE_IN_PROGRESS) 1 else 0,
+                calls,
+            )
+        }
+    }
+
+    @OptIn(ExperimentalCoroutinesApi::class)
+    @Test
+    fun cleanupPreservesFailureAndCancellationAndBoundsBothRequests() = runTest {
+        for (holdInfo in listOf(true, false)) {
+            val info = SettableFuture.create<ExerciseInfo>()
+            val end = SettableFuture.create<Void>()
+            if (!holdInfo)
+                info.set(
+                    ExerciseInfo(
+                        ExerciseTrackedStatus.OWNED_EXERCISE_IN_PROGRESS,
+                        ExerciseType.RUNNING,
+                    )
+                )
+            val c = client(ExerciseTrackedStatus.OWNED_EXERCISE_IN_PROGRESS, info) { end }
+            val result = async { runCatching { releaseOwnedExercise(c) } }
+            runCurrent()
+            advanceTimeBy(9999)
+            runCurrent()
+            assertFalse(result.isCompleted)
+            advanceTimeBy(1)
+            runCurrent()
+            assertTrue(result.await().exceptionOrNull() is IllegalStateException)
+            assertTrue(if (holdInfo) info.isCancelled else end.isCancelled)
+        }
+        val pending = SettableFuture.create<ExerciseInfo>()
+        val c =
+            client(ExerciseTrackedStatus.OWNED_EXERCISE_IN_PROGRESS, pending) {
+                error("Must not end unknown ownership")
+            }
+        val cancelled = async { runCatching { withTimeout(100) { releaseOwnedExercise(c) } } }
+        advanceUntilIdle()
+        assertTrue(cancelled.await().exceptionOrNull() is TimeoutCancellationException)
+        assertTrue(pending.isCancelled)
+        val failure = IllegalArgumentException("Service refused cleanup")
+        val failed =
+            client(ExerciseTrackedStatus.OWNED_EXERCISE_IN_PROGRESS) {
+                Futures.immediateFailedFuture(failure)
+            }
+        assertSame(failure, runCatching { releaseOwnedExercise(failed) }.exceptionOrNull())
+    }
+
+    @Test
     fun deniedHeartPermissionStillRequestsRouteMetrics() {
         val supported =
             setOf<DataType<*, *>>(

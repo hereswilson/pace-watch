@@ -26,6 +26,16 @@ suspend fun ensureExerciseAvailable(client: ExerciseClient, preparing: Boolean) 
         client.endExerciseAsync().awaitSensorResponse()
 }
 
+/** Cleanup must not repeat an already-completed end or stop another app's exercise. */
+@android.annotation.SuppressLint("RestrictedApi")
+suspend fun releaseOwnedExercise(client: ExerciseClient) {
+    if (
+        client.getCurrentExerciseInfoAsync().awaitSensorResponse().exerciseTrackedStatus ==
+            ExerciseTrackedStatus.OWNED_EXERCISE_IN_PROGRESS
+    )
+        client.endExerciseAsync().awaitSensorResponse()
+}
+
 fun recordingDataTypes(supported: Set<DataType<*, *>>, heartGranted: Boolean): Set<DataType<*, *>> =
     setOf(
             DataType.LOCATION,

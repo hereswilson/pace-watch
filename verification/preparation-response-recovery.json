@@ -1,0 +1,59 @@
+{
+  "passed": true,
+  "scope": "GPS preparation timeout/retry and shared interrupted-exercise cleanup contracts; API37 emulator and JVM presentation. R1b as a whole remains in progress.",
+  "source_base": "81c244c",
+  "native_preparation_cases": {
+    "awaited_true_platform_completed": true,
+    "awaited_true_request_not_forwarded": true,
+    "awaited_false_platform_completed": true,
+    "awaited_false_request_not_forwarded": true
+  },
+  "native_helper_tests": 8,
+  "jvm_app_results": {
+    "tests": 170,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "jvm_core_backup": "7 core and 11 backup unchanged results reused; phone not rerun",
+  "build": "Watch debug/test APKs, watch lint and 169 existing app JVM tests passed (92 tasks, 25 executed); subsequent test-only follow-up passes 170 app JVM tests and formatting (37 tasks, 5 executed).",
+  "red": {
+    "path": "build\\verification\\platform\\preparation-retry-before.txt",
+    "result": "Native duplicate end rejects retry after first preparation stop completed but response was lost. Cleanup no longer masks this exception.",
+    "sha256": "3ac583ff91ee56f95ffff84ea80cc9662ee7c3fb6d03fdb65508d8f22ceac28d"
+  },
+  "excluded_attempts": [
+    "Initial test compilation used the wrong instrumentation arguments accessor; corrected, not app evidence",
+    "preparation-cleanup-error.txt masked the retry failure with redundant cleanup; not valid red evidence",
+    "preparation-ownership-assumption-failure.txt rejected using active-exercise ownership to infer warmup state; that production shortcut was removed"
+  ],
+  "contract": "Preparation requires its terminal ExerciseUpdate callback even without RunSession. Active-exercise ownership is used only by interrupted-exercise cleanup. Futures remain bounded individually at 10 seconds; this is not a universal 10-second whole-flow wall-clock guarantee.",
+  "reference": "https://developer.android.com/reference/kotlin/androidx/health/services/client/ExerciseClient",
+  "source_sha256": {
+    "app/src/main/java/dev/wilson/pacewatch/platform/RunService.kt": "9a4e654cca30429967e3b93d3d3c7baa27541d4025ae1d80d7470ac3b9fd3492",
+    "app/src/main/java/dev/wilson/pacewatch/platform/AndroidRecordingController.kt": "44a87665c99222efefc6ac0ffb588447fe606b35d7af31f3baed512f97c7bfda",
+    "app/src/main/java/dev/wilson/pacewatch/platform/ExerciseAccess.kt": "d20de36814e545d36875040e8b0e56411caee11b5de5692ab4896f28e26c7274",
+    "app/src/androidTest/java/dev/wilson/pacewatch/PreparationFailureProbe.kt": "e1629948e1d01f80f1c110cb5d7ba66cd3874f5dd485a50a8419ff2e7de3bfbc",
+    "app/src/androidTest/java/dev/wilson/pacewatch/ExerciseAccessTest.kt": "0148eb5d7e887b0d2ba3bdeb9e0a791b1350c8ceabcb6484726ee934bffa96bb",
+    "app/src/test/java/dev/wilson/pacewatch/PresentationTest.kt": "4aaf3a4b30e8aab877de122b9d69509fdc35e8381dfcc1d404ecad5ce2de5e96",
+    "tools/platform_probe.py": "18572f6435b3c7e61d8d03561c903bbae1c41d6b891b04e6df32ae1e23ee1d47"
+  },
+  "apk_sha256": {
+    "app/build/outputs/apk/debug/app-debug.apk": "0936eec0889161d5c98a06a185cdb28456c77bdc245a8197965cf4e92ec56aa1",
+    "app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk": "e08089599e4e38f7dd1da08393a3854fff65629e3f1f6c9a5eb9abb4e0229e78"
+  },
+  "log_sha256": {
+    "build\\verification\\platform\\preparation-true-true.txt": "f87ef926fe2bc528ff594e126f109ea412906aa639dff4918fd270624ccc6558",
+    "build\\verification\\platform\\preparation-true-false.txt": "34c9fdeef9556065a9efc4805804ee57b07a861da1f06ab873f53138f9f5a7a8",
+    "build\\verification\\platform\\preparation-false-true.txt": "e9515807ed7cb792d763127e59f42688d403b11b6a7325d67962a3eb6fe039b6",
+    "build\\verification\\platform\\preparation-false-false.txt": "e376f25a19014968cb9940743778137dd608b9c9c89946b30010315a7d60f7d6",
+    "build\\verification\\platform\\owned-cleanup-helper-tests.txt": "93841ba494612c7010e7fa9ed78f06191ee255e89ad2e11661e2f1e1fb7b31df"
+  },
+  "remaining": [
+    "Fire-and-forget cancellation catch can still show a failure and leave its idle service alive after a confirmed terminal callback; fixture cleanup must not be mistaken for production cleanup acceptance",
+    "UNKNOWN ownership must be explicitly covered rather than treated as confirmed absence",
+    "No response plus no callback during an active recording remains R1c",
+    "Distance-goal timeout call site has source/shared-helper evidence, not a dedicated native fault injection",
+    "No current full Android suite, optimized-release, live account or physical-device claim; grades unchanged"
+  ]
+}
