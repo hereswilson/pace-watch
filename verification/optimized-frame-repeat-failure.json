@@ -1,0 +1,107 @@
+{
+  "passed": false,
+  "appSha256": "44f363cd0744a2c55c4b3e19339b78e02d97e564c58312101c574027915f7e58",
+  "scope": "Normal release UI and native emulator Health Services, synthetic free run. No instrumentation runner, real sensors or account upload.",
+  "frameWorkload": {
+    "passed": false,
+    "runs": [
+      {
+        "frames": 545,
+        "jankPercent": 3.1192660550458715,
+        "p95Ms": 18
+      },
+      {
+        "frames": 486,
+        "jankPercent": 12.962962962962964,
+        "p95Ms": 18
+      },
+      {
+        "frames": 348,
+        "jankPercent": 48.5632183908046,
+        "p95Ms": 18
+      },
+      {
+        "frames": 380,
+        "jankPercent": 40.0,
+        "p95Ms": 18
+      },
+      {
+        "frames": 347,
+        "jankPercent": 52.16138328530259,
+        "p95Ms": 19
+      },
+      {
+        "frames": 363,
+        "jankPercent": 47.65840220385675,
+        "p95Ms": 19
+      },
+      {
+        "frames": 342,
+        "jankPercent": 53.801169590643276,
+        "p95Ms": 19
+      },
+      {
+        "frames": 379,
+        "jankPercent": 40.63324538258575,
+        "p95Ms": 19
+      },
+      {
+        "frames": 412,
+        "jankPercent": 30.825242718446603,
+        "p95Ms": 19
+      },
+      {
+        "frames": 395,
+        "jankPercent": 33.41772151898734,
+        "p95Ms": 18
+      },
+      {
+        "frames": 383,
+        "jankPercent": 37.85900783289817,
+        "p95Ms": 18
+      },
+      {
+        "frames": 370,
+        "jankPercent": 44.32432432432432,
+        "p95Ms": 18
+      }
+    ],
+    "packageFlags": "HAS_CODE ALLOW_CLEAR_USER_DATA",
+    "renderer": "GLES: Google (Intel), Android Emulator OpenGL ES Translator (Intel(R) Arc(TM) Graphics), OpenGL ES 3.0 (4.5.0 - Build 32.0.101.8991)",
+    "size": "Physical size: 498x498",
+    "budgets": {
+      "minimumFrames": 100,
+      "jankPercent": 10,
+      "p95Ms": 34
+    },
+    "scope": "External ADB free-run gestures, live native emulator recording, optimized release. Same gesture geometry/duration and budgets as earlier probe, different host orchestration and free-run content; not a controlled comparison to instrumented section runs."
+  },
+  "runningLabels": [
+    "Free run",
+    "RUN AVERAGE",
+    "11:49 /\u2060mi",
+    "Target 8:51 - 10:27 /\u2060mi",
+    "Now 12:00 /\u2060mi",
+    "0.21 mi so far",
+    "Speed up",
+    "Pause"
+  ],
+  "summaryLabels": [
+    "SAVED ON WATCH",
+    "0.22 mi",
+    "2:36",
+    "11:49 /\u2060mi average",
+    "Done",
+    "Review splits"
+  ],
+  "reopenedAfterProcessRestart": true,
+  "historyEntry": "Sep 12, 07:25\nPace Watch run",
+  "reopenedLabels": [
+    "SAVED ON WATCH",
+    "0.22 mi",
+    "2:36",
+    "11:49 /\u2060mi average",
+    "Done",
+    "Review splits"
+  ]
+}
