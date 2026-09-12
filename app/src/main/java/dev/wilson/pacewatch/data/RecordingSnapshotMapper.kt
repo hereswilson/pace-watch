@@ -34,7 +34,10 @@ fun recordingSnapshot(
         s.paused,
         preparing,
         busy,
-        if (storageFailed) "$status\nStorage error: recent data is not saved" else status,
+        if (s.bufferLimitReached)
+            "Recording stopped to protect unsaved data. " +
+                if (storageFailed) "Storage error: Finish & save to retry." else "Finish & save."
+        else if (storageFailed) "$status\nStorage error: recent data is not saved" else status,
         gps,
         accuracy,
         savedId,
@@ -65,5 +68,6 @@ fun recordingSnapshot(
         s.paceMuted,
         s.automaticLaps?.completed?.size ?: 0,
         storageFailed,
+        s.ended,
     )
 }

@@ -157,6 +157,7 @@ data class RecordingSnapshot(
     val paceMuted: Boolean = false,
     val automaticLapCount: Int = 0,
     val storageFailed: Boolean = false,
+    val ended: Boolean = false,
 )
 
 interface RecordingController {

@@ -63,6 +63,9 @@ fun splitReview(header: JSONObject, metrics: JSONObject): RunReview {
         auto,
         listOf(
                 autoNotice,
+                if (metrics.optString("stopReason") == "sample_buffer_limit")
+                    "Recording stopped to protect unsaved data."
+                else "",
                 if (plan == null) "Targets were not saved with this recording." else "",
                 if (metrics.optBoolean("recovered")) "Recovered through the last saved checkpoint."
                 else "",

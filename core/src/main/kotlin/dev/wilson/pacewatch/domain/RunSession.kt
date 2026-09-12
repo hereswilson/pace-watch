@@ -16,6 +16,43 @@ class RunSession(
     timestamped: Boolean = false,
     autoLapMeters: Double? = null,
 ) {
+    companion object {
+        const val SAMPLE_ENTRY_LIMIT = 4096
+    }
+
+    var bufferLimitReached = false
+        private set
+
+    val bufferedSampleEntries: Int
+        get() =
+            points.length() +
+                hearts.length() +
+                biometrics.cadencePending.size +
+                biometrics.heart.size +
+                biometrics.cadence.size +
+                pendingLocations.size +
+                distances.size +
+                speeds.size
+
+    /** Caller reserves the whole batch before touching cumulative metrics or retained samples. */
+    fun acceptSampleBatch(incomingEntries: Long, at: Long): Boolean {
+        require(incomingEntries >= 0)
+        if (ended) return false
+        if (incomingEntries <= SAMPLE_ENTRY_LIMIT.toLong() - bufferedSampleEntries) return true
+        val stopAt =
+            maxOf(
+                at,
+                start,
+                lapStart,
+                if (events.length() == 0) start
+                else events.getJSONArray(events.length() - 1).getLong(0),
+            )
+        pause(stopAt)
+        finish(stopAt)
+        bufferLimitReached = true
+        return false
+    }
+
     val automaticLaps = autoLapMeters?.let { DistanceLaps(start, it) }
     var automaticLapError: String? = null
         private set

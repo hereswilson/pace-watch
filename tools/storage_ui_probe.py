@@ -1,10 +1,14 @@
 """Emulator-only visibility checks for the production storage warning UI."""
 import json
+import argparse
 from pathlib import Path
 import re
 import sys
 
 root = Path(__file__).resolve().parents[1]
+parser = argparse.ArgumentParser()
+parser.add_argument("--scenario", choices=["storage-error", "buffer-limit"], default="storage-error")
+scenario = parser.parse_args().scenario
 sys.path.insert(0, str(root))
 import review_ui as ui
 
@@ -13,7 +17,7 @@ original_size = re.search(rb"Override size: (\d+x\d+)", ui.adb("shell", "wm", "s
 original_density = re.search(rb"Override density: (\d+)", ui.adb("shell", "wm", "density"))
 font = ui.adb("shell", "settings", "get", "system", "font_scale").decode().strip()
 report = []
-out = root / "build/verification/storage-ui"
+out = root / "build/verification" / ("storage-ui" if scenario == "storage-error" else "buffer-ui")
 out.mkdir(parents=True, exist_ok=True)
 (out / "result.json").unlink(missing_ok=True)
 try:
@@ -22,7 +26,18 @@ try:
         ui.adb("shell", "wm", "size", f"{width*2}x{width*2}")
         for scale in ["1.0", "1.3"]:
             ui.adb("shell", "settings", "put", "system", "font_scale", scale)
-            ui.launch("storage-error")
+            ui.launch(scenario)
+            if scenario == "buffer-limit":
+                assert "STOPPED" in ui.texts(), ui.texts()
+                assert "Resume" not in ui.texts()
+                assert any("protect unsaved data" in t for t in ui.texts())
+                name = f"{width}-{scale}"
+                (out / f"{name}-stopped.png").write_bytes(ui.adb("exec-out", "screencap", "-p"))
+                ui.tap("Finish & save")
+                ui.tap("Save")
+                assert any("Saved on watch" in t or "SAVED ON WATCH" in t for t in ui.texts()), ui.texts()
+                report.append({"widthDp": width, "fontScale": scale, "stoppedWithoutResume": True, "saveReachable": True})
+                continue
             for label in ["Storage error: not saved", "Pause"]:
                 nodes = [n for n in ui.hierarchy().iter("node") if n.get("text") == label]
                 assert len(nodes) == 1, (width, scale, label, ui.texts())
@@ -44,4 +59,4 @@ finally:
     if font == "null": ui.adb("shell", "settings", "delete", "system", "font_scale")
     else: ui.adb("shell", "settings", "put", "system", "font_scale", font)
 (out / "result.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
-print("Storage warning UI passed in four screen/font configurations")
+print(scenario + " UI passed in four screen/font configurations")

@@ -360,6 +360,8 @@ class PreviewActivity : MainActivity() {
                         makeRun()
                         if (scenario == "last-section") sample!!.advanceStep(at, true)
                         if (scenario == "paused") sample!!.pause(at)
+                        if (scenario == "buffer-limit")
+                            sample!!.acceptSampleBatch(Long.MAX_VALUE, at)
                         if (scenario == "stale") currentTime += 20000
                         if (scenario == "gps-low") sample!!.currentPace.reset()
                         if (scenario == "complete") {

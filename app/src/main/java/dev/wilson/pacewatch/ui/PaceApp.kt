@@ -276,8 +276,13 @@ fun PaceApp(
                         Screen.RUNNING -> RunningWithMusic(state, onAction, music, onMusic)
                         Screen.PAUSED ->
                             Page {
-                                Metric("PAUSED", MaterialTheme.typography.titleMedium, Amber, 28)
-                                if (state.live.storageFailed) Status(state)
+                                Metric(
+                                    if (state.live.ended) "STOPPED" else "PAUSED",
+                                    MaterialTheme.typography.titleMedium,
+                                    Amber,
+                                    28,
+                                )
+                                if (state.live.storageFailed || state.live.ended) Status(state)
                                 Metric(
                                     RunText.distance(state.live.distance, state.preferences),
                                     MaterialTheme.typography.numeralMedium,
@@ -289,9 +294,14 @@ fun PaceApp(
                                     Muted,
                                     24,
                                 )
-                                ActionButton("Resume", primary = true, enabled = !state.live.busy) {
-                                    onAction(Action.Resume)
-                                }
+                                if (!state.live.ended)
+                                    ActionButton(
+                                        "Resume",
+                                        primary = true,
+                                        enabled = !state.live.busy,
+                                    ) {
+                                        onAction(Action.Resume)
+                                    }
                                 ActionButton("Finish & save", enabled = !state.live.busy) {
                                     onAction(Action.Finish)
                                 }
@@ -303,7 +313,7 @@ fun PaceApp(
                                 ) {
                                     onAction(Action.TogglePaceMute)
                                 }
-                                if (!state.live.storageFailed) Status(state)
+                                if (!state.live.storageFailed && !state.live.ended) Status(state)
                                 Spacer(Modifier.height(24.dp))
                                 ActionButton(
                                     "Discard recording",
@@ -686,7 +696,8 @@ private fun LockedRun(state: UiState, onAction: (Action) -> Unit) {
 @Composable
 private fun Status(state: UiState) {
     val message =
-        if (state.live.storageFailed) "Storage error: recent data is not saved"
+        if (state.live.ended) state.live.status
+        else if (state.live.storageFailed) "Storage error: recent data is not saved"
         else
             state.message.ifBlank {
                 state.live.status

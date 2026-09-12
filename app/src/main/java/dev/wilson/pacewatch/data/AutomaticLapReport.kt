@@ -7,6 +7,7 @@ import org.json.JSONObject
 /** Local metrics/backup extension. Never changes the observed Runna workout contract. */
 fun RunSession.metricsReport(at: Long): JSONObject {
     val result = biometrics.summary(at, ::moving, events.length() * 2 + if (ended) 1 else 0)
+    if (bufferLimitReached) result.put("stopReason", "sample_buffer_limit")
     result.put(
         "reviewPlan",
         JSONObject()

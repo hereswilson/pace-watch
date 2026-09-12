@@ -411,6 +411,53 @@ class RecordingDatabaseTest {
 
     @OptIn(ExperimentalCoroutinesApi::class)
     @Test
+    fun bufferStopPreservesCommittedPrefixAndRetriesAcceptedTailAfterStorageRecovery() = runTest {
+        val s = session()
+        val j = RecordingJournal(s)
+        val persistence = JournalPersistence(archive, this, StandardTestDispatcher(testScheduler))
+        sample(s, 1)
+        persistence.checkpointNow({ j.capture(2000, 1.0, .9) }, j::acknowledge)
+        db.openHelper.writableDatabase.execSQL(
+            "CREATE TRIGGER reject_buffer BEFORE INSERT ON recorded_samples BEGIN SELECT RAISE(FAIL, 'synthetic storage outage'); END"
+        )
+        var accepted = 1
+        var stoppedAt = 0L
+        for (i in 2..10000) {
+            val at = 1000L + i * 1000
+            if (s.acceptSampleBatch(7, at)) {
+                sample(s, i)
+                s.biometrics.summary(at, s::moving, s.events.length() * 2)
+                accepted++
+            } else if (stoppedAt == 0L) stoppedAt = at
+            assertTrue(s.bufferedSampleEntries <= RunSession.SAMPLE_ENTRY_LIMIT)
+        }
+        assertTrue(s.bufferLimitReached)
+        try {
+            persistence.finish({ j.capture(stoppedAt, 1.0, .9) }, j::acknowledge)
+            fail("Saved despite injected outage")
+        } catch (_: android.database.sqlite.SQLiteException) {}
+        assertTrue(persistence.storageFailed)
+        assertEquals(3, db.recordings().sampleCount(s.id))
+        assertEquals(accepted, s.totalPointCount)
+        db.openHelper.writableDatabase.execSQL("DROP TRIGGER reject_buffer")
+        persistence.finish({ j.capture(stoppedAt, 1.0, .9) }, j::acknowledge)
+        assertFalse(persistence.storageFailed)
+        assertEquals(accepted * 3, db.recordings().sampleCount(s.id))
+        assertEquals(0, s.points.length())
+        val row = db.recordings().run(s.id)!!
+        assertEquals("saved", row.state)
+        assertEquals("sample_buffer_limit", JSONObject(row.biometrics).getString("stopReason"))
+        val payload = JSONObject(File(root, "outbox/${s.id}.json").readText())
+        assertEquals(accepted, payload.getJSONObject("workout").getJSONArray("waypoints").length())
+        assertTrue(
+            splitReview(payload.getJSONObject("workout"), JSONObject(row.biometrics))
+                .notice
+                .contains("protect unsaved data")
+        )
+    }
+
+    @OptIn(ExperimentalCoroutinesApi::class)
+    @Test
     fun failedWriteStaysVisibleAndThrottledUntilCommittedRetry() = runTest {
         val s = session()
         val j = RecordingJournal(s)

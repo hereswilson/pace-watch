@@ -35,6 +35,12 @@ class RunService : Service() {
     private val persistence by lazy { JournalPersistence(archive, scope) }
     private var journal: RecordingJournal? = null
     private var savedId: String? = null
+    private var bufferFinishPending = false
+
+    private fun finishBufferStopWhenIdle() {
+        if (session == null) bufferFinishPending = false
+        else if (bufferFinishPending && !busy) command("finish")
+    }
 
     private fun publish() {
         owner.checkOwner()
@@ -370,6 +376,7 @@ class RunService : Service() {
         } finally {
             busy = false
             publish()
+            finishBufferStopWhenIdle()
         }
     }
 
@@ -440,12 +447,14 @@ class RunService : Service() {
                         status = "Paused"
                     }
                     "resume" -> {
+                        check(!s.ended) { "Recording has stopped; finish and save it" }
                         client.resumeExerciseAsync().await()
                         s.resume(now())
                         updateTimedWakeLock()
                         status = "Recording"
                     }
                     "discard" -> {
+                        bufferFinishPending = false
                         if (!platformEnded) client.endExerciseAsync().await()
                         platformEnded = true
                         persistence.discard(s.id)
@@ -463,6 +472,7 @@ class RunService : Service() {
                         }
                     }
                     "lap" -> {
+                        check(!s.ended) { "Recording has stopped; finish and save it" }
                         if (s.currentStep != null) advanceSection(true)
                         else {
                             s.lap(now())
@@ -470,6 +480,7 @@ class RunService : Service() {
                         }
                     }
                     "finish" -> {
+                        bufferFinishPending = false
                         if (!platformEnded) {
                             if (!s.paused) {
                                 client.pauseExerciseAsync().await()
@@ -481,7 +492,9 @@ class RunService : Service() {
                         s.finish(now())
                         saveFinished()
                         status =
-                            if (s.droppedRouteSamples == 0) "Saved on watch"
+                            if (s.bufferLimitReached)
+                                "Saved on watch; recording stopped to protect unsaved data"
+                            else if (s.droppedRouteSamples == 0) "Saved on watch"
                             else
                                 "Saved on watch; ${s.droppedRouteSamples} route points lacked matching distance or speed"
                         session = null
@@ -496,6 +509,7 @@ class RunService : Service() {
             } finally {
                 busy = false
                 publish()
+                finishBufferStopWhenIdle()
             }
         }
     }
@@ -541,6 +555,23 @@ class RunService : Service() {
                 }
                 val s = session ?: return
                 if (s.ended) return
+                val entries =
+                    metrics.getData(DataType.DISTANCE).size.toLong() +
+                        (if (metrics.getData(DataType.DISTANCE_TOTAL) != null) 1 else 0) +
+                        metrics.getData(DataType.SPEED).size +
+                        2L * metrics.getData(DataType.HEART_RATE_BPM).size +
+                        2L * metrics.getData(DataType.STEPS_PER_MINUTE).size +
+                        metrics.getData(DataType.LOCATION).size
+                if (!s.acceptSampleBatch(entries, now())) {
+                    bufferFinishPending = true
+                    speech?.stop()
+                    cueFocus.close()
+                    buzz()
+                    updateTimedWakeLock()
+                    publish()
+                    finishBufferStopWhenIdle()
+                    return
+                }
                 val intervals =
                     metrics.getData(DataType.DISTANCE).sortedBy { it.endDurationFromBoot }
                 intervals.forEach {
