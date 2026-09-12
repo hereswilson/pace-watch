@@ -1,0 +1,63 @@
+{
+  "scope": "Compiled release manifests and XML configuration; no actual cloud restore or manufacturer device transfer tested.",
+  "artifacts": [
+    {
+      "apk": "app/build/outputs/apk/release/app-release.apk",
+      "sha256": "3a22eb06fc77270b88350e9af9b160c8d599c6cc54df69855b7ae2d04e9d6eae",
+      "allowBackup": false,
+      "resource": "res/4j.xml",
+      "cloud_backup_excluded_domains": [
+        "database",
+        "device_database",
+        "device_file",
+        "device_root",
+        "device_sharedpref",
+        "external",
+        "file",
+        "root",
+        "sharedpref"
+      ],
+      "device_transfer_excluded_domains": [
+        "database",
+        "device_database",
+        "device_file",
+        "device_root",
+        "device_sharedpref",
+        "external",
+        "file",
+        "root",
+        "sharedpref"
+      ],
+      "passed": true
+    },
+    {
+      "apk": "phone/build/outputs/apk/release/phone-release-unsigned.apk",
+      "sha256": "0e6597d7c21617eaa2cbd6bccd1d71d9fdcb402dcf2fa4a90e639fdf5f17c2e2",
+      "allowBackup": false,
+      "resource": "res/4j.xml",
+      "cloud_backup_excluded_domains": [
+        "database",
+        "device_database",
+        "device_file",
+        "device_root",
+        "device_sharedpref",
+        "external",
+        "file",
+        "root",
+        "sharedpref"
+      ],
+      "device_transfer_excluded_domains": [
+        "database",
+        "device_database",
+        "device_file",
+        "device_root",
+        "device_sharedpref",
+        "external",
+        "file",
+        "root",
+        "sharedpref"
+      ],
+      "passed": true
+    }
+  ]
+}
