@@ -35,6 +35,8 @@ Grade all 12 categories from the evaluation: running usefulness; measurement cor
 
 ## Progress
 
+- Lost successful platform responses exposed stale local pause state. RunService now reconciles confirmed paused/active/ended callbacks even while busy. The pause assertion failed before the fix; all four lost-response state/retry cases, four rejection cases, four pressure cases and 68 ordinary watch Android tests pass. The full local gate passes with 188 JVM tests. [Evidence](verification/lost-response.json). Start failures and arbitrary callback reorderings remain open.
+
 - Four native-service request rejection/retry cases pass on the Wear emulator: pause, resume, and end requests for finish/discard. The session ID, committed GPS count/distance and platform ownership survive rejection; busy clears and retry saves or deliberately discards. No production changes. [Evidence](verification/request-rejection.json). Initial start failures, lost-success responses and arbitrary repeated schedules remain open.
 
 - Actual phone TalkBack now passes a bounded account journey using virtual-touchscreen events: next-item swipe, Sign in activation with blank-input guidance, and Back activation. Two hardware runs pass and restore all settings; prior app-injected swipes did not move focus. No production change needed. [Evidence](verification/phone-talkback.json). Remaining screen-reader flows and spoken-output assessment stay open.

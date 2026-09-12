@@ -565,12 +565,29 @@ class RunService : Service() {
                     finishBufferStopWhenIdle()
                     return
                 }
+                val state = update.exerciseStateInfo.state
+                val wasPaused = s.paused
+                // A command response can fail after the platform has already changed state.
+                // Consume terminal state callbacks even while that command is still busy.
+                when {
+                    state.isEnded -> {
+                        platformEnded = true
+                        s.pause(now())
+                    }
+                    state == ExerciseState.USER_PAUSED || state == ExerciseState.AUTO_PAUSED ->
+                        s.pause(now())
+                    state == ExerciseState.ACTIVE -> s.resume(now())
+                }
+                if (s.paused != wasPaused) {
+                    if (s.paused) {
+                        speech?.stop()
+                        cueFocus.close()
+                    }
+                    updateTimedWakeLock()
+                }
                 if (!s.paused && s.lastSample > 0) status = "Recording"
                 advanceSection()
-                val state = update.exerciseStateInfo.state
                 if (state.isEnded && !busy) {
-                    platformEnded = true
-                    s.pause(now())
                     status = "Recording interrupted; finish to keep file"
                 }
                 try {

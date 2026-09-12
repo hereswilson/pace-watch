@@ -14,7 +14,7 @@ import uuid
 root = Path(__file__).resolve().parents[1]
 parser = argparse.ArgumentParser()
 parser.add_argument('--serial', required=True)
-parser.add_argument('--mode', choices=['workout', 'pressure', 'rejection', 'matrix', 'permissions', 'capabilities', 'design'], required=True)
+parser.add_argument('--mode', choices=['workout', 'pressure', 'rejection', 'lost-response', 'matrix', 'permissions', 'capabilities', 'design'], required=True)
 args = parser.parse_args()
 adb = os.environ.get('ADB') or shutil.which('adb')
 if not adb: raise SystemExit('Set ADB or put adb on PATH')
@@ -47,7 +47,12 @@ def fetch(name):
     (out/name).write_bytes(data)
     return data
 
-if args.mode == 'rejection':
+if args.mode == 'lost-response':
+    for action in ['finish', 'discard', 'pause', 'resume']:
+        instrument('realWorkoutSurvivesAmbientBackgroundAndRecreation', pressureAction=action,
+                   loseResponse='true', matrixLabel='lost-response-'+action)
+        fetch('lost-response-'+action+'.json')
+elif args.mode == 'rejection':
     for action in ['pause', 'resume', 'finish', 'discard']:
         instrument('realWorkoutSurvivesAmbientBackgroundAndRecreation', pressureAction=action,
                    rejectRequest='true', matrixLabel='rejection-'+action)

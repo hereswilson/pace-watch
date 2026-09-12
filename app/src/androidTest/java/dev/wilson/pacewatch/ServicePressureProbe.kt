@@ -25,6 +25,7 @@ internal fun exerciseServicePressure(
     action: String,
     id: String,
     reject: Boolean = false,
+    loseResponse: Boolean = false,
 ) {
     check(android.os.Build.HARDWARE in setOf("ranchu", "goldfish"))
     require(action in setOf("pause", "resume", "finish", "discard"))
@@ -67,7 +68,7 @@ internal fun exerciseServicePressure(
         when (action) {
             "resume" -> "resumeExerciseAsync"
             "discard" -> "endExerciseAsync"
-            "finish" -> if (reject) "endExerciseAsync" else "pauseExerciseAsync"
+            "finish" -> if (reject || loseResponse) "endExerciseAsync" else "pauseExerciseAsync"
             else -> "pauseExerciseAsync"
         }
     val proxy =
@@ -90,33 +91,54 @@ internal fun exerciseServicePressure(
         } as ExerciseClient
     try {
         onOwner { delegateField.set(service, lazyOf(proxy)) }
-        if (reject) {
+        if (reject || loseResponse) {
             val before = requireNotNull(ArchiveProvider.get(context).database.recordings().run(id))
             service.command(action)
-            rejection.get(10, TimeUnit.SECONDS)
+            if (loseResponse) {
+                requested.get(10, TimeUnit.SECONDS).get(10, TimeUnit.SECONDS)
+                held.setException(IllegalStateException("Synthetic request rejected"))
+            } else rejection.get(10, TimeUnit.SECONDS)
             waitFor("Rejected command retained") {
                 RecordingBus.mutable.value.let {
                     !it.busy && it.status.contains("Synthetic request rejected")
                 }
             }
+            if (loseResponse)
+                waitFor("Confirmed platform state after lost response") {
+                    RecordingBus.mutable.value.paused == (action != "resume")
+                }
             val retained = RecordingBus.mutable.value
             assertEquals(id, retained.id)
             assertFalse(retained.ended)
-            assertEquals(action in setOf("resume", "finish"), retained.paused)
+            if (!loseResponse) assertEquals(action in setOf("resume", "finish"), retained.paused)
+            else
+                assertEquals(
+                    "Local pause state must follow the completed platform operation",
+                    action != "resume",
+                    retained.paused,
+                )
             val checkpoint =
                 requireNotNull(ArchiveProvider.get(context).database.recordings().run(id))
             assertEquals(before.state, checkpoint.state)
             assertTrue(checkpoint.pointCount >= before.pointCount)
             assertTrue(checkpoint.distance >= before.distance)
-            assertEquals(0, ends.get())
             assertEquals(
-                ExerciseTrackedStatus.OWNED_EXERCISE_IN_PROGRESS,
+                if (loseResponse && action in setOf("finish", "discard")) 1 else 0,
+                ends.get(),
+            )
+            assertEquals(
+                if (loseResponse && action in setOf("finish", "discard"))
+                    ExerciseTrackedStatus.NO_EXERCISE_IN_PROGRESS
+                else ExerciseTrackedStatus.OWNED_EXERCISE_IN_PROGRESS,
                 client.getCurrentExerciseInfoAsync().get(10, TimeUnit.SECONDS).exerciseTrackedStatus,
             )
             // Restore real responses for retry; no held-completion or pressure injection here.
             onOwner { delegateField.set(service, original) }
             service.command(action)
             if (action in setOf("pause", "resume")) {
+                // After convergence the desired state already matches. Drain the command enqueue
+                // before waiting for idle, or the subsequent finish can arrive while retry is busy.
+                onOwner { Unit }
                 waitFor("Retry updates pause state") {
                     RecordingBus.mutable.value.let { !it.busy && it.paused == (action == "pause") }
                 }
@@ -139,12 +161,14 @@ internal fun exerciseServicePressure(
             )
             File(context.filesDir, "platform-probe")
                 .apply { mkdirs() }
-                .resolve("rejection-$action.json")
+                .resolve("${if (loseResponse) "lost-response" else "rejection"}-$action.json")
                 .writeText(
                     JSONObject()
                         .put("action", action)
                         .put("rejectedMethod", methodToHold)
                         .put("retainedId", true)
+                        .put("pausedAfterError", retained.paused)
+                        .put("responseLostAfterSuccess", loseResponse)
                         .put("committedSamplesPreserved", true)
                         .put("retryPassed", true)
                         .put("saved", action != "discard")
@@ -229,5 +253,17 @@ internal fun exerciseServicePressure(
         held.set(null)
         // The old service may already have shut its owner down after successful finalization.
         if (RunService.current === service) onOwner { delegateField.set(service, original) }
+        if (
+            loseResponse &&
+                RunService.current === service &&
+                client
+                    .getCurrentExerciseInfoAsync()
+                    .get(10, TimeUnit.SECONDS)
+                    .exerciseTrackedStatus == ExerciseTrackedStatus.NO_EXERCISE_IN_PROGRESS
+        ) {
+            // Allow the outer fixture to clean up its synthetic row even after a failed retry
+            // assertion.
+            onOwner { field("platformEnded").setBoolean(service, true) }
+        }
     }
 }

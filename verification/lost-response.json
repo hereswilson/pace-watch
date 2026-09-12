@@ -1,0 +1,17 @@
+{
+  "acceptedScope": "Four native successful operations with exceptional responses: confirmed local pause-state convergence, retained recording and successful retry",
+  "serial": "emulator-5554",
+  "api": 37,
+  "productionChanged": true,
+  "appSha256": "292fbb50d9de2c1415ddce6a734dd1dd0d23f8acb48aa7ec6c15995782edb4c7",
+  "testSha256": "99a6670921924b89eff857a75e61278aec4b1814ba4817f8451e6de1e742380a",
+  "regressionBeforeFix": "Pause: expected true but was false; build/verification/platform/lost-state-before-fix.txt",
+  "finalCasesPassed": ["finish", "discard", "pause", "resume"],
+  "regressionsPassed": {"requestRejection": 4, "bufferPressureInterleavings": 4},
+  "ordinaryWatchAndroid": {"tests": 68, "result": "passed", "rawEvidence": "build/verification/app-android.txt"},
+  "pauseStateAfterConvergence": {"finish": true, "discard": true, "pause": true, "resume": false},
+  "convergenceTimeoutSeconds": 30,
+  "fullLocalGate": {"jvmTests": 188, "failures": 0, "errors": 0, "skipped": 0, "buildsLintArchitectureFormatting": "passed"},
+  "rawEvidence": "build/verification/platform/lost-response-{finish,discard,pause,resume}.{txt,json}",
+  "notEstablished": ["initial start failures", "indefinite hangs", "arbitrary callback reorderings", "physical device timing", "all stored sample content equality"]
+}
