@@ -595,6 +595,8 @@ class PlatformFlowProbe {
             if (InstrumentationRegistry.getArguments().getString("runningFrames") == "true") {
                 tap("Settings")
                 runningFrames(control = true)
+                if (InstrumentationRegistry.getArguments().getString("settingsFrames") == "true")
+                    return
                 tap("Done")
             }
             waitFor("Start run button") { nodes().any { it.text?.toString() == "Start run" } }
@@ -859,7 +861,11 @@ class PlatformFlowProbe {
         }
         val reports = org.json.JSONArray()
         val repetitions =
-            if (control) 3
+            if (
+                control &&
+                    InstrumentationRegistry.getArguments().getString("settingsFrames") != "true"
+            )
+                3
             else InstrumentationRegistry.getArguments().getString("frameRepetitions")?.toInt() ?: 3
         require(repetitions in 3..12)
         repeat(repetitions) {

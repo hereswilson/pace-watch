@@ -1,0 +1,103 @@
+{
+  "releaseDebuggable": false,
+  "staticRecording": false,
+  "runs": [
+    {
+      "frames": 504,
+      "jankyFrames": 1,
+      "jankPercent": 0.1984126984126984,
+      "p95Ms": 22,
+      "movingDeltaMs": 0
+    },
+    {
+      "frames": 506,
+      "jankyFrames": 0,
+      "jankPercent": 0,
+      "p95Ms": 21,
+      "movingDeltaMs": 0
+    },
+    {
+      "frames": 506,
+      "jankyFrames": 0,
+      "jankPercent": 0,
+      "p95Ms": 22,
+      "movingDeltaMs": 0
+    },
+    {
+      "frames": 504,
+      "jankyFrames": 0,
+      "jankPercent": 0,
+      "p95Ms": 21,
+      "movingDeltaMs": 0
+    },
+    {
+      "frames": 502,
+      "jankyFrames": 0,
+      "jankPercent": 0,
+      "p95Ms": 21,
+      "movingDeltaMs": 0
+    },
+    {
+      "frames": 504,
+      "jankyFrames": 0,
+      "jankPercent": 0,
+      "p95Ms": 22,
+      "movingDeltaMs": 0
+    },
+    {
+      "frames": 506,
+      "jankyFrames": 0,
+      "jankPercent": 0,
+      "p95Ms": 22,
+      "movingDeltaMs": 0
+    },
+    {
+      "frames": 502,
+      "jankyFrames": 0,
+      "jankPercent": 0,
+      "p95Ms": 22,
+      "movingDeltaMs": 0
+    },
+    {
+      "frames": 504,
+      "jankyFrames": 0,
+      "jankPercent": 0,
+      "p95Ms": 22,
+      "movingDeltaMs": 0
+    },
+    {
+      "frames": 505,
+      "jankyFrames": 0,
+      "jankPercent": 0,
+      "p95Ms": 22,
+      "movingDeltaMs": 0
+    },
+    {
+      "frames": 502,
+      "jankyFrames": 0,
+      "jankPercent": 0,
+      "p95Ms": 21,
+      "movingDeltaMs": 0
+    },
+    {
+      "frames": 502,
+      "jankyFrames": 0,
+      "jankPercent": 0,
+      "p95Ms": 21,
+      "movingDeltaMs": 0
+    }
+  ],
+  "width": 498,
+  "height": 498,
+  "fontScale": 1,
+  "workload": "settings",
+  "graphicsRenderer": "GLES: Google (Intel), Android Emulator OpenGL ES Translator (Intel(R) Arc(TM) Graphics), OpenGL ES 3.0 (4.5.0 - Build 32.0.101.8991)",
+  "passed": true,
+  "budgets": {
+    "minimumFrames": 100,
+    "p95Ms": 34,
+    "jankPercent": 10
+  },
+  "appSha256": "fb5a8bc697f0548f9a15c9074226a0191f8d893e99f184e9cd5bce67983fd4d3",
+  "testSha256": "35e512a78c0735cd677a210b587a9351f054dec2b48edf5aaaca28b1df8c14d3"
+}
