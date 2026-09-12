@@ -1,0 +1,142 @@
+{
+  "passed": false,
+  "sourceBase": "1608a09904af44b3c49d0e4340b67f1a5c183814",
+  "scope": "P1 evidence reconciliation: existing current optimized untraced recording and failed renderer diagnostic. No new application code or acceptance run in this reconciliation.",
+  "appSha256": "1e2b3c0d27698262a8ac4b0bc7802f51da7207942e85d3e21c75b0c8eae08af5",
+  "baselineDirectory": "build/verification/optimized-release-frames/1789251809624395800",
+  "frameWorkload": {
+    "passed": false,
+    "runs": [
+      {
+        "frames": 542,
+        "jankPercent": 3.321033210332103,
+        "p95Ms": 18
+      },
+      {
+        "frames": 536,
+        "jankPercent": 3.171641791044776,
+        "p95Ms": 18
+      },
+      {
+        "frames": 539,
+        "jankPercent": 3.339517625231911,
+        "p95Ms": 18
+      },
+      {
+        "frames": 542,
+        "jankPercent": 3.1365313653136533,
+        "p95Ms": 18
+      },
+      {
+        "frames": 490,
+        "jankPercent": 13.061224489795919,
+        "p95Ms": 18
+      },
+      {
+        "frames": 403,
+        "jankPercent": 38.21339950372209,
+        "p95Ms": 18
+      },
+      {
+        "frames": 360,
+        "jankPercent": 50.27777777777778,
+        "p95Ms": 18
+      },
+      {
+        "frames": 338,
+        "jankPercent": 61.24260355029586,
+        "p95Ms": 18
+      },
+      {
+        "frames": 376,
+        "jankPercent": 44.9468085106383,
+        "p95Ms": 18
+      },
+      {
+        "frames": 372,
+        "jankPercent": 45.69892473118279,
+        "p95Ms": 18
+      },
+      {
+        "frames": 399,
+        "jankPercent": 37.092731829573935,
+        "p95Ms": 18
+      },
+      {
+        "frames": 385,
+        "jankPercent": 41.298701298701296,
+        "p95Ms": 18
+      }
+    ],
+    "packageFlags": "HAS_CODE ALLOW_CLEAR_USER_DATA",
+    "renderer": "GLES: Google (Intel), Android Emulator OpenGL ES Translator (Intel(R) Arc(TM) Graphics), OpenGL ES 3.0 (4.5.0 - Build 32.0.101.8991)",
+    "size": "Physical size: 498x498",
+    "budgets": {
+      "minimumFrames": 100,
+      "jankPercent": 10,
+      "p95Ms": 34
+    },
+    "scope": "External ADB free-run gestures, live native emulator recording, optimized release. Same gesture geometry/duration and budgets as earlier probe, different host orchestration and free-run content; not a controlled comparison to instrumented section runs."
+  },
+  "failedWindows": [
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+  ],
+  "vulkanDiagnostic": {
+    "directory": "build/verification/renderer-comparison/1789252076448612400",
+    "metadata": {
+      "originalProperty": "skiagl",
+      "candidateProperty": "skiavk",
+      "apkSha256": "1e2b3c0d27698262a8ac4b0bc7802f51da7207942e85d3e21c75b0c8eae08af5",
+      "baseline": "build/verification/optimized-release-frames/1789251809624395800",
+      "exitCode": 1,
+      "installedSha256": "1e2b3c0d27698262a8ac4b0bc7802f51da7207942e85d3e21c75b0c8eae08af5",
+      "restoredProperty": "skiagl",
+      "recordingServiceRemains": false
+    },
+    "failure": "Native SIGABRT in libhwui VulkanManager::initialize before ready screen; no frame workload completed. This does not establish an app defect or a faster renderer.",
+    "restoredReady": true
+  },
+  "gpuWaitHypothesis": {
+    "status": "Not supported by inspected source and retained trace; not established as cause.",
+    "source": "https://android.googlesource.com/platform/frameworks/base/+/refs/heads/main/libs/hwui/Properties.cpp",
+    "sourceBlob": "064cac2a6fc6bf4a15ba5679c86d7091cd2eec2c",
+    "finding": "waitForGpuCompletion defaults false; inspected load/override code does not enable it with tracing. This is AOSP main, not a proven exact match to the installed image.",
+    "fenceSource": "https://android.googlesource.com/platform/frameworks/base/+/refs/heads/main/libs/hwui/renderthread/EglManager.cpp",
+    "trace": "build/verification/optimized-release-frames/1789239177321452800/current.pftrace",
+    "traceScope": "Historical APK c95fd0a71780585f9c63f705289502cdfccf25df463731aa7e0ac519d92eccd5, PID 13825. Not a same-APK traced control for the current baseline.",
+    "query": "SELECT s.name, COUNT(*) AS samples FROM slice s JOIN thread_track t ON s.track_id=t.id JOIN thread th USING(utid) JOIN process p USING(upid) WHERE p.pid=13825 AND (s.name='Finishing GPU work' OR s.name LIKE '%eglSwapBuffers%' OR s.name LIKE '%flush commands%') GROUP BY s.name",
+    "queryResult": {
+      "eglSwapBuffersWithDamageKHR": 2114,
+      "flush commands": 2114,
+      "Finishing GPU work": 0
+    },
+    "interpretation": "Normal draw/swap trace slices are present, but the conditional GPU-wait marker is absent. Absence alone is not exhaustive proof of runtime behavior."
+  },
+  "nextAction": "Use a controlled same-APK trace-category comparison to isolate instrumentation effects on cadence/presentation. Do not introduce GPU waits, frame-rate caps, renderer changes or loosen budgets from these results. P2/U2 can advance independently.",
+  "gradesChanged": false,
+  "evidenceSha256": {
+    "build/verification/optimized-release-frames/1789251809624395800/recording-result.json": "0dd8c5b2f6e8baaf5e58dec2de58d29bfd0f871333c307e4ee5839901e556d9c",
+    "build/verification/optimized-release-frames/1789251809624395800/frames-1.txt": "f2385ce12edcf3aad976e0b43083bb8e91d381bd08c467056af410d04cfd137b",
+    "build/verification/optimized-release-frames/1789251809624395800/frames-10.txt": "d72fa9ca8967294b90b79708625de6a269331d36a5cd2c2a48d8845edc2d302c",
+    "build/verification/optimized-release-frames/1789251809624395800/frames-11.txt": "8fabdde523fe6f355e534664d7bddccf0a528938235ebf2f3ae8577a8e0d5dca",
+    "build/verification/optimized-release-frames/1789251809624395800/frames-12.txt": "53022a4fd78342ce5d387686e8e24fecb7bc492c85fa5791835f1fd2cff0f0d3",
+    "build/verification/optimized-release-frames/1789251809624395800/frames-2.txt": "ae844da603a672fd2efe6ec7494ee94e5c3f6eacc8be76af5d3746b55a80ed7b",
+    "build/verification/optimized-release-frames/1789251809624395800/frames-3.txt": "313528f1019d98baf7207d691ea17086831238ddcb182622cc75817514fdcb0b",
+    "build/verification/optimized-release-frames/1789251809624395800/frames-4.txt": "d8a2a33976b14d45b3b09a515f360445d0c333aa2e8b464e19c6defb6981dbe0",
+    "build/verification/optimized-release-frames/1789251809624395800/frames-5.txt": "acedbe82d4892817603d7b75fb7413a08059a72bc6e769b1e8c425d15ed33bbe",
+    "build/verification/optimized-release-frames/1789251809624395800/frames-6.txt": "16da2150fd5c40864e14fcf843977df10093d8f0a2bee21895476ba8ed1add6d",
+    "build/verification/optimized-release-frames/1789251809624395800/frames-7.txt": "cd1817b97a1cc2c6da2b18373b332949fbc71af9ea25037e80cd2bd194fa1041",
+    "build/verification/optimized-release-frames/1789251809624395800/frames-8.txt": "b4d5f473c33e53ecfe6be957abcf68c7e06d3771da8dff09030aa39811556b26",
+    "build/verification/optimized-release-frames/1789251809624395800/frames-9.txt": "12925e8f0f5f36565722340fe28911744d98b3191a6e508bbdb821030718994f",
+    "build/verification/renderer-comparison/1789252076448612400/metadata.json": "2a2648506979b77b2b6153d95a6269a8c3caaee3847ae734cb025371fafa3e3e",
+    "build/verification/renderer-comparison/1789252076448612400/vulkan-crash.txt": "14ae786aaf815ace442bbfe82f7abb0fb9096a3fe161a38b4b3a84f48c818a12",
+    "build/verification/renderer-comparison/1789252076448612400/restored-ui.json": "7089ac614553a62271f0bd5cd7c149c280318ccbddd625c9eeb0549e44331814"
+  }
+}
