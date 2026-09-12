@@ -1,0 +1,646 @@
+{
+  "traceSha256": "31a9f7748a03bb34d98a3b66f75f0907032b47df30e1d9440b24766d5b30136e",
+  "traceErrors": [],
+  "windows": [
+    {
+      "workload": "settings",
+      "repetition": 1,
+      "pid": 3341,
+      "startNs": 37461056624800,
+      "endNs": 37469828000000,
+      "frames": [
+        {
+          "jank_type": "Buffer Stuffing",
+          "present_type": "On-time Present",
+          "on_time_finish": "0",
+          "jank_severity_type": "None",
+          "frames": "9",
+          "meanMs": "31.693000"
+        },
+        {
+          "jank_type": "Buffer Stuffing",
+          "present_type": "On-time Present",
+          "on_time_finish": "1",
+          "jank_severity_type": "None",
+          "frames": "488",
+          "meanMs": "17.535000"
+        },
+        {
+          "jank_type": "PowerModeChange in progress",
+          "present_type": "Early Present",
+          "on_time_finish": "1",
+          "jank_severity_type": "None",
+          "frames": "2",
+          "meanMs": "16.413000"
+        },
+        {
+          "jank_type": "PowerModeChange in progress",
+          "present_type": "Late Present",
+          "on_time_finish": "1",
+          "jank_severity_type": "None",
+          "frames": "11",
+          "meanMs": "18.235000"
+        },
+        {
+          "jank_type": "PowerModeChange in progress",
+          "present_type": "On-time Present",
+          "on_time_finish": "1",
+          "jank_severity_type": "None",
+          "frames": "2",
+          "meanMs": "41.857000"
+        },
+        {
+          "jank_type": "PowerModeChange in progress",
+          "present_type": "Unspecified Present",
+          "on_time_finish": "1",
+          "jank_severity_type": "None",
+          "frames": "10",
+          "meanMs": "22.267000"
+        },
+        {
+          "jank_type": "Prediction Error",
+          "present_type": "Early Present",
+          "on_time_finish": "1",
+          "jank_severity_type": "Full",
+          "frames": "1",
+          "meanMs": "19.786000"
+        },
+        {
+          "jank_type": "SurfaceFlinger Scheduling",
+          "present_type": "Early Present",
+          "on_time_finish": "1",
+          "jank_severity_type": "Full",
+          "frames": "2",
+          "meanMs": "16.975000"
+        },
+        {
+          "jank_type": "SurfaceFlinger Scheduling",
+          "present_type": "Late Present",
+          "on_time_finish": "1",
+          "jank_severity_type": "Full",
+          "frames": "1",
+          "meanMs": "23.902000"
+        }
+      ],
+      "slices": [],
+      "expectedDurations": [
+        {
+          "deadlineMs": "16.667000",
+          "frames": "525"
+        }
+      ]
+    },
+    {
+      "workload": "settings",
+      "repetition": 2,
+      "pid": 3341,
+      "startNs": 37469888343400,
+      "endNs": 37478492000000,
+      "frames": [
+        {
+          "jank_type": "Buffer Stuffing",
+          "present_type": "On-time Present",
+          "on_time_finish": "0",
+          "jank_severity_type": "None",
+          "frames": "1",
+          "meanMs": "24.797000"
+        },
+        {
+          "jank_type": "Buffer Stuffing",
+          "present_type": "On-time Present",
+          "on_time_finish": "1",
+          "jank_severity_type": "None",
+          "frames": "506",
+          "meanMs": "13.296000"
+        },
+        {
+          "jank_type": "PowerModeChange in progress",
+          "present_type": "Early Present",
+          "on_time_finish": "1",
+          "jank_severity_type": "None",
+          "frames": "2",
+          "meanMs": "23.882000"
+        },
+        {
+          "jank_type": "PowerModeChange in progress",
+          "present_type": "Late Present",
+          "on_time_finish": "1",
+          "jank_severity_type": "None",
+          "frames": "4",
+          "meanMs": "21.922000"
+        },
+        {
+          "jank_type": "PowerModeChange in progress",
+          "present_type": "Unspecified Present",
+          "on_time_finish": "1",
+          "jank_severity_type": "None",
+          "frames": "4",
+          "meanMs": "24.240000"
+        }
+      ],
+      "slices": [],
+      "expectedDurations": [
+        {
+          "deadlineMs": "16.667000",
+          "frames": "516"
+        }
+      ]
+    },
+    {
+      "workload": "settings",
+      "repetition": 3,
+      "pid": 3341,
+      "startNs": 37478520904500,
+      "endNs": 37487028000000,
+      "frames": [
+        {
+          "jank_type": "Buffer Stuffing",
+          "present_type": "On-time Present",
+          "on_time_finish": "0",
+          "jank_severity_type": "None",
+          "frames": "2",
+          "meanMs": "26.230000"
+        },
+        {
+          "jank_type": "Buffer Stuffing",
+          "present_type": "On-time Present",
+          "on_time_finish": "1",
+          "jank_severity_type": "None",
+          "frames": "508",
+          "meanMs": "10.025000"
+        },
+        {
+          "jank_type": "PowerModeChange in progress",
+          "present_type": "Late Present",
+          "on_time_finish": "1",
+          "jank_severity_type": "None",
+          "frames": "1",
+          "meanMs": "6.481000"
+        }
+      ],
+      "slices": [],
+      "expectedDurations": [
+        {
+          "deadlineMs": "16.667000",
+          "frames": "510"
+        }
+      ]
+    },
+    {
+      "workload": "running",
+      "repetition": 1,
+      "pid": 3341,
+      "startNs": 37504432067900,
+      "endNs": 37512994000000,
+      "frames": [
+        {
+          "jank_type": "Buffer Stuffing",
+          "present_type": "On-time Present",
+          "on_time_finish": "0",
+          "jank_severity_type": "None",
+          "frames": "182",
+          "meanMs": "16.645000"
+        },
+        {
+          "jank_type": "Buffer Stuffing",
+          "present_type": "On-time Present",
+          "on_time_finish": "1",
+          "jank_severity_type": "None",
+          "frames": "310",
+          "meanMs": "4.992000"
+        },
+        {
+          "jank_type": "PowerModeChange in progress",
+          "present_type": "Early Present",
+          "on_time_finish": "0",
+          "jank_severity_type": "None",
+          "frames": "3",
+          "meanMs": "15.181000"
+        },
+        {
+          "jank_type": "PowerModeChange in progress",
+          "present_type": "Late Present",
+          "on_time_finish": "0",
+          "jank_severity_type": "None",
+          "frames": "1",
+          "meanMs": "19.301000"
+        }
+      ],
+      "slices": [],
+      "expectedDurations": [
+        {
+          "deadlineMs": "16.667000",
+          "frames": "496"
+        }
+      ]
+    },
+    {
+      "workload": "running",
+      "repetition": 2,
+      "pid": 3341,
+      "startNs": 37513014308100,
+      "endNs": 37521493000000,
+      "frames": [
+        {
+          "jank_type": "Buffer Stuffing",
+          "present_type": "On-time Present",
+          "on_time_finish": "0",
+          "jank_severity_type": "None",
+          "frames": "202",
+          "meanMs": "16.691000"
+        },
+        {
+          "jank_type": "Buffer Stuffing",
+          "present_type": "On-time Present",
+          "on_time_finish": "1",
+          "jank_severity_type": "None",
+          "frames": "274",
+          "meanMs": "4.818000"
+        },
+        {
+          "jank_type": "PowerModeChange in progress",
+          "present_type": "Early Present",
+          "on_time_finish": "0",
+          "jank_severity_type": "None",
+          "frames": "1",
+          "meanMs": "13.955000"
+        },
+        {
+          "jank_type": "PowerModeChange in progress",
+          "present_type": "Early Present",
+          "on_time_finish": "1",
+          "jank_severity_type": "None",
+          "frames": "1",
+          "meanMs": "10.255000"
+        },
+        {
+          "jank_type": "PowerModeChange in progress",
+          "present_type": "Late Present",
+          "on_time_finish": "1",
+          "jank_severity_type": "None",
+          "frames": "2",
+          "meanMs": "5.066000"
+        }
+      ],
+      "slices": [],
+      "expectedDurations": [
+        {
+          "deadlineMs": "16.667000",
+          "frames": "480"
+        }
+      ]
+    },
+    {
+      "workload": "running",
+      "repetition": 3,
+      "pid": 3341,
+      "startNs": 37521509609800,
+      "endNs": 37529941000000,
+      "frames": [
+        {
+          "jank_type": "App Deadline Missed",
+          "present_type": "Late Present",
+          "on_time_finish": "0",
+          "jank_severity_type": "Full",
+          "frames": "1",
+          "meanMs": "24.623000"
+        },
+        {
+          "jank_type": "Buffer Stuffing",
+          "present_type": "On-time Present",
+          "on_time_finish": "0",
+          "jank_severity_type": "None",
+          "frames": "191",
+          "meanMs": "16.740000"
+        },
+        {
+          "jank_type": "Buffer Stuffing",
+          "present_type": "On-time Present",
+          "on_time_finish": "1",
+          "jank_severity_type": "None",
+          "frames": "266",
+          "meanMs": "4.886000"
+        },
+        {
+          "jank_type": "Non Animating",
+          "present_type": "Unspecified Present",
+          "on_time_finish": "1",
+          "jank_severity_type": "None",
+          "frames": "1",
+          "meanMs": "7.193000"
+        },
+        {
+          "jank_type": "PowerModeChange in progress",
+          "present_type": "Early Present",
+          "on_time_finish": "1",
+          "jank_severity_type": "None",
+          "frames": "1",
+          "meanMs": "9.205000"
+        },
+        {
+          "jank_type": "PowerModeChange in progress",
+          "present_type": "Unspecified Present",
+          "on_time_finish": "0",
+          "jank_severity_type": "None",
+          "frames": "1",
+          "meanMs": "27.431000"
+        },
+        {
+          "jank_type": "Prediction Error",
+          "present_type": "Early Present",
+          "on_time_finish": "1",
+          "jank_severity_type": "Full",
+          "frames": "1",
+          "meanMs": "17.206000"
+        }
+      ],
+      "slices": [],
+      "expectedDurations": [
+        {
+          "deadlineMs": "16.667000",
+          "frames": "462"
+        }
+      ]
+    },
+    {
+      "workload": "running",
+      "repetition": 4,
+      "pid": 3341,
+      "startNs": 37529958693400,
+      "endNs": 37538404000000,
+      "frames": [
+        {
+          "jank_type": "Buffer Stuffing",
+          "present_type": "On-time Present",
+          "on_time_finish": "0",
+          "jank_severity_type": "None",
+          "frames": "96",
+          "meanMs": "16.746000"
+        },
+        {
+          "jank_type": "Buffer Stuffing",
+          "present_type": "On-time Present",
+          "on_time_finish": "1",
+          "jank_severity_type": "None",
+          "frames": "144",
+          "meanMs": "4.370000"
+        },
+        {
+          "jank_type": "PowerModeChange in progress",
+          "present_type": "Unspecified Present",
+          "on_time_finish": "0",
+          "jank_severity_type": "None",
+          "frames": "2",
+          "meanMs": "16.623000"
+        },
+        {
+          "jank_type": "PowerModeChange in progress",
+          "present_type": "Unspecified Present",
+          "on_time_finish": "1",
+          "jank_severity_type": "None",
+          "frames": "3",
+          "meanMs": "3.898000"
+        }
+      ],
+      "slices": [],
+      "expectedDurations": [
+        {
+          "deadlineMs": "16.667000",
+          "frames": "245"
+        }
+      ]
+    },
+    {
+      "workload": "running",
+      "repetition": 5,
+      "pid": 3341,
+      "startNs": 37538420032800,
+      "endNs": 37546874000000,
+      "frames": [
+        {
+          "jank_type": "Buffer Stuffing",
+          "present_type": "On-time Present",
+          "on_time_finish": "0",
+          "jank_severity_type": "None",
+          "frames": "91",
+          "meanMs": "16.705000"
+        },
+        {
+          "jank_type": "Buffer Stuffing",
+          "present_type": "On-time Present",
+          "on_time_finish": "1",
+          "jank_severity_type": "None",
+          "frames": "150",
+          "meanMs": "4.502000"
+        },
+        {
+          "jank_type": "PowerModeChange in progress",
+          "present_type": "Unspecified Present",
+          "on_time_finish": "0",
+          "jank_severity_type": "None",
+          "frames": "2",
+          "meanMs": "15.856000"
+        },
+        {
+          "jank_type": "PowerModeChange in progress",
+          "present_type": "Unspecified Present",
+          "on_time_finish": "1",
+          "jank_severity_type": "None",
+          "frames": "4",
+          "meanMs": "4.520000"
+        }
+      ],
+      "slices": [],
+      "expectedDurations": [
+        {
+          "deadlineMs": "16.667000",
+          "frames": "246"
+        }
+      ]
+    },
+    {
+      "workload": "running",
+      "repetition": 6,
+      "pid": 3341,
+      "startNs": 37546891290300,
+      "endNs": 37555376000000,
+      "frames": [
+        {
+          "jank_type": "Buffer Stuffing",
+          "present_type": "On-time Present",
+          "on_time_finish": "0",
+          "jank_severity_type": "None",
+          "frames": "103",
+          "meanMs": "16.609000"
+        },
+        {
+          "jank_type": "Buffer Stuffing",
+          "present_type": "On-time Present",
+          "on_time_finish": "1",
+          "jank_severity_type": "None",
+          "frames": "137",
+          "meanMs": "4.430000"
+        },
+        {
+          "jank_type": "PowerModeChange in progress",
+          "present_type": "Unspecified Present",
+          "on_time_finish": "0",
+          "jank_severity_type": "None",
+          "frames": "1",
+          "meanMs": "18.169000"
+        },
+        {
+          "jank_type": "PowerModeChange in progress",
+          "present_type": "Unspecified Present",
+          "on_time_finish": "1",
+          "jank_severity_type": "None",
+          "frames": "5",
+          "meanMs": "4.363000"
+        }
+      ],
+      "slices": [],
+      "expectedDurations": [
+        {
+          "deadlineMs": "16.667000",
+          "frames": "246"
+        }
+      ]
+    },
+    {
+      "workload": "running",
+      "repetition": 7,
+      "pid": 3341,
+      "startNs": 37555393458800,
+      "endNs": 37563806000000,
+      "frames": [
+        {
+          "jank_type": "Buffer Stuffing",
+          "present_type": "On-time Present",
+          "on_time_finish": "0",
+          "jank_severity_type": "None",
+          "frames": "100",
+          "meanMs": "16.804000"
+        },
+        {
+          "jank_type": "Buffer Stuffing",
+          "present_type": "On-time Present",
+          "on_time_finish": "1",
+          "jank_severity_type": "None",
+          "frames": "142",
+          "meanMs": "4.269000"
+        },
+        {
+          "jank_type": "PowerModeChange in progress",
+          "present_type": "Unspecified Present",
+          "on_time_finish": "1",
+          "jank_severity_type": "None",
+          "frames": "2",
+          "meanMs": "4.104000"
+        }
+      ],
+      "slices": [],
+      "expectedDurations": [
+        {
+          "deadlineMs": "16.667000",
+          "frames": "244"
+        }
+      ]
+    },
+    {
+      "workload": "running",
+      "repetition": 8,
+      "pid": 3341,
+      "startNs": 37563824283400,
+      "endNs": 37572205000000,
+      "frames": [
+        {
+          "jank_type": "Buffer Stuffing",
+          "present_type": "On-time Present",
+          "on_time_finish": "0",
+          "jank_severity_type": "None",
+          "frames": "92",
+          "meanMs": "16.725000"
+        },
+        {
+          "jank_type": "Buffer Stuffing",
+          "present_type": "On-time Present",
+          "on_time_finish": "1",
+          "jank_severity_type": "None",
+          "frames": "151",
+          "meanMs": "4.242000"
+        },
+        {
+          "jank_type": "PowerModeChange in progress",
+          "present_type": "Early Present",
+          "on_time_finish": "1",
+          "jank_severity_type": "None",
+          "frames": "1",
+          "meanMs": "15.920000"
+        },
+        {
+          "jank_type": "PowerModeChange in progress",
+          "present_type": "Late Present",
+          "on_time_finish": "0",
+          "jank_severity_type": "None",
+          "frames": "1",
+          "meanMs": "17.740000"
+        },
+        {
+          "jank_type": "PowerModeChange in progress",
+          "present_type": "On-time Present",
+          "on_time_finish": "1",
+          "jank_severity_type": "None",
+          "frames": "1",
+          "meanMs": "4.728000"
+        }
+      ],
+      "slices": [],
+      "expectedDurations": [
+        {
+          "deadlineMs": "16.667000",
+          "frames": "246"
+        }
+      ]
+    },
+    {
+      "workload": "running",
+      "repetition": 9,
+      "pid": 3341,
+      "startNs": 37572222683800,
+      "endNs": 37580640000000,
+      "frames": [
+        {
+          "jank_type": "Buffer Stuffing",
+          "present_type": "On-time Present",
+          "on_time_finish": "0",
+          "jank_severity_type": "None",
+          "frames": "119",
+          "meanMs": "16.707000"
+        },
+        {
+          "jank_type": "Buffer Stuffing",
+          "present_type": "On-time Present",
+          "on_time_finish": "1",
+          "jank_severity_type": "None",
+          "frames": "123",
+          "meanMs": "4.421000"
+        },
+        {
+          "jank_type": "PowerModeChange in progress",
+          "present_type": "Unspecified Present",
+          "on_time_finish": "1",
+          "jank_severity_type": "None",
+          "frames": "4",
+          "meanMs": "4.486000"
+        }
+      ],
+      "slices": [],
+      "expectedDurations": [
+        {
+          "deadlineMs": "16.667000",
+          "frames": "246"
+        }
+      ]
+    }
+  ]
+}

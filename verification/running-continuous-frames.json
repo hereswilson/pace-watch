@@ -1,0 +1,108 @@
+{
+  "releaseDebuggable": false,
+  "runs": [
+    {
+      "frames": 497,
+      "jankyFrames": 12,
+      "jankPercent": 2.414486921529175,
+      "p95Ms": 19,
+      "movingDeltaMs": 8016
+    },
+    {
+      "frames": 481,
+      "jankyFrames": 20,
+      "jankPercent": 4.158004158004158,
+      "p95Ms": 19,
+      "movingDeltaMs": 9020
+    },
+    {
+      "frames": 463,
+      "jankyFrames": 29,
+      "jankPercent": 6.263498920086393,
+      "p95Ms": 19,
+      "movingDeltaMs": 8019
+    },
+    {
+      "frames": 246,
+      "jankyFrames": 95,
+      "jankPercent": 38.61788617886179,
+      "p95Ms": 19,
+      "movingDeltaMs": 9021
+    },
+    {
+      "frames": 247,
+      "jankyFrames": 92,
+      "jankPercent": 37.24696356275304,
+      "p95Ms": 19,
+      "movingDeltaMs": 8012
+    },
+    {
+      "frames": 247,
+      "jankyFrames": 105,
+      "jankPercent": 42.51012145748988,
+      "p95Ms": 18,
+      "movingDeltaMs": 9020
+    },
+    {
+      "frames": 245,
+      "jankyFrames": 99,
+      "jankPercent": 40.40816326530612,
+      "p95Ms": 18,
+      "movingDeltaMs": 8017
+    },
+    {
+      "frames": 247,
+      "jankyFrames": 93,
+      "jankPercent": 37.65182186234818,
+      "p95Ms": 18,
+      "movingDeltaMs": 9014
+    },
+    {
+      "frames": 247,
+      "jankyFrames": 119,
+      "jankPercent": 48.178137651821864,
+      "p95Ms": 18,
+      "movingDeltaMs": 8015
+    }
+  ],
+  "width": 498,
+  "height": 498,
+  "fontScale": 1,
+  "settingsControl": {
+    "releaseDebuggable": false,
+    "runs": [
+      {
+        "frames": 528,
+        "jankyFrames": 2,
+        "jankPercent": 0.3787878787878788,
+        "p95Ms": 27,
+        "movingDeltaMs": 0
+      },
+      {
+        "frames": 516,
+        "jankyFrames": 0,
+        "jankPercent": 0,
+        "p95Ms": 24,
+        "movingDeltaMs": 0
+      },
+      {
+        "frames": 510,
+        "jankyFrames": 0,
+        "jankPercent": 0,
+        "p95Ms": 24,
+        "movingDeltaMs": 0
+      }
+    ],
+    "width": 498,
+    "height": 498,
+    "fontScale": 1
+  },
+  "passed": false,
+  "budgets": {
+    "minimumFrames": 100,
+    "p95Ms": 34,
+    "jankPercent": 10
+  },
+  "appSha256": "7db87069df8c283b3c39eb5c89efa00dfcdabbf7df574bfd0659389356834e7d",
+  "testSha256": "f43e4b6e82d4db742f2400564d314a19aeccf387bc887af2300cc5e013b26cb8"
+}

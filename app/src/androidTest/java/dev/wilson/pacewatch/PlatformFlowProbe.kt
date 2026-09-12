@@ -838,7 +838,11 @@ class PlatformFlowProbe {
             swipe(false)
         }
         val reports = org.json.JSONArray()
-        repeat(3) {
+        val repetitions =
+            if (control) 3
+            else InstrumentationRegistry.getArguments().getString("frameRepetitions")?.toInt() ?: 3
+        require(repetitions in 3..12)
+        repeat(repetitions) {
             val before = live
             shell("dumpsys gfxinfo ${context.packageName} reset")
             repeat(10) {
