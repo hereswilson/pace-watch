@@ -29,6 +29,8 @@ Baseline: d65881c. Goal remains open. Grades require evidence, not test counts. 
 
 ## Final assessment
 
+The [provisional 12-category scorecard](LOCAL-SCORECARD.md) consolidates demonstrated evidence, material gaps and the remaining work order at baseline 587528c. It is not final certification; no category is yet certified A+.
+
 Grade all 12 categories from the evaluation: running usefulness; measurement correctness; UX flows; visual/accessibility; reliability/data integrity; performance; Wear OS compatibility; interoperability/offline; security/privacy; maintainability; test quality/diagnostics; delivery/support. For each, record criteria, result, evidence and remaining risk. An A+ local result requires every applicable local criterion demonstrated. Outdoor accuracy, Samsung battery/thermal behavior, outdoor/wet-hand usability and actual paired-watch reliability remain explicitly unvalidated. Do not average away failures or redefine incomplete criteria as passed.
 
 ## Progress
