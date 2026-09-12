@@ -29,6 +29,9 @@ class AccountPreviewActivity : AccountActivity() {
                     throw PhoneAccountFailure(PhoneAccountProblem.NETWORK)
                 if (email == "reject@example.com")
                     throw PhoneAccountFailure(PhoneAccountProblem.CREDENTIALS)
+                PhoneAccountProblem.entries
+                    .firstOrNull { email == "failure-${it.name.lowercase()}@example.com" }
+                    ?.let { throw PhoneAccountFailure(it) }
                 if (email.isBlank() || password.isEmpty())
                     throw PhoneAccountFailure(PhoneAccountProblem.INPUT)
                 value = PhoneAccount(true, 1789100000000)

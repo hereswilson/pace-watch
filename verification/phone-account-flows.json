@@ -1,19 +1,23 @@
 {
-  "baseline": "ce957cd",
+  "baseline": "8a34de0 plus phone error-state test follow-up",
   "scope": "Phone account activity lifecycle and synthetic view/dialog flows",
   "emulator": "emulator-5556",
   "physical": false,
-  "tests": 3,
+  "tests": 4,
   "failures": 0,
   "cases": [
     "secure flag and no credential recreation or stopped-password retention",
     "offline and credential failures, cancel, then successful synthetic retry",
-    "link confirmation cancellation and completion, sign-out cancellation and completion"
+    "link confirmation cancellation and completion, sign-out cancellation and completion",
+    "eight sign-in failure states both signed out and connected; connected presentation retained, password cleared, inputs enabled, subsequent connection check succeeds"
   ],
   "productionAccountBehaviorChanged": false,
   "liveServiceVerified": false,
   "build": "Phone debug, Android test APK, formatting and lint passed",
-  "phoneApkSha256": "45fda13cd44668cd180348a90ba57104ae1aca007c76a9f0f63da5fbec57a0d8",
+  "phoneApkSha256": "b00f980680a2a4d91375427942d100e741e5724007c9682774186df02d94b81c",
+  "testApkSha256": "ce67821eaf1cd797ca5bc399e2867fc73df23b17aef016eec203ef98ed61457d",
+  "instrumentationLog": "build/verification/phone-account-ui.txt",
+  "instrumentationSeconds": 26.039,
   "limits": [
     "Programmatic view clicks, not touch/layout/TalkBack acceptance",
     "Fake repository never contacts Runna",

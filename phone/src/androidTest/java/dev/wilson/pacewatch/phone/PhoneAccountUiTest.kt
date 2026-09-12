@@ -90,6 +90,45 @@ class PhoneAccountUiTest {
     }
 
     @Test
+    fun replacementErrorsKeepAccountAndOfferUsableRecovery() {
+        val errors =
+            listOf(
+                "input" to "Enter your Runna email and password.",
+                "credentials" to "Sign-in was rejected or the session expired.",
+                "additional_step" to "This account needs another sign-in step.",
+                "try_later" to "Too many requests. Wait before trying again.",
+                "network" to "Could not reach Runna.",
+                "storage" to "Could not read or save the secure session.",
+                "service" to "Could not verify your Runna account.",
+                "invalid_response" to "Could not verify your Runna account.",
+            )
+        ActivityScenario.launch(AccountPreviewActivity::class.java).use { scenario ->
+            for (connected in listOf(false, true)) {
+                if (connected) {
+                    signIn(scenario, "success@example.com")
+                    message(scenario, "Account saved on phone")
+                }
+                for ((problem, expected) in errors) {
+                    signIn(scenario, "failure-$problem@example.com")
+                    message(scenario, expected)
+                    message(
+                        scenario,
+                        if (connected) "Account saved on phone" else "No account saved",
+                    )
+                    if (connected && problem in listOf("service", "invalid_response"))
+                        message(scenario, "Your previously saved session has been kept.")
+                    scenario.onActivity {
+                        assertTrue(fields(it.window.decorView).all { input -> input.isEnabled })
+                        assertTrue(fields(it.window.decorView)[1].text.isEmpty())
+                    }
+                }
+            }
+            click(scenario, "Check connection")
+            message(scenario, "Connection verified.")
+        }
+    }
+
+    @Test
     fun syntheticLinkAndSignOutRequireTheDisplayedConfirmation() {
         ActivityScenario.launch(AccountPreviewActivity::class.java).use { scenario ->
             signIn(scenario, "success@example.com")
