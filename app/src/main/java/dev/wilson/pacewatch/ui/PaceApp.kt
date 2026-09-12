@@ -733,7 +733,8 @@ private fun Status(state: UiState) {
                     }
                     .orEmpty()
             }
-    if (message.isNotBlank()) {
+    val working = state.working || state.accountWorking && state.screen == Screen.CONNECTION
+    if (message.isNotBlank() || working) {
         val requester = remember { BringIntoViewRequester() }
         var size by remember { mutableStateOf(IntSize.Zero) }
         val clearance = with(LocalDensity.current) { FeedbackClearance.toPx() }
@@ -742,22 +743,24 @@ private fun Status(state: UiState) {
                 .bringIntoViewRequester(requester)
                 .semantics { liveRegion = LiveRegionMode.Polite }
         ) {
-            Metric(message, MaterialTheme.typography.bodySmall, Amber, 24)
+            Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                if (message.isNotBlank())
+                    Metric(message, MaterialTheme.typography.bodySmall, Amber, 24)
+                if (working) Metric("Working...", MaterialTheme.typography.bodySmall, Muted, 24)
+            }
         }
-        LaunchedEffect(message, size, clearance) {
+        LaunchedEffect(message, working, size, clearance) {
             if (
-                state.screen in setOf(Screen.READY, Screen.SUMMARY) &&
-                    state.live.id == null &&
-                    state.message.isNotBlank() &&
-                    size.height > 0
+                state.live.id == null &&
+                    size.height > 0 &&
+                    ((state.screen in setOf(Screen.READY, Screen.SUMMARY) &&
+                        state.message.isNotBlank()) || (state.screen == Screen.SUMMARY && working))
             )
                 requester.bringIntoView(
                     Rect(0f, -clearance, size.width.toFloat(), size.height + clearance)
                 )
         }
     }
-    if (state.working || state.accountWorking && state.screen == Screen.CONNECTION)
-        Metric("Working...", MaterialTheme.typography.bodySmall, Muted, 24)
 }
 
 @Composable

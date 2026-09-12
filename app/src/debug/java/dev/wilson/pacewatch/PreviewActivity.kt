@@ -116,7 +116,9 @@ class PreviewActivity : MainActivity() {
             object : WorkoutRepository {
                 private var detailAttempts = 0
 
-                private fun checkDetailRead() {
+                private suspend fun checkDetailRead() {
+                    if (scenario == "finished-detail-loading")
+                        kotlinx.coroutines.awaitCancellation()
                     check(scenario != "finished-detail-retry" || detailAttempts++ > 0) {
                         "Could not load details. Try again."
                     }

@@ -1,0 +1,20 @@
+{
+  "passed": true,
+  "apkSha256": "bb4cef12e6e9d431ccd25263fb3ea0ec0e373aeaa0391f89e65fe1c45a95cd51",
+  "fontScales": [
+    "1.0",
+    "1.3",
+    "2.0"
+  ],
+  "journeys": [
+    "1.0:View route",
+    "1.0:Review splits",
+    "1.3:View route",
+    "1.3:Review splits",
+    "2.0:View route",
+    "2.0:Review splits"
+  ],
+  "scope": "Synthetic route and split pending reads and navigation cancellation through production UI; no real recording or account",
+  "size": "Physical size: 498x498",
+  "density": "Physical density: 340"
+}
