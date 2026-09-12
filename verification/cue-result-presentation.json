@@ -1,0 +1,85 @@
+{
+  "passed": true,
+  "scope": "Structured cue outcomes, presentation regressions, debug milestone and synthetic emulator layout. No current optimized-release or perceived audio/haptic certification.",
+  "jvm_results": {
+    "core": {
+      "tests": 7,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "backup": {
+      "tests": 11,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "app": {
+      "tests": 169,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "phone": {
+      "tests": 20,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  },
+  "jvm_total": 207,
+  "gradle_gate": "spotlessApply verify :app:assembleDebugAndroidTest; BUILD SUCCESSFUL, 144 tasks (17 executed, 127 up-to-date). Valid unchanged results reused by Gradle.",
+  "valid_red_test": {
+    "file": "build/verification/cue-results-valid-before.xml",
+    "tests": 1,
+    "failures": 1,
+    "scope": "Correct idle fixture; previous monolithic exception presentation temporarily restored. Earlier active-fixture failures do not establish the intended regression."
+  },
+  "ui": {
+    "passed": true,
+    "apkSha256": "26487ccac2303703944ab08c2520392586ba53c3ac42e3fc8945987477e1dcc9",
+    "fontScales": [
+      "2.0",
+      "1.0",
+      "1.3"
+    ],
+    "journeys": [
+      "2.0",
+      "1.0",
+      "1.3"
+    ],
+    "scope": "Synthetic cue failure/retry with production outcome wording through production UI; no real sensors or account",
+    "size": "Physical size: 498x498",
+    "density": "Physical density: 340",
+    "chargingScreensaverSuppressedForStaticReview": true,
+    "stayAwakeWhilePluggedInForStaticReview": true
+  },
+  "nine_result_screenshots_inspected": true,
+  "native": {
+    "api": "30",
+    "apks": [
+      {
+        "path": "app/build/outputs/apk/debug/app-debug.apk",
+        "sha256": "26487ccac2303703944ab08c2520392586ba53c3ac42e3fc8945987477e1dcc9"
+      },
+      {
+        "path": "app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk",
+        "sha256": "b63dfd9be377c15e864e10c67c0137261312a56fd4e682bfd633abd3b6f62da7"
+      }
+    ],
+    "passed": true,
+    "scope": "Existing native preflight/cue cancellation preserves exercise ownership and settings; no perceived audio/haptic claim."
+  },
+  "restored_emulator_settings": {
+    "font_scale": "1.0",
+    "screensaver_enabled": "1",
+    "stay_on_while_plugged_in": "0"
+  },
+  "source_sha256": {
+    "core/src/main/kotlin/dev/wilson/pacewatch/contracts/Contracts.kt": "6ab9fa915af37bc5a43568ab1c735ab7cadc664384a9e6044936d343a10b4a6d",
+    "app/src/main/java/dev/wilson/pacewatch/platform/WatchReadiness.kt": "b11c298aa22ccbefaafbcaa0e603a247fbc9d4d62c66bfd114d6dda6e1767868",
+    "app/src/main/java/dev/wilson/pacewatch/presentation/RunViewModel.kt": "a3c75a0f1f4a8bfee34b401e3830e2700f4b161ff7c64797a24d372e1f77ba4b",
+    "app/src/main/java/dev/wilson/pacewatch/ui/PaceApp.kt": "17e728feeede7ebd341083fde42825a024470298d73852ac84b68ffd431dba21",
+    "app/src/test/java/dev/wilson/pacewatch/PresentationTest.kt": "76f8e0f288a8cedeec00118c5276b1a60541c9e3f5bc57d62e0d1d41128e17d3"
+  }
+}

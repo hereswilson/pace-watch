@@ -81,6 +81,7 @@ data class UiState(
     val readinessChecks: List<ReadinessCheck> = emptyList(),
     val cueTesting: Boolean = false,
     val cueTestStatus: String = "",
+    val cueTestResults: List<ReadinessCheck> = emptyList(),
     val touchLocked: Boolean = false,
     val review: RunReview? = null,
     val route: RoutePreview? = null,
@@ -337,19 +338,34 @@ class RunViewModel(
         cueJob =
             viewModelScope.launch {
                 mutable.update {
-                    it.copy(cueTesting = true, cueTestStatus = "Testing voice and vibration...")
+                    it.copy(
+                        cueTesting = true,
+                        cueTestStatus = "Testing cues...",
+                        cueTestResults = emptyList(),
+                    )
                 }
                 try {
-                    val result = readiness?.testCue() ?: "Cue test unavailable"
+                    val result =
+                        readiness?.testCue()
+                            ?: listOf(ReadinessCheck("Cue test", "Unavailable", false))
                     currentCoroutineContext().ensureActive()
-                    if (revision == cueRevision) mutable.update { it.copy(cueTestStatus = result) }
+                    if (revision == cueRevision)
+                        mutable.update { it.copy(cueTestStatus = "", cueTestResults = result) }
                 } catch (e: CancellationException) {
                     throw e
                 } catch (_: Exception) {
                     if (revision == cueRevision)
                         mutable.update {
                             it.copy(
-                                cueTestStatus = "Cue test failed. Check sound and speech settings."
+                                cueTestStatus = "",
+                                cueTestResults =
+                                    listOf(
+                                        ReadinessCheck(
+                                            "Cue test",
+                                            "Failed. Check sound and speech settings.",
+                                            false,
+                                        )
+                                    ),
                             )
                         }
                 } finally {
@@ -607,7 +623,12 @@ class RunViewModel(
                 currentCoroutineContext().ensureActive()
                 if (mutable.value.live.id != null) return
                 mutable.update {
-                    it.copy(planReadiness = plan, readinessChecks = checks, cueTestStatus = "")
+                    it.copy(
+                        planReadiness = plan,
+                        readinessChecks = checks,
+                        cueTestStatus = "",
+                        cueTestResults = emptyList(),
+                    )
                 }
             }
             Screen.HISTORY -> {

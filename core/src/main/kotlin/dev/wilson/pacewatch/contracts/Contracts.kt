@@ -304,5 +304,5 @@ data class ReadinessCheck(val label: String, val detail: String, val ready: Bool
 interface ReadinessController {
     suspend fun inspect(): List<ReadinessCheck>
 
-    suspend fun testCue(): String
+    suspend fun testCue(): List<ReadinessCheck>
 }

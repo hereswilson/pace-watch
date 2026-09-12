@@ -537,11 +537,16 @@ class PreviewActivity : MainActivity() {
                     )
                 }
 
-                override suspend fun testCue(): String {
+                override suspend fun testCue(): List<ReadinessCheck> {
                     if (scenario == "readiness-unavailable" && cueAttempts++ == 0)
                         error("Synthetic cue failure")
                     kotlinx.coroutines.delay(1200)
-                    return "Preview only: cue test finished. No sound or vibration played."
+                    // Production wording with synthetic completion; no device cues are requested
+                    // here.
+                    return listOf(
+                        ReadinessCheck("Voice test", "Finished; check you heard it", true),
+                        ReadinessCheck("Vibration", "Requested; check you felt it", true),
+                    )
                 }
             },
         )

@@ -108,7 +108,7 @@ class WatchReadiness(context: Context) : ReadinessController {
             checks
         }
 
-    override suspend fun testCue(): String =
+    override suspend fun testCue(): List<ReadinessCheck> =
         withContext(Dispatchers.Main.immediate) {
             val vibrator = app.getSystemService(Vibrator::class.java)
             var speech: TextToSpeech? = null
@@ -132,12 +132,26 @@ class WatchReadiness(context: Context) : ReadinessController {
                         val initialized = CompletableDeferred<Int>()
                         speech = TextToSpeech(app) { initialized.complete(it) }
                         if (initialized.await() != TextToSpeech.SUCCESS)
-                            return@withTimeoutOrNull "Speech engine unavailable"
+                            return@withTimeoutOrNull ReadinessCheck(
+                                "Voice test",
+                                "Speech engine unavailable",
+                                false,
+                            )
                         val engine = requireNotNull(speech)
                         if (engine.setLanguage(Locale.US) < 0)
-                            return@withTimeoutOrNull "English speech data unavailable"
+                            return@withTimeoutOrNull ReadinessCheck(
+                                "Voice test",
+                                "English speech data unavailable",
+                                false,
+                            )
                         engine.setAudioAttributes(focus.attributes)
-                        val id = focus.begin() ?: return@withTimeoutOrNull "Audio focus unavailable"
+                        val id =
+                            focus.begin()
+                                ?: return@withTimeoutOrNull ReadinessCheck(
+                                    "Voice test",
+                                    "Audio focus unavailable",
+                                    false,
+                                )
                         engine.setOnUtteranceProgressListener(
                             object : UtteranceProgressListener() {
                                 override fun onStart(utteranceId: String?) {}
@@ -164,14 +178,23 @@ class WatchReadiness(context: Context) : ReadinessController {
                                 id,
                             ) != TextToSpeech.SUCCESS
                         )
-                            return@withTimeoutOrNull "Speech request failed"
+                            return@withTimeoutOrNull ReadinessCheck(
+                                "Voice test",
+                                "Speech request failed",
+                                false,
+                            )
                         if (completed.await())
-                            "Speech engine finished. Check that you heard the cue"
-                        else "Speech stopped or failed"
-                    } ?: "Speech test timed out"
-                result +
-                    if (haptic) ". Vibration requested; check that you felt it."
-                    else ". Vibration unavailable."
+                            ReadinessCheck("Voice test", "Finished; check you heard it", true)
+                        else ReadinessCheck("Voice test", "Speech stopped or failed", false)
+                    } ?: ReadinessCheck("Voice test", "Speech test timed out", false)
+                listOf(
+                    result,
+                    ReadinessCheck(
+                        "Vibration",
+                        if (haptic) "Requested; check you felt it" else "Not available",
+                        haptic,
+                    ),
+                )
             } finally {
                 // No suspension between resource creation and ownership; late callbacks only
                 // complete deferred values.

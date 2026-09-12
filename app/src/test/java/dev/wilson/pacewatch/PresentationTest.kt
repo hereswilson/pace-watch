@@ -488,7 +488,7 @@ class PresentationTest {
             return listOf(ReadinessCheck("Heart rate", "Optional"))
         }
 
-        override suspend fun testCue(): String {
+        override suspend fun testCue(): List<ReadinessCheck> {
             calls++
             entered.complete(Unit)
             try {
@@ -582,6 +582,100 @@ class PresentationTest {
             }
         }
     }
+
+    @Test
+    fun cueFailureHasShortExplicitWarningAndReleasesControls() {
+        val recorder = Recorder().apply { state.value = RecordingSnapshot() }
+        val preflight =
+            object : ReadinessController {
+                override suspend fun inspect() = emptyList<ReadinessCheck>()
+
+                override suspend fun testCue(): List<ReadinessCheck> =
+                    error("Private platform detail")
+            }
+        val vm = RunViewModel(recorder, Store(), Account(), preflight)
+        vm.dispatch(Action.Navigate(Screen.READINESS))
+        assertEquals(Screen.READINESS, vm.state.value.screen)
+        vm.dispatch(Action.TestCue)
+        assertEquals(
+            listOf(ReadinessCheck("Cue test", "Failed. Check sound and speech settings.", false)),
+            vm.state.value.cueTestResults,
+        )
+        assertEquals("", vm.state.value.cueTestStatus)
+        assertFalse(vm.state.value.cueTesting)
+        assertEquals(Screen.READINESS, vm.state.value.screen)
+        assertTrue(recorder.calls.isEmpty())
+    }
+
+    @Test
+    fun cueRetryClearsOldResultsAndPreservesIndependentOutcomes() =
+        runTest(dispatcher) {
+            val gate = CompletableDeferred<List<ReadinessCheck>>()
+            var attempts = 0
+            val recorder = Recorder().apply { state.value = RecordingSnapshot() }
+            val preflight =
+                object : ReadinessController {
+                    override suspend fun inspect() = emptyList<ReadinessCheck>()
+
+                    override suspend fun testCue(): List<ReadinessCheck> {
+                        if (attempts++ == 0) error("Failure")
+                        return gate.await()
+                    }
+                }
+            val vm = RunViewModel(recorder, Store(), Account(), preflight)
+            vm.dispatch(Action.Navigate(Screen.READINESS))
+            assertEquals(Screen.READINESS, vm.state.value.screen)
+            vm.dispatch(Action.TestCue)
+            assertEquals(false, vm.state.value.cueTestResults.single().ready)
+            vm.dispatch(Action.TestCue)
+            assertTrue(vm.state.value.cueTesting)
+            assertTrue(vm.state.value.cueTestResults.isEmpty())
+            assertEquals("Testing cues...", vm.state.value.cueTestStatus)
+            vm.dispatch(Action.TestCue)
+            assertEquals(2, attempts)
+            val results =
+                listOf(
+                    ReadinessCheck("Voice test", "Speech test timed out", false),
+                    ReadinessCheck("Vibration", "Requested; check you felt it", true),
+                )
+            gate.complete(results)
+            runCurrent()
+            assertEquals(results, vm.state.value.cueTestResults)
+            assertFalse(vm.state.value.cueTesting)
+            assertEquals("", vm.state.value.cueTestStatus)
+            assertTrue(recorder.calls.isEmpty())
+            vm.dispatch(Action.Navigate(Screen.READINESS))
+            assertEquals(Screen.READINESS, vm.state.value.screen)
+            assertTrue(vm.state.value.cueTestResults.isEmpty())
+        }
+
+    @Test
+    fun canceledCueRejectsNonCooperativeLateResults() =
+        runTest(dispatcher) {
+            val gate = CompletableDeferred<Unit>()
+            val recorder = Recorder().apply { state.value = RecordingSnapshot() }
+            val preflight =
+                object : ReadinessController {
+                    override suspend fun inspect() = emptyList<ReadinessCheck>()
+
+                    override suspend fun testCue(): List<ReadinessCheck> {
+                        withContext(NonCancellable) { gate.await() }
+                        return listOf(ReadinessCheck("Voice test", "Late success", true))
+                    }
+                }
+            val vm = RunViewModel(recorder, Store(), Account(), preflight)
+            vm.dispatch(Action.Navigate(Screen.READINESS))
+            assertEquals(Screen.READINESS, vm.state.value.screen)
+            vm.dispatch(Action.TestCue)
+            vm.dispatch(Action.Navigate(Screen.SETTINGS))
+            gate.complete(Unit)
+            runCurrent()
+            assertEquals(Screen.SETTINGS, vm.state.value.screen)
+            assertEquals("Cue test stopped", vm.state.value.cueTestStatus)
+            assertTrue(vm.state.value.cueTestResults.isEmpty())
+            assertFalse(vm.state.value.cueTesting)
+            assertTrue(recorder.calls.isEmpty())
+        }
 
     @Test
     fun readinessAndCueTestNeverStartAnExerciseAndStartWaitsForCleanup() =

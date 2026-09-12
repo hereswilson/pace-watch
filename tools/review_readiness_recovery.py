@@ -17,6 +17,7 @@ parser = argparse.ArgumentParser()
 mode = parser.add_mutually_exclusive_group()
 mode.add_argument('--initial', action='store_true')
 mode.add_argument('--unavailable', action='store_true')
+mode.add_argument('--cue-results', action='store_true')
 parser.add_argument('--font-scale', choices=('1.0', '1.3', '2.0'), action='append')
 args = parser.parse_args()
 scales = args.font_scale or ['1.0', '1.3', '2.0']
@@ -30,9 +31,12 @@ apk = root/'app/build/outputs/apk/debug/app-debug.apk'
 assert 'Success' in call('install', '-r', '-g', str(apk))
 sys.path.insert(0, str(root))
 import review_ui as ui
-ui.OUT = root/('build/verification/readiness-unavailable-ui' if args.unavailable else 'build/verification/readiness-initial-recovery-ui' if args.initial else 'build/verification/readiness-recovery-ui')
+ui.OUT = root/('build/verification/readiness-cue-results-ui' if args.cue_results else 'build/verification/readiness-unavailable-ui' if args.unavailable else 'build/verification/readiness-initial-recovery-ui' if args.initial else 'build/verification/readiness-recovery-ui')
 ui.OUT.mkdir(parents=True, exist_ok=True)
 original = {key: call('shell', 'settings', 'get', 'system', key) for key in ('font_scale', 'screen_off_timeout')}
+original_screensaver = call('shell', 'settings', 'get', 'secure', 'screensaver_enabled')
+original_stay_awake = call('shell', 'settings', 'get', 'global', 'stay_on_while_plugged_in')
+
 def reveal(label):
     # Enlarged readiness text needs more than the legacy helper's eight swipes.
     for _ in range(20):
@@ -61,44 +65,51 @@ def readable(labels, height, up=False):
         end = start + distance if direction_up else start - distance
         ui.adb('shell', 'input', 'swipe', '249', str(start), '249', str(end), '400')
     raise AssertionError((labels, ui.texts()))
-report = {'passed': False, 'apkSha256': hashlib.sha256(apk.read_bytes()).hexdigest(), 'fontScales': scales, 'journeys': [], 'scope': ('Synthetic unavailable capabilities and cue failure/retry' if args.unavailable else 'Synthetic initial pre-run failure and retry' if args.initial else 'Synthetic pre-run refresh failure and retry') + ' through production UI; no real sensors or account', 'size': call('shell','wm','size'), 'density': call('shell','wm','density')}
+report = {'passed': False, 'apkSha256': hashlib.sha256(apk.read_bytes()).hexdigest(), 'fontScales': scales, 'journeys': [], 'scope': ('Synthetic cue failure/retry with production outcome wording' if args.cue_results else 'Synthetic unavailable capabilities and cue failure/retry' if args.unavailable else 'Synthetic initial pre-run failure and retry' if args.initial else 'Synthetic pre-run refresh failure and retry') + ' through production UI; no real sensors or account', 'size': call('shell','wm','size'), 'density': call('shell','wm','density')}
 try:
+    call('shell', 'settings', 'put', 'secure', 'screensaver_enabled', '0')
+    call('shell', 'settings', 'put', 'global', 'stay_on_while_plugged_in', '7')
+    report['chargingScreensaverSuppressedForStaticReview'] = True
+    report['stayAwakeWhilePluggedInForStaticReview'] = True
     call('shell', 'settings', 'put', 'system', 'screen_off_timeout', '600000')
     height = int(re.findall(r'(\d+)x(\d+)', report['size'])[-1][1])
     for scale in scales:
         call('shell', 'settings', 'put', 'system', 'font_scale', scale)
-        if args.unavailable:
-            ui.launch('readiness-unavailable')
-            pairs = [
-                ('Watch location', 'Enable Location in watch Settings'),
-                ('Run permissions', 'Tap GPS check or Start to grant access'),
-                ('GPS & distance', 'Not supported for running'),
-                ('Heart rate', 'Not supported'),
-                ('Vibration', 'Not available'),
-            ]
-            for index, pair in enumerate(pairs):
-                readable(pair, height)
-                ui.shot('capability-'+str(index)+'-'+scale)
-            readable(['Back'], height)
-            ui.tap('Back')
-            assert 'Start run' in ui.texts(), ui.texts()
+        if args.unavailable or args.cue_results:
+            if not args.cue_results:
+                ui.launch('readiness-unavailable')
+                pairs = [
+                    ('Watch location', 'Enable Location in watch Settings'),
+                    ('Run permissions', 'Tap GPS check or Start to grant access'),
+                    ('GPS & distance', 'Not supported for running'),
+                    ('Heart rate', 'Not supported'),
+                    ('Vibration', 'Not available'),
+                ]
+                for index, pair in enumerate(pairs):
+                    readable(pair, height)
+                    ui.shot('capability-'+str(index)+'-'+scale)
+                readable(['Back'], height)
+                ui.tap('Back')
+                assert 'Start run' in ui.texts(), ui.texts()
             ui.launch('readiness-unavailable')
             readable(['Test voice & vibration'], height)
             ui.tap('Test voice & vibration')
-            failure = 'Cue test failed. Check sound and speech settings.'
-            readable([failure], height)
+            failure = 'Failed. Check sound and speech settings.'
+            readable(['Cue test', failure], height)
             ui.shot('cue-failure-'+scale)
             readable(['Test voice & vibration'], height, up=True)
             ui.tap('Test voice & vibration')
-            success = 'Preview only: cue test finished. No sound or vibration played.'
-            readable([success], height)
+            success = 'Finished; check you heard it'
+            readable(['Voice test', success], height)
             assert failure not in ui.texts(), ui.texts()
             ui.shot('cue-retry-'+scale)
+            readable(['Vibration', 'Requested; check you felt it'], height)
+            ui.shot('vibration-result-'+scale)
             readable(['Back'], height)
             ui.tap('Back')
             assert 'Start run' in ui.texts(), ui.texts()
             report['journeys'].append(scale)
-            print('Unavailable capability and cue recovery passed at '+scale, flush=True)
+            print('Cue recovery passed at '+scale, flush=True)
             continue
         ui.launch('ready-readiness-retry' if args.initial else 'readiness-retry')
         retry = 'Pre-run checks' if args.initial else 'Refresh checks'
@@ -124,6 +135,14 @@ try:
     report['passed'] = True
 finally:
     call('shell', 'am', 'force-stop', 'dev.wilson.pacewatch')
+    if original_screensaver == 'null':
+        call('shell', 'settings', 'delete', 'secure', 'screensaver_enabled')
+    else:
+        call('shell', 'settings', 'put', 'secure', 'screensaver_enabled', original_screensaver)
+    if original_stay_awake == 'null':
+        call('shell', 'settings', 'delete', 'global', 'stay_on_while_plugged_in')
+    else:
+        call('shell', 'settings', 'put', 'global', 'stay_on_while_plugged_in', original_stay_awake)
     for key, value in original.items():
         if value == 'null':
             call('shell', 'settings', 'delete', 'system', key)

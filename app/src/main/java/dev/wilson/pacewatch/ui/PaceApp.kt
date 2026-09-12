@@ -459,6 +459,19 @@ fun PaceApp(
                                         Blue,
                                         32,
                                     )
+                                state.cueTestResults.forEach { result ->
+                                    Metric(
+                                        result.label,
+                                        MaterialTheme.typography.bodyLarge,
+                                        height = 28,
+                                    )
+                                    Metric(
+                                        result.detail,
+                                        MaterialTheme.typography.bodyMedium,
+                                        if (result.ready == false) Amber else Blue,
+                                        32,
+                                    )
+                                }
                                 state.readinessChecks.forEach { check ->
                                     Metric(
                                         check.label,
