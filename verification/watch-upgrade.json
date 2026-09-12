@@ -1,0 +1,21 @@
+{
+  "token": "dfa2d76d-fa34-46de-afd3-9589ae51729f",
+  "serial": "emulator-5554",
+  "passed": true,
+  "baselineSha256": "d062a18e2744408561d35c9ec6ed5215323ef64ed6203e659eb60ab2f5d5b1c3",
+  "candidateSha256": "5f08869e6a18c6bd205ddf84570f85ce260d33074e26a25781560e8229bafdb7",
+  "testSha256": "bce733ffd7f45971e4c74cb32614b941aed64af20b6d8cb2329a8035f3834973",
+  "phases": [
+    "prepare",
+    "verify"
+  ],
+  "module": "app",
+  "limits": [
+    "Emulator only",
+    "Same schema app replacement",
+    "Not an OS installer power-loss test or a schema-version migration",
+    "Synthetic account and unscheduled upload; no live Runna verification"
+  ],
+  "baselineVersion": 1,
+  "candidateVersion": 2
+}

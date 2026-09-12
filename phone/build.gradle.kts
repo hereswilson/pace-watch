@@ -10,9 +10,11 @@ android {
         applicationId = "dev.wilson.pacewatch"
         minSdk = 30
         targetSdk = 35
-        versionCode = 1
-        versionName = "0.1"
+        versionCode = 2
+        versionName = "0.1.1"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+        testInstrumentationRunnerArguments["notAnnotation"] =
+            "dev.wilson.pacewatch.phone.UpgradeProbe"
     }
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
