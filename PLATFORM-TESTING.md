@@ -82,3 +82,23 @@ LegacyLocationProbe starts a bounded native ExerciseClient session using the sam
 The new SensorReplayTest.missingLocationAccuracyKeepsDistanceAndPaceWithoutInventingRouteQuality passes through actual SDK DataPointContainer objects and the production adapter. Three locations with absent accuracy create zero route points, while independent expectations remain 9m and 3m/s. A subsequent qualified fix is accepted at the exact expected timestamp with 12m and 5m accuracy. All seven native replay tests pass on API 30. No production quality threshold changed and no accuracy was fabricated.
 
 The earlier full API 30 workout failure remains preserved. This observation describes the installed emulator's Health Services 0.21.24.524244904 synthetic provider; it does not prove every Wear OS 3 device omits accuracy. Further compatibility work must distinguish provider limitations and graceful missing-route behavior from a fully demonstrated GPS recording path. The diagnostic source hash and app APK are recorded; the first diagnostic's test-APK hash was not captured before the replay-test rebuild, and is explicitly marked unavailable. The separately executed replay APK is identified.
+
+
+## Current API 30 compatibility contract
+
+The earlier failures above are retained history. The current route policy represents unknown accuracy explicitly as null and omits unqualified coordinates while preserving native distance and speed. The API 30 matrix must first observe actual native location callbacks with absent accuracy and positive native distance; it cannot pass merely because no GPS points arrived.
+
+With the current debug app and test APKs installed and permissions granted on the disposable Wear emulator, run:
+
+```powershell
+$env:ADB = 'C:/Users/Wilson/AppData/Local/RunnaWatchTools/platform-tools/adb.exe'
+& 'C:/Users/Wilson/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/python.exe' tools/platform_probe.py --serial emulator-5558 --mode api30
+```
+
+This mode checks the actual SDK and installed APK hashes, refuses an existing recording service or battery override, enables Google's documented Wear OS 3 synthetic-provider protocol, and runs the provider diagnostic plus unplugged and plugged workout journeys. Results use separate timestamped directories under build/verification/platform/api30. Sensor, developer and battery overrides are restored; cleanup verifies no recording service remains.
+
+The unknown-accuracy workout requires the truthful GPS status, positive native distance/current speed, zero invented route points, pause/resume, continued recording during a noninteractive interval, recreation, section change and durable save. The default workout retains its positive-route and automatic foreground-return assertions for qualified providers.
+
+On this API 30 image, plugged sleep/wake launches the system ChargingActivity over the app. The plugged contract requires actual plugged power and charging/full status, verifies that exact activity owns current window focus, checks the ongoing recording notification, and invokes its real content PendingIntent to return to the same recording. It does not force the app over system UI or turn a background Activity launch into a product requirement. BatteryManager.isCharging lagged the reported plugged/charging state in a retained fixture failure; the gate uses the battery broadcast's plug and status fields instead.
+
+This is a bounded emulator compatibility contract. Noninteractive continuity is measured directly; it does not by itself establish every ambient rendering callback, physical watch behavior, outdoor accuracy, or live Pace Insights. Optimized final runtime acceptance remains G1. The final three API 30 journeys, 19 API 30 replay/export cases and API 37 default control pass. [Results and source/artifact provenance](verification/api30-current.json) preserve the red failures and corrected fixture. No production behavior or category grade changed.

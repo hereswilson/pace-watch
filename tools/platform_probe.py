@@ -14,12 +14,13 @@ import uuid
 root = Path(__file__).resolve().parents[1]
 parser = argparse.ArgumentParser()
 parser.add_argument('--serial', required=True)
-parser.add_argument('--mode', choices=['workout', 'pressure', 'rejection', 'lost-response', 'stalled-response', 'stalled-request', 'hidden-completion', 'distance-goal', 'sustained-outage', 'preparation-failure', 'start-failure', 'matrix', 'permissions', 'capabilities', 'design'], required=True)
+parser.add_argument('--mode', choices=['workout', 'api30', 'pressure', 'rejection', 'lost-response', 'stalled-response', 'stalled-request', 'hidden-completion', 'distance-goal', 'sustained-outage', 'preparation-failure', 'start-failure', 'matrix', 'permissions', 'capabilities', 'design'], required=True)
 args = parser.parse_args()
 adb = os.environ.get('ADB') or shutil.which('adb')
 if not adb: raise SystemExit('Set ADB or put adb on PATH')
 package = 'dev.wilson.pacewatch'
 out = root / 'build/verification/platform'
+if args.mode == 'api30': out = out / 'api30' / str(time.time_ns())
 out.mkdir(parents=True, exist_ok=True)
 (out / (args.mode + ".json")).unlink(missing_ok=True)
 
@@ -102,6 +103,60 @@ elif args.mode == 'pressure':
     for action in ['pause', 'resume', 'finish', 'discard']:
         instrument('realWorkoutSurvivesAmbientBackgroundAndRecreation', pressureAction=action, matrixLabel='pressure-'+action)
         fetch('pressure-'+action+'.json')
+elif args.mode == 'api30':
+    import hashlib
+    if call('shell','getprop','ro.build.version.sdk').strip() != '30':
+        raise RuntimeError('This compatibility contract requires the API 30 Wear image')
+    battery = call('shell','dumpsys','battery')
+    if 'UPDATES STOPPED' in battery:
+        raise RuntimeError('Existing battery override retained; reset it before this matrix')
+    if 'RunService' in call('shell','dumpsys','activity','services',package):
+        raise RuntimeError('Existing recording service must not be interrupted')
+    artifacts = {}
+    for pkg, path in [(package, root/'app/build/outputs/apk/debug/app-debug.apk'),
+                      (package+'.test', root/'app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk')]:
+        installed = call('shell','pm','path',pkg).strip().removeprefix('package:')
+        expected = hashlib.sha256(path.read_bytes()).hexdigest()
+        if call('shell','sha256sum',installed).split()[0] != expected:
+            raise RuntimeError('Installed APK does not match the selected local artifact')
+        artifacts[pkg] = expected
+    (out/'artifacts.json').write_text(json.dumps({
+        'installedSha256': artifacts,
+        'fingerprint': call('shell','getprop','ro.build.fingerprint').strip(),
+        'batteryBefore': battery,
+    },indent=2),encoding='utf-8')
+    developer = setting('global','development_settings_enabled')
+    def broadcast(action):
+        return call('shell','am','broadcast','-a',action,'com.google.android.wearable.healthservices')
+    reports = []
+    try:
+        setting('global','development_settings_enabled','1')
+        broadcast('whs.USE_SYNTHETIC_PROVIDERS')
+        broadcast('whs.synthetic.user.START_RUNNING')
+        call('shell','dumpsys','battery','unplug')
+        instrument('inspectNativeLocationsThroughProductionAdapter',test_class='LegacyLocationProbe',
+                   unknownAccuracy='true',matrixLabel='provider-unknown-accuracy')
+        fetch('location-inspection.json')
+        for charging in [False, True]:
+            call('shell','dumpsys','battery','reset' if charging else 'unplug')
+            label = 'charging' if charging else 'unplugged'
+            (out/(label+'-battery.txt')).write_text(call('shell','dumpsys','battery'),encoding='utf-8')
+            instrument('realWorkoutSurvivesAmbientBackgroundAndRecreation',unknownAccuracy='true',
+                       chargingOverlay=str(charging).lower(),matrixLabel=label)
+            data = fetch('workout.json')
+            (out/(label+'-workout.json')).write_bytes(data)
+            reports.append(json.loads(data) | {'label':label})
+        (out/'api30.json').write_text(json.dumps(reports,indent=2),encoding='utf-8')
+        print('API 30 evidence: '+str(out),flush=True)
+    finally:
+        broadcast('whs.synthetic.user.STOP_EXERCISE')
+        broadcast('whs.USE_SENSOR_PROVIDERS')
+        call('shell','dumpsys','battery','reset')
+        setting('global','development_settings_enabled',developer)
+        services = call('shell','dumpsys','activity','services',package)
+        (out/'cleanup.txt').write_text(services+'\n'+call('shell','dumpsys','battery'),encoding='utf-8')
+        if 'RunService' in services:
+            raise RuntimeError('Probe cleanup left a recording service; inspect retained evidence')
 elif args.mode == 'workout':
     instrument('realWorkoutSurvivesAmbientBackgroundAndRecreation')
     fetch('workout.json')

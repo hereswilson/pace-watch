@@ -551,7 +551,10 @@ class PlatformFlowProbe {
         val previousAod = shell("settings get secure doze_enabled").trim()
         var runId: String? = null
         var activity: ActivityScenario<MainActivity>? = null
-        val noHeart = InstrumentationRegistry.getArguments().getString("noHeart") == "true"
+        val probeArgs = InstrumentationRegistry.getArguments()
+        val unknownAccuracy = probeArgs.getString("unknownAccuracy") == "true"
+        val chargingOverlay = probeArgs.getString("chargingOverlay") == "true"
+        val noHeart = probeArgs.getString("noHeart") == "true"
         val revokeToken = InstrumentationRegistry.getArguments().getString("revokeToken")
         val noSensor = InstrumentationRegistry.getArguments().getString("noSensor") == "true"
         if (noSensor) {
@@ -610,6 +613,11 @@ class PlatformFlowProbe {
             runId = live.id
             waitFor("Synthetic distance and current speed", 45) {
                 live.distance > 0 && live.currentSpeed != null
+            }
+            if (unknownAccuracy) {
+                waitFor("Provider reports unknown GPS accuracy") {
+                    live.gps == "GPS accuracy unknown" && live.gpsAccuracy == null
+                }
             }
             assertEquals(
                 androidx.health.services.client.data.ExerciseTrackedStatus
@@ -754,12 +762,65 @@ class PlatformFlowProbe {
             }
             SystemClock.sleep(6000)
             shell("input keyevent KEYCODE_WAKEUP")
-            waitFor("Same recording after ambient") {
+            waitFor("Same recording after noninteractive interval") {
                 live.id == runId && live.moving >= beforeSleep.moving + 5000
             }
             assertTrue(live.distance >= beforeSleep.distance)
+            if (chargingOverlay) {
+                val battery =
+                    context.registerReceiver(
+                        null,
+                        android.content.IntentFilter(Intent.ACTION_BATTERY_CHANGED),
+                    ) ?: error("Battery state unavailable")
+                assertTrue(
+                    "Charging-overlay fixture must actually be plugged into power",
+                    battery.getIntExtra(android.os.BatteryManager.EXTRA_PLUGGED, 0) != 0,
+                )
+                assertTrue(
+                    "Platform must report charging or full battery status",
+                    battery.getIntExtra(android.os.BatteryManager.EXTRA_STATUS, -1) in
+                        setOf(
+                            android.os.BatteryManager.BATTERY_STATUS_CHARGING,
+                            android.os.BatteryManager.BATTERY_STATUS_FULL,
+                        ),
+                )
+                waitFor("System charging activity is actually displayed") {
+                    automation.rootInActiveWindow?.packageName ==
+                        "com.google.android.wearable.sysui" &&
+                        shell("dumpsys window").lineSequence().any { line ->
+                            line.contains("mCurrentFocus=") &&
+                                line.contains(
+                                    "com.google.android.clockwork.sysui.experiences.charging.ChargingActivity"
+                                )
+                        }
+                }
+                val activeNotification =
+                    context
+                        .getSystemService(android.app.NotificationManager::class.java)
+                        .activeNotifications
+                        .single { it.id == 1 }
+                        .notification
+                assertTrue(
+                    activeNotification.flags and android.app.Notification.FLAG_ONGOING_EVENT != 0
+                )
+                assertTrue(
+                    activeNotification.extras.containsKey(
+                        "android.wearable.ongoingactivities.EXTENSIONS"
+                    )
+                )
+                assertNotNull(activeNotification.contentIntent)
+                // Invoke the real notification's user return action, not a test-created Activity
+                // intent.
+                activeNotification.contentIntent.send()
+            }
             waitFor("Workout returns to foreground") {
                 automation.rootInActiveWindow?.packageName == context.packageName
+            }
+            assertEquals(runId, live.id)
+            assertTrue(live.distance >= beforeSleep.distance)
+            if (unknownAccuracy) {
+                assertEquals("GPS accuracy unknown", live.gps)
+                assertNull(live.gpsAccuracy)
             }
             shell("input keyevent KEYCODE_HOME")
             SystemClock.sleep(1500)
@@ -787,7 +848,9 @@ class PlatformFlowProbe {
             val row = archive.database.recordings().run(runId!!)!!
             assertEquals("saved", row.state)
             assertTrue(row.distance > 0)
-            assertTrue("Real callback samples persisted", row.pointCount > 0)
+            if (unknownAccuracy)
+                assertEquals("Unqualified GPS must not invent a route", 0, row.pointCount)
+            else assertTrue("Real callback samples persisted", row.pointCount > 0)
             if (noHeart || noSensor)
                 assertEquals("Unavailable heart data must not be fabricated", 0, row.heartCount)
             val workout =
@@ -805,7 +868,10 @@ class PlatformFlowProbe {
                     .put("heartCount", row.heartCount)
                     .put("noHeart", noHeart)
                     .put("noSensor", noSensor)
-                    .put("ambient", true)
+                    .put("noninteractiveContinuity", true)
+                    .put("unknownAccuracy", unknownAccuracy)
+                    .put("chargingOverlay", chargingOverlay)
+                    .put("notificationReturn", chargingOverlay)
                     .put("recreated", true)
             File(context.filesDir, "platform-probe")
                 .apply { mkdirs() }

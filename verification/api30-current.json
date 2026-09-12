@@ -1,0 +1,149 @@
+{
+  "baseCommit": "03a26da",
+  "status": "C1 locally verified for the documented API 30/37 emulator contracts; no grade increase",
+  "productionChanged": false,
+  "red": {
+    "baselineArtifacts": {
+      "installedSha256": {
+        "dev.wilson.pacewatch": "06871a8b07a2fda7ab8d106bc48f53041d17facbe447c81b9d65ffd4d2391aac",
+        "dev.wilson.pacewatch.test": "19e7c2c840a058cce62eef7da2362b20279d332fd0074390cb9561865153aa24"
+      },
+      "fingerprint": "google/sdk_gwear_x86/generic_x86_arm:11/RWDA.230114.008.S4/10486519:userdebug/dev-keys",
+      "battery": "Current Battery Service state:\n  AC powered: true\n  USB powered: false\n  Wireless powered: false\n  Max charging current: 5000000\n  Max charging voltage: 5000000\n  Charge counter: 10000\n  status: 2\n  health: 2\n  present: true\n  level: 100\n  scale: 100\n  voltage: 5000\n  temperature: 250\n  technology: Li-ion\n"
+    },
+    "charging": {
+      "failure": "Workout returns to foreground timed out; system ChargingActivity owned window focus while native recording continued",
+      "outputSha256": "9d7f2fb5530fbb6b8be5c696c5f5f816c1d64de9b646365aabc93310a474f6f6",
+      "screenshotSha256": "9b08d95a06a92d2e9f8a3e9d85cf8dfa5c56532e47f136fabdd500e8b4e8acba",
+      "focusSha256": "0bd4c3d20f336e92152fc8880f55dac95c18b10506229c37ce830b96ea884e35",
+      "notificationSha256": "238522c69dce09a1056bafe90f129610ddfddd2262cfcddc2dca3f688bda2aa1"
+    },
+    "unplugged": {
+      "failure": "Real callback samples persisted assertion failed after successful sleep/wake, recreation and save; native location accuracy absent",
+      "outputSha256": "9e02c4d1a2976636d43c98dcf743532988ba1521d6aa91d669ffaf53a80df12c"
+    },
+    "fixtureCorrection": {
+      "directory": "build/verification/platform/api30/1789251247186718800",
+      "outputSha256": "8d04401a4c7a591b67af4c2cbbec40ffaec4882b8c67db973fab79c0fab52c30",
+      "artifacts": {
+        "installedSha256": {
+          "dev.wilson.pacewatch": "06871a8b07a2fda7ab8d106bc48f53041d17facbe447c81b9d65ffd4d2391aac",
+          "dev.wilson.pacewatch.test": "ed556c137b0f4aa2b49da23228aaa8ce98be4e22047a16a1dc7fd81a65dc30a5"
+        },
+        "fingerprint": "google/sdk_gwear_x86/generic_x86_arm:11/RWDA.230114.008.S4/10486519:userdebug/dev-keys",
+        "batteryBefore": "Current Battery Service state:\n  AC powered: true\n  USB powered: false\n  Wireless powered: false\n  Max charging current: 5000000\n  Max charging voltage: 5000000\n  Charge counter: 10000\n  status: 2\n  health: 2\n  present: true\n  level: 100\n  scale: 100\n  voltage: 5000\n  temperature: 250\n  technology: Li-ion\n"
+      },
+      "failure": "BatteryManager.isCharging false despite observed AC power and charging status; probe now requires sticky battery plugged and charging/full fields plus actual charging window focus",
+      "sourceSha256": "e94a0c758023233c1c159b9c011a47f2c4a9147cbc0e3d6e9ece8b229b3941bc"
+    }
+  },
+  "final": {
+    "directory": "build/verification/platform/api30/1789251494005679600",
+    "artifacts": {
+      "installedSha256": {
+        "dev.wilson.pacewatch": "06871a8b07a2fda7ab8d106bc48f53041d17facbe447c81b9d65ffd4d2391aac",
+        "dev.wilson.pacewatch.test": "63c81bf0476c9d0485815ca6aabe67c8651cb01e763cb0de65fd05cc4c1af78e"
+      },
+      "fingerprint": "google/sdk_gwear_x86/generic_x86_arm:11/RWDA.230114.008.S4/10486519:userdebug/dev-keys",
+      "batteryBefore": "Current Battery Service state:\n  AC powered: true\n  USB powered: false\n  Wireless powered: false\n  Max charging current: 5000000\n  Max charging voltage: 5000000\n  Charge counter: 10000\n  status: 2\n  health: 2\n  present: true\n  level: 100\n  scale: 100\n  voltage: 5000\n  temperature: 250\n  technology: Li-ion\n"
+    },
+    "provider": {
+      "batches": 60,
+      "locationCount": 11,
+      "allAccuracyMissing": true,
+      "acceptedPoints": 0,
+      "nativeDistance": 41.647179345282986
+    },
+    "workouts": [
+      {
+        "id": "f6630c79-dd91-4492-a9be-097c1b63dfb4",
+        "distance": 59.62825476341161,
+        "points": 0,
+        "moving": 26141,
+        "heartCount": 15,
+        "noHeart": false,
+        "noSensor": false,
+        "noninteractiveContinuity": true,
+        "unknownAccuracy": true,
+        "chargingOverlay": false,
+        "notificationReturn": false,
+        "recreated": true,
+        "label": "unplugged"
+      },
+      {
+        "id": "04b0336f-ea42-4914-83f0-914766f07129",
+        "distance": 59.427368883572115,
+        "points": 0,
+        "moving": 26435,
+        "heartCount": 15,
+        "noHeart": false,
+        "noSensor": false,
+        "noninteractiveContinuity": true,
+        "unknownAccuracy": true,
+        "chargingOverlay": true,
+        "notificationReturn": true,
+        "recreated": true,
+        "label": "charging"
+      }
+    ],
+    "outputSha256": {
+      "provider-unknown-accuracy.txt": "e0f0f5fd1da417af2cc1186943494f1b62734fce36ddbd4825281181d1c9fafd",
+      "unplugged.txt": "85f470ed7d02e5b6afe1a88d4c070d49350cf974b0edaca84cea8b14d811a83e",
+      "charging.txt": "796371e90aeb3b5063228610a171da35c6bc2c7f4c3c87e9b2626464a4926d86",
+      "cleanup.txt": "f80b2fa7c18e2e4ed1baf2b686591f9703ab5f41ef5845284be9e3b3a23fdc8f"
+    },
+    "replayAndExport": {
+      "tests": 19,
+      "outputSha256": "d6e612eecd43fff1be42832089e4c5967d8e5e6db1c6dc512ff1b15ceb876e4b",
+      "artifacts": {
+        "dev.wilson.pacewatch": "06871a8b07a2fda7ab8d106bc48f53041d17facbe447c81b9d65ffd4d2391aac",
+        "dev.wilson.pacewatch.test": "63c81bf0476c9d0485815ca6aabe67c8651cb01e763cb0de65fd05cc4c1af78e"
+      }
+    },
+    "sourceSha256": {
+      "app/src/androidTest/java/dev/wilson/pacewatch/PlatformFlowProbe.kt": "d488b1ce1246e1dc69d9231562ccc4bec1ac877016dddd47f9dc57e4c7bb3902",
+      "app/src/androidTest/java/dev/wilson/pacewatch/LegacyLocationProbe.kt": "c418aa66d871b013e62643db7cb5729fad5511c3178a6cead2dbd1b375f14adc",
+      "tools/platform_probe.py": "cdee1a3b9f0b96663726e28bb3b1375a225ae81d019b1aa04c2cbf45e7b441e8"
+    }
+  },
+  "api37Control": {
+    "passed": true,
+    "artifacts": {
+      "dev.wilson.pacewatch": "06871a8b07a2fda7ab8d106bc48f53041d17facbe447c81b9d65ffd4d2391aac",
+      "dev.wilson.pacewatch.test": "ed556c137b0f4aa2b49da23228aaa8ce98be4e22047a16a1dc7fd81a65dc30a5"
+    },
+    "outputSha256": "fc2c8842f019ba3d589e94955c480aa2650706b4f9aec3824522c19e73cb5fb5",
+    "workout": {
+      "id": "71a6f235-fe5b-4611-bee4-35a781f2fafc",
+      "distance": 56.93918228149414,
+      "points": 11,
+      "moving": 22985,
+      "heartCount": 26,
+      "noHeart": false,
+      "noSensor": false,
+      "noninteractiveContinuity": true,
+      "unknownAccuracy": false,
+      "chargingOverlay": false,
+      "notificationReturn": false,
+      "recreated": true
+    },
+    "scope": "Default positive-route/automatic-return branch passed on the same production APK. Later test edit only replaced the API30 charging power gate; this unchanged control result is reused and its distinct test APK retained."
+  },
+  "hostValidation": {
+    "wrongSdkRejected": true,
+    "outputSha256": "acfa7e2dbafbde577a2c614ff053eec24d71e0eba65395e538bb51dae47d49a2",
+    "syntaxAndHelp": "passed"
+  },
+  "validationScope": "Three API 30 provider/lifecycle journeys, 19 API 30 SDK-replay/TCX tests and one API 37 default lifecycle control pass. Debug test build and lint pass. No production edit, full-suite rerun, new optimized release runtime, performance acceptance, physical watch or live service claim.",
+  "limitations": [
+    "The installed API 30 synthetic provider lacks accuracy; this does not imply every Wear OS 3 watch lacks qualified GPS.",
+    "Zero route is deliberate when accuracy is unknown; native metrics and saved splits remain useful. Fresh Runna/Pace Insights acceptance remains I1.",
+    "Charging screen is system UI; user-triggered notification return is verified. The app does not forcibly reclaim foreground over system UI.",
+    "Measured noninteractive continuity is not proof of every ambient callback or physical screen/battery behavior.",
+    "G1 final optimized release acceptance, P1/P2 performance, U2 UI, S1 security and D1 delivery remain open."
+  ],
+  "sources": [
+    "https://developer.android.com/health-and-fitness/health-services/simulated-data",
+    "https://developer.android.com/training/wearables/always-on"
+  ]
+}

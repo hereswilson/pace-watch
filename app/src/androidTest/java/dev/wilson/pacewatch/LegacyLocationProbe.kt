@@ -125,6 +125,22 @@ class LegacyLocationProbe {
                     .resolve("location-inspection.json")
                     .writeText(report.toString())
                 assertTrue("Native updates must be observed", batches > 0)
+                if (InstrumentationRegistry.getArguments().getString("unknownAccuracy") == "true") {
+                    assertTrue("Native locations must actually arrive", samples.length() > 0)
+                    repeat(samples.length()) { index ->
+                        val sample = samples.getJSONObject(index)
+                        assertEquals("missing", sample.getString("accuracyType"))
+                        assertTrue(sample.isNull("horizontalError"))
+                        assertTrue(sample.getBoolean("latitudeFinite"))
+                        assertTrue(sample.getBoolean("longitudeFinite"))
+                    }
+                    assertEquals(
+                        "Unknown accuracy cannot invent route quality",
+                        0,
+                        session.points.length(),
+                    )
+                    assertTrue("Native distance survives rejected locations", session.distance > 0)
+                }
             }
         } finally {
             if (started) client.endExerciseAsync().get(10, TimeUnit.SECONDS)
