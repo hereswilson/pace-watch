@@ -1,5 +1,9 @@
 # Companion layout acceptance
 
+Accessibility semantics acceptance: screen/section titles must expose heading semantics, account inputs must keep explicit permanent label associations and focusability, and account feedback must retain its polite live region. These are native metadata checks, not proof of TalkBack speech or gesture navigation. Android documents these [heading and announcement attributes](https://developer.android.com/reference/android/R.attr). Actual phone TalkBack flow remains separately required.
+
+The semantic review found missing headings on both phone screens. Native heading flags are now set on the account page/section and backup page/recording titles. Two new tests failed at the missing-heading assertions before the fix; all 14 ordinary phone Android tests now pass. The 20 phone JVM tests, phone builds, formatting and lint also pass. Existing explicit input labels and polite account-feedback region are verified and retained. [Evidence](verification/phone-accessibility.json). TalkBack is installed on the phone emulator, but its actual navigation/announcements remain open; metadata is not treated as that acceptance. No pixel layout, account or storage behavior changed.
+
 Current result: the bounded inset/keyboard acceptance passes after the fix. Earlier failures below are retained as the reproduction history. This is not full phone UX certification.
 
 Scope: current phone emulator, portrait 1080x2400, text scale 1.0/1.3/2.0. Account screenshots use AccountPreviewActivity with its isolated synthetic repository; no real credentials are entered. The backup home is the actual MainActivity with the existing synthetic backup. Neither physical-watch behavior nor current Runna authentication is part of this check.

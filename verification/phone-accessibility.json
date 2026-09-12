@@ -1,0 +1,21 @@
+{
+  "baseline": "3c4248a plus native heading metadata fix",
+  "date": "2026-09-12",
+  "scope": "Phone native view heading, field-label and live-region metadata",
+  "red": "Two new tests failed at the expected missing heading assertions; build/verification/phone-accessibility-red.txt",
+  "green": "All 14 ordinary phone Android tests passed",
+  "phoneJvmTests": 20,
+  "build": "Phone debug/test builds, formatting, phone JVM including architecture, and lint passed",
+  "assertions": [
+    "Account page and sign-in section expose heading semantics",
+    "Backup home page exposes heading semantics",
+    "Both account fields retain unique permanent labels and focusability",
+    "Account feedback retains one polite live region"
+  ],
+  "phoneApkSha256": "6889089ce7637486a441684983b3222ba65fdf67132ddfb825a49cab1eb96e69",
+  "testApkSha256": "3bdd66924d6dd203bd5b52f34036568ebadece384defad8d06206b3227698440",
+  "talkBackInstalled": true,
+  "talkBackNavigationVerified": false,
+  "liveAccountUsed": false,
+  "limits": "Native metadata assertions do not prove spoken output, focus traversal or announcement timing. Visual layout was unchanged and its previous scoped evidence was retained."
+}

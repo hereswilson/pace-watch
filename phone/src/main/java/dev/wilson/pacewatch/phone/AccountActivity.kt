@@ -68,8 +68,8 @@ open class AccountActivity : ComponentActivity() {
                 setOnClickListener { action() }
                 content.addView(this, LinearLayout.LayoutParams(-1, -2))
             }
-        text("Runna account", 28f)
-        text("Sign in on your phone", 20f)
+        text("Runna account", 28f).isAccessibilityHeading = true
+        text("Sign in on your phone", 20f).isAccessibilityHeading = true
         text(
             "Use your Runna email and password. Your password is not saved. Your session is encrypted on this phone."
         )

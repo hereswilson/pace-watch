@@ -99,11 +99,17 @@ class MainActivity : ComponentActivity() {
 
     private fun dp(value: Int) = (value * resources.displayMetrics.density).toInt()
 
-    private fun text(value: String, size: Float, color: Int = Color.WHITE) {
+    private fun text(
+        value: String,
+        size: Float,
+        color: Int = Color.WHITE,
+        heading: Boolean = false,
+    ) {
         content.addView(
             TextView(this).apply {
                 text = value
                 textSize = size
+                isAccessibilityHeading = heading
                 setTextColor(color)
                 setPadding(0, dp(8), 0, dp(8))
             }
@@ -125,7 +131,7 @@ class MainActivity : ComponentActivity() {
 
     private fun render(state: PhoneState) {
         content.removeAllViews()
-        text("Pace Watch", 28f)
+        text("Pace Watch", 28f, heading = true)
         text("Your runs, backed up on this phone", 16f, Color.rgb(180, 196, 205))
         text(
             "On your watch, open a saved run and choose Send to phone. Keep both devices paired. Receipt confirms local storage here; it does not upload to Runna.",
@@ -147,7 +153,7 @@ class MainActivity : ComponentActivity() {
                 View(this).apply { setBackgroundColor(Color.DKGRAY) },
                 LinearLayout.LayoutParams(-1, dp(1)).apply { topMargin = dp(24) },
             )
-            text(backup.title, 22f)
+            text(backup.title, 22f, heading = true)
             text(
                 DateFormat.getDateTimeInstance(DateFormat.MEDIUM, DateFormat.SHORT)
                     .format(Date(backup.start)),
