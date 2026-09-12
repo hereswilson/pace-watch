@@ -1,6 +1,8 @@
 package dev.wilson.pacewatch.phone
 
 import android.content.Intent
+import android.graphics.Bitmap
+import android.graphics.Rect
 import android.os.SystemClock
 import android.view.View
 import android.view.ViewGroup
@@ -8,11 +10,14 @@ import android.view.WindowManager
 import android.view.inspector.WindowInspector
 import android.widget.Button
 import android.widget.EditText
+import android.widget.ScrollView
 import android.widget.TextView
 import androidx.lifecycle.Lifecycle
 import androidx.test.core.app.ActivityScenario
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import androidx.test.platform.app.InstrumentationRegistry
+import java.io.File
 import org.junit.Assert.*
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -56,10 +61,130 @@ class PhoneAccountUiTest {
         }
     }
 
-    private fun message(scenario: ActivityScenario<AccountPreviewActivity>, fragment: String) =
+    private fun message(scenario: ActivityScenario<AccountPreviewActivity>, fragment: String) {
         waitFor(scenario, fragment) { list ->
-            list.filterIsInstance<TextView>().any { it.isShown && it.text.contains(fragment) }
+            list.filterIsInstance<TextView>().any {
+                it.isShown && !it.isLayoutRequested && it.isLaidOut && it.text.contains(fragment)
+            }
         }
+        scenario.onActivity {
+            val text =
+                WindowInspector.getGlobalWindowViews()
+                    .flatMap(::views)
+                    .filterIsInstance<TextView>()
+                    .first { it.isShown && it.text.contains(fragment) }
+            text.requestRectangleOnScreen(Rect(0, 0, text.width, text.height), true)
+        }
+        waitFor(scenario, "Complete reachable text: $fragment") { list ->
+            list.filterIsInstance<TextView>().any {
+                it.text.contains(fragment) && fullyVisibleText(it)
+            }
+        }
+    }
+
+    @Test
+    fun completedLinkFeedbackIsVisibleWithoutAnotherScroll() {
+        val intent =
+            Intent(ApplicationProvider.getApplicationContext(), AccountPreviewActivity::class.java)
+                .putExtra("scenario", "long-watch")
+        ActivityScenario.launch<AccountPreviewActivity>(intent).use { scenario ->
+            click(scenario, "Find watch")
+            val label = "Link Samsung Galaxy Watch Ultra - Wilson's marathon training watch"
+            scrollButtonNearTop(scenario, label)
+            click(scenario, label)
+            click(scenario, "Link watch")
+            waitFor(scenario, "Completed link") { list ->
+                list.filterIsInstance<TextView>().any {
+                    it.text.contains("The watch verified and saved")
+                }
+            }
+            waitFor(scenario, "Complete post-link feedback without scrolling") { list ->
+                list.filterIsInstance<TextView>().any {
+                    it.text.contains("The watch verified and saved") && fullyVisibleText(it)
+                }
+            }
+            captureFeedback(scenario, "linked")
+            back(scenario)
+        }
+    }
+
+    private fun scrollButtonNearTop(
+        scenario: ActivityScenario<AccountPreviewActivity>,
+        label: String,
+    ) {
+        waitFor(scenario, "Laid out watch button") { list ->
+            list.filterIsInstance<Button>().any {
+                it.text == label &&
+                    it.isLaidOut &&
+                    !it.isLayoutRequested &&
+                    it.width > 0 &&
+                    it.height > 0
+            }
+        }
+        scenario.onActivity {
+            val button =
+                views(it.window.decorView).filterIsInstance<Button>().first { it.text == label }
+            val scroll = views(it.window.decorView).filterIsInstance<ScrollView>().single()
+            val buttonAt = IntArray(2).also(button::getLocationOnScreen)
+            val scrollAt = IntArray(2).also(scroll::getLocationOnScreen)
+            // A normal swipe can place the selected button near the top, not just at the
+            // bottom.
+            scroll.scrollTo(0, scroll.scrollY + buttonAt[1] - scrollAt[1] - 150)
+        }
+        waitFor(scenario, "Watch button scrolled into view") { list ->
+            list.filterIsInstance<Button>().any { it.text == label && fullyVisibleText(it) }
+        }
+    }
+
+    private fun captureFeedback(scenario: ActivityScenario<AccountPreviewActivity>, name: String) {
+        val instrumentation = InstrumentationRegistry.getInstrumentation()
+        var scale = 0f
+        scenario.onActivity {
+            scale = it.resources.configuration.fontScale
+            InstrumentationRegistry.getArguments().getString("expectedFontScale")?.let { expected ->
+                assertEquals("Actual resource text scale", expected.toFloat(), scale, 0.01f)
+            }
+        }
+        SystemClock.sleep(400)
+        val bitmap = requireNotNull(instrumentation.uiAutomation.takeScreenshot())
+        val file = File(instrumentation.targetContext.filesDir, "text-visibility/$name-$scale.png")
+        file.parentFile!!.mkdirs()
+        file.outputStream().use { bitmap.compress(Bitmap.CompressFormat.PNG, 100, it) }
+        bitmap.recycle()
+    }
+
+    @Test
+    fun replacementErrorIsVisibleWithoutAnotherScroll() {
+        ActivityScenario.launch(AccountPreviewActivity::class.java).use { scenario ->
+            signIn(scenario, "success@example.com")
+            message(scenario, "Account saved on phone")
+            scrollButtonNearTop(scenario, "Sign in")
+            signIn(scenario, "failure-service@example.com")
+            waitFor(scenario, "Complete replacement error without scrolling") { list ->
+                list.filterIsInstance<TextView>().any {
+                    it.text.contains("Your previously saved session has been kept.") &&
+                        fullyVisibleText(it)
+                }
+            }
+            captureFeedback(scenario, "replacement-error")
+            back(scenario)
+        }
+    }
+
+    private fun back(scenario: ActivityScenario<AccountPreviewActivity>) {
+        click(scenario, "Back")
+        val deadline = SystemClock.elapsedRealtime() + 5000
+        while (
+            scenario.state != Lifecycle.State.DESTROYED && SystemClock.elapsedRealtime() < deadline
+        ) {
+            SystemClock.sleep(50)
+        }
+        assertEquals(
+            "Back finishes the account activity",
+            Lifecycle.State.DESTROYED,
+            scenario.state,
+        )
+    }
 
     private fun signIn(scenario: ActivityScenario<AccountPreviewActivity>, email: String) {
         waitFor(scenario, "Sign in enabled") { list ->

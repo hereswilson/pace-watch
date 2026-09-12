@@ -89,3 +89,7 @@ The latest JVM-only coverage report shows 337/346 RunSession lines and 53/53 Cur
 6. Complete R6 when sign-in is available, then reconcile the final source/APK evidence and regrade each category. Independent local work can continue while this dependency is pending.
 
 Physical Samsung installation, outdoor accuracy, battery/thermal behavior, wet-hand use and paired-watch reliability remain deferred. Optional backlog features are not added to this acceptance scope. The A+ goal remains open.
+
+## Follow-up to baseline findings
+
+The findings above retain the reviewed baseline. R4/T2/U1 are now locally verified by verification/phone-text-visibility.json: native clipping negatives, the corrected automatic feedback position, three-size matrix, inspected screenshots and scoped accessibility regression evidence. Remaining UI inventory and spoken-output assessment stay open. Category grades are unchanged pending the broader gates. T1 release-harness closure is separately recorded in verification/isolated-release-acceptance.json; the original internal release runner still fails, as described above.

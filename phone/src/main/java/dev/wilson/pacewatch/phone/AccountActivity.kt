@@ -1,6 +1,7 @@
 package dev.wilson.pacewatch.phone
 
 import android.graphics.Color
+import android.graphics.Rect
 import android.os.Bundle
 import android.text.InputType
 import android.view.View
@@ -8,6 +9,7 @@ import android.view.WindowManager
 import android.view.inputmethod.InputMethodManager
 import android.widget.*
 import androidx.activity.ComponentActivity
+import androidx.core.view.doOnLayout
 import androidx.lifecycle.*
 import dev.wilson.pacewatch.contracts.*
 import dev.wilson.pacewatch.phone.data.PhoneAccountStore
@@ -159,6 +161,7 @@ open class AccountActivity : ComponentActivity() {
     private fun dp(value: Int) = (value * resources.displayMetrics.density).toInt()
 
     private fun render(state: PhoneAccountState) {
+        val previousFeedback = feedback.text.toString()
         status.text =
             if (state.account.connected)
                 "Account saved on phone\nLast verified: ${DateFormat.getDateTimeInstance(DateFormat.MEDIUM,DateFormat.SHORT).format(Date(state.account.checkedAt))}"
@@ -223,6 +226,17 @@ open class AccountActivity : ComponentActivity() {
                 View.VISIBLE
             else View.GONE
         cancel.visibility = if (state.busy) View.VISIBLE else View.GONE
+        val completedMessage = feedback.text.toString()
+        if (!state.busy && completedMessage.isNotBlank() && completedMessage != previousFeedback) {
+            feedback.doOnLayout {
+                if (feedback.text.toString() == completedMessage) {
+                    feedback.requestRectangleOnScreen(
+                        Rect(0, 0, feedback.width, feedback.height),
+                        true,
+                    )
+                }
+            }
+        }
     }
 
     override fun onStop() {

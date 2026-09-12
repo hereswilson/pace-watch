@@ -1,0 +1,134 @@
+{
+  "passed": true,
+  "serial": "emulator-5556",
+  "syntheticOnly": true,
+  "cases": [
+    {
+      "fontScale": "2.0",
+      "passed": true,
+      "expectedTests": 11
+    },
+    {
+      "fontScale": "1.0",
+      "passed": true,
+      "expectedTests": 11
+    },
+    {
+      "fontScale": "1.3",
+      "passed": true,
+      "expectedTests": 11
+    }
+  ],
+  "installedSha256": {
+    "dev.wilson.pacewatch": "5dad1bebe68ace4590551249a1029be3059489e353478f9d04c0a4587ad8fc73",
+    "dev.wilson.pacewatch.test": "697ec86c6d4fe55305379235914bdb633f3f11e42db8a1586ad8498e9800d542"
+  },
+  "fontScaleRestored": true,
+  "source_base": "fbd20c4",
+  "scope": "T2 full-text native checker and U1 companion feedback positioning. API35 phone emulator, debug production UI with isolated synthetic account repository; no live authentication or physical watch.",
+  "red": {
+    "clipping_checker": {
+      "path": "build/verification/text-visibility/before.txt",
+      "tests": 4,
+      "failures": 3,
+      "failure": "Bounds-only acceptance wrongly accepts ancestor clipping, insufficient TextView height and ellipsis while full text remains accessible",
+      "artifacts": {
+        "phone\\build\\outputs\\apk\\debug\\phone-debug.apk": "3d5ee69401a0be5fa0ba694270240f380245b2fd8b2d94e41add9a6e04f6c4c7",
+        "phone\\build\\outputs\\apk\\androidTest\\debug\\phone-debug-androidTest.apk": "d0da71c4c3b89388635aedcd379bce7c740e87d0029884720c2bee8042488f14"
+      }
+    },
+    "post_link": {
+      "path": "build/verification/text-visibility/link-before-deeper-scroll.txt",
+      "failure": "Full post-link feedback remains outside the viewport after a normal deeper scroll to the watch button",
+      "artifacts": {
+        "phone/build/outputs/apk/debug/phone-debug.apk": "3d5ee69401a0be5fa0ba694270240f380245b2fd8b2d94e41add9a6e04f6c4c7",
+        "phone/build/outputs/apk/androidTest/debug/phone-debug-androidTest.apk": "355d5642b802d10aae5efa5ae6083a5a34f01a9fcb8d57e0ede0dd2fdca05c09",
+        "phone/src/androidTest/java/dev/wilson/pacewatch/phone/PhoneAccountUiTest.kt": "3dfc85c4ec14ae0dbefd0dee6a79ee395478355fc502fd393e1013d3243c6e2a"
+      }
+    }
+  },
+  "discarded_or_incomplete_attempts": [
+    "Minimal button reveal passed but did not cover a deeper scroll; retained link-before.txt and link-before-laid-out.txt",
+    "First positioning pass checked Back before asynchronous lifecycle shutdown; both text assertions passed, but tests failed at STARTED vs DESTROYED; retained link-and-error-after.txt"
+  ],
+  "implementation": [
+    "Native TextView layout line extents and ellipsis are checked against local visible bounds",
+    "Existing account message assertions now require complete reachable text after layout, not just isShown",
+    "Completed changed account feedback requests visibility after layout without taking focus; stale message callbacks are ignored",
+    "Separate native success/error checks require automatic visibility from a deeper scroll and wait for Back to finish the activity",
+    "XML-only helpers explicitly report fullTextVisibilityVerified=false; the native matrix supplies visibility acceptance"
+  ],
+  "native_matrix": {
+    "unique_cases": 11,
+    "font_scales": [
+      1.0,
+      1.3,
+      2.0
+    ],
+    "executions": 33,
+    "actual_resource_font_scale_asserted": true,
+    "screenshots_inspected": [
+      "linked-1.0.png",
+      "linked-1.3.png",
+      "linked-2.0.png",
+      "replacement-error-1.0.png",
+      "replacement-error-1.3.png",
+      "replacement-error-2.0.png"
+    ]
+  },
+  "additional_native": {
+    "semantics_and_insets": 4,
+    "talkback_final_passes": 2,
+    "talkback_initial_failures": 2,
+    "talkback_scope": "Actual next-item swipe, blank-input Sign in and Back activation; spoken audio quality not assessed",
+    "talkback_driver_change": "Reduce horizontal swipe from nine to three emulator mouse positions while preserving path and assertions. Two prior attempts focused a password field instead of advancing one item. New measured swipes took 0.207s and 0.202s; slow touch exploration is the likely explanation, not a proven platform root cause."
+  },
+  "phone_unit": {
+    "tests": 20,
+    "failures": 0,
+    "errors": 0
+  },
+  "build_and_lint": "Phone debug/app test builds, formatting, testDebugUnitTest and lintDebug pass. Final native test-only follow-up rebuilt and linted.",
+  "limitations": [
+    "Native checker covers TextView line layout and ancestor clipping, not arbitrary overlapping windows, contrast or human readability; screenshots supplement it",
+    "Success and replacement-error screenshots inspected at all three font sizes; this is not every screen/state in U2",
+    "Single-line email fields intentionally scroll horizontally; full-field-string visibility is not required",
+    "Other screen-reader flows, spoken-output quality, live Runna and final release reconciliation remain separate gates"
+  ],
+  "source_sha256": {
+    "phone/src/main/java/dev/wilson/pacewatch/phone/AccountActivity.kt": "fdd9b6da6815da71b4a06a80f501a6aa7685f69b78438153a8172ad00350c656",
+    "phone/src/androidTest/java/dev/wilson/pacewatch/phone/PhoneAccountUiTest.kt": "0a067f67f69c8764bc3ab2cde770e40c6d79add8e1af1533c18dd048fa9e693f",
+    "phone/src/androidTest/java/dev/wilson/pacewatch/phone/TextVisibilityTest.kt": "b3a61ea9459e7cb671954388e139d96f179b81f3e98a7f1eb2b95f6fc86ef774",
+    "tools/phone_text_visibility.py": "990deb4994f07563c2969c1a6b22ada735d39c5f6e0f77806fcbfbfb3c6e6ec2",
+    "tools/phone_talkback_probe.py": "5347a116b0274615c1442fefc6415a0525d800e3f98b7e7167aa6514d69eedc0",
+    "tools/phone_account_layout.py": "0cb5089cc5908b6d1e1dab7bd3c0465997f7d3cabe8e6d5785d769b1483e55ff",
+    "tools/phone_layout_probe.py": "76d2951016da520aeea201bbe99f41bff5dd9a1dfce0c9f1836442505fc6cd39"
+  },
+  "evidence_sha256": {
+    "build/verification/text-visibility/1789238448091402800/instrumentation-1.0.txt": "4abf9cbeca54492fa391a2f37548c53a4d097685269e31f77ce6595d3feebbc4",
+    "build/verification/text-visibility/1789238448091402800/instrumentation-1.3.txt": "926b6bc9a6de1754c5e63a7155380c5ce99238d9599ce478f63d5f53783378c4",
+    "build/verification/text-visibility/1789238448091402800/instrumentation-2.0.txt": "08a0746205aec29f6109975c78c100c77b3ded25559b8319be47f7addc15507b",
+    "build/verification/text-visibility/1789238448091402800/linked-1.0.png": "efde7da40b1b8fdc6dde7f0ae714dc1636a3e21871368d58cc64d9c281a14c97",
+    "build/verification/text-visibility/1789238448091402800/linked-1.3.png": "5c0532745a5024b0bca82706cdfdabe5e2b45b8051d700e4329dc01fd42c6cfe",
+    "build/verification/text-visibility/1789238448091402800/linked-2.0.png": "776778801a4f8bdfb3165f0a380ed0f9e3965e7cd30af16747c9a9625c0dc156",
+    "build/verification/text-visibility/1789238448091402800/replacement-error-1.0.png": "2ea4c096b9b128f28b1689cfd5ce37c24d5c942fc80d296057fb13f886ea9a7e",
+    "build/verification/text-visibility/1789238448091402800/replacement-error-1.3.png": "21a7f0717da5ef26376c01b16329577818e9befb53ec997bc87a006682416354",
+    "build/verification/text-visibility/1789238448091402800/replacement-error-2.0.png": "ae709a98d6857de72aca6046c45b15459db4441f6dbf7e2dcfaae94901191940",
+    "build/verification/text-visibility/1789238448091402800/report.json": "3739643e58d77cc317d054a5a2fc27a7a41e98b02d1e7741103038648f8a2135",
+    "build/verification/text-visibility/1789238448091402800/semantics-insets.txt": "e731c5a963fc245221a417fef057880a342b950e6ebc61afb81b3e7603a5eef8",
+    "build/verification/text-visibility/1789238448091402800/talkback-first-failure.txt": "1f37110f3c5cb6e4df1158602c98e9b73ce2c5f29a378c4ba1802f5fdb1944fa",
+    "build/verification/text-visibility/1789238448091402800/talkback-first-pass-feedback.png": "78926687703421ca73c85a90281e70c59b4f60a7e2be7c9c5cf1f128809b250d",
+    "build/verification/text-visibility/1789238448091402800/talkback-first-pass-instrumentation.txt": "8002dbfae5bcc465d0299cbe0173f7a93b859dd6f8f368e5b7c7473d730d6297",
+    "build/verification/text-visibility/1789238448091402800/talkback-first-pass-results.json": "000c539f663b1925c6fe6ce7f54b0659bffcd357774e2f83e84cd6440c1620a9",
+    "build/verification/text-visibility/1789238448091402800/talkback-second-failure.txt": "c46f4a9277dfd90029d26c6a35152e1c6d239af242af389eb8ec974de2bf62ec",
+    "build/verification/text-visibility/1789238448091402800/talkback-second-pass-feedback.png": "522ff0e5f8b5bf812059e9ee6f339a30864e951116db998702b78891b5534d52",
+    "build/verification/text-visibility/1789238448091402800/talkback-second-pass-instrumentation.txt": "027f0d2e5c15ae8540161546f20252eed6ef92e25deaf23ec4f8482d75fda92d",
+    "build/verification/text-visibility/1789238448091402800/talkback-second-pass-results.json": "000c539f663b1925c6fe6ce7f54b0659bffcd357774e2f83e84cd6440c1620a9",
+    "build/verification/text-visibility/before.txt": "c336afdf3f47988c66c04f1a5a0edc3d32f1b86e6377041747a006cc98b6b568",
+    "build/verification/text-visibility/link-before-deeper-scroll.txt": "fc20ba744af31f4c897a7c1c910d502c1e27def10dc8a17ef8ac0861fab4ee83",
+    "phone/build/test-results/testDebugUnitTest/TEST-dev.wilson.pacewatch.phone.PhoneAccountTest.xml": "4261010c0c0a5e95170cec4f67839bfb83625544b7820316eb7ab733e3b88c8a",
+    "phone/build/test-results/testDebugUnitTest/TEST-dev.wilson.pacewatch.phone.PhoneArchitectureTest.xml": "1e23b8c7d33f00320aed6502d3018150c1bab027919d57055b2aeaef2f1fb8cd",
+    "phone/build/test-results/testDebugUnitTest/TEST-dev.wilson.pacewatch.phone.PhonePresentationTest.xml": "f4d7ab67afd840c6c72df61e4e15a3db610919001314532025d0d205f2238ba8",
+    "phone/build/test-results/testDebugUnitTest/TEST-dev.wilson.pacewatch.phone.RunnaPasswordAuthTest.xml": "8f2e87af7bc13a70a25e8168a2e84232bd2ec878ee30dfcb8a3f98cdf09abd71"
+  }
+}

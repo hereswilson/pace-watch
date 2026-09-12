@@ -1,4 +1,6 @@
-"""Actual taps through enlarged account flows, using only the isolated debug repository."""
+"""Synthetic account tap/reachability checks, not full-text visibility acceptance.
+Native PhoneAccountUiTest + TextVisibilityTest supply text-layout checks.
+"""
 import argparse
 import hashlib
 import json
@@ -112,10 +114,10 @@ try:
         u.shot(f"signed-out-{scale}")
         results.append({"fontScale": scale, "passed": True})
         print(f"Enlarged account flow {scale}: passed", flush=True)
-    (u.OUT / "results.json").write_text(json.dumps({"cases": results, "syntheticOnly": True, "liveService": False}, indent=2))
+    (u.OUT / "results.json").write_text(json.dumps({"fullTextVisibilityVerified": False, "cases": results, "syntheticOnly": True, "liveService": False}, indent=2))
 finally:
     if args.long_watch:
-        (u.OUT / "results.json").write_text(json.dumps({"passed": len(results)==3, "cases": results, "apkSha256": hashlib.sha256(apk.read_bytes()).hexdigest(), "scope": "Synthetic long-watch confirmation and cancel/retry via actual taps; no account transport."}, indent=2))
+        (u.OUT / "results.json").write_text(json.dumps({"fullTextVisibilityVerified": False, "passed": len(results)==3, "cases": results, "apkSha256": hashlib.sha256(apk.read_bytes()).hexdigest(), "scope": "Synthetic long-watch confirmation and cancel/retry via actual taps; no account transport."}, indent=2))
         u.adb("shell", "am", "force-stop", "dev.wilson.pacewatch")
     if original == "null": u.adb("shell", "settings", "delete", "system", "font_scale")
     else: u.adb("shell", "settings", "put", "system", "font_scale", original)

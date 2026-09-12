@@ -22,7 +22,9 @@ def hardware_gesture(name):
         assert "OK" in call("emu", "event", "mouse", str(x), "1200", "0", str(down))
     if name == "next":
         try:
-            for x in range(350, 751, 50):
+            # Each emulator event is a host ADB round trip. Dense steps can turn a
+            # swipe into slow touch exploration on a loaded host.
+            for x in (350, 550, 750):
                 touch(x, 1)
                 time.sleep(.01)
         finally: touch(750, 0)
@@ -51,8 +53,11 @@ def instrument():
             marker = "INSTRUMENTATION_STATUS: hardwareGesture="
             if marker in line:
                 name = line.split(marker, 1)[1].strip()
+                began = time.perf_counter()
                 hardware_gesture(name)
-                print(f"Sent hardware gesture: {name}", flush=True)
+                elapsed = time.perf_counter() - began
+                output.append(f"Host hardware gesture {name}: {elapsed:.3f}s\n")
+                print(f"Sent hardware gesture: {name} ({elapsed:.3f}s)", flush=True)
         process.wait(timeout=5)
         return "".join(output)
     finally:

@@ -1,4 +1,6 @@
-"""Synthetic account and real backup-home layout checks on the phone emulator only."""
+"""Phone XML reachability and keyboard checks; bounds do not certify unclipped text.
+Native PhoneAccountUiTest + TextVisibilityTest supply text-layout checks.
+"""
 import json
 from pathlib import Path
 import re
@@ -83,7 +85,7 @@ try:
         u.tap("Back")
         results.append({"fontScale": scale, "homeActionsReachable": True, "accountActionsReachable": True, "keyboardOpened": True})
         print(f"Phone layout {scale}: passed", flush=True)
-    (u.OUT / "results.json").write_text(json.dumps({"passed": True, "size": [width,height], "cases": results, "scope": "Synthetic account layout, real home; no credentials entered or live service acceptance"}, indent=2))
+    (u.OUT / "results.json").write_text(json.dumps({"fullTextVisibilityVerified": False, "passed": True, "size": [width,height], "cases": results, "scope": "Synthetic account layout, real home; no credentials entered or live service acceptance"}, indent=2))
 finally:
     if original == "null": u.adb("shell", "settings", "delete", "system", "font_scale")
     else: u.adb("shell", "settings", "put", "system", "font_scale", original)

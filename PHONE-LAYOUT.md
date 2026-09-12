@@ -49,3 +49,22 @@ On the same f75c6f5 APK, `tools/phone_account_layout.py` passes at text scales 1
 This closes those enlarged flow/layout cases without runtime edits. The bounded fixture's observed screen and system-bar geometry are now enforced at startup; that guard was checked separately after the successful journeys. Font scale returned to 1.0. [Evidence and limits](verification/phone-account-layout.json). Existing unit/instrumentation evidence is retained rather than rerunning unchanged code for this new UI-only diagnostic script.
 
 Long watch-name confirmation now passes at 100/130/200% after moving the selected name from the truncating dialog title into its message body. All three consent screenshots were inspected; Cancel and synthetic confirmation paths pass, as do five targeted PhoneAccountUiTest regressions. See verification/phone-long-watch-layout.json. Full post-link feedback visibility is not established: at 200%, its screenshot shows only the end of the message above the form, although the XML text match passed. Preserve this as a separate open flow/layout issue; current live linkage remains unverified.
+
+
+## Full-text acceptance and completion positioning (T2 / U1)
+
+The earlier XML reachability passes above did not establish complete visible text. Three native negative fixtures reproduced the false positive for ancestor clipping, fixed-height clipping and ellipsis. The new checker uses [TextView layout](https://developer.android.com/reference/android/widget/TextView) and [Layout line extents and ellipsis](https://developer.android.com/reference/android/text/Layout), comparing all lines against the view's local visible region. Existing account message assertions use this checker after layout. XML-only scripts now report `fullTextVisibilityVerified: false` and remain useful for tap/keyboard reachability.
+
+A regression with the selected watch button scrolled near the top failed on completed link feedback. The activity now requests visibility for a changed, nonempty completed message after layout, without requesting input/accessibility focus. It ignores a deferred request if the message has since changed. Two dedicated success/error cases assert full automatic visibility without another test scroll and verify Back finishes asynchronously.
+
+Build the phone debug and test APKs, then run:
+
+```powershell
+python tools/phone_text_visibility.py --serial emulator-5556
+```
+
+The driver requires an emulator, verifies the phone surface and installed APK hashes, runs seven existing/new account cases plus four clipping fixtures at 100/130/200%, verifies the actual resource font scale, captures synthetic feedback, and restores the previous scale. Raw output uses a unique directory. [Current evidence](verification/phone-text-visibility.json) records all 33 passing executions, six individually inspected success/error captures, 20 passing phone JVM tests, four semantics/inset cases, and build/lint results. Scrolled surrounding text is allowed; every line of the target feedback is visible. Single-line email fields retain their normal horizontal scrolling.
+
+The real TalkBack navigation probe initially failed twice before account interaction: its injected swipe focused a password field. Reducing nine emulator mouse positions to three keeps the same horizontal path while reducing host round trips; measured final swipes took about 0.2 seconds and two unchanged navigation/activation assertions pass. This supports a driver timing explanation, not proof of an Android defect. Both failures and final logs are retained. The final blank-input feedback screenshot was inspected. Polite live-region metadata remains present; spoken-output quality and other screen-reader flows are still open under U2.
+
+This closes the scoped text-clipping/feedback issue, not the complete UI inventory or current live Runna journey. Current release reconciliation remains a later gate.
