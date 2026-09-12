@@ -1,0 +1,56 @@
+{
+  "baseCommit": "8f84917",
+  "status": "Legacy upload snapshot normalization locally verified; M1 local contract closed",
+  "red": {
+    "failures": 2,
+    "controlPasses": 1,
+    "outputSha256": "a681bb43ccc1ba13080bb410e6fd700b532f938f773db674eb2cab5211c9fa69",
+    "artifacts": {
+      "dev.wilson.pacewatch": "63345a241b8db4a24a8c5a18eff3671f9b39255cfc986e02af9ca11cdf36bf7c",
+      "dev.wilson.pacewatch.test": "dd02d6d70baa4771f89f5cd343e80448c8592bd9d6a3087b4538d6fb0abe0f71"
+    },
+    "sourceSnapshots": [
+      "red-UploadFiles.kt",
+      "red-RunUploadQueueTest.kt"
+    ]
+  },
+  "finalNative": {
+    "tests": 18,
+    "outputSha256": "9d4a3ae14456a6503e4d115aaa2eb4e9a5e19458628e9757e571b547323d9091",
+    "artifacts": {
+      "installedSha256": {
+        "dev.wilson.pacewatch": "06871a8b07a2fda7ab8d106bc48f53041d17facbe447c81b9d65ffd4d2391aac",
+        "dev.wilson.pacewatch.test": "19e7c2c840a058cce62eef7da2362b20279d332fd0074390cb9561865153aa24"
+      },
+      "fingerprint": "google/sdk_gwear_x86_64/emu64xa:17/CP2A.260330.028.E2/15706224:user/release-keys"
+    },
+    "sourceSha256": {
+      "app/src/main/java/dev/wilson/pacewatch/data/UploadFiles.kt": "d6b76737d8c34a076b357bfd26546382e55b75bf534186e9ad83a43223f2c2cc",
+      "app/src/main/java/dev/wilson/pacewatch/data/LegacyUploadElevation.kt": "e26754095eeecaa844d6e12b94c394846e91eb376e8a3a6505f01aac9eed952b",
+      "app/src/androidTest/java/dev/wilson/pacewatch/RunUploadQueueTest.kt": "565b4f2b32cdea89a178f74cde51c54b24564ab8ae7512d915b0840d2a9079f6"
+    }
+  },
+  "acceptance": [
+    "Known MAX_VALUE waypoint altitude and saturated summary extrema omitted only in new upload snapshots.",
+    "Original source bytes, unrelated metadata, measured altitude and valid snapshots preserved.",
+    "Matching separately retained native ascent survives, including zero; absent/mismatched provenance cannot invent ascent.",
+    "Corrected snapshot size, SHA-256, signing MD5 and multipart contents verified through synthetic queue transport.",
+    "Cancellation and parser-limit failure preserve previous published snapshot and source, clean both temporary files; cancellation retry succeeds.",
+    "Existing queue snapshot remains immutable after original source changes."
+  ],
+  "limits": [
+    "No fresh Runna request or Pace Insights acceptance.",
+    "No correction of already-frozen queue entries or original recordings.",
+    "Known sentinel repair does not reconstruct historical altitude or infer missing gain.",
+    "Route structure streams with depth/scalar/output limits. JsonReader materializes individual strings before checking their length; no constant-memory claim for arbitrary scalar input.",
+    "Release runtime upload behavior and final performance remain G1/P2."
+  ],
+  "buildNotes": [
+    "Debug app/test, JVM task and debug lint passed. Gradle reused up-to-date JVM results.",
+    "One combined debug-test/localReleaseProbe command failed at task selection because the flag selects release instrumentation; corrected to separate configurations."
+  ],
+  "releaseBuild": {
+    "build": "Optimized local release assemble and lint passed; no runtime upload acceptance claimed",
+    "apkSha256": "1e2b3c0d27698262a8ac4b0bc7802f51da7207942e85d3e21c75b0c8eae08af5"
+  }
+}

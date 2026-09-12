@@ -38,6 +38,7 @@ class RunUploadQueueTest {
     @Volatile private var remote: JSONObject? = null
     @Volatile private var posts = 0
     @Volatile private var signs = 0
+    private var expectedUpload: String? = null
     @Volatile private var postCode = 204
     @Volatile private var loseResponse = false
     private var postEntered: java.util.concurrent.CountDownLatch? = null
@@ -147,7 +148,7 @@ class RunUploadQueueTest {
                                 request.body!!.contentType().toString().contains("boundary=")
                             )
                             assertTrue(text.contains("filename=\"$id.json\""))
-                            assertTrue(text.contains(payload.toString()))
+                            assertTrue(text.contains(expectedUpload ?: payload.toString()))
                             assertTrue(text.indexOf("name=\"key\"") < text.indexOf("name=\"file\""))
                             postEntered?.countDown()
                             postRelease?.let {
@@ -215,6 +216,177 @@ class RunUploadQueueTest {
         if (::recorded.isInitialized) recorded.close()
         if (::dbName.isInitialized) context.deleteDatabase(dbName)
         if (::root.isInitialized) root.deleteRecursively()
+    }
+
+    private fun legacySource(gain: Double = Double.MAX_VALUE): File {
+        val workout = payload.getJSONObject("workout")
+        workout
+            .getJSONObject("summary")
+            .put("minElevation", 100)
+            .put("maxElevation", Int.MAX_VALUE)
+            .put("totalElevationGain", gain)
+        workout.put(
+            "waypoints",
+            JSONArray()
+                .put(
+                    JSONObject()
+                        .put("latitude", 40.0)
+                        .put("longitude", -88.0)
+                        .put("elevation", 100.0)
+                )
+                .put(
+                    JSONObject()
+                        .put("latitude", 40.00001)
+                        .put("longitude", -88.0)
+                        .put("elevation", Double.MAX_VALUE)
+                ),
+        )
+        workout.put("privateNote", "Keep 2147483647 and elevation in this note")
+        workout.put("plannedWorkoutMetadata", JSONObject().put("elevation", Double.MAX_VALUE))
+        return File(root, "outbox/$id.json").also { it.writeText(payload.toString()) }
+    }
+
+    @Test
+    fun legacyAltitudeSnapshotPreservesSourceAndHashesTheCorrectedBytes() {
+        val source = legacySource()
+        val original = source.readBytes()
+        val snapshot = files.snapshot(id) {}
+        val bytes = files.file(id).readBytes()
+        val workout = JSONObject(String(bytes, Charsets.UTF_8)).getJSONObject("workout")
+        assertFalse(workout.getJSONArray("waypoints").getJSONObject(1).has("elevation"))
+        assertEquals(
+            100.0,
+            workout.getJSONArray("waypoints").getJSONObject(0).getDouble("elevation"),
+            0.0,
+        )
+        assertEquals(100, workout.getJSONObject("summary").getInt("minElevation"))
+        assertFalse(workout.getJSONObject("summary").has("maxElevation"))
+        assertFalse(workout.getJSONObject("summary").has("totalElevationGain"))
+        assertEquals(
+            Double.MAX_VALUE,
+            workout.getJSONObject("plannedWorkoutMetadata").getDouble("elevation"),
+            0.0,
+        )
+        assertEquals("Keep 2147483647 and elevation in this note", workout.getString("privateNote"))
+        assertArrayEquals(original, source.readBytes())
+        assertEquals(bytes.size.toLong(), snapshot.size)
+        assertEquals(
+            Base64.getEncoder()
+                .encodeToString(java.security.MessageDigest.getInstance("MD5").digest(bytes)),
+            snapshot.md5,
+        )
+        files.verify(id, snapshot.sha256, snapshot.size) {}
+        assertEquals(0, signs)
+        assertEquals(0, posts)
+    }
+
+    @Test
+    fun validSnapshotRemainsByteIdenticalAndExistingQueueSnapshotIsNotReplaced() = runBlocking {
+        payload.put("unrelated", JSONObject().put("elevation", Double.MAX_VALUE))
+        val source = File(root, "outbox/$id.json").also { it.writeText(payload.toString()) }
+        val original = source.readBytes()
+        val first = queue.enqueue(id)
+        assertArrayEquals(original, files.file(id).readBytes())
+        legacySource()
+        val second = queue.enqueue(id)
+        assertEquals(first.sha256, second.sha256)
+        assertArrayEquals(original, files.file(id).readBytes())
+    }
+
+    @Test
+    fun separatelyRetainedNativeGainIncludingZeroSurvivesLegacyRepair() {
+        for (gain in listOf(0.0, 12.0)) {
+            legacySource(gain)
+            File(root, "metrics/$id.json").apply {
+                parentFile!!.mkdirs()
+                writeText(JSONObject().put("nativeElevationGainMeters", gain).toString())
+            }
+            files.snapshot(id) {}
+            val summary =
+                JSONObject(files.file(id).readText())
+                    .getJSONObject("workout")
+                    .getJSONObject("summary")
+            assertEquals(gain, summary.getDouble("totalElevationGain"), 0.0)
+            assertFalse(summary.has("maxElevation"))
+        }
+    }
+
+    @Test
+    fun cancelledNormalizationPreservesPublishedSnapshotAndAllowsRetry() {
+        files.snapshot(id) {}
+        val published = files.file(id).readBytes()
+        val source = legacySource()
+        val original = source.readBytes()
+        val normalized = File(root, "uploads/$id.json.tmp.normalized")
+        try {
+            files.snapshot(id) {
+                if (normalized.exists()) throw CancellationException("during normalization")
+            }
+            fail("Expected cancellation in normalization")
+        } catch (_: CancellationException) {}
+        assertArrayEquals(published, files.file(id).readBytes())
+        assertArrayEquals(original, source.readBytes())
+        assertFalse(normalized.exists())
+        assertFalse(File(root, "uploads/$id.json.tmp").exists())
+        val retry = files.snapshot(id) {}
+        files.verify(id, retry.sha256, retry.size) {}
+        assertFalse(published.contentEquals(files.file(id).readBytes()))
+        assertArrayEquals(original, source.readBytes())
+    }
+
+    @Test
+    fun legacyQueueSignsAndPostsCorrectedBytesWithoutChangingSource() = runBlocking {
+        val source = legacySource()
+        val original = source.readBytes()
+        val row = queue.enqueue(id)
+        expectedUpload = files.file(id).readText()
+        val corrected = JSONObject(expectedUpload!!).getJSONObject("workout")
+        assertFalse(corrected.getJSONArray("waypoints").getJSONObject(1).has("elevation"))
+        assertFalse(corrected.getJSONObject("summary").has("totalElevationGain"))
+        files.verify(id, row.sha256, row.size) {}
+        queue.process(id)
+        assertEquals(1, signs)
+        assertEquals(1, posts)
+        assertEquals("checking", queue.status(id)!!.phase)
+        assertArrayEquals(original, source.readBytes())
+    }
+
+    @Test
+    fun normalizationLimitFailurePreservesSourceAndPublishedSnapshot() {
+        files.snapshot(id) {}
+        val published = files.file(id).readBytes()
+        val source = legacySource()
+        payload.getJSONObject("workout").put("privateNote", "x".repeat(16385))
+        source.writeText(payload.toString())
+        val original = source.readBytes()
+        try {
+            files.snapshot(id) {}
+            fail("Expected oversized normalization string to fail")
+        } catch (expected: IllegalArgumentException) {
+            assertEquals("String exceeds normalization limit", expected.message)
+        }
+        assertArrayEquals(original, source.readBytes())
+        assertArrayEquals(published, files.file(id).readBytes())
+        assertFalse(File(root, "uploads/$id.json.tmp").exists())
+        assertFalse(File(root, "uploads/$id.json.tmp.normalized").exists())
+        assertEquals(0, signs)
+        assertEquals(0, posts)
+    }
+
+    @Test
+    fun unmatchedNativeGainIsNotInventedDuringLegacyRepair() {
+        legacySource(12.0)
+        File(root, "metrics/$id.json").apply {
+            parentFile!!.mkdirs()
+            writeText("{\"nativeElevationGainMeters\": 15.0}")
+        }
+        files.snapshot(id) {}
+        assertFalse(
+            JSONObject(files.file(id).readText())
+                .getJSONObject("workout")
+                .getJSONObject("summary")
+                .has("totalElevationGain")
+        )
     }
 
     @Test
