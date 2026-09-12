@@ -1,7 +1,7 @@
 package dev.wilson.pacewatch.domain
 
 import java.util.UUID
-import kotlin.math.max
+import kotlin.math.*
 import org.json.JSONArray
 import org.json.JSONObject
 
@@ -421,7 +421,7 @@ class RunSession(
         }
     }
 
-    fun location(at: Long, lat: Double, lon: Double, elevation: Double, accuracy: Double) {
+    fun location(at: Long, lat: Double, lon: Double, elevation: Double, accuracy: Double?) {
         if (
             ended ||
                 at < start ||
@@ -431,6 +431,7 @@ class RunSession(
                 lat !in -90.0..90.0 ||
                 lon !in -180.0..180.0 ||
                 !elevation.isFinite() ||
+                accuracy == null ||
                 !accuracy.isFinite() ||
                 accuracy !in 0.0..50.0
         )
@@ -463,11 +464,35 @@ class RunSession(
         if (!elevation.isFinite() || !accuracy.isFinite() || accuracy < 0 || accuracy > 50) return
         // Historical batches use the recorded pause timeline, not callback arrival state.
         var active = true
+        var pausedSincePreviousFix = false
         for (i in 0 until events.length()) {
             val e = events.getJSONArray(i)
-            if (e.getLong(0) <= at) active = e.getInt(1) == 1
+            if (e.getLong(0) <= at) {
+                active = e.getInt(1) == 1
+                if (!active && e.getLong(0) >= lastSample) pausedSincePreviousFix = true
+            }
         }
         if (!active) return
+        val previous = lastPoint
+        if (
+            previous != null && !pausedSincePreviousFix && at - lastSample <= ROUTE_METRIC_WINDOW_MS
+        ) {
+            // A generous running bound, expanded by both reported horizontal errors.
+            // This filters route coordinates only; Health Services owns distance and pace.
+            val allowance =
+                20.0 * ((at - lastSample) / 1000.0) + previous.getDouble("accuracy") + accuracy
+            if (
+                geodesicMeters(
+                    previous.getDouble("latitude"),
+                    previous.getDouble("longitude"),
+                    lat,
+                    lon,
+                ) > allowance
+            ) {
+                droppedRouteSamples++
+                return
+            }
+        }
         lastSample = at
         minElevation = minOf(minElevation, elevation)
         maxElevation = max(maxElevation, elevation)
@@ -489,6 +514,15 @@ class RunSession(
         }
         points.put(point)
         lastPoint = point
+    }
+
+    private fun geodesicMeters(lat1: Double, lon1: Double, lat2: Double, lon2: Double): Double {
+        val p1 = Math.toRadians(lat1)
+        val p2 = Math.toRadians(lat2)
+        val dLat = sin((p2 - p1) / 2)
+        val dLon = sin(Math.toRadians(lon2 - lon1) / 2)
+        val haversine = dLat * dLat + cos(p1) * cos(p2) * dLon * dLon
+        return 2 * 6_371_000.0 * asin(sqrt(haversine.coerceIn(0.0, 1.0)))
     }
 
     fun openLap(at: Long): JSONObject? {

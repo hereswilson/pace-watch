@@ -179,8 +179,11 @@ class SensorReplayTest {
         assertTrue(apply(s, 2, listOf(delta(2), speed(2), jumped)))
         assertEquals(6.0, s.distance, 0.0)
         assertEquals(3.0, s.currentPace.speedAt(epoch + 2000)!!, 0.0)
-        assertEquals(41.0, s.points.getJSONObject(1).getDouble("latitude"), 0.0)
-        assertEquals(6.0, s.points.getJSONObject(1).getDouble("distance"), 0.0)
+        assertEquals(1, s.points.length())
+        assertEquals(1, s.droppedRouteSamples)
+        assertTrue(apply(s, 3, listOf(delta(3), speed(3), location(3))))
+        assertEquals(2, s.points.length())
+        assertEquals(9.0, s.points.getJSONObject(1).getDouble("distance"), 0.0)
     }
 
     @Test

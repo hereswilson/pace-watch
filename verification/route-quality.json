@@ -1,0 +1,148 @@
+{
+  "status": "Horizontal filtering locally verified; M1 elevation acceptance remains open",
+  "baseCommit": "b03bd26",
+  "sourceSha256": {
+    "core/src/main/kotlin/dev/wilson/pacewatch/domain/RunSession.kt": "e27bcd077865d23ec04fd3e1f912b622ed05232166bc72fb217ebfe4477f9d3d",
+    "app/src/main/java/dev/wilson/pacewatch/platform/ExerciseMetrics.kt": "d55ac5fee0a42fd962bec1e665ec7c1aaeda178f9c71d0745b47a120c812518c",
+    "core/src/test/kotlin/dev/wilson/pacewatch/RouteQualityTest.kt": "c3b453a2ceeedabb61633afb5a9b9cfe0ccbccdcde4bca88121049a77f984d68",
+    "app/src/test/java/dev/wilson/pacewatch/RoutePreviewTest.kt": "0c0d21c59c87512ba0e1b8639e7762ebe1e87df65efc8fad5153226445d56ff9",
+    "app/src/androidTest/java/dev/wilson/pacewatch/SensorReplayTest.kt": "0b9aa85e4ea38352ce5c3ddb9ede6bc9f81daecc01b1479952287224baf018a8"
+  },
+  "jvm": {
+    "core": {
+      "counts": {
+        "tests": 13,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "execution": "executed this increment"
+    },
+    "app": {
+      "counts": {
+        "tests": 175,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "execution": "executed this increment"
+    },
+    "backup": {
+      "counts": {
+        "tests": 11,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "execution": "reused unchanged result"
+    }
+  },
+  "failuresRetained": [
+    "Two of four new core tests failed on original production code: huge and hundreds-of-metres short jumps retained. See red-core.xml.",
+    "Two older assertions conflicted with new policy. Jump-survival characterization now requires rejection; coordinate bounds checked independently of pole-to-pole motion. Every invalid-input and native-metric assertion preserved. See prior-characterization-failures.xml.",
+    "First implementation compile failed due to a misplaced pause-tracking local variable; corrected before passing checks."
+  ],
+  "native": {
+    "rawDirectory": "build/verification/route-quality/1789242451439477300",
+    "report": {
+      "passed": true,
+      "artifacts": {
+        "app": "61864d120ca32d6977f616bf0cd2e3c506ab176a47613ea725e6e1b4a25b67c6",
+        "test": "efb356ef3807e6264fbb955d319c6174392cabcfa6cebf547f5854546c33edbc"
+      },
+      "classes": "dev.wilson.pacewatch.SensorReplayTest,dev.wilson.pacewatch.RouteStorageTest,dev.wilson.pacewatch.TcxExportTest",
+      "scope": "API37 Wear emulator debug native replay, route storage and TCX export; no physical sensor or optimized release acceptance."
+    },
+    "passedTests": 19
+  },
+  "optimizedRelease": {
+    "rawDirectory": "build/verification/release-instrumentation/1789242681849336100",
+    "report": {
+      "passed": true,
+      "renamedProductionTypes": 373,
+      "installedSha256": {
+        "dev.wilson.pacewatch": "c8bbdf5a59b3f27d814f4d865b0addfbcc69145dfebd05ec9d1c98ccc22b1e0d",
+        "dev.wilson.pacewatch.releaseprobe": "65e896fae00ac94a21d85f68b470e0cbe43b9c10c88eac88be36f238f5a95a48",
+        "dev.wilson.pacewatch.releaseprobe.test": "3d58a41da0baca9d5c6115f345cc50a25b002661f480874a51161033027d9cd7"
+      },
+      "journey": {
+        "passed": true,
+        "targetApp": "dev.wilson.pacewatch",
+        "runnerHost": "dev.wilson.pacewatch.releaseprobe",
+        "targetDebuggable": false,
+        "runnerPid": 23433,
+        "targetPids": [
+          "23485"
+        ],
+        "runningLabels": [
+          "Free run",
+          "RUN AVERAGE",
+          "10:16 /\u2060mi",
+          "Target 8:51 - 10:27 /\u2060mi",
+          "Now 12:00 /\u2060mi",
+          "0.02 mi so far",
+          "Speed up",
+          "Pause"
+        ],
+        "summaryLabels": [
+          "SAVED ON WATCH",
+          "0.03 mi",
+          "0:15",
+          "10:01 /\u2060mi average",
+          "Done",
+          "Review splits"
+        ],
+        "historyEntry": "Sep 12, 15:51\nPace Watch run",
+        "reopenedLabels": [
+          "SAVED ON WATCH",
+          "0.03 mi",
+          "0:15",
+          "10:01 /\u2060mi average",
+          "Done",
+          "Review splits"
+        ],
+        "reopenedAfterProcessRestart": true
+      },
+      "mappingSha256": "00b248f64fadd76061880169d2df2141682a120581ea55d7547db953db4978a2",
+      "servicesAfter": "ACTIVITY MANAGER SERVICES (dumpsys activity services)\n  (nothing)\n"
+    },
+    "visualInspection": "Running and saved inspected. Automatic reopened.png mostly blank/incomplete despite passing labels; retained. Later woke emulator, verified saved-summary labels, recaptured reopened-settled.png and visually inspected matching distance/duration/pace. U2 capture readiness remains open."
+  },
+  "builds": "Formatting, debug build/test APK and lint, release build and lint passed. Phone and complete Android suites not rerun.",
+  "policy": {
+    "maxRunningMetersPerSecond": 20,
+    "maxComparisonGapMillis": 15000,
+    "maxHorizontalErrorMeters": 50,
+    "uncertaintyAllowance": "sum of both reported error radii",
+    "unknownAccuracy": "null rejected, no fabricated 51-metre value",
+    "nativeDistanceAndPace": "unchanged",
+    "pause": "resets comparison, including pause at prior-fix timestamp"
+  },
+  "limitations": [
+    "Local running heuristic; bad initial/reacquired fixes and slow drift remain possible.",
+    "Elevation noise/spikes at valid coordinates remain open.",
+    "No API30 or physical Samsung rerun. Unknown-accuracy route rejection preserved.",
+    "Injected outliers verified with JVM/debug-native tests; optimized normal journey is not optimized fault injection.",
+    "Performance evidence identifies earlier APKs, not budgets for this changed release."
+  ],
+  "p2RunnerInvestigation": {
+    "baseCommit": "b03bd26",
+    "result": "Existing test APK processing already applies the production mapping; adding testProguardFiles alone cannot restore the removed Trace entry point.",
+    "traceFailure": "build/verification/release-instrumentation/original-runner-current-crash.txt",
+    "testConfigurationHasApplyMapping": true,
+    "testConfigurationDisablesTestOptimization": true,
+    "productionRunSessionRenamedTo": "N2.o",
+    "traceHasNoRetainedClassMapping": true,
+    "rawDirectory": "build/verification/route-quality",
+    "action": "No speculative test keep rules or production keep rules added. P2 long workload fixture remains unresolved; advance independent M1 route-quality work.",
+    "appMappingNormalizedTextSha256": "bc27fca9190e6da542b48b35652697745aa44e9ed90fa3c665aa8786186249a5"
+  },
+  "rawEvidenceSha256": {
+    "build/verification/route-quality/red-core.xml": "d1d8dacc0af0352024f283c40535693109e1fed83a482e3ae4a35e43376cac58",
+    "build/verification/route-quality/prior-characterization-failures.xml": "a74e3279fcb42bf2bb5cea45ec67d8ff695aaaff4463590ccbbe45ebad8f3552",
+    "build/verification/release-instrumentation/1789242681849336100/report.json": "a074fe9088659511cdf6d0e48a04776408691fef2ce2d530531eacd3c0ca241b",
+    "build/verification/release-instrumentation/1789242681849336100/reopened.png": "a95d7c39428f12d94342e96d195a9855e02c8082207d3d8a5bba0ef717f346b3",
+    "build/verification/release-instrumentation/1789242681849336100/reopened-settled.png": "ba183e2c85624af839dff30ac06572bf563c9a14d6f18c351b01e079f806ba5c",
+    "build/verification/route-quality/1789242451439477300/instrumentation.txt": "47e015332fcaf36210c0dd208ca6722e7ea1f32e66fae763639dbbcd32fe93b3"
+  }
+}

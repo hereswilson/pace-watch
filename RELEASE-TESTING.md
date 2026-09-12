@@ -34,3 +34,9 @@ This black-box journey does not repair or replace every internal app instrumenta
 ## Verified result
 
 Final run `1789237452567375800` passes all journey assertions. Running, saved and reopened screenshots were individually inspected; summary distance, duration and average match after restart. Earlier passing assertion runs had premature blank-content screenshots; accessibility idle alone did not resolve capture timing. The final helper waits an additional second for rendering before evidence capture. This delay is not a performance acceptance measurement. Native sensors are emulator-generated, not outdoor measurements. T2 and U2 retain broader rendered-visibility and UI acceptance work.
+
+## Internal-runner investigation during P2
+
+Inspection at b03bd26 confirmed that the existing releaseAndroidTest configuration already applies the app's R8 mapping and disables optimization of the test code. RunSession is renamed in the app mapping; Trace has inlined method records but no retained class entry. The crash therefore cannot be treated as evidence that test mapping was simply never configured. Adding testProguardFiles alone does not recreate an app entry point removed by optimization. No speculative test rules, production keep rules or copied SDK classes were added.
+
+The preserved configuration and test mapping are under build/verification/route-quality/prior-release-test-configuration.txt and prior-release-test-mapping.txt, with the prior crash under release-instrumentation. This narrows the unresolved P2 fixture problem; it does not certify that every possible internal-test setup is impossible. The independent host remains the supported optimized UI test path.
