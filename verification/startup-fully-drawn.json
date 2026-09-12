@@ -1,0 +1,56 @@
+{
+  "serial": "emulator-5554",
+  "sdk": "37",
+  "product": "sdk_gwear_x86_64",
+  "screenSize": "Physical size: 498x498",
+  "screenDensity": "Physical density: 340",
+  "fontScale": "1.0",
+  "releaseApkSha256": "45a257d04c04cb1855a511307f53f7ebd18c92e475c9d8e8af60ab19ccf0121c",
+  "debuggable": false,
+  "metric": "cold-process initial display, force-stop then am start -W TotalTime",
+  "budgetsMs": {
+    "median": 1500,
+    "p90": 2500,
+    "maximum": 3000
+  },
+  "samplesMs": [
+    444,
+    246,
+    250,
+    268,
+    264,
+    259,
+    244,
+    282,
+    259,
+    276
+  ],
+  "fullyDrawnSamplesMs": [
+    479,
+    268,
+    275,
+    288,
+    277,
+    275,
+    260,
+    302,
+    269,
+    290
+  ],
+  "fullyDrawnBudgetsMs": {
+    "median": 1500,
+    "p90": 2500,
+    "maximum": 3000
+  },
+  "passed": true,
+  "observedMs": {
+    "median": 261.5,
+    "p90": 282,
+    "maximum": 444
+  },
+  "fullyDrawnObservedMs": {
+    "median": 276.0,
+    "p90": 302,
+    "maximum": 479
+  }
+}
