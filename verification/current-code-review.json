@@ -1,0 +1,96 @@
+{
+  "source_revision": "6ee1e5947fd96945a7df094c7026baf10dc85f7d",
+  "review_date": "2026-09-12",
+  "scope": "Fresh category-level static code/evidence review; local debug verify gate; no fresh Android/live/release/physical acceptance",
+  "a_plus_goal_complete": false,
+  "grades": {
+    "Running usefulness": {
+      "previous": "B",
+      "reviewed": "B"
+    },
+    "Measurement correctness": {
+      "previous": "A−",
+      "reviewed": "A−"
+    },
+    "UX flows": {
+      "previous": "B",
+      "reviewed": "B"
+    },
+    "Visual consistency and accessibility": {
+      "previous": "A−",
+      "reviewed": "B+"
+    },
+    "Reliability and data integrity": {
+      "previous": "A−",
+      "reviewed": "B"
+    },
+    "Performance": {
+      "previous": "B",
+      "reviewed": "B"
+    },
+    "Wear OS compatibility": {
+      "previous": "B",
+      "reviewed": "B"
+    },
+    "Interoperability and offline behavior": {
+      "previous": "C",
+      "reviewed": "C"
+    },
+    "Security and privacy": {
+      "previous": "A−",
+      "reviewed": "A−"
+    },
+    "Maintainability": {
+      "previous": "A−",
+      "reviewed": "A−"
+    },
+    "Test quality and diagnostics": {
+      "previous": "A−",
+      "reviewed": "B+"
+    },
+    "Delivery and support": {
+      "previous": "B",
+      "reviewed": "B"
+    }
+  },
+  "verify": {
+    "passed": true,
+    "tooling_tests_executed": 4,
+    "jvm_results": 207,
+    "jvm_unchanged_results_reused": true,
+    "native_tests_executed": 0
+  },
+  "source_sha256": {
+    "core/src/main/kotlin/dev/wilson/pacewatch/domain/RunSession.kt": "e50d9f0fb8b751a3d4af5d647d6e614a2c1a2555bfc28ff9ce534f9dc7852730",
+    "core/src/main/kotlin/dev/wilson/pacewatch/domain/CurrentPace.kt": "e92fa23683a6ca72dadcd03c5c58637fad4242b47632bf209ee8d85b5724388f",
+    "app/src/main/java/dev/wilson/pacewatch/platform/RunService.kt": "4df0b8a44d3b482ea8b71d3ca4f94291eed7224ed87b8b3b77074225278fe1a4",
+    "app/src/main/java/dev/wilson/pacewatch/platform/ExerciseAccess.kt": "d67c048c5f120c92149a2e6eee85ffddb9a0c1057ce379da45ec4fa7298d8572",
+    "app/src/main/java/dev/wilson/pacewatch/platform/ExerciseMetrics.kt": "801b2942c1aa8060ef9e5bb32eb2c8c10dac8306d5196d6986e3053249ad46e2",
+    "app/src/main/java/dev/wilson/pacewatch/data/RunUploadQueue.kt": "cb90bd207df8eeb7abd28edc82d53833e28271a1dd7f2bf59df3c908c738db0b",
+    "app/src/main/java/dev/wilson/pacewatch/data/RunUploadContract.kt": "7b15eeb6e1392e059fc4899b7a0547c82309e1ec9618c518fa59fc2b08701b9f",
+    "app/src/main/java/dev/wilson/pacewatch/data/RecordingDatabase.kt": "d27f700cf7e2464ca89c842576d5d3fc1e1c057a372cde156a9cd7f1738f37f7",
+    "app/src/main/java/dev/wilson/pacewatch/ui/PaceApp.kt": "17e728feeede7ebd341083fde42825a024470298d73852ac84b68ffd431dba21",
+    "app/src/main/java/dev/wilson/pacewatch/ui/WatchTheme.kt": "b7f247f61d2301cb646ab6cf743c7c03ba4d0d949bdb5d74a5e50fcc705ac467",
+    "phone/src/main/java/dev/wilson/pacewatch/phone/AccountActivity.kt": "02710fbdf43e21e29652074c5c878e9f41863c654f122a7935cac602a3337897",
+    "app/build.gradle.kts": "0762e5227c8696a91534936e593838da3b992aefb47c4f9bf9429062724f0b07",
+    "phone/build.gradle.kts": "e3bc8e1840f3c17febdd05b5c7422b0c2b0d9702b3305b12b3644936bf6f369d",
+    "build.gradle.kts": "d2a656ba930cc216a1106be6f3ff59ef1e3b411618c4142342d13173c0c23995"
+  },
+  "recent_evidence_sources": {
+    "cue-result-presentation": {
+      "core/src/main/kotlin/dev/wilson/pacewatch/contracts/Contracts.kt": true,
+      "app/src/main/java/dev/wilson/pacewatch/platform/WatchReadiness.kt": true,
+      "app/src/main/java/dev/wilson/pacewatch/presentation/RunViewModel.kt": true,
+      "app/src/main/java/dev/wilson/pacewatch/ui/PaceApp.kt": true,
+      "app/src/test/java/dev/wilson/pacewatch/PresentationTest.kt": true
+    },
+    "phone-long-watch-layout": {
+      "phone/src/main/java/dev/wilson/pacewatch/phone/AccountActivity.kt": true,
+      "phone/src/debug/java/dev/wilson/pacewatch/phone/AccountPreviewActivity.kt": true
+    }
+  },
+  "debug_apk_sha256": {
+    "app/build/outputs/apk/debug/app-debug.apk": "26487ccac2303703944ab08c2520392586ba53c3ac42e3fc8945987477e1dcc9",
+    "phone/build/outputs/apk/debug/phone-debug.apk": "8977d5e920e5835f2992d00eb56629fd552c1f575afd8c5924e9373ed3fba8f1"
+  }
+}
