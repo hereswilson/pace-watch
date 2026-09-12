@@ -1,0 +1,328 @@
+{
+  "scope": "Actual app-channel publishMotionEvent events in two previously captured traces, matched to exact raw gfxinfo windows. Event publication cadence is not hardware touch frequency, app consumption latency or proof of causality. No new benchmark or production change.",
+  "traces": {
+    "detail": {
+      "rateCounters": [
+        {
+          "name": "RefreshRateChangePending",
+          "value": "0.000000",
+          "samples": "73"
+        },
+        {
+          "name": "RenderRate",
+          "value": "60.000000",
+          "samples": "7369"
+        },
+        {
+          "name": "VsyncWorkDuration-app",
+          "value": "16666666.000000",
+          "samples": "73"
+        },
+        {
+          "name": "VsyncWorkDuration-sf",
+          "value": "15666666.000000",
+          "samples": "73"
+        }
+      ],
+      "traceSha256": "3fc3fae2107916bce427d716de8d5211ecd404864c2a408a2c0f06052f000740",
+      "appChannelEvents": 3786,
+      "windows": [
+        {
+          "workload": "control",
+          "repetition": 1,
+          "jankPercent": 0.0,
+          "gestures": 20,
+          "moves": 240,
+          "medianMovesPerGesture": 12.0,
+          "medianGestureMs": 410.763,
+          "medianMoveIntervalMs": 33.351,
+          "p95MoveIntervalMs": 38.006,
+          "minimumMoveIntervalMs": 28.914
+        },
+        {
+          "workload": "control",
+          "repetition": 2,
+          "jankPercent": 0.0,
+          "gestures": 20,
+          "moves": 240,
+          "medianMovesPerGesture": 12.0,
+          "medianGestureMs": 412.919,
+          "medianMoveIntervalMs": 33.659,
+          "p95MoveIntervalMs": 37.822,
+          "minimumMoveIntervalMs": 26.95
+        },
+        {
+          "workload": "control",
+          "repetition": 3,
+          "jankPercent": 0.0,
+          "gestures": 20,
+          "moves": 240,
+          "medianMovesPerGesture": 12.0,
+          "medianGestureMs": 410.519,
+          "medianMoveIntervalMs": 33.466,
+          "p95MoveIntervalMs": 36.708,
+          "minimumMoveIntervalMs": 24.14
+        },
+        {
+          "workload": "run",
+          "repetition": 1,
+          "jankPercent": 0.0,
+          "gestures": 20,
+          "moves": 478,
+          "medianMovesPerGesture": 24.0,
+          "medianGestureMs": 408.538,
+          "medianMoveIntervalMs": 16.683,
+          "p95MoveIntervalMs": 19.092,
+          "minimumMoveIntervalMs": 7.411
+        },
+        {
+          "workload": "run",
+          "repetition": 2,
+          "jankPercent": 0.34,
+          "gestures": 20,
+          "moves": 240,
+          "medianMovesPerGesture": 12.0,
+          "medianGestureMs": 410.087,
+          "medianMoveIntervalMs": 33.314,
+          "p95MoveIntervalMs": 36.436,
+          "minimumMoveIntervalMs": 26.435
+        },
+        {
+          "workload": "run",
+          "repetition": 3,
+          "jankPercent": 0.0,
+          "gestures": 20,
+          "moves": 240,
+          "medianMovesPerGesture": 12.0,
+          "medianGestureMs": 412.295,
+          "medianMoveIntervalMs": 33.227,
+          "p95MoveIntervalMs": 37.53,
+          "minimumMoveIntervalMs": 25.817
+        },
+        {
+          "workload": "run",
+          "repetition": 4,
+          "jankPercent": 0.0,
+          "gestures": 20,
+          "moves": 241,
+          "medianMovesPerGesture": 12.0,
+          "medianGestureMs": 412.171,
+          "medianMoveIntervalMs": 33.334,
+          "p95MoveIntervalMs": 36.923,
+          "minimumMoveIntervalMs": 24.473
+        },
+        {
+          "workload": "run",
+          "repetition": 5,
+          "jankPercent": 0.0,
+          "gestures": 20,
+          "moves": 240,
+          "medianMovesPerGesture": 12.0,
+          "medianGestureMs": 413.373,
+          "medianMoveIntervalMs": 33.313,
+          "p95MoveIntervalMs": 38.721,
+          "minimumMoveIntervalMs": 24.477
+        },
+        {
+          "workload": "run",
+          "repetition": 6,
+          "jankPercent": 0.0,
+          "gestures": 20,
+          "moves": 240,
+          "medianMovesPerGesture": 12.0,
+          "medianGestureMs": 412.083,
+          "medianMoveIntervalMs": 33.26,
+          "p95MoveIntervalMs": 37.053,
+          "minimumMoveIntervalMs": 25.793
+        },
+        {
+          "workload": "run",
+          "repetition": 7,
+          "jankPercent": 2.3,
+          "gestures": 20,
+          "moves": 240,
+          "medianMovesPerGesture": 12.0,
+          "medianGestureMs": 411.702,
+          "medianMoveIntervalMs": 33.315,
+          "p95MoveIntervalMs": 36.348,
+          "minimumMoveIntervalMs": 28.262
+        },
+        {
+          "workload": "run",
+          "repetition": 8,
+          "jankPercent": 1.2,
+          "gestures": 20,
+          "moves": 240,
+          "medianMovesPerGesture": 12.0,
+          "medianGestureMs": 412.507,
+          "medianMoveIntervalMs": 33.432,
+          "p95MoveIntervalMs": 36.914,
+          "minimumMoveIntervalMs": 23.147
+        },
+        {
+          "workload": "run",
+          "repetition": 9,
+          "jankPercent": 1.03,
+          "gestures": 20,
+          "moves": 240,
+          "medianMovesPerGesture": 12.0,
+          "medianGestureMs": 411.511,
+          "medianMoveIntervalMs": 33.359,
+          "p95MoveIntervalMs": 36.377,
+          "minimumMoveIntervalMs": 25.198
+        }
+      ]
+    },
+    "no-gfx": {
+      "rateCounters": [],
+      "traceSha256": "4474958ec936275e8e63f07babe94d1f5c208e6a86af56728af530520e23a0e6",
+      "appChannelEvents": 3695,
+      "windows": [
+        {
+          "workload": "control",
+          "repetition": 1,
+          "jankPercent": 0.0,
+          "gestures": 20,
+          "moves": 240,
+          "medianMovesPerGesture": 12.0,
+          "medianGestureMs": 411.979,
+          "medianMoveIntervalMs": 33.362,
+          "p95MoveIntervalMs": 37.082,
+          "minimumMoveIntervalMs": 26.083
+        },
+        {
+          "workload": "control",
+          "repetition": 2,
+          "jankPercent": 0.0,
+          "gestures": 20,
+          "moves": 240,
+          "medianMovesPerGesture": 12.0,
+          "medianGestureMs": 411.805,
+          "medianMoveIntervalMs": 33.43,
+          "p95MoveIntervalMs": 37.3,
+          "minimumMoveIntervalMs": 26.732
+        },
+        {
+          "workload": "control",
+          "repetition": 3,
+          "jankPercent": 0.19,
+          "gestures": 20,
+          "moves": 240,
+          "medianMovesPerGesture": 12.0,
+          "medianGestureMs": 412.349,
+          "medianMoveIntervalMs": 33.322,
+          "p95MoveIntervalMs": 36.239,
+          "minimumMoveIntervalMs": 27.392
+        },
+        {
+          "workload": "run",
+          "repetition": 1,
+          "jankPercent": 10.28,
+          "gestures": 20,
+          "moves": 382,
+          "medianMovesPerGesture": 24.0,
+          "medianGestureMs": 409.562,
+          "medianMoveIntervalMs": 17.146,
+          "p95MoveIntervalMs": 34.759,
+          "minimumMoveIntervalMs": 8.89
+        },
+        {
+          "workload": "run",
+          "repetition": 2,
+          "jankPercent": 24.29,
+          "gestures": 20,
+          "moves": 240,
+          "medianMovesPerGesture": 12.0,
+          "medianGestureMs": 410.0,
+          "medianMoveIntervalMs": 33.308,
+          "p95MoveIntervalMs": 36.505,
+          "minimumMoveIntervalMs": 23.448
+        },
+        {
+          "workload": "run",
+          "repetition": 3,
+          "jankPercent": 22.09,
+          "gestures": 20,
+          "moves": 242,
+          "medianMovesPerGesture": 12.0,
+          "medianGestureMs": 409.024,
+          "medianMoveIntervalMs": 33.38,
+          "p95MoveIntervalMs": 36.078,
+          "minimumMoveIntervalMs": 24.676
+        },
+        {
+          "workload": "run",
+          "repetition": 4,
+          "jankPercent": 36.63,
+          "gestures": 20,
+          "moves": 240,
+          "medianMovesPerGesture": 12.0,
+          "medianGestureMs": 414.566,
+          "medianMoveIntervalMs": 33.352,
+          "p95MoveIntervalMs": 38.391,
+          "minimumMoveIntervalMs": 27.105
+        },
+        {
+          "workload": "run",
+          "repetition": 5,
+          "jankPercent": 16.46,
+          "gestures": 20,
+          "moves": 240,
+          "medianMovesPerGesture": 12.0,
+          "medianGestureMs": 410.516,
+          "medianMoveIntervalMs": 33.307,
+          "p95MoveIntervalMs": 37.062,
+          "minimumMoveIntervalMs": 25.825
+        },
+        {
+          "workload": "run",
+          "repetition": 6,
+          "jankPercent": 14.92,
+          "gestures": 20,
+          "moves": 240,
+          "medianMovesPerGesture": 12.0,
+          "medianGestureMs": 411.314,
+          "medianMoveIntervalMs": 33.306,
+          "p95MoveIntervalMs": 36.806,
+          "minimumMoveIntervalMs": 27.331
+        },
+        {
+          "workload": "run",
+          "repetition": 7,
+          "jankPercent": 13.28,
+          "gestures": 20,
+          "moves": 241,
+          "medianMovesPerGesture": 12.0,
+          "medianGestureMs": 412.201,
+          "medianMoveIntervalMs": 33.239,
+          "p95MoveIntervalMs": 37.8,
+          "minimumMoveIntervalMs": 24.605
+        },
+        {
+          "workload": "run",
+          "repetition": 8,
+          "jankPercent": 8.71,
+          "gestures": 20,
+          "moves": 241,
+          "medianMovesPerGesture": 12.0,
+          "medianGestureMs": 412.782,
+          "medianMoveIntervalMs": 33.124,
+          "p95MoveIntervalMs": 37.308,
+          "minimumMoveIntervalMs": 23.592
+        },
+        {
+          "workload": "run",
+          "repetition": 9,
+          "jankPercent": 7.95,
+          "gestures": 20,
+          "moves": 240,
+          "medianMovesPerGesture": 12.0,
+          "medianGestureMs": 412.33,
+          "medianMoveIntervalMs": 33.448,
+          "p95MoveIntervalMs": 36.961,
+          "minimumMoveIntervalMs": 24.371
+        }
+      ]
+    }
+  }
+}
