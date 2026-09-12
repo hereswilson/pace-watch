@@ -7,6 +7,43 @@ import org.junit.Test
 
 class RunBiometricsTest {
     @Test
+    fun elevationTotalsRejectInvalidRegressionsAndDistinguishZeroFromMissing() {
+        val b = RunBiometrics()
+        assertTrue(b.summary(1000, { it }).isNull("nativeElevationGainMeters"))
+        for (invalid in listOf(-1.0, Double.NaN, Double.POSITIVE_INFINITY)) b.totals(
+            null,
+            null,
+            invalid,
+        )
+        assertNull(b.nativeElevationGainMeters)
+        b.totals(null, null, 0.0)
+        b.totals(null, null, 12.0)
+        for (value in listOf(null, 12.0, 9.0, -1.0, Double.NaN)) b.totals(null, null, value)
+        assertEquals(12.0, b.summary(2000, { it }).getDouble("nativeElevationGainMeters"), 0.0)
+    }
+
+    @Test
+    fun nativeZeroAndLaterGainReplaceGpsEstimateInRunnaSummary() {
+        val s = RunSession(1000, "Synthetic elevation")
+        s.location(1000, 40.0, -88.0, 100.0, 5.0)
+        s.location(2000, 40.00001, -88.0, 150.0, 5.0)
+        assertEquals(50.0, s.climb, 0.0)
+        s.biometrics.totals(null, null, 0.0)
+        assertEquals(0.0, s.climb, 0.0)
+        s.biometrics.totals(null, null, 12.0)
+        s.location(3000, 40.00002, -88.0, 500.0, 5.0)
+        assertEquals(12.0, s.climb, 0.0)
+        assertEquals(
+            12.0,
+            s.envelope(3000, 1.0, .9)
+                .getJSONObject("workout")
+                .getJSONObject("summary")
+                .getDouble("totalElevationGain"),
+            0.0,
+        )
+    }
+
+    @Test
     fun averagesAndZonesExcludePausesAndStaleGaps() {
         val b = RunBiometrics(setOf("heart", "cadence"), listOf(120, 140, 160, 180))
         val s = RunSession(1000, "Test", biometrics = b)

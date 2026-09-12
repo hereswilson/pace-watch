@@ -1,0 +1,139 @@
+{
+  "baseCommit": "32bae98",
+  "status": "Native elevation aggregate locally verified; GPS fallback/vertical-quality acceptance remains open",
+  "sourceSha256": {
+    "core/src/main/kotlin/dev/wilson/pacewatch/domain/RunBiometrics.kt": "2e605888a452e3bc64c6eac0accbf9fca141ab15c2be7bf182f1f08c154d6a36",
+    "core/src/main/kotlin/dev/wilson/pacewatch/domain/RunSession.kt": "24be9f2783a0564aa82b19a6ee04179e66f6d62d6e8dde5dc875a96a00eb7b28",
+    "app/src/main/java/dev/wilson/pacewatch/platform/ExerciseAccess.kt": "09110e408ce4a95de420a397cd39ef07bf692f7c7c311416feff421d60740946",
+    "app/src/main/java/dev/wilson/pacewatch/platform/ExerciseMetrics.kt": "37a9ef24868326020d42c798b8244b44f0419a77029b5b5f497a4017f04fdada",
+    "app/src/main/java/dev/wilson/pacewatch/platform/RunService.kt": "666a756717266d18a09f83ca219463ed779d25a9f5b6706a28576165158285f8",
+    "app/src/test/java/dev/wilson/pacewatch/RunBiometricsTest.kt": "2e1426be9d25f09871dc917464cbc0f68da222266f22f158099c36e24123180e",
+    "app/src/androidTest/java/dev/wilson/pacewatch/SensorReplayTest.kt": "4d0531a3bd1f4e6ddb03fb753213cad076d484b5f662757d837b870d8bec189a"
+  },
+  "red": {
+    "rawDirectory": "build/verification/native-elevation",
+    "result": "Supported ELEVATION_GAIN_TOTAL was absent from requested recording types. First assertion failed before replay assertions; captured APK identities and original test retained."
+  },
+  "jvm": {
+    "core": {
+      "counts": {
+        "tests": 13,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "execution": "executed this increment"
+    },
+    "app": {
+      "counts": {
+        "tests": 177,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "execution": "executed this increment"
+    },
+    "backup": {
+      "counts": {
+        "tests": 11,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "execution": "reused unchanged results"
+    }
+  },
+  "native": {
+    "rawDirectory": "build/verification/native-elevation/1789243599461322500",
+    "report": {
+      "passed": true,
+      "classes": "dev.wilson.pacewatch.SensorReplayTest,dev.wilson.pacewatch.ExerciseAccessTest,dev.wilson.pacewatch.RecordingDatabaseTest,dev.wilson.pacewatch.TcxExportTest",
+      "artifacts": {
+        "app/build/outputs/apk/debug/app-debug.apk": "cb39f0ec396bb459725db834a6dd99704faec6db4a1abefef1f995795aa719eb",
+        "app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk": "622bb60b4e5d82bc2dbe87a76ecd1a70fbe1a6667ab418361e2273365779448b"
+      }
+    },
+    "passedTests": 45
+  },
+  "optimizedRelease": {
+    "rawDirectory": "build/verification/release-instrumentation/1789243786046819900",
+    "report": {
+      "passed": true,
+      "renamedProductionTypes": 373,
+      "installedSha256": {
+        "dev.wilson.pacewatch": "160eec50a6ea586403b387761e13626846a25de76f583029a86c905fe86b7b78",
+        "dev.wilson.pacewatch.releaseprobe": "65e896fae00ac94a21d85f68b470e0cbe43b9c10c88eac88be36f238f5a95a48",
+        "dev.wilson.pacewatch.releaseprobe.test": "3d58a41da0baca9d5c6115f345cc50a25b002661f480874a51161033027d9cd7"
+      },
+      "journey": {
+        "passed": true,
+        "targetApp": "dev.wilson.pacewatch",
+        "runnerHost": "dev.wilson.pacewatch.releaseprobe",
+        "targetDebuggable": false,
+        "runnerPid": 24307,
+        "targetPids": [
+          "24357"
+        ],
+        "runningLabels": [
+          "Free run",
+          "RUN AVERAGE",
+          "10:16 /\u2060mi",
+          "Target 8:51 - 10:27 /\u2060mi",
+          "Now 12:00 /\u2060mi",
+          "0.02 mi so far",
+          "Speed up",
+          "Pause"
+        ],
+        "summaryLabels": [
+          "SAVED ON WATCH",
+          "0.03 mi",
+          "0:15",
+          "10:07 /\u2060mi average",
+          "Done",
+          "Review splits"
+        ],
+        "historyEntry": "Sep 12, 16:09\nPace Watch run",
+        "reopenedLabels": [
+          "SAVED ON WATCH",
+          "0.03 mi",
+          "0:15",
+          "10:07 /\u2060mi average",
+          "Done",
+          "Review splits"
+        ],
+        "reopenedAfterProcessRestart": true
+      },
+      "mappingSha256": "5c49b379e9afa89e23f0f1a449bafca6f0fbb2d94702efa6e5a7f0b221428563",
+      "servicesAfter": "ACTIVITY MANAGER SERVICES (dumpsys activity services)\n  (nothing)\n"
+    },
+    "visualInspection": "Running and saved screenshots correct. Automatic reopened screenshot incomplete again. Original retained; later wake/settled screenshot inspected and matched summary. U2 capture timing remains open."
+  },
+  "validation": "Formatting, debug APK/test APK and lint, release APK and lint passed. No phone suite or full Android suite rerun.",
+  "contract": [
+    "Request ELEVATION_GAIN_TOTAL only when advertised by running capabilities.",
+    "Retain finite nonnegative nonregressing cumulative totals; duplicate updates are not added.",
+    "Received zero differs from missing; native total replaces GPS estimate and remains authoritative after later missing/invalid updates.",
+    "Existing ended-session ingestion guard rejects late totals.",
+    "Local metrics nativeElevationGainMeters is nullable provenance; existing Runna summary totalElevationGain carries the chosen value, without extra workout fields."
+  ],
+  "limitations": [
+    "Legacy GPS positive-delta fallback and raw min/max elevations remain vulnerable to noise/spikes.",
+    "No new vertical-confidence or GPS smoothing policy yet.",
+    "No Samsung capability or accuracy claim; physical testing remains deferred.",
+    "Synthetic SDK replay covers gain values and direct file-save persistence; optimized normal journey does not certify injected gain behavior under R8 or live Runna.",
+    "No performance/grade change claimed."
+  ],
+  "sources": [
+    "https://developer.android.com/reference/kotlin/androidx/health/services/client/data/DataType",
+    "https://developer.android.com/reference/kotlin/androidx/health/services/client/data/LocationAccuracy"
+  ],
+  "rawEvidenceSha256": {
+    "build/verification/native-elevation/red-native.txt": "e6b6d543433403c1ffa6555babdb1df90a09f81ce917b0248a1f01b2749a7f85",
+    "build/verification/native-elevation/red-artifacts.json": "7a2e32b4116c67f2af3d5fe29986daa42d554442a9b1a203213d05ddaca9bf8b",
+    "build/verification/native-elevation/red-test.kt": "30a82e33d6f5c6f2c358fc477f6e55c9cf3e6bf2e69391354ba81a16418f309d",
+    "build/verification/native-elevation/1789243599461322500/native.txt": "0c063c0aba51bede80fb94a4fceecf9f44c90070d1a01cfc433c6238b00173db",
+    "build/verification/release-instrumentation/1789243786046819900/report.json": "933fa104b558a03924f3272aa1826f0bf348df6987b16215ec6fed7164b2b685",
+    "build/verification/release-instrumentation/1789243786046819900/reopened.png": "08f0d37db3af8def565fd7c73632143abc483b83b217aeda915abc3bbb076205",
+    "build/verification/release-instrumentation/1789243786046819900/reopened-settled.png": "c665be619a2cbe6c6cd74c84c00874a6684f683ffab5f91e6511ebfaa37740f2"
+  }
+}

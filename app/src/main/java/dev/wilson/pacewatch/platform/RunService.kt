@@ -335,6 +335,7 @@ class RunService : Service() {
             if (DataType.STEPS_PER_MINUTE in types) optional.add("cadence")
             if (DataType.STEPS_TOTAL in types) optional.add("steps")
             if (DataType.CALORIES_TOTAL in types) optional.add("calories")
+            if (DataType.ELEVATION_GAIN_TOTAL in types) optional.add("elevation")
             val zones = settings.read().zones
             batteryStart = battery()
             session =

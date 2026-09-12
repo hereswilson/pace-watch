@@ -300,8 +300,10 @@ class RunSession(
     var maxElevation = Double.NEGATIVE_INFINITY
         private set
 
-    var climb = 0.0
-        private set
+    private var gpsClimb = 0.0
+    /** Native cumulative gain takes precedence, including a measured zero; never add the two. */
+    val climb: Double
+        get() = biometrics.nativeElevationGainMeters ?: gpsClimb
 
     private var lastElevation: Double? = null
     var endTime: Long? = null
@@ -496,7 +498,7 @@ class RunSession(
         lastSample = at
         minElevation = minOf(minElevation, elevation)
         maxElevation = max(maxElevation, elevation)
-        lastElevation?.let { if (elevation > it) climb += elevation - it }
+        lastElevation?.let { if (elevation > it) gpsClimb += elevation - it }
         lastElevation = elevation
         val point =
             JSONObject()

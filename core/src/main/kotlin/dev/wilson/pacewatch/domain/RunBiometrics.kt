@@ -45,6 +45,9 @@ class RunBiometrics(
     var calories: Double? = null
         private set
 
+    var nativeElevationGainMeters: Double? = null
+        private set
+
     init {
         require(
             zones.isEmpty() ||
@@ -72,10 +75,17 @@ class RunBiometrics(
         }
     }
 
-    fun totals(stepCount: Long?, kcal: Double?) {
+    fun totals(stepCount: Long?, kcal: Double?, elevationGainMeters: Double? = null) {
         if (stepCount != null && stepCount >= 0 && stepCount >= (steps ?: 0)) steps = stepCount
         if (kcal != null && kcal.isFinite() && kcal >= 0 && kcal >= (calories ?: 0.0))
             calories = kcal
+        if (
+            elevationGainMeters != null &&
+                elevationGainMeters.isFinite() &&
+                elevationGainMeters >= 0 &&
+                elevationGainMeters >= (nativeElevationGainMeters ?: 0.0)
+        )
+            nativeElevationGainMeters = elevationGainMeters
     }
 
     fun fresh(series: List<Pair<Long, Double>>, at: Long) =
@@ -168,5 +178,6 @@ class RunBiometrics(
             .put("zoneTimeMs", JSONArray(heartTotals.zones.toList()))
             .put("steps", steps ?: JSONObject.NULL)
             .put("calories", calories ?: JSONObject.NULL)
+            .put("nativeElevationGainMeters", nativeElevationGainMeters ?: JSONObject.NULL)
     }
 }

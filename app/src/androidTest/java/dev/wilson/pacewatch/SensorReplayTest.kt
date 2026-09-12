@@ -52,6 +52,65 @@ class SensorReplayTest {
         }
 
     @Test
+    fun nativeElevationGainIsRequestedAndReplacesGpsNoiseWithoutDoubleCounting() {
+        val supported = setOf<DataType<*, *>>(DataType.ELEVATION_GAIN_TOTAL)
+        assertEquals(supported, dev.wilson.pacewatch.platform.recordingDataTypes(supported, false))
+        assertFalse(
+            DataType.ELEVATION_GAIN_TOTAL in
+                dev.wilson.pacewatch.platform.recordingDataTypes(emptySet(), true)
+        )
+        val s = session()
+        fun gain(second: Int, value: Double) =
+            CumulativeDataPoint(
+                DataType.ELEVATION_GAIN_TOTAL,
+                value,
+                Instant.ofEpochMilli(epoch),
+                Instant.ofEpochMilli(epoch + second * 1000L),
+            )
+        assertTrue(apply(s, 1, listOf(delta(1), speed(1), location(1), gain(1, 12.0))))
+        assertEquals(12.0, s.climb, 0.0)
+        val noisyAltitude =
+            SampleDataPoint(
+                DataType.LOCATION,
+                LocationData(40.00002, -88.0, 150.0, 0.0),
+                time(2),
+                accuracy = LocationAccuracy(5.0),
+            )
+        assertTrue(apply(s, 2, listOf(delta(2), speed(2), noisyAltitude, gain(2, 12.0))))
+        assertTrue(apply(s, 3, listOf(gain(3, 9.0))))
+        assertEquals(12.0, s.climb, 0.0)
+        assertTrue(apply(s, 4, listOf(gain(4, 15.0))))
+        assertEquals(15.0, s.climb, 0.0)
+        s.pause(epoch + 4000)
+        s.finish(epoch + 4000)
+        val folder =
+            java.io.File(
+                androidx.test.platform.app.InstrumentationRegistry.getInstrumentation()
+                    .targetContext
+                    .cacheDir,
+                "elevation-" + java.util.UUID.randomUUID(),
+            )
+        try {
+            dev.wilson.pacewatch.data.RecordingFiles(folder).save(s, epoch + 4000, 1.0, .9)
+            val metrics = JSONObject(java.io.File(folder, "metrics/" + s.id + ".json").readText())
+            assertEquals(15.0, metrics.getDouble("nativeElevationGainMeters"), 0.0)
+            val recorded = JSONObject(java.io.File(folder, "outbox/" + s.id + ".json").readText())
+            assertEquals(
+                15.0,
+                recorded
+                    .getJSONObject("workout")
+                    .getJSONObject("summary")
+                    .getDouble("totalElevationGain"),
+                0.0,
+            )
+        } finally {
+            folder.deleteRecursively()
+        }
+        assertFalse(apply(s, 5, listOf(gain(5, 99.0))))
+        assertEquals(15.0, s.climb, 0.0)
+    }
+
+    @Test
     fun outOfOrderNativeBatchesHaveIndependentDistancePaceAndEpochExpectations() {
         val s = session()
         val points =

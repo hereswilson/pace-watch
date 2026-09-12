@@ -56,6 +56,7 @@ fun recordingDataTypes(supported: Set<DataType<*, *>>, heartGranted: Boolean): S
             DataType.STEPS_PER_MINUTE,
             DataType.STEPS_TOTAL,
             DataType.CALORIES_TOTAL,
+            DataType.ELEVATION_GAIN_TOTAL,
         )
         .filter { it in supported && (it != DataType.HEART_RATE_BPM || heartGranted) }
         .toSet()

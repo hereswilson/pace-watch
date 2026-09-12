@@ -56,6 +56,7 @@ internal fun ingestExerciseMetrics(
     s.biometrics.totals(
         metrics.getData(DataType.STEPS_TOTAL)?.total,
         metrics.getData(DataType.CALORIES_TOTAL)?.total,
+        metrics.getData(DataType.ELEVATION_GAIN_TOTAL)?.total,
     )
     metrics
         .getData(DataType.LOCATION)
