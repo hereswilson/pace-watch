@@ -17,3 +17,6 @@ dependencyResolutionManagement {
 rootProject.name = "PaceWatch"
 
 include(":app", ":core", ":backup", ":phone")
+
+// Release acceptance owns its test dependencies and runs outside the optimized app.
+if (providers.gradleProperty("releaseAcceptance").isPresent) include(":release-probe")
