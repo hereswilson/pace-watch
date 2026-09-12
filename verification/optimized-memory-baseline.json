@@ -1,0 +1,349 @@
+{
+  "status": "diagnostic baseline collected; P2 acceptance remains open",
+  "productionChanged": false,
+  "installedApkSha256": "c95fd0a71780585f9c63f705289502cdfccf25df463731aa7e0ac519d92eccd5",
+  "installedPackageFlags": [
+    "flags=[ HAS_CODE ALLOW_CLEAR_USER_DATA ]",
+    "privateFlags=[ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION ALLOW_AUDIO_PLAYBACK_CAPTURE PARTIALLY_DIRECT_BOOT_AWARE PRIVATE_FLAG_ALLOW_NATIVE_HEAP_POINTER_TAGGING ]",
+    "pkgFlags=[ HAS_CODE ALLOW_CLEAR_USER_DATA ]",
+    "privatePkgFlags=[ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION ALLOW_AUDIO_PLAYBACK_CAPTURE PARTIALLY_DIRECT_BOOT_AWARE PRIVATE_FLAG_ALLOW_NATIVE_HEAP_POINTER_TAGGING ]",
+    "android.permission.POST_NOTIFICATIONS: granted=true, flags=[ USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED]",
+    "android.permission.ACCESS_FINE_LOCATION: granted=true, flags=[ USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED]",
+    "android.permission.ACCESS_LOCAL_NETWORK: granted=true, flags=[ REVOKE_WHEN_REQUESTED|USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED]",
+    "android.permission.ACCESS_COARSE_LOCATION: granted=true, flags=[ USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED]",
+    "android.permission.ACTIVITY_RECOGNITION: granted=true, flags=[ USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED]",
+    "android.permission.health.READ_HEART_RATE: granted=true, flags=[ REVOKE_WHEN_REQUESTED|USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED]"
+  ],
+  "sourceSha256": "b2d66f1160f10b75660711608bac265ccd35fb8c8a42426b2cc524e1133a29a9",
+  "memoryAcceptancePassed": null,
+  "frameAcceptanceChanged": false,
+  "limitations": [
+    "Short native synthetic free runs only; existing small history, not controlled 10000-row catalog.",
+    "Kernel VmHWM is approximate RSS high-water, not exact peak PSS. PSS/RSS snapshots do not cover every transient allocation.",
+    "Three process restarts do not establish long-session leaks, six-hour export peaks, cold storage, route-preview performance or physical endurance.",
+    "No memory pass/fail budget is inferred from these observations. Existing historical budgets remain unchanged."
+  ],
+  "retainedFailure": {
+    "rawDirectory": "build/verification/optimized-release-memory/1789241282679481600",
+    "outcome": "Missing or invalid VmHWM before recording; ADB CRLF line endings did not match the original end-of-line pattern. Parser corrected; failed report and raw counter retained."
+  },
+  "parserChecks": [
+    {
+      "name": "CRLF counters accepted",
+      "passed": true
+    },
+    {
+      "name": "LF counters accepted",
+      "passed": true
+    },
+    {
+      "name": "Missing HWM rejected",
+      "passed": true
+    },
+    {
+      "name": "Zero HWM rejected",
+      "passed": true
+    },
+    {
+      "name": "Missing PSS rejected",
+      "passed": true
+    },
+    {
+      "name": "Multiple processes rejected",
+      "passed": true
+    },
+    {
+      "name": "Process changes during checkpoint rejected",
+      "passed": true
+    },
+    {
+      "name": "Process changed before checkpoint rejected",
+      "passed": true
+    }
+  ],
+  "cliGuard": "--memory with --frame-repetitions 3 rejected with argparse exit 2 before ADB access",
+  "runs": [
+    {
+      "rawDirectory": "build/verification/optimized-release-memory/1789241315140522300",
+      "report": {
+        "passed": true,
+        "appSha256": "c95fd0a71780585f9c63f705289502cdfccf25df463731aa7e0ac519d92eccd5",
+        "scope": "Normal release UI and native emulator Health Services, synthetic free run. No instrumentation runner, real sensors or account upload.",
+        "memoryScope": "Diagnostic baseline only; approximate kernel RSS high-water and checkpoint PSS/RSS, not exact peak PSS or leak acceptance. Short synthetic run, existing small history; excludes six-hour replay/export and large-history/route UI.",
+        "deviceFingerprint": "google/sdk_gwear_x86_64/emu64xa:17/CP2A.260330.028.E2/15706224:user/release-keys",
+        "memoryAcceptancePassed": null,
+        "memoryCheckpoints": [
+          {
+            "label": "ready",
+            "pid": "20408",
+            "VmHWMKiB": 173392,
+            "VmRSSKiB": 170288,
+            "dumpsysPSSKiB": 33025,
+            "dumpsysRSSKiB": 170288
+          },
+          {
+            "label": "running",
+            "pid": "20408",
+            "VmHWMKiB": 177904,
+            "VmRSSKiB": 170716,
+            "dumpsysPSSKiB": 29312,
+            "dumpsysRSSKiB": 171096
+          },
+          {
+            "label": "saved",
+            "pid": "20408",
+            "VmHWMKiB": 177904,
+            "VmRSSKiB": 172972,
+            "dumpsysPSSKiB": 30882,
+            "dumpsysRSSKiB": 172972
+          },
+          {
+            "label": "reopened",
+            "pid": "20912",
+            "VmHWMKiB": 171924,
+            "VmRSSKiB": 166304,
+            "dumpsysPSSKiB": 28194,
+            "dumpsysRSSKiB": 166304
+          }
+        ],
+        "runningLabels": [
+          "Free run",
+          "RUN AVERAGE",
+          "10:27 /\u2060mi",
+          "Target 8:51 - 10:27 /\u2060mi",
+          "Now 12:00 /\u2060mi",
+          "0.03 mi so far",
+          "Speed up",
+          "Pause"
+        ],
+        "summaryLabels": [
+          "SAVED ON WATCH",
+          "0.04 mi",
+          "0:23",
+          "10:34 /\u2060mi average",
+          "Done",
+          "Review splits"
+        ],
+        "reopenedAfterProcessRestart": true,
+        "historyEntry": "Sep 12, 15:28\nPace Watch run",
+        "reopenedLabels": [
+          "SAVED ON WATCH",
+          "0.04 mi",
+          "0:23",
+          "10:34 /\u2060mi average",
+          "Done",
+          "Review splits"
+        ]
+      },
+      "rawSha256": {
+        "native-metrics.png": "0be278b5b2a2c454b1783c775f3337eb265b819a9adf0c3e40e10b27826da2cc",
+        "native-metrics.xml": "3c7118c788c22bfdae835719aa3e36c51579c72a7103810314b7969ebfe6b924",
+        "native-paused.png": "91d648bcffa1a02837f15319d84d42f375c4004ab64eaf134b1c6ec9080de883",
+        "native-paused.xml": "4ae871ff7af2b292673f3c32799ea1d76242bd4ae30888d9f22e520a48db243a",
+        "native-reopened.png": "1177b0cbd56c081685de23c5b19f3d45b2c3dbe69e2529e2bc19fa7c6c245473",
+        "native-reopened.xml": "2ccdd1dc6c8c6df054050d82d39b55c13410484e80e39a3f82588a18d6d850af",
+        "native-running.png": "9408545fc52e3487deb117fa4786cde19469d3e488f180c8e4221afee4027dd5",
+        "native-running.xml": "9643cdfe8c4e7a6b404168dff6632ba2827ec9de67fdea5577f58e27b1ef8411",
+        "native-saved.png": "1177b0cbd56c081685de23c5b19f3d45b2c3dbe69e2529e2bc19fa7c6c245473",
+        "native-saved.xml": "2ccdd1dc6c8c6df054050d82d39b55c13410484e80e39a3f82588a18d6d850af",
+        "ready-meminfo.txt": "97ac05b4e1a109eaf9bebdd487cfef1c3c87d9e3085ba99c65e19aa181ea6221",
+        "ready-status.txt": "eeffd573e53041d2338fbfc45c296cf1f83cd1b4e9ea04863274a58af1f4925a",
+        "recording-result.json": "b89130395ca2f1074c9f84b8c1276e4142a9f71f49e72db4980ec78ae7dabb73",
+        "reopened-meminfo.txt": "decd9ca829ab73ac8bcef5cfcf4572f62419fbfe4f1fc806b2d86442b559bea5",
+        "reopened-status.txt": "80fb769936e9edff61998417d8ca50f3ffe41c95fcef4485183e29ccd42f553f",
+        "running-meminfo.txt": "e145b7850d96bcfe016a0d99b01590e87450c564fb0db3528528cc97d1e257f3",
+        "running-status.txt": "4f1b62e54b56bb8a561755ea3e87be0dc87441f09832c26da086f370d3b96328",
+        "saved-meminfo.txt": "b1a162f91f6e60685f7db6efe1892570b0de5d2494ff364d3c0bc4e242b9a467",
+        "saved-status.txt": "edaa4b54b4ce3b613b14e4bdd176380f402b92ee7fd48e6da8dc765009244d3e"
+      }
+    },
+    {
+      "rawDirectory": "build/verification/optimized-release-memory/1789241416049523300",
+      "report": {
+        "passed": true,
+        "appSha256": "c95fd0a71780585f9c63f705289502cdfccf25df463731aa7e0ac519d92eccd5",
+        "scope": "Normal release UI and native emulator Health Services, synthetic free run. No instrumentation runner, real sensors or account upload.",
+        "memoryScope": "Diagnostic baseline only; approximate kernel RSS high-water and checkpoint PSS/RSS, not exact peak PSS or leak acceptance. Short synthetic run, existing small history; excludes six-hour replay/export and large-history/route UI.",
+        "deviceFingerprint": "google/sdk_gwear_x86_64/emu64xa:17/CP2A.260330.028.E2/15706224:user/release-keys",
+        "memoryAcceptancePassed": null,
+        "memoryCheckpoints": [
+          {
+            "label": "ready",
+            "pid": "21245",
+            "VmHWMKiB": 169540,
+            "VmRSSKiB": 169540,
+            "dumpsysPSSKiB": 32780,
+            "dumpsysRSSKiB": 169540
+          },
+          {
+            "label": "running",
+            "pid": "21245",
+            "VmHWMKiB": 177832,
+            "VmRSSKiB": 171004,
+            "dumpsysPSSKiB": 29498,
+            "dumpsysRSSKiB": 171028
+          },
+          {
+            "label": "saved",
+            "pid": "21245",
+            "VmHWMKiB": 177832,
+            "VmRSSKiB": 173388,
+            "dumpsysPSSKiB": 31314,
+            "dumpsysRSSKiB": 173388
+          },
+          {
+            "label": "reopened",
+            "pid": "21752",
+            "VmHWMKiB": 170616,
+            "VmRSSKiB": 166392,
+            "dumpsysPSSKiB": 28383,
+            "dumpsysRSSKiB": 166392
+          }
+        ],
+        "runningLabels": [
+          "Free run",
+          "RUN AVERAGE",
+          "10:27 /\u2060mi",
+          "Target 8:51 - 10:27 /\u2060mi",
+          "Now 12:00 /\u2060mi",
+          "0.03 mi so far",
+          "Speed up",
+          "Pause"
+        ],
+        "summaryLabels": [
+          "SAVED ON WATCH",
+          "0.04 mi",
+          "0:23",
+          "10:31 /\u2060mi average",
+          "Done",
+          "Review splits"
+        ],
+        "reopenedAfterProcessRestart": true,
+        "historyEntry": "Sep 12, 15:30\nPace Watch run",
+        "reopenedLabels": [
+          "SAVED ON WATCH",
+          "0.04 mi",
+          "0:23",
+          "10:31 /\u2060mi average",
+          "Done",
+          "Review splits"
+        ]
+      },
+      "rawSha256": {
+        "native-metrics.png": "0be278b5b2a2c454b1783c775f3337eb265b819a9adf0c3e40e10b27826da2cc",
+        "native-metrics.xml": "601f135b8bb34ea2743beb5a5f5c803ac1ca4bf7286fb3c26f44ad19d8c34a0e",
+        "native-paused.png": "379c0c0ef042f3338008f499afd81928727a7a29c69ab8007a57ad3be3b204cb",
+        "native-paused.xml": "13f42fc378b091ae3fb9b6f10308f1b8222f1abff0f4dd9247717302bad59f4e",
+        "native-reopened.png": "ac000d91980718e184cc0c35a97ba1dc12742ece5dde1297bab07023fe6b19d5",
+        "native-reopened.xml": "66fb1e39af021bff25253d481f78d28be99570c0151fbdf158bf9abd560a1825",
+        "native-running.png": "9408545fc52e3487deb117fa4786cde19469d3e488f180c8e4221afee4027dd5",
+        "native-running.xml": "9643cdfe8c4e7a6b404168dff6632ba2827ec9de67fdea5577f58e27b1ef8411",
+        "native-saved.png": "ac000d91980718e184cc0c35a97ba1dc12742ece5dde1297bab07023fe6b19d5",
+        "native-saved.xml": "66fb1e39af021bff25253d481f78d28be99570c0151fbdf158bf9abd560a1825",
+        "ready-meminfo.txt": "13dfc45dfb1b5fea42fca84558b8c0ed3867f15027fef56e357bd461e4c9ff0f",
+        "ready-status.txt": "05df60221cfdc49401f0baca6c26052e00e34517cf6f14ac358642e10d5196cd",
+        "recording-result.json": "5772cf7ef45a57fff87f33287f5d7dd30ed5aa925c69d93bfcbefbf5ddb3a6e4",
+        "reopened-meminfo.txt": "2fb675adafdd44d9f6acb4679f8503f9b60775c0b894f9f0169c71fff1c65146",
+        "reopened-status.txt": "8dd589d9f04f3f11981d96a78cd8d40cefd2d4fa00b469b1bf7f72f2d0f9b14f",
+        "running-meminfo.txt": "a08f7856923ff5da346b4787f0eb5fecef0f73ce5ddb98ae7451183179208044",
+        "running-status.txt": "371fe814977186b0ee07776cfa7f538173bb16458767cefcf21a18b2edea2226",
+        "saved-meminfo.txt": "c458665c5fdc9db7c05f6b43494fdb0370d2903b5880519d5b116c811b61502b",
+        "saved-status.txt": "fa99674637a2b176f45aab5be462beb3757958b36293c3c858aaf37a649cbc48"
+      }
+    },
+    {
+      "rawDirectory": "build/verification/optimized-release-memory/1789241490092701900",
+      "report": {
+        "passed": true,
+        "appSha256": "c95fd0a71780585f9c63f705289502cdfccf25df463731aa7e0ac519d92eccd5",
+        "scope": "Normal release UI and native emulator Health Services, synthetic free run. No instrumentation runner, real sensors or account upload.",
+        "memoryScope": "Diagnostic baseline only; approximate kernel RSS high-water and checkpoint PSS/RSS, not exact peak PSS or leak acceptance. Short synthetic run, existing small history; excludes six-hour replay/export and large-history/route UI.",
+        "deviceFingerprint": "google/sdk_gwear_x86_64/emu64xa:17/CP2A.260330.028.E2/15706224:user/release-keys",
+        "memoryAcceptancePassed": null,
+        "memoryCheckpoints": [
+          {
+            "label": "ready",
+            "pid": "22094",
+            "VmHWMKiB": 169176,
+            "VmRSSKiB": 168208,
+            "dumpsysPSSKiB": 31549,
+            "dumpsysRSSKiB": 168208
+          },
+          {
+            "label": "running",
+            "pid": "22094",
+            "VmHWMKiB": 177792,
+            "VmRSSKiB": 171032,
+            "dumpsysPSSKiB": 29700,
+            "dumpsysRSSKiB": 171412
+          },
+          {
+            "label": "saved",
+            "pid": "22094",
+            "VmHWMKiB": 177792,
+            "VmRSSKiB": 173412,
+            "dumpsysPSSKiB": 31447,
+            "dumpsysRSSKiB": 173412
+          },
+          {
+            "label": "reopened",
+            "pid": "22574",
+            "VmHWMKiB": 170276,
+            "VmRSSKiB": 166040,
+            "dumpsysPSSKiB": 28119,
+            "dumpsysRSSKiB": 166040
+          }
+        ],
+        "runningLabels": [
+          "Free run",
+          "RUN AVERAGE",
+          "10:27 /\u2060mi",
+          "Target 8:51 - 10:27 /\u2060mi",
+          "Now 12:00 /\u2060mi",
+          "0.03 mi so far",
+          "Speed up",
+          "Pause"
+        ],
+        "summaryLabels": [
+          "SAVED ON WATCH",
+          "0.04 mi",
+          "0:23",
+          "10:33 /\u2060mi average",
+          "Done",
+          "Review splits"
+        ],
+        "reopenedAfterProcessRestart": true,
+        "historyEntry": "Sep 12, 15:31\nPace Watch run",
+        "reopenedLabels": [
+          "SAVED ON WATCH",
+          "0.04 mi",
+          "0:23",
+          "10:33 /\u2060mi average",
+          "Done",
+          "Review splits"
+        ]
+      },
+      "rawSha256": {
+        "native-metrics.png": "3ee91ebd78fd59518a3292b3a77d4a1bc6f109f8d130144fcca4eff5d6f61af5",
+        "native-metrics.xml": "3c7118c788c22bfdae835719aa3e36c51579c72a7103810314b7969ebfe6b924",
+        "native-paused.png": "ea479b6873dd69c5b94c3adba21ee0d9be6807a62f71d696ea5a54fe32fb5be2",
+        "native-paused.xml": "13f42fc378b091ae3fb9b6f10308f1b8222f1abff0f4dd9247717302bad59f4e",
+        "native-reopened.png": "4cd86249dd062508f1f1d1bddef80fbc14ec8034d9f72b6ebcabae0f7d1d6418",
+        "native-reopened.xml": "9f91939e2ed445a5dd6b164eec2869ef84814e30615eb80b6461ffff4eabbf9a",
+        "native-running.png": "9408545fc52e3487deb117fa4786cde19469d3e488f180c8e4221afee4027dd5",
+        "native-running.xml": "9643cdfe8c4e7a6b404168dff6632ba2827ec9de67fdea5577f58e27b1ef8411",
+        "native-saved.png": "4cd86249dd062508f1f1d1bddef80fbc14ec8034d9f72b6ebcabae0f7d1d6418",
+        "native-saved.xml": "9f91939e2ed445a5dd6b164eec2869ef84814e30615eb80b6461ffff4eabbf9a",
+        "ready-meminfo.txt": "9eeb57f5f8e3778c8bf40fd301c7009fa94e0537bbffc45bb06914c09dcb5e6a",
+        "ready-status.txt": "a6ac00f67fcb98f47a379f792592c139c38d7ee34579bfe259eeab7bde7891f1",
+        "recording-result.json": "72172768bfada43ec9a2c88ff607261645668ca23c837cf11c6151fa21e7a56b",
+        "reopened-meminfo.txt": "752cf52bda4ce5df8c5e28bef5e0889453cf2099f647cefd80e5900e54f2d7dc",
+        "reopened-status.txt": "9b4127be3df0e5e9118c592b0262aeba17f6bc4d4133271dfb05c961bec11eea",
+        "running-meminfo.txt": "47b87dd4395f94a303e4e660b1b0255d5a322d86c2aa97f9d48c6da919c1a018",
+        "running-status.txt": "161491c2af5ae629277056c2a70680078bdc6b969dd7f698aafe518f25934ade",
+        "saved-meminfo.txt": "dff826f3654f11241bd89d85bfb3429196dd5cc5d92f02dce03c9cd1420c52a5",
+        "saved-status.txt": "78aef65f3bca1fdc29cc80c6d197af3613f655aa4a3a2562fb71db19f14b2bf5"
+      }
+    }
+  ]
+}

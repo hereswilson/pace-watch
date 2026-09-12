@@ -6,9 +6,11 @@ Rebuild the six-hour recording's atomic JSON export from SQLite through `Recordi
 
 Run three separate release instrumentation repetitions via the existing memory runner, keeping the private database/cache fixture and all existing replay assertions. No account, real history, physical watch or production database is used. The UI frame/rendering cost, route preview, cold IO, native/peak memory and physical latency remain separate. Do not raise failed limits silently.
 
-## Result
+## Historical unminified-release result
 
-All three release repetitions pass on API 37 `sdk_gwear_x86_64`, with runtime debuggable off. Production code is unchanged from 5786596. Release test compilation, lint and formatting pass; no full JVM rerun was needed for this test-only extension.
+These results predate R8 optimization. The current internal release test runner fails at startup; the separate black-box release host does not run this archive fixture. Current optimized-release archive acceptance remains pending under P2.
+
+All three historical release repetitions pass on API 37 `sdk_gwear_x86_64`, with runtime debuggable off. Production code is unchanged from 5786596. Release test compilation, lint and formatting pass; no full JVM rerun was needed for this test-only extension.
 
 | Operation | Observed range | Declared limit |
 | --- | --- | --- |
