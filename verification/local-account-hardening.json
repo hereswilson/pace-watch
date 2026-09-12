@@ -1,0 +1,54 @@
+{
+  "scope": "Local account hardening; remaining A+ criteria open",
+  "baseline": "d65881c",
+  "redRegression": {
+    "test": "WatchAccountStorageTest.legacySetupIsRemovedWithoutReplacingEncryptedAccount",
+    "failure": "AssertionError: Status removes obsolete plaintext setup",
+    "verifiedBeforeFix": true
+  },
+  "accountStorage": {
+    "failed": 0,
+    "passed": 5
+  },
+  "watchAndroid": {
+    "passed": 60,
+    "synthetic": true,
+    "serial": "emulator-5554",
+    "failed": 0
+  },
+  "jvm": {
+    "core": {
+      "tests": 7,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "backup": {
+      "tests": 11,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "app": {
+      "tests": 144,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "phone": {
+      "tests": 20,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  },
+  "fullGate": "Passed formatting, architecture, JVM coverage, both debug builds and lint",
+  "watchApkSha256": "ed73aaf570be6890416ae3dd1253516fa030ed2b1fc980494e4715110b51ce0e",
+  "testApkSha256": "231f99e307727dff92d98260faf0bc3d94a5e0a9278fb7760bfcd9d6e7958176",
+  "limits": [
+    "No physical watch use",
+    "No live account or upload",
+    "No install-over upgrade evidence yet",
+    "Existing broad UI journeys not rerun for data-layer-only change"
+  ]
+}

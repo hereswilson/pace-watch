@@ -27,13 +27,16 @@ class WatchAccountStorageTest {
     private val file
         get() = File(context.noBackupFilesDir, "runna-session.enc")
 
-    private fun session(expires: Long = System.currentTimeMillis() / 1000 + 3600): JSONObject {
+    private fun session(
+        expires: Long = System.currentTimeMillis() / 1000 + 3600,
+        subject: String = "synthetic-account",
+    ): JSONObject {
         val claims =
             JSONObject()
                 .put("iss", RunnaContract.ISSUER)
                 .put("aud", RunnaContract.CLIENT)
                 .put("token_use", "id")
-                .put("sub", "synthetic-account")
+                .put("sub", subject)
                 .put("iat", System.currentTimeMillis() / 1000 - 1000)
                 .put("exp", expires)
         val token =
@@ -64,6 +67,32 @@ class WatchAccountStorageTest {
 
     private val good =
         """{"data":{"userProfile":{"id":"synthetic-account"},"getActiveOrderForAppleWatch":null}}"""
+
+    @Test
+    fun legacySetupIsRemovedWithoutReplacingEncryptedAccount() = runBlocking {
+        var calls = 0
+        val client = http {
+            calls++
+            good
+        }
+        val store = RunnaSession(context, client)
+        val legacy = File(context.filesDir, "runna-session-import.json")
+        store.signOut()
+        try {
+            store.acceptPhoneSession(session()) { true }
+            val before = file.readBytes()
+            // Deliberately not valid JSON: cleanup must never parse/import this file.
+            legacy.writeText("obsolete private provisioning material")
+            RunnaConnectionRepository(context).status()
+            assertFalse("Status removes obsolete plaintext setup", legacy.exists())
+            assertArrayEquals("Cleanup preserves the current account", before, file.readBytes())
+            assertEquals("Cleanup must not verify or import credentials", 1, calls)
+        } finally {
+            legacy.delete()
+            store.signOut()
+            client.dispatcher.executorService.shutdown()
+        }
+    }
 
     @Test
     fun verifiesBeforeSavingAndCanRenewStoredPhoneSession() = runBlocking {
@@ -151,6 +180,51 @@ class WatchAccountStorageTest {
             assertEquals(0, calls)
             assertFalse(file.exists())
         } finally {
+            store.signOut()
+            client.dispatcher.executorService.shutdown()
+        }
+    }
+
+    @Test
+    fun rejectedRenewalPreservesAccountAndSignOutClearsLocalMaterial() = runBlocking {
+        var refreshToken = session(subject = "different-account").getString("idToken")
+        val client = http { request ->
+            if (request.url.host.startsWith("cognito"))
+                JSONObject()
+                    .put("AuthenticationResult", JSONObject().put("IdToken", refreshToken))
+                    .toString()
+            else good
+        }
+        val store = RunnaSession(context, client)
+        val legacy = File(context.filesDir, "runna-session-import.json")
+        store.signOut()
+        try {
+            store.acceptPhoneSession(session()) { true }
+            val before = file.readBytes()
+            for (invalid in
+                listOf(
+                    refreshToken,
+                    session(System.currentTimeMillis() / 1000 - 10).getString("idToken"),
+                )) {
+                refreshToken = invalid
+                try {
+                    store.checkConnection()
+                    fail("Accepted changed identity or expired refresh")
+                } catch (_: IllegalArgumentException) {}
+                assertArrayEquals(
+                    "Rejected refresh preserves encrypted bytes",
+                    before,
+                    file.readBytes(),
+                )
+                assertEquals("synthetic-account", store.uploadOwner())
+            }
+            legacy.writeText("obsolete synthetic credentials")
+            store.signOut()
+            assertFalse(file.exists())
+            assertFalse(legacy.exists())
+            assertFalse(RunnaSession(context, client).hasSession())
+        } finally {
+            legacy.delete()
             store.signOut()
             client.dispatcher.executorService.shutdown()
         }

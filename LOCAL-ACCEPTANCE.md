@@ -1,0 +1,38 @@
+# Local engineering acceptance goal
+
+Baseline: d65881c. Goal remains open. Grades require evidence, not test counts. Physical Samsung installation and step 9 remain excluded and pending. Existing reports establish a baseline; they do not establish completion of this goal.
+
+## Pass 1: accounts and durable data
+
+- Production accepts credentials only through explicit verified phone handoff. Legacy plaintext provisioning cannot replace an account; leftover setup files are removed without parsing or network access.
+- Rejected, expired, cancelled and interrupted account replacement preserves the previous encrypted session. Renewal cannot change account identity. Sign-out clears locally owned session material.
+- Supported install-over upgrades preserve recordings, targets, settings, account and upload ledger. Interrupted migration remains recoverable; no destructive fallback.
+- Recording failure preserves committed samples and reports uncommitted loss honestly. Prolonged storage failure has an explicit behavior and resource limit backed by tests.
+
+## Pass 2: correctness and failure evidence
+
+- Replay traces through production sensor/recording adapters, with independent time/distance/section expectations and stated tolerances. Include stops, GPS gaps/jumps, batching, pauses and mixed interval boundaries.
+- Seeded property/adversarial checks cover conservation, monotonicity, stale samples, sealed recordings and retry behavior. Targeted mutations must fail for the intended assertion, not infrastructure errors.
+- Long recordings and crashes at durable transitions preserve committed data, safe retry and exactly-once local transitions. Do not claim server exactly-once delivery without a server guarantee.
+
+## Pass 3: complete flows and integration
+
+- Review every watch and companion screen/state, including error, loading, empty, offline, large-font and accessibility paths. Retain screenshots and distinguish automated semantics from human usability review.
+- Current production authentication, plan download and upload contracts must be exercised with the authorized account and an identified synthetic recording; inspect resulting workout linkage and Pace Insights. Never treat a simulated receipt as live acceptance.
+- Emulator/fault-injected transport tests cover disconnect, timeout, cancellation, stale receipt and retry. Physical pairing behavior remains pending.
+
+## Pass 4: repeatability and performance
+
+- Measure release-like startup/frame, memory/allocation, sustained recording, large history and export behavior with repeatable fixtures and explicit software regression budgets.
+- Verify clean-environment builds, release behavior and supported upgrades. Record dependency/toolchain prerequisites and distinguish cached builds from fresh provisioning.
+- Apply risk-based targeted checks after changes and full gates at milestones. Extract responsibilities only when it improves isolation; preserve architecture rules.
+
+## Final assessment
+
+Grade all 12 categories from the evaluation: running usefulness; measurement correctness; UX flows; visual/accessibility; reliability/data integrity; performance; Wear OS compatibility; interoperability/offline; security/privacy; maintainability; test quality/diagnostics; delivery/support. For each, record criteria, result, evidence and remaining risk. An A+ local result requires every applicable local criterion demonstrated. Outdoor accuracy, Samsung battery/thermal behavior, outdoor/wet-hand usability and actual paired-watch reliability remain explicitly unvalidated. Do not average away failures or redefine incomplete criteria as passed.
+
+## Progress
+
+- Acceptance criteria recorded before implementation. Passes 1-4 remain in progress/not yet complete.
+- Account import hardening complete locally: obsolete plaintext provisioning is cleanup-only; verified handoff is the only production new-account path. The cleanup regression failed on the expected assertion before the fix. All five account-storage tests pass, including encrypted-account preservation for rejected/closed handoff and identity-changing/expired refresh, and sign-out cleanup. Full gate passes (182 JVM tests, formatting, architecture, coverage, both builds and lint); 60 ordinary watch-emulator tests pass. Evidence: [local-account-hardening.json](verification/local-account-hardening.json). No live credentials or physical devices used.
+- Next: actual install-over upgrade fixture covering both Room databases, settings and encrypted account persistence. `MigrationBehaviorTest` is architecture characterization, not proof of an Android upgrade. Both current Room schemas are version 1; do not invent a schema migration solely to exercise a migration test.

@@ -182,8 +182,8 @@ class RunnaConnectionRepository(
 
     override suspend fun status() =
         withContext(Dispatchers.IO) {
+            session.removeLegacySetup()
             when {
-                session.hasPendingImport() -> "Phone session ready to connect"
                 session.hasSession() -> "Session saved. Check connection to verify."
                 else ->
                     "Open Runna account in Pace Watch on your phone, then receive the account here."
@@ -193,13 +193,10 @@ class RunnaConnectionRepository(
     override suspend fun connect() =
         withContext(Dispatchers.IO) {
             check(canChangeAccount()) { "Finish the recording before linking an account" }
-            if (session.hasPendingImport()) {
-                session.importPhoneSession()
-                session.checkConnection()
-            } else
-                receiver.receive { value, active ->
-                    session.acceptPhoneSession(value) { active() && canChangeAccount() }
-                }
+            session.removeLegacySetup()
+            receiver.receive { value, active ->
+                session.acceptPhoneSession(value) { active() && canChangeAccount() }
+            }
         }
 
     override suspend fun check() = withContext(Dispatchers.IO) { session.checkConnection() }

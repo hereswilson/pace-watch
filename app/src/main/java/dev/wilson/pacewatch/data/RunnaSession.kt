@@ -123,15 +123,10 @@ internal class RunnaSession(context: Context, private val calls: okhttp3.Call.Fa
 
     fun hasSession() = storage.baseFile.exists()
 
-    fun hasPendingImport() = pending.exists()
-
-    suspend fun importPhoneSession() =
+    /** Retire old developer provisioning without ever parsing or accepting its credentials. */
+    suspend fun removeLegacySetup() =
         sessionLock.withLock {
-            require(pending.length() in 1..131072)
-            val imported = RunnaContract.validate(JSONObject(pending.readText()))
-            currentCoroutineContext().ensureActive()
-            save(imported)
-            check(pending.delete()) { "Could not remove setup file" }
+            if (pending.exists()) check(pending.delete()) { "Could not remove obsolete setup file" }
         }
 
     suspend fun acceptPhoneSession(incoming: JSONObject, allowed: () -> Boolean) =

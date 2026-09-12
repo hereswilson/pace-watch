@@ -1,5 +1,7 @@
 # Runna account linking
 
+Local acceptance follow-up: the production developer setup-file import has been removed. Opening connection status or starting phone handoff removes any leftover `runna-session-import.json` without parsing it or replacing the encrypted account. Deletion failure is surfaced rather than accepting the obsolete credentials. New accounts use verified phone handoff only; sign-out also removes leftover setup material. This cleanup does not revoke any server session.
+
 > Current consolidated verification: see [ENGINEERING.md](ENGINEERING.md). Test totals and device evidence below describe the original feature milestone.
 
 
