@@ -1,0 +1,19 @@
+{
+  "sourceBase": "3520338",
+  "testSourceSha256": "d3c6919124470d8f3f8701cc6de939701ac8b77b7fc2acb75075816ce46bb9bb",
+  "presentationResultSha256": "5b06a6ac56b3773dc374c73b7a5c71666fa7a775913cc94030c006eccff0c785",
+  "appJvmTests": 165,
+  "presentationTests": 46,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "scope": "Deterministic controller tests: pending initial readiness, failure/retry, and non-cooperative late inspection success/failure after settings navigation or a new active recording. No emulator UI or native sensor evidence.",
+  "productionChanged": false,
+  "assertions": [
+    "Pending inspection retains READY, busy status, and no partially published plan/checks",
+    "Initial failure releases busy status and reports recovery message without starting recording",
+    "Retry publishes saved revision and complete checks and clears error",
+    "Late success/failure after navigation or active recording cannot publish checks, replace screen or overwrite message",
+    "Busy status releases after canceled non-cooperative work completes"
+  ]
+}

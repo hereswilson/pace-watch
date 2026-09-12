@@ -476,7 +476,17 @@ class PresentationTest {
         var cleanup = CompletableDeferred<Unit>()
         var entered = CompletableDeferred<Unit>()
 
-        override suspend fun inspect() = listOf(ReadinessCheck("Heart rate", "Optional"))
+        var inspectionGate: CompletableDeferred<Unit>? = null
+        var inspectionFailure = false
+        var inspectionIgnoresCancellation = false
+
+        override suspend fun inspect(): List<ReadinessCheck> {
+            if (inspectionIgnoresCancellation)
+                withContext(NonCancellable) { inspectionGate?.await() }
+            else inspectionGate?.await()
+            check(!inspectionFailure) { "Checks unavailable. Try again." }
+            return listOf(ReadinessCheck("Heart rate", "Optional"))
+        }
 
         override suspend fun testCue(): String {
             calls++
@@ -488,6 +498,68 @@ class PresentationTest {
                     cleanup.await()
                     stopped = true
                 }
+            }
+        }
+    }
+
+    @Test
+    fun initialReadinessFailureReleasesBusyAndRetryPublishesCompleteChecks() {
+        val recorder = Recorder().apply { state.value = RecordingSnapshot() }
+        val store = Store().apply { ready = PlanReadiness("Saved tempo", "saved-revision") }
+        val preflight = Preflight().apply { inspectionGate = CompletableDeferred() }
+        val vm = RunViewModel(recorder, store, Account(), preflight)
+        vm.dispatch(Action.Navigate(Screen.READINESS))
+        assertEquals(Screen.READY, vm.state.value.screen)
+        assertTrue(vm.state.value.working)
+        assertNull(vm.state.value.planReadiness)
+        assertTrue(vm.state.value.readinessChecks.isEmpty())
+        preflight.inspectionFailure = true
+        preflight.inspectionGate!!.complete(Unit)
+        assertEquals(Screen.READY, vm.state.value.screen)
+        assertFalse(vm.state.value.working)
+        assertEquals("Checks unavailable. Try again.", vm.state.value.message)
+        assertNull(vm.state.value.planReadiness)
+        assertTrue(recorder.calls.isEmpty())
+        preflight.inspectionFailure = false
+        vm.dispatch(Action.Navigate(Screen.READINESS))
+        assertEquals(Screen.READINESS, vm.state.value.screen)
+        assertEquals("saved-revision", vm.state.value.planReadiness!!.revision)
+        assertEquals(
+            listOf(ReadinessCheck("Heart rate", "Optional")),
+            vm.state.value.readinessChecks,
+        )
+        assertEquals("", vm.state.value.message)
+        assertFalse(vm.state.value.working)
+        assertTrue(recorder.calls.isEmpty())
+    }
+
+    @Test
+    fun lateReadinessSuccessOrFailureCannotReplaceNavigationOrActiveRun() {
+        for (failure in listOf(false, true)) {
+            for (activeRun in listOf(false, true)) {
+                val recorder = Recorder().apply { state.value = RecordingSnapshot() }
+                val preflight =
+                    Preflight().apply {
+                        inspectionGate = CompletableDeferred()
+                        inspectionIgnoresCancellation = true
+                        inspectionFailure = failure
+                    }
+                val vm = RunViewModel(recorder, Store(), Account(), preflight)
+                vm.dispatch(Action.Navigate(Screen.READINESS))
+                assertTrue(vm.state.value.working)
+                if (activeRun) recorder.state.value = RecordingSnapshot(id = "new-run")
+                else vm.dispatch(Action.Navigate(Screen.SETTINGS))
+                preflight.inspectionGate!!.complete(Unit)
+                assertEquals(
+                    if (activeRun) Screen.RUNNING else Screen.SETTINGS,
+                    vm.state.value.screen,
+                )
+                assertEquals(if (activeRun) "new-run" else null, vm.state.value.live.id)
+                assertNull(vm.state.value.planReadiness)
+                assertTrue(vm.state.value.readinessChecks.isEmpty())
+                assertEquals("", vm.state.value.message)
+                assertFalse(vm.state.value.working)
+                assertTrue(recorder.calls.isEmpty())
             }
         }
     }
