@@ -1,0 +1,25 @@
+{
+  "artifactScope": "debug Wear API 37; synthetic HTTPS interceptor responses; actual Android Keystore and disk",
+  "appSha256": "a6d6037ac7440dcb37dfd505d19cd5d96f39be558a175a14e24345d233a52ca5",
+  "testSha256": "750abf9184397dbacb58583438906743419a11e531331358d7306e1f99673839",
+  "rawDirectory": "build/verification/account-lifecycle/1789257553808761200",
+  "classes": "dev.wilson.pacewatch.WatchAccountStorageTest,dev.wilson.pacewatch.RunUploadQueueTest#accountChangesAndExistingIdentityConflictsPreventUpload",
+  "outputSha256": "007111cbe9979d5edafe4ec3c91053ce2c12b732a9c81085e1483ad40229b6db",
+  "passed": true,
+  "sourceBaseline": "eae1de3; production unchanged; new WatchAccountStorageTest case",
+  "checks": [
+    "Successful replacement changes uploadOwner after repository recreation",
+    "Sign-out removes encrypted file and Android Keystore alias",
+    "Restoring prior ciphertext cannot restore signed-out credentials",
+    "A fresh account can be linked after sign-out",
+    "Existing rejection, expiry, renewal, legacy cleanup and cross-account queue checks pass"
+  ],
+  "build": ":app:assembleDebugAndroidTest and spotlessApply: 55 tasks, 7 executed, 48 up-to-date; 52 seconds",
+  "limits": [
+    "Synthetic interceptor responses, not real token verification or Wearable transport",
+    "Debug watch artifact; no optimized release lifecycle claim",
+    "Phone replacement/sign-out and export boundary runtime reconciliation remain open",
+    "No production defect found; no fix or artificial red test needed; grades unchanged"
+  ],
+  "testSourceSha256": "23ce59773fd4f4389275f9a001e5fd3f8b59d0ecdad33f1c0e22a2a5bdd4c26c"
+}

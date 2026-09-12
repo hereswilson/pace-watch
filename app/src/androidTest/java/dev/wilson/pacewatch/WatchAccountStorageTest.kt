@@ -158,6 +158,44 @@ class WatchAccountStorageTest {
     }
 
     @Test
+    fun replacementChangesUploadOwnerAndSignOutMakesRetainedCiphertextUnusable() = runBlocking {
+        var calls = 0
+        val client = http {
+            calls++
+            good
+        }
+        val store = RunnaSession(context, client)
+        val keys = java.security.KeyStore.getInstance("AndroidKeyStore").apply { load(null) }
+        val alias = "pacewatch.runna.session.v1"
+        store.signOut()
+        try {
+            store.acceptPhoneSession(session()) { true }
+            assertEquals("synthetic-account", store.uploadOwner())
+            store.acceptPhoneSession(session(subject = "replacement-account")) { true }
+            assertEquals("replacement-account", RunnaSession(context, client).uploadOwner())
+            val retained = file.readBytes()
+            assertTrue(keys.containsAlias(alias))
+            store.signOut()
+            assertFalse(file.exists())
+            assertFalse("Sign-out destroys the encryption key", keys.containsAlias(alias))
+            // Even a restored old file cannot resurrect credentials after key destruction.
+            file.writeBytes(retained)
+            try {
+                RunnaSession(context, client).uploadOwner()
+                fail("Restored signed-out credentials")
+            } catch (_: RunnaAuthRequired) {}
+            assertEquals("Reading identity must not contact the service", 2, calls)
+            store.signOut()
+            assertFalse(keys.containsAlias(alias))
+            store.acceptPhoneSession(session(subject = "fresh-account")) { true }
+            assertEquals("fresh-account", RunnaSession(context, client).uploadOwner())
+        } finally {
+            store.signOut()
+            client.dispatcher.executorService.shutdown()
+        }
+    }
+
+    @Test
     fun malformedAndExpiredSessionsCannotReachNetworkOrStorage() = runBlocking {
         var calls = 0
         val client = http {
