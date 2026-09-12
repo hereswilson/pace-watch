@@ -1,6 +1,7 @@
 package dev.wilson.pacewatch.phone
 
 import dev.wilson.pacewatch.contracts.*
+import kotlinx.coroutines.awaitCancellation
 import kotlinx.coroutines.delay
 
 /** Synthetic-only screen review; never constructs an HTTP or secure-storage adapter. */
@@ -22,7 +23,10 @@ class AccountPreviewActivity : AccountActivity() {
             override suspend fun current() = value
 
             override suspend fun signIn(email: String, password: CharArray): PhoneAccount {
+                if (email == "wait@example.com") awaitCancellation()
                 delay(800)
+                if (email == "offline@example.com")
+                    throw PhoneAccountFailure(PhoneAccountProblem.NETWORK)
                 if (email == "reject@example.com")
                     throw PhoneAccountFailure(PhoneAccountProblem.CREDENTIALS)
                 if (email.isBlank() || password.isEmpty())

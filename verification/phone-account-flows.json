@@ -1,0 +1,22 @@
+{
+  "baseline": "ce957cd",
+  "scope": "Phone account activity lifecycle and synthetic view/dialog flows",
+  "emulator": "emulator-5556",
+  "physical": false,
+  "tests": 3,
+  "failures": 0,
+  "cases": [
+    "secure flag and no credential recreation or stopped-password retention",
+    "offline and credential failures, cancel, then successful synthetic retry",
+    "link confirmation cancellation and completion, sign-out cancellation and completion"
+  ],
+  "productionAccountBehaviorChanged": false,
+  "liveServiceVerified": false,
+  "build": "Phone debug, Android test APK, formatting and lint passed",
+  "phoneApkSha256": "45fda13cd44668cd180348a90ba57104ae1aca007c76a9f0f63da5fbec57a0d8",
+  "limits": [
+    "Programmatic view clicks, not touch/layout/TalkBack acceptance",
+    "Fake repository never contacts Runna",
+    "Neither emulator has a saved encrypted account; private sign-in pending"
+  ]
+}
