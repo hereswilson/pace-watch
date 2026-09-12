@@ -7,7 +7,6 @@ import androidx.health.services.client.data.ExerciseTrackedStatus
 import dev.wilson.pacewatch.contracts.*
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
-import kotlinx.coroutines.guava.await
 
 internal object RecordingBus {
     val mutable = MutableStateFlow(RecordingSnapshot())
@@ -55,10 +54,10 @@ class AndroidRecordingController(context: Context) : RecordingController {
         RunService.current?.awaitPreparationCancelled()
         val client = HealthServices.getClient(app).exerciseClient
         if (
-            client.getCurrentExerciseInfoAsync().await().exerciseTrackedStatus ==
+            client.getCurrentExerciseInfoAsync().awaitSensorResponse().exerciseTrackedStatus ==
                 ExerciseTrackedStatus.OWNED_EXERCISE_IN_PROGRESS
         )
-            client.endExerciseAsync().await()
+            client.endExerciseAsync().awaitSensorResponse()
     }
 
     override suspend fun awaitPreparationCancelled() {

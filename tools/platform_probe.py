@@ -14,7 +14,7 @@ import uuid
 root = Path(__file__).resolve().parents[1]
 parser = argparse.ArgumentParser()
 parser.add_argument('--serial', required=True)
-parser.add_argument('--mode', choices=['workout', 'pressure', 'rejection', 'lost-response', 'start-failure', 'matrix', 'permissions', 'capabilities', 'design'], required=True)
+parser.add_argument('--mode', choices=['workout', 'pressure', 'rejection', 'lost-response', 'stalled-response', 'start-failure', 'matrix', 'permissions', 'capabilities', 'design'], required=True)
 args = parser.parse_args()
 adb = os.environ.get('ADB') or shutil.which('adb')
 if not adb: raise SystemExit('Set ADB or put adb on PATH')
@@ -52,6 +52,11 @@ if args.mode == 'start-failure':
         instrument('rejectedOrUnconfirmedStartRemainsRecoverable', test_class='StartFailureProbe',
                    loseResponse=lost, matrixLabel='start-'+label)
         fetch('start-'+label+'.json')
+elif args.mode == 'stalled-response':
+    for action in ['pause', 'resume', 'finish', 'discard']:
+        instrument('realWorkoutSurvivesAmbientBackgroundAndRecreation', pressureAction=action,
+                   loseResponse='true', stallResponse='true', matrixLabel='stalled-response-'+action)
+        fetch('stalled-response-'+action+'.json')
 elif args.mode == 'lost-response':
     for action in ['finish', 'discard', 'pause', 'resume']:
         instrument('realWorkoutSurvivesAmbientBackgroundAndRecreation', pressureAction=action,

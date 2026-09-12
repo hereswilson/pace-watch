@@ -1,0 +1,34 @@
+# Engineering improvement tracker
+
+Baseline: current-code review of 6ee1e59, recorded in b661d60. Goal: satisfy the agreed local A+ criteria in each of the twelve categories. This tracker governs closure; grades remain in [LOCAL-SCORECARD.md](LOCAL-SCORECARD.md), findings in [CURRENT-CODE-REVIEW.md](CURRENT-CODE-REVIEW.md), and individual UI cases in [UI-STATE-INVENTORY.md](UI-STATE-INVENTORY.md).
+
+## Workflow and status
+
+For each item: define observable acceptance â†’ capture a failing test or measurement â†’ make the smallest appropriate change â†’ run targeted checks â†’ run broader checks when shared contracts/release behavior warrant them â†’ retain source/APK evidence â†’ reassess affected grades. A code change alone is not completion.
+
+Statuses: pending; in progress; implemented (acceptance still pending); locally verified; waiting for live service; deferred physical validation. Record failures as well as passes. No percentages or aggregate A+ grade. Do not expand this finite engineering scope with optional backlog features.
+
+| ID | Phase / item | Status | Completion criteria | Evidence / next action |
+|---|---|---|---|---|
+| R1a | Recording command timeouts | Locally verified | Pause/resume/end responses bounded; completed-platform/held-response cases recover controls and preserve retry behavior; caller cancellation stays cancellation | Four native stalled-response journeys + six helper tests pass; [evidence](verification/command-response-timeouts.json) |
+| R1b | Preparation and interrupted recovery | Implemented; acceptance pending | GPS cancellation, interrupted ownership/end and distance-goal waits are bounded; failure/cancel/retry semantics demonstrated | Same helper now used; dedicated fault injection still required |
+| R1c | Neither response nor state callback | Pending | Unknown platform outcome preserves accepted data and provides a truthful actionable recovery path; no invented successful stop | Existing R1a deliberately permits native callbacks; it does not close this case |
+| T1 | Optimized release test harness | Pending | Runner executes useful tests against identified optimized app/test artifacts without blanket keep rules | Retained runner startup failure; inspect dependency ownership |
+| T2 | UI visibility checks | Pending | Partially clipped full XML text fails visibility acceptance | Strengthen existing phone layout helper with rendered bounds/text evidence |
+| P1 | Active-run frame repeatability | Pending | Repeated representative windows pass unchanged budgets; cause supported by profiling | verification/optimized-frame-repeat-failure.json |
+| P2 | Remaining performance workloads | Pending | Final release peak memory, history/route UI, cold IO and route-preview budgets demonstrated | Existing FRAME/MEMORY/ARCHIVE/STARTUP acceptance documents |
+| U1 | Phone feedback readability | Pending | Result/error messages readable at 100/130/200%; navigation and useful accessibility announcements preserved | Confirmed clipped 200% post-link feedback |
+| U2 | Remaining UI flows | Pending | Every applicable existing inventory item has current evidence, including errors, recovery and accessibility | UI-STATE-INVENTORY.md is the finite sub-checklist |
+| M1 | GPS/elevation quality contract | Pending | Unknown accuracy distinguished from poor/missing fixes; plausible bad fixes/elevation policy tested without inventing native distance | ExerciseMetrics missing accuracy and RunSession elevation paths |
+| C1 | Emulator compatibility | Pending | API 30 route-policy result explained/tested; charging/foreground acceptance closed | Existing compatibility/provider reports; no Samsung install |
+| S1 | Final security/export lifecycle | Pending | Exported callback caller evidence, account replacement/sign-out and explicit export boundaries reconciled on final release | Existing release surfaces, backup policy and private-component reports |
+| D1 | Provisioning/release upgrade | Pending | Clean prerequisites and supported final release install-over preservation demonstrated | Existing debug upgrade evidence is not final release acceptance |
+| I1 | Current live Runna journey | Waiting for live service | Real sign-in â†’ plan â†’ recording â†’ upload â†’ correct linkage and actual Pace Insights | Private sign-in still required; synthetic receipts do not close this item |
+| G1 | Final gates and regrade | Pending | All applicable above criteria demonstrated on identified relevant artifacts; each of twelve categories reassessed | Keep goal open while any required acceptance is incomplete |
+| H1 | Samsung/outdoor validation | Deferred physical validation | User resumes physical tests: GPS, battery/thermal, ambient, audio/haptics and wet-hand usability | Explicitly excluded from current local goal |
+
+## Execution log
+
+- Tracker created; R1a started with existing recorder pressure harness. No item marked complete from implementation alone. No physical watch contacted.
+
+- First implementation milestone: meaningful pre-fix pause failure retained (busy after 30 seconds); cleanup race corrected in test harness. Remaining sensor futures use the existing 10-second helper, leaving existing 5-second callback cleanup intact. Four native held-response/retry cases and six helper tests pass on emulator-5554/API37. Watch build/lint and 169 app JVM tests pass; 18 unchanged core/backup results reused. R1a is locally verified; R1b/R1c remain open. No grade increase, release test, live account or physical test claimed.

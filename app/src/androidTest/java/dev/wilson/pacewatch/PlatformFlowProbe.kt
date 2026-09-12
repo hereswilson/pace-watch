@@ -656,6 +656,7 @@ class PlatformFlowProbe {
                     runId!!,
                     InstrumentationRegistry.getArguments().getString("rejectRequest") == "true",
                     InstrumentationRegistry.getArguments().getString("loseResponse") == "true",
+                    InstrumentationRegistry.getArguments().getString("stallResponse") == "true",
                 )
                 return
             }

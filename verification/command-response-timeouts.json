@@ -1,0 +1,105 @@
+{
+  "scope": "Bounded native command responses and retry after successful platform operation with indefinitely held completion. API37 emulator; no physical watch or live account.",
+  "passed": true,
+  "source_base": "b661d60",
+  "red": {
+    "path": "build\\verification\\platform\\stalled-response-pause-before.txt",
+    "sha256": "18b7eeee014254f576b40990c608c8f02aaac269746c5fb2e1c2ad1cc2165bc7",
+    "result": "Pause callback received, but busy still true after 30 seconds. Corrected cleanup releases the held response before discard.",
+    "excluded_attempt": "Earlier cleanup race masked the intended failure; retained as stalled-response-pause-cleanup-failure.txt, not accepted as TDD evidence."
+  },
+  "native_cases": {
+    "pause": {
+      "action": "pause",
+      "rejectedMethod": "pauseExerciseAsync",
+      "retainedId": true,
+      "pausedAfterError": true,
+      "responseLostAfterSuccess": true,
+      "responseStalled": true,
+      "committedSamplesPreserved": true,
+      "retryPassed": true,
+      "saved": true
+    },
+    "resume": {
+      "action": "resume",
+      "rejectedMethod": "resumeExerciseAsync",
+      "retainedId": true,
+      "pausedAfterError": false,
+      "responseLostAfterSuccess": true,
+      "responseStalled": true,
+      "committedSamplesPreserved": true,
+      "retryPassed": true,
+      "saved": true
+    },
+    "finish": {
+      "action": "finish",
+      "rejectedMethod": "endExerciseAsync",
+      "retainedId": true,
+      "pausedAfterError": true,
+      "responseLostAfterSuccess": true,
+      "responseStalled": true,
+      "committedSamplesPreserved": true,
+      "retryPassed": true,
+      "saved": true
+    },
+    "discard": {
+      "action": "discard",
+      "rejectedMethod": "endExerciseAsync",
+      "retainedId": true,
+      "pausedAfterError": true,
+      "responseLostAfterSuccess": true,
+      "responseStalled": true,
+      "committedSamplesPreserved": true,
+      "retryPassed": true,
+      "saved": false
+    }
+  },
+  "native_assertions": [
+    "busy released within 15 seconds of command dispatch in each scenario",
+    "held future cancelled by 10-second response timeout",
+    "same recording identity and nondecreasing committed point count/distance retained until retry",
+    "pause state follows actual platform outcome",
+    "retry saves pause/resume/finish; discard removes row",
+    "platform no longer owned after completion"
+  ],
+  "helper_tests": 6,
+  "build": "spotlessApply :app:assembleDebug :app:assembleDebugAndroidTest :app:testDebugUnitTest :app:lintDebug passed; 92 tasks, 22 executed, 70 up-to-date",
+  "jvm": {
+    "core": {
+      "tests": 7,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "backup": {
+      "tests": 11,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "app": {
+      "tests": 169,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  },
+  "source_sha256": {
+    "app/src/main/java/dev/wilson/pacewatch/platform/RunService.kt": "f914222a9a28f0549d8f483a98b6e46ece4bbdb0f5c9cb871f93b5cea6f12887",
+    "app/src/main/java/dev/wilson/pacewatch/platform/AndroidRecordingController.kt": "3cb450b1f76d58fe844c867452a55d3c81abbcde75b760f7a4142bddb06f9ad5",
+    "app/src/main/java/dev/wilson/pacewatch/platform/ExerciseAccess.kt": "d67c048c5f120c92149a2e6eee85ffddb9a0c1057ce379da45ec4fa7298d8572",
+    "app/src/androidTest/java/dev/wilson/pacewatch/ServicePressureProbe.kt": "bfbf6106dc5280e164aba802b5043ac541df35f79bf74667e9632055ce592d7b",
+    "app/src/androidTest/java/dev/wilson/pacewatch/PlatformFlowProbe.kt": "cb467b5160be7934bbafd59b5e080e02958880dee7d5bde4949ed0946cdf0b83",
+    "tools/platform_probe.py": "a56e559270f7e20428ccba4ddb2a38c5487a95f767d6bc3042ac627b0a3d30c0"
+  },
+  "apk_sha256": {
+    "app/build/outputs/apk/debug/app-debug.apk": "b7e27067130bd21eb5509682a93c429ad842706311cda68c1d656710f204d6c6",
+    "app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk": "762b833f04a26fad0349bd9a505933f1c94a0c6d3e3811138afa5fa5bae5f43f"
+  },
+  "remaining": [
+    "Preparation cancellation, interrupted-run recovery and distance-goal call sites use the helper but did not receive dedicated fault injection in this milestone",
+    "No-callback plus no-response uncertainty requires separate acceptance",
+    "No current release, performance, full Android suite or physical acceptance; grades unchanged"
+  ],
+  "jvm_scope": "169 app JVM tests executed; 7 core and 11 backup results reused unchanged. Phone not part of this targeted gate."
+}

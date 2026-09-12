@@ -26,8 +26,10 @@ internal fun exerciseServicePressure(
     id: String,
     reject: Boolean = false,
     loseResponse: Boolean = false,
+    stallResponse: Boolean = false,
 ) {
     check(android.os.Build.HARDWARE in setOf("ranchu", "goldfish"))
+    require(!stallResponse || loseResponse)
     require(action in setOf("pause", "resume", "finish", "discard"))
     val service = requireNotNull(RunService.current)
     fun field(name: String) =
@@ -93,15 +95,28 @@ internal fun exerciseServicePressure(
         onOwner { delegateField.set(service, lazyOf(proxy)) }
         if (reject || loseResponse) {
             val before = requireNotNull(ArchiveProvider.get(context).database.recordings().run(id))
+            val commandAt = SystemClock.elapsedRealtime()
             service.command(action)
             if (loseResponse) {
                 requested.get(10, TimeUnit.SECONDS).get(10, TimeUnit.SECONDS)
-                held.setException(IllegalStateException("Synthetic request rejected"))
+                if (!stallResponse)
+                    held.setException(IllegalStateException("Synthetic request rejected"))
             } else rejection.get(10, TimeUnit.SECONDS)
             waitFor("Rejected command retained") {
                 RecordingBus.mutable.value.let {
-                    !it.busy && it.status.contains("Synthetic request rejected")
+                    !it.busy &&
+                        it.status.contains(
+                            if (stallResponse) "Watch sensors did not respond"
+                            else "Synthetic request rejected"
+                        )
                 }
+            }
+            if (stallResponse) {
+                assertTrue(
+                    "Command must release within 15 seconds",
+                    SystemClock.elapsedRealtime() - commandAt < 15000,
+                )
+                assertTrue("Timed-out future must be cancelled", held.isCancelled)
             }
             if (loseResponse)
                 waitFor("Confirmed platform state after lost response") {
@@ -161,7 +176,9 @@ internal fun exerciseServicePressure(
             )
             File(context.filesDir, "platform-probe")
                 .apply { mkdirs() }
-                .resolve("${if (loseResponse) "lost-response" else "rejection"}-$action.json")
+                .resolve(
+                    "${if (stallResponse) "stalled-response" else if (loseResponse) "lost-response" else "rejection"}-$action.json"
+                )
                 .writeText(
                     JSONObject()
                         .put("action", action)
@@ -169,6 +186,7 @@ internal fun exerciseServicePressure(
                         .put("retainedId", true)
                         .put("pausedAfterError", retained.paused)
                         .put("responseLostAfterSuccess", loseResponse)
+                        .put("responseStalled", stallResponse)
                         .put("committedSamplesPreserved", true)
                         .put("retryPassed", true)
                         .put("saved", action != "discard")
@@ -252,7 +270,12 @@ internal fun exerciseServicePressure(
     } finally {
         held.set(null)
         // The old service may already have shut its owner down after successful finalization.
-        if (RunService.current === service) onOwner { delegateField.set(service, original) }
+        if (RunService.current === service) {
+            onOwner { delegateField.set(service, original) }
+            waitFor("Released held command before outer cleanup") {
+                !RecordingBus.mutable.value.busy
+            }
+        }
         if (
             loseResponse &&
                 RunService.current === service &&

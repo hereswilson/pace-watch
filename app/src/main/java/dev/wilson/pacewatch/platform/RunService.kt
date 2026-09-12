@@ -107,7 +107,7 @@ class RunService : Service() {
                                 )
                             )
                         )
-                        .await()
+                        .awaitSensorResponse()
                 } catch (e: CancellationException) {
                     throw e
                 } catch (e: Exception) {
@@ -440,7 +440,7 @@ class RunService : Service() {
             busy = true
             publish()
             try {
-                client.endExerciseAsync().await()
+                client.endExerciseAsync().awaitSensorResponse()
                 preparing = false
                 status = "Ready"
             } finally {
@@ -461,7 +461,7 @@ class RunService : Service() {
                     if (preparing && session == null) {
                         busy = true
                         try {
-                            client.endExerciseAsync().await()
+                            client.endExerciseAsync().awaitSensorResponse()
                             preparing = false
                             status = "Ready"
                             stopSelf()
@@ -492,7 +492,7 @@ class RunService : Service() {
             try {
                 when (action) {
                     "pause" -> {
-                        client.pauseExerciseAsync().await()
+                        client.pauseExerciseAsync().awaitSensorResponse()
                         s.pause(now())
                         speech?.stop()
                         cueFocus.close()
@@ -501,14 +501,14 @@ class RunService : Service() {
                     }
                     "resume" -> {
                         check(!s.ended) { "Recording has stopped; finish and save it" }
-                        client.resumeExerciseAsync().await()
+                        client.resumeExerciseAsync().awaitSensorResponse()
                         s.resume(now())
                         updateTimedWakeLock()
                         status = "Recording"
                     }
                     "discard" -> {
                         bufferFinishPending = false
-                        if (!platformEnded) client.endExerciseAsync().await()
+                        if (!platformEnded) client.endExerciseAsync().awaitSensorResponse()
                         platformEnded = true
                         persistence.discard(s.id)
                         status = "Recording discarded"
@@ -536,10 +536,10 @@ class RunService : Service() {
                         bufferFinishPending = false
                         if (!platformEnded) {
                             if (!s.paused) {
-                                client.pauseExerciseAsync().await()
+                                client.pauseExerciseAsync().awaitSensorResponse()
                                 s.pause(now())
                             }
-                            client.endExerciseAsync().await()
+                            client.endExerciseAsync().awaitSensorResponse()
                         }
                         platformEnded = true
                         s.finish(now())

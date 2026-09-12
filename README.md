@@ -2,6 +2,8 @@
 
 A personal Kotlin running app for Wear OS, developed for the owner's Samsung SM-L715U (reported Wear OS 7.0 / One UI Watch 9.0). The watch records independently of the phone. Runna integration remains experimental and the complete account-to-Pace-Insights workflow still needs physical validation.
 
+Track the current engineering work in [IMPROVEMENT-TRACKER.md](IMPROVEMENT-TRACKER.md), with per-item acceptance and evidence. Current grades are in [LOCAL-SCORECARD.md](LOCAL-SCORECARD.md).
+
 ## Build and verify
 
 Install JDK 17, Android SDK platform 35, build-tools 35.0.0, platform-tools, Git and Python 3. Set JAVA_HOME and ANDROID_HOME. The checked-in wrapper pins Gradle 8.11.1 with its official distribution checksum; AGP is 8.9.2. Open the project in Android Studio or run:
