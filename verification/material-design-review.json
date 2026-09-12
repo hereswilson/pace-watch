@@ -1,0 +1,168 @@
+{
+  "date": "2026-09-11",
+  "scope": "Local Wear OS Material design and flow review; physical Samsung step 9 deferred",
+  "jvm": {
+    "core": {
+      "tests": 7,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "backup": {
+      "tests": 11,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "app": {
+      "tests": 144,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "phone": {
+      "tests": 20,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  },
+  "watchAndroidCorrectness": {
+    "passed": 58,
+    "failed": 0
+  },
+  "fullGate": "Passed: formatting, architecture, JVM coverage report, both debug builds and lint",
+  "screenMatrix": [
+    {
+      "passed": true,
+      "talkback": false,
+      "widthDp": 192,
+      "fontScale": 1,
+      "label": "round-192-font-1-0"
+    },
+    {
+      "passed": true,
+      "talkback": false,
+      "widthDp": 192,
+      "fontScale": 1.24,
+      "label": "round-192-font-1-24"
+    },
+    {
+      "passed": true,
+      "talkback": false,
+      "widthDp": 192,
+      "fontScale": 1.3,
+      "label": "round-192-font-1-3"
+    },
+    {
+      "passed": true,
+      "talkback": false,
+      "widthDp": 227,
+      "fontScale": 1,
+      "label": "round-227-font-1-0"
+    },
+    {
+      "passed": true,
+      "talkback": false,
+      "widthDp": 227,
+      "fontScale": 1.24,
+      "label": "round-227-font-1-24"
+    },
+    {
+      "passed": true,
+      "talkback": false,
+      "widthDp": 227,
+      "fontScale": 1.3,
+      "label": "round-227-font-1-3"
+    },
+    {
+      "passed": true,
+      "talkback": true,
+      "widthDp": 227,
+      "fontScale": 1.3,
+      "label": "talkback"
+    }
+  ],
+  "designJourneys": [
+    {
+      "passed": true,
+      "widthDp": 192,
+      "fontScale": 1.3,
+      "scenes": [
+        "metric-target",
+        "settings",
+        "cues",
+        "cue-options",
+        "zones",
+        "account-working",
+        "anchored-pause",
+        "music-empty",
+        "music-controls",
+        "music-next"
+      ],
+      "label": "design-round-192-font-1-3"
+    },
+    {
+      "passed": true,
+      "widthDp": 227,
+      "fontScale": 1.3,
+      "scenes": [
+        "metric-target",
+        "settings",
+        "cues",
+        "cue-options",
+        "zones",
+        "account-working",
+        "anchored-pause",
+        "music-empty",
+        "music-controls",
+        "music-next"
+      ],
+      "label": "design-round-227-font-1-3"
+    }
+  ],
+  "realHealthServicesWorkout": {
+    "distance": 56.93918228149414,
+    "points": 11,
+    "moving": 22932,
+    "heartCount": 25,
+    "noHeart": false,
+    "noSensor": false,
+    "ambient": true,
+    "recreated": true
+  },
+  "routeFlows": {
+    "passed": true,
+    "fonts": [
+      1.0,
+      1.3
+    ],
+    "states": [
+      "recorded route",
+      "no usable GPS data"
+    ]
+  },
+  "numericSuffixProbe": {
+    "passed": true,
+    "cases": [
+      "Miami is not a unit",
+      "Keep moving is not a measurement",
+      "numeric pace unit",
+      "missing BPM reading",
+      "numeric moving time"
+    ]
+  },
+  "finalFollowup": "After the broad emulator journeys, a small text-only suffix rule was restricted to numeric metrics. The full build/JVM/lint gate and a direct JVM regex edge probe passed; final running/stale/ready screenshots were inspected. Unchanged lifecycle/navigation journeys were not repeated solely for this rule. The music-long debug fixture was also corrected to display changed track metadata.",
+  "artifacts": {
+    "watchApkSha256": "9aa6a1c625a3a9f3baa506e8bb772ef5659ca9f27e1b930a07f9ad956914e4c1",
+    "testApkSha256": "4e28867d3fe9948b7066398f7b948bfc44e9daf7a99d29b8df03273593692520"
+  },
+  "screenshots": "build/verification/platform (matrix and design journeys); ui-review/material-final-*.png and route-*.png (local only)",
+  "limits": [
+    "No physical Samsung installation or outdoor run; step 9 deferred",
+    "No live Runna upload or phone visual certification",
+    "English UI only; localization and RTL not certified",
+    "TalkBack focus/activation tested; spoken-output quality needs human review",
+    "Synthetic sensors do not establish real GPS accuracy, cue audibility, wet-touch usability or battery life"
+  ]
+}

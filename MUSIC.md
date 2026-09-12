@@ -3,7 +3,7 @@
 > Current consolidated verification: see [ENGINEERING.md](ENGINEERING.md). Test totals and device evidence below describe the original feature milestone.
 
 
-During a run, swipe left from pace or totals to Music. Swipe right or use Back to run to return; upward swipe still shows totals. A section transition returns to pace. Music is also available from the ready and paused menus. Pausing music does not pause the workout.
+During a run, swipe left from pace or totals to Music. Swipe right or use Back to return; upward swipe still shows totals. A section transition returns to pace. Music is also available from the ready and paused menus. Pausing music does not pause the workout.
 
 Install and sign into Spotify or YouTube Music in the provider's watch app. Select a playlist and arrange downloads there. Connect Bluetooth headphones to the watch when playing both music and voice cues from it. Start playback, then return to Pace Watch. Playback and offline availability remain subject to the provider's account/device rules.
 

@@ -38,6 +38,15 @@ def tap(label):
     n=nodes[0]; x1,y1,x2,y2=map(int,re.findall(r"\d+",n.get("bounds")))
     adb("shell","input","tap",str((x1+x2)//2),str((y1+y2)//2));time.sleep(.35)
 
+def checked(label):
+    tree = hierarchy()
+    parents = {child: parent for parent in tree.iter() for child in parent}
+    node = next(n for n in tree.iter('node') if n.get('text') == label)
+    while node.get('checkable') != 'true':
+        node = parents[node]
+    return node.get('checked') == 'true'
+
+
 def shot(name):
     OUT.joinpath(name+".xml").write_bytes(ET.tostring(hierarchy()))
     OUT.joinpath(name+".png").write_bytes(adb("exec-out","screencap","-p"))

@@ -232,6 +232,16 @@ class PlatformFlowProbe {
                             }
                             return
                         }
+                        // Ask Compose for the minimum reveal movement; a whole-page scroll can
+                        // overshoot a partially visible control at enlarged font sizes.
+                        if (
+                            node.performAction(
+                                AccessibilityNodeInfo.AccessibilityAction.ACTION_SHOW_ON_SCREEN.id
+                            )
+                        ) {
+                            SystemClock.sleep(1200)
+                            return@repeat
+                        }
                     }
                 }
                 // Scroll the target's nearest container, not its enclosing pager.
@@ -336,6 +346,199 @@ class PlatformFlowProbe {
                     .put("fontScale", context.resources.configuration.fontScale)
                     .toString()
             )
+    }
+
+    @Test
+    fun materialDesignFlows() {
+        check(android.os.Build.HARDWARE in setOf("ranchu", "goldfish"))
+        val label = InstrumentationRegistry.getArguments().getString("matrixLabel") ?: "design"
+        check(label.matches(Regex("[a-zA-Z0-9-]+")))
+        val directory = File(context.filesDir, "platform-probe").apply { mkdirs() }
+        val settings = LocalSettings(context)
+        val original = settings.read()
+        val scenes = mutableListOf<String>()
+        fun shot(scene: String) {
+            SystemClock.sleep(500)
+            val bitmap = automation.takeScreenshot() ?: error("Screenshot unavailable")
+            File(directory, "$label-$scene.png").outputStream().use {
+                bitmap.compress(android.graphics.Bitmap.CompressFormat.PNG, 100, it)
+            }
+            bitmap.recycle()
+            scenes.add(scene)
+        }
+        fun preview(scene: String, action: () -> Unit) {
+            val intent =
+                Intent()
+                    .setClassName(context, "dev.wilson.pacewatch.PreviewActivity")
+                    .putExtra("scenario", scene)
+            ActivityScenario.launch<MainActivity>(intent).use {
+                waitFor("Preview $scene") {
+                    automation.rootInActiveWindow?.packageName == context.packageName
+                }
+                SystemClock.sleep(700)
+                action()
+            }
+        }
+        fun control(text: String): AccessibilityNodeInfo {
+            var node =
+                nodes().firstOrNull { it.text?.toString() == text && it.isVisibleToUser }
+                    ?: error("Missing $text")
+            while (!node.isClickable) node = node.parent ?: error("Not clickable: $text")
+            return node
+        }
+        try {
+            shell("input keyevent KEYCODE_WAKEUP")
+            settings.write(original.copy(miles = false))
+            preview("design-target") {
+                waitFor("Metric targets") { nodes().any { it.text?.toString() == "5:00 /km" } }
+                assertFalse(nodes().any { it.text?.contains("/mi") == true })
+                shot("metric-target")
+                tap("5:00 /km")
+                waitFor("Target saved") { settings.read().target == 300 }
+            }
+            preview("design-settings") {
+                val before = settings.read().voice
+                tap("Voice cues")
+                waitFor("Switch persists") { settings.read().voice != before }
+                val switch = control("Voice cues")
+                assertTrue("Native checkable state", switch.isCheckable)
+                assertEquals(settings.read().voice, switch.isChecked)
+                shot("settings")
+            }
+            preview("design-cues") {
+                tap("All voice")
+                waitFor("Master switch") { control("All voice").isChecked == settings.read().voice }
+                shot("cues")
+                tap("Pace vibration")
+                assertTrue(control("Pace vibration").isCheckable)
+                shot("cue-options")
+            }
+            preview("design-zones") {
+                // Enlarged text can put the field below the initial viewport.
+                repeat(5) {
+                    if (
+                        nodes().none {
+                            it.contentDescription?.contains("Heart-rate boundaries") == true
+                        }
+                    ) {
+                        nodes()
+                            .lastOrNull { it.isScrollable }
+                            ?.performAction(AccessibilityNodeInfo.ACTION_SCROLL_FORWARD)
+                        SystemClock.sleep(1000)
+                    }
+                }
+                assertTrue(
+                    nodes().any { it.contentDescription?.contains("Heart-rate boundaries") == true }
+                )
+                nodes()
+                    .first { it.contentDescription?.contains("Heart-rate boundaries") == true }
+                    .performAction(
+                        AccessibilityNodeInfo.AccessibilityAction.ACTION_SHOW_ON_SCREEN.id
+                    )
+                SystemClock.sleep(1200)
+                val field =
+                    nodes().first {
+                        it.contentDescription?.contains("Heart-rate boundaries") == true
+                    }
+                val fieldBounds = Rect().also(field::getBoundsInScreen)
+                assertTrue(
+                    "Editor target is at least 48dp: $fieldBounds",
+                    fieldBounds.height() >= 48 * context.resources.displayMetrics.density - 1,
+                )
+                shot("zones")
+            }
+            preview("account-wait") {
+                tap("Receive from phone")
+                waitFor("Account progress visible") {
+                    nodes().any { it.text?.toString() == "Working..." }
+                }
+                shot("account-working")
+                tap("Cancel")
+                waitFor("Cancelled connection") {
+                    nodes().any { it.text?.toString() == "SETTINGS" }
+                }
+            }
+            preview("running") {
+                val pause = control("Pause")
+                val bounds = Rect().also(pause::getBoundsInScreen)
+                assertTrue(bounds.height() >= 48 * context.resources.displayMetrics.density - 1)
+                val scroller =
+                    nodes().lastOrNull {
+                        it.isScrollable &&
+                            it.actionList.any { a ->
+                                a.id ==
+                                    AccessibilityNodeInfo.AccessibilityAction.ACTION_SCROLL_DOWN.id
+                            }
+                    }
+                scroller?.performAction(AccessibilityNodeInfo.ACTION_SCROLL_FORWARD)
+                SystemClock.sleep(1000)
+                assertEquals(
+                    "Pause remains anchored while metrics scroll",
+                    bounds,
+                    Rect().also(control("Pause")::getBoundsInScreen),
+                )
+                shot("anchored-pause")
+                tap("Pause")
+                tap("Music")
+                shot("music-empty")
+                tap("Back")
+                waitFor("Return to paused run") {
+                    nodes().any { it.text?.toString() == "Finish & save" }
+                }
+            }
+            preview("music-long") {
+                tap("Pause")
+                tap("Music")
+                tap("Pause")
+                waitFor("Playback toggled") { nodes().any { it.text?.toString() == "Play" } }
+                control("Play")
+                    .performAction(
+                        AccessibilityNodeInfo.AccessibilityAction.ACTION_SHOW_ON_SCREEN.id
+                    )
+                SystemClock.sleep(1000)
+                val play = control("Play")
+                val bounds = Rect().also(play::getBoundsInScreen)
+                assertTrue(
+                    "Media width >= 48dp: $bounds",
+                    bounds.width() >= 48 * context.resources.displayMetrics.density - 1,
+                )
+                assertTrue(
+                    "Media height >= 48dp: $bounds",
+                    bounds.height() >= 48 * context.resources.displayMetrics.density - 1,
+                )
+                shot("music-controls")
+                tap("Next")
+                // Return to track metadata; Back later restores the paused page's scroll position.
+                repeat(6) {
+                    nodes()
+                        .lastOrNull {
+                            it.isScrollable &&
+                                it.actionList.any { a ->
+                                    a.id ==
+                                        AccessibilityNodeInfo.AccessibilityAction.ACTION_SCROLL_UP
+                                            .id
+                                }
+                        }
+                        ?.performAction(AccessibilityNodeInfo.ACTION_SCROLL_BACKWARD)
+                    SystemClock.sleep(400)
+                }
+                waitFor("Next media track") { nodes().any { it.text?.toString() == "Next track" } }
+                shot("music-next")
+                tap("Back")
+                waitFor("Music back") { nodes().any { it.text?.toString() == "Finish & save" } }
+            }
+            File(directory, "$label.json")
+                .writeText(
+                    JSONObject()
+                        .put("passed", true)
+                        .put("widthDp", context.resources.configuration.screenWidthDp)
+                        .put("fontScale", context.resources.configuration.fontScale)
+                        .put("scenes", org.json.JSONArray(scenes))
+                        .toString()
+                )
+        } finally {
+            settings.write(original)
+        }
     }
 
     @Test

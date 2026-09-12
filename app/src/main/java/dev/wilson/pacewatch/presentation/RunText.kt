@@ -4,6 +4,12 @@ import dev.wilson.pacewatch.contracts.*
 import java.util.Locale
 
 object RunText {
+    fun targetChoices(p: Preferences): List<Pair<String, Int>> =
+        (if (p.miles) 8..12 else 5..8).map { minute ->
+            "$minute:00 /${unit(p)}" to
+                (if (p.miles) (minute * 60 / 1.609344).toInt() else minute * 60)
+        }
+
     fun unit(p: Preferences) = if (p.miles) "mi" else "km"
 
     fun pace(speed: Double?, p: Preferences): String {

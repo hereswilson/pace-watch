@@ -1,6 +1,6 @@
 # Local watch UI review
 
-> Current consolidated verification: see [ENGINEERING.md](ENGINEERING.md). Test totals and device evidence below describe the original feature milestone.
+> Current design review: [MATERIAL-DESIGN-REVIEW.md](MATERIAL-DESIGN-REVIEW.md). Consolidated verification: [ENGINEERING.md](ENGINEERING.md). Sections below are historical feature milestones, not current test totals.
 
 
 ## Environment
@@ -49,9 +49,9 @@ A sample is held for at most 15 seconds when calculating averages and zone durat
 14 unit tests pass, including time weighting across pauses/gaps, invalid and out-of-order data, monotonic cumulative totals, invalid zone boundaries and the unchanged upload contract. Emulator screenshots use simulated values; actual SM-L715U cadence/calorie support must still be checked during a run. No Samsung-specific sensor SDK or biometric permission expansion is needed for these additions.
 
 
-## Color and component guidance
+## Historical color and component guidance (before Compose migration)
 
-The app still uses native Android Views with shared label/button helpers, not Compose Material 3. AndroidX Wear supplies ambient/ongoing activity support. Google's current watch UI toolkit is Compose for Wear OS Material 3; migrating would be a separate UI change, not a recorder rewrite.
+This earlier version used native Android Views and shared label/button helpers. The Compose migration below superseded that implementation; the current Material theme and components are documented in MATERIAL-DESIGN-REVIEW.md.
 
 Applied semantic colors: lime primary/success, light blue targets/cadence, lavender heart data, amber corrections, coral destructive controls. HR zones retain numeric labels and a neutral/blue/lime/amber/coral progression; unavailable or stale live metrics are neutral. Added native bounded ripple feedback to custom button surfaces. These are our app's palette choices, not mandatory Google color assignments.
 

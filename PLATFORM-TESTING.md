@@ -26,6 +26,7 @@ python tools/platform_probe.py --serial emulator-5554 --mode workout
 python tools/platform_probe.py --serial emulator-5554 --mode permissions
 python tools/platform_probe.py --serial emulator-5554 --mode capabilities
 python tools/platform_probe.py --serial emulator-5554 --mode matrix
+python tools/platform_probe.py --serial emulator-5554 --mode design
 ```
 
 The normal workout and capability probes expect required and optional permissions granted. The capability probe requires an empty/default synthetic configuration, changes only heart capability, and restores that empty configuration afterward; it refuses to overwrite existing overrides. The permissions driver controls and restores runtime grants and denial flags. The matrix restores display overrides, font size and accessibility settings in a finally block. Do not run two device suites concurrently on the same emulator. The tests restore the downloaded plan and delete only recordings they created. Raw logs, JSON reports and screenshots are under `build/verification/platform` and remain local. Instrumentation's process exit code alone is not success: the driver requires its explicit JUnit pass result. Intentional permission-revocation process termination is checked separately.
@@ -59,3 +60,7 @@ Test development also exposed navigation assumptions: overscrolling before UI up
 180 JVM tests and 56 ordinary watch-emulator tests passed, with architecture, formatting, coverage reporting, builds and lint green. The opt-in pass completed normal and missing-heart-capability workouts, five permission/recovery cases, six size/font configurations and one TalkBack-enabled flow. Final APK smoke recording passed after the unused-import cleanup. Detailed measurements and APK hashes are in verification/platform-testing.json; raw logs/screenshots remain under build/verification/platform.
 
 The matrix emitted 35 scene screenshots. Visual review included the smallest screen at font 1.3, running controls, save confirmation, long title and TalkBack paused controls. At enlarged fonts the page scrolls; all metrics are not expected to fit simultaneously. This is not a complete accessibility certification or physical-watch acceptance.
+
+## Material design follow-up
+
+The `design` mode checks metric target selection, native switch persistence and checked state, the labelled HR editor, visible account progress/cancellation, anchored Pause during overflow scrolling, and music playback/navigation at 192dp and 227dp with 130% text. Settings and display overrides are restored. Use it together with the base matrix for substantive theme/layout changes. See MATERIAL-DESIGN-REVIEW.md for the final review and evidence.

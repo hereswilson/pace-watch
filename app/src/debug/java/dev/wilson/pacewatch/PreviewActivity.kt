@@ -24,7 +24,7 @@ class PreviewActivity : MainActivity() {
                     access = true,
                     player = "Demo player",
                     title =
-                        if (scenario == "music-long")
+                        if (scenario == "music-long" && musicTrack == "Evening miles")
                             "A very long track title that should wrap without pushing controls off the watch"
                         else musicTrack,
                     artist = "Local music preview",
@@ -48,7 +48,9 @@ class PreviewActivity : MainActivity() {
     }
 
     override fun initialScreen(): Screen? =
-        if (scenario.startsWith("readiness")) Screen.READINESS
+        if (scenario.startsWith("design-"))
+            Screen.valueOf(scenario.removePrefix("design-").uppercase())
+        else if (scenario.startsWith("readiness")) Screen.READINESS
         else if (scenario.startsWith("account")) Screen.CONNECTION
         else if (scenario.startsWith("plans")) Screen.PLANS
         else if (scenario in setOf("history-many", "interrupted")) Screen.HISTORY else null
@@ -348,7 +350,8 @@ class PreviewActivity : MainActivity() {
 
                 init {
                     if (
-                        !scenario.startsWith("readiness") &&
+                        !scenario.startsWith("design-") &&
+                            !scenario.startsWith("readiness") &&
                             !scenario.startsWith("account") &&
                             !scenario.startsWith("plans") &&
                             scenario !in setOf("ready", "ready-long", "history-many")

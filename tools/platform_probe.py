@@ -14,7 +14,7 @@ import uuid
 root = Path(__file__).resolve().parents[1]
 parser = argparse.ArgumentParser()
 parser.add_argument('--serial', required=True)
-parser.add_argument('--mode', choices=['workout', 'matrix', 'permissions', 'capabilities'], required=True)
+parser.add_argument('--mode', choices=['workout', 'matrix', 'permissions', 'capabilities', 'design'], required=True)
 args = parser.parse_args()
 adb = os.environ.get('ADB') or shutil.which('adb')
 if not adb: raise SystemExit('Set ADB or put adb on PATH')
@@ -138,23 +138,25 @@ else:
         call('shell','wm','density','320')
         for width in [192,227]:
             call('shell','wm','size',f'{width*2}x{width*2}')
-            for font in ['1.0','1.24','1.3']:
+            for font in (['1.3'] if args.mode == 'design' else ['1.0','1.24','1.3']):
                 setting('system','font_scale',font)
                 label = f'round-{width}-font-{font.replace(".","-")}'
-                instrument('accessibleScreenMatrix',matrixLabel=label)
+                if args.mode == 'design': label = 'design-'+label
+                instrument('materialDesignFlows' if args.mode == 'design' else 'accessibleScreenMatrix',matrixLabel=label)
                 result = json.loads(fetch(label+'.json'))
                 assert result['widthDp'] == width, result
                 assert abs(result['fontScale']-float(font)) < .001, result
                 results.append(result | {'label':label})
-                for scene in ['running','paused','save','discard','long-title']: fetch(label+'-'+scene+'.png')
-        # Actual TalkBack service plus accessibility-focus/activation journey, not only labels.
-        setting('secure','enabled_accessibility_services','com.google.android.marvin.talkback/.TalkBackService')
-        setting('secure','accessibility_enabled','1')
-        time.sleep(3)
-        instrument('accessibleScreenMatrix',matrixLabel='talkback',talkback='true')
-        results.append(json.loads(fetch('talkback.json')) | {'label':'talkback'})
-        for scene in ['running','paused','save','discard','long-title']: fetch('talkback-'+scene+'.png')
-        (out/'matrix.json').write_text(json.dumps(results,indent=2)+'\n',encoding='utf-8')
+                for scene in result.get('scenes',['running','paused','save','discard','long-title']): fetch(label+'-'+scene+'.png')
+        if args.mode != 'design':
+            # Actual TalkBack service plus accessibility-focus/activation journey, not only labels.
+            setting('secure','enabled_accessibility_services','com.google.android.marvin.talkback/.TalkBackService')
+            setting('secure','accessibility_enabled','1')
+            time.sleep(3)
+            instrument('accessibleScreenMatrix',matrixLabel='talkback',talkback='true')
+            results.append(json.loads(fetch('talkback.json')) | {'label':'talkback'})
+            for scene in ['running','paused','save','discard','long-title']: fetch('talkback-'+scene+'.png')
+        (out/(args.mode+'.json')).write_text(json.dumps(results,indent=2)+'\n',encoding='utf-8')
     finally:
         call('shell','am','force-stop',package)
         call('shell','wm','size',old_size.group(1) if old_size else 'reset')
