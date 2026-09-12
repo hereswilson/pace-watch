@@ -1,0 +1,27 @@
+{
+  "baseline": "e43a153",
+  "scope": "Production Health Services metric adapter replay and emulator lifecycle regression",
+  "replayTests": 4,
+  "ordinaryWatchAndroidTests": 66,
+  "jvmTests": 186,
+  "failures": 0,
+  "fullGate": "Passed formatting, architecture, JVM tests, coverage report, both debug builds and lint",
+  "watchApkSha256": "10c90fa3496bddf1fabe8af93bbf574f1e32537a4a52e7657bbce4870a38deae",
+  "realEmulatorWorkout": {
+    "serial": "emulator-5554",
+    "distanceMeters": 59.174381256103516,
+    "movingMilliseconds": 22889,
+    "points": 11,
+    "heartSamples": 25,
+    "pauseResume": true,
+    "ambient": true,
+    "activityRecreated": true,
+    "savedAndExported": true,
+    "syntheticFixtureCleanedUp": true
+  },
+  "limits": [
+    "Replay uses SDK containers with synthetic values, not captured outdoor traces",
+    "Service command interleavings and forced pressure remain untested",
+    "No heap, battery, thermal, physical-watch or live-upload claim"
+  ]
+}
