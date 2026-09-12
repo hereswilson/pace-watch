@@ -5,6 +5,7 @@ import android.content.pm.PackageManager
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.BackHandler
+import androidx.activity.compose.ReportDrawnWhen
 import androidx.activity.compose.setContent
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.viewModels
@@ -170,6 +171,7 @@ open class MainActivity : ComponentActivity() {
             model.dispatch(Action.Navigate(Screen.CONNECTION))
         setContent {
             val state by model.state.collectAsStateWithLifecycle()
+            ReportDrawnWhen { state.localContentReady && !state.working }
             BackHandler(enabled = state.screen != Screen.READY || state.confirmation != null) {
                 if (state.live.id != null && state.confirmation == null) moveTaskToBack(true)
                 else dispatch(Action.Back)

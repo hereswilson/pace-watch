@@ -1,0 +1,47 @@
+{
+  "serial": "emulator-5554",
+  "sdk": "37",
+  "product": "sdk_gwear_x86_64",
+  "screenSize": "Physical size: 498x498",
+  "screenDensity": "Physical density: 340",
+  "fontScale": "1.0",
+  "releaseApkSha256": "45a257d04c04cb1855a511307f53f7ebd18c92e475c9d8e8af60ab19ccf0121c",
+  "debuggable": false,
+  "metric": "cold-process initial display, am start -S -W TotalTime",
+  "budgetsMs": {
+    "median": 1500,
+    "p90": 2500,
+    "maximum": 3000
+  },
+  "samplesMs": [
+    441,
+    240,
+    262,
+    260,
+    272,
+    266,
+    263,
+    254,
+    265,
+    256
+  ],
+  "passed": true,
+  "observedMs": {
+    "median": 262.5,
+    "p90": 272,
+    "maximum": 441
+  },
+  "fullyDrawnObservedMs": [
+    475,
+    249,
+    267,
+    266,
+    298,
+    280,
+    287,
+    276,
+    284,
+    273
+  ],
+  "fullyDrawnEvidenceScope": "Ten ActivityTaskManager Fully drawn events observed after the ten-launch probe. Wiring smoke evidence only: host harness does not yet correlate and enforce fully-drawn timing per launch. passed refers to initial display only."
+}

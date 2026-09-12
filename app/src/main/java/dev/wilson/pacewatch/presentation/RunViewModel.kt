@@ -54,6 +54,7 @@ data class Confirmation(
 )
 
 data class UiState(
+    val localContentReady: Boolean = false,
     val screen: Screen = Screen.READY,
     val live: RecordingSnapshot = RecordingSnapshot(),
     val preferences: Preferences = Preferences(),
@@ -254,7 +255,13 @@ class RunViewModel(
 
     private suspend fun refresh() {
         val overview = repository.overview()
-        mutable.update { it.copy(preferences = overview.preferences, selected = overview.selected) }
+        mutable.update {
+            it.copy(
+                preferences = overview.preferences,
+                selected = overview.selected,
+                localContentReady = true,
+            )
+        }
     }
 
     private fun changeCues(change: (CueOptions) -> CueOptions) {

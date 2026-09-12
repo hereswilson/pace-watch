@@ -22,6 +22,32 @@ class PresentationTest {
         Dispatchers.resetMain()
     }
 
+    @Test
+    fun localContentReadinessWaitsForStoredPreferences() {
+        val gate = CompletableDeferred<Unit>()
+        val store =
+            Store().apply {
+                overviewGate = gate
+                prefs = Preferences(miles = false)
+            }
+        val model = RunViewModel(Recorder(), store, Account())
+        assertFalse(model.state.value.localContentReady)
+        assertTrue(model.state.value.working)
+        gate.complete(Unit)
+        assertTrue(model.state.value.localContentReady)
+        assertFalse(model.state.value.preferences.miles)
+        assertFalse(model.state.value.working)
+    }
+
+    @Test
+    fun failedLocalLoadDoesNotReportSuccessfulContentReadiness() {
+        val store = Store().apply { overviewFailure = true }
+        val model = RunViewModel(Recorder(), store, Account())
+        assertFalse(model.state.value.localContentReady)
+        assertFalse(model.state.value.working)
+        assertEquals("Local storage unavailable", model.state.value.message)
+    }
+
     class Recorder : RecordingController {
         override val state = MutableStateFlow(RecordingSnapshot(id = "active", gps = "GPS good"))
         var reviewed: String? = null
@@ -165,7 +191,14 @@ class PresentationTest {
         var selected: String? = null
         var prefs = Preferences()
 
-        override suspend fun overview() = Overview(prefs)
+        var overviewGate: CompletableDeferred<Unit>? = null
+        var overviewFailure = false
+
+        override suspend fun overview(): Overview {
+            overviewGate?.await()
+            check(!overviewFailure) { "Local storage unavailable" }
+            return Overview(prefs)
+        }
 
         override suspend fun plans() = listOf(PlanInfo("offline", "Tempo", sections = 3))
 
