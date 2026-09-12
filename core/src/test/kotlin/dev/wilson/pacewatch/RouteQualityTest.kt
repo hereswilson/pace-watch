@@ -6,6 +6,38 @@ import org.junit.Test
 
 class RouteQualityTest {
     @Test
+    fun elevationDoesNotBridgePauseButResumesAccumulatingActiveAscent() {
+        val s = RunSession(1000, "synthetic")
+        s.location(2000, 40.0, -88.0, 100.0, 5.0)
+        s.location(3000, 40.00001, -88.0, 102.0, 5.0)
+        s.pause(3000)
+        s.resume(5000)
+        s.location(6000, 40.00002, -88.0, 150.0, 5.0)
+        assertEquals(2.0, s.climb, 0.0)
+        s.location(7000, 40.00003, -88.0, 152.0, 5.0)
+        assertEquals(4.0, s.climb, 0.0)
+        assertEquals(4, s.points.length())
+    }
+
+    @Test
+    fun elevationDoesNotBridgeMissingFixesAndKeepsNativeTotalsAuthoritative() {
+        val s = RunSession(1000, "synthetic")
+        s.metrics(90.0, 3.0)
+        s.location(2000, 40.0, -88.0, 100.0, 5.0)
+        s.location(17000, 40.00001, -88.0, 102.0, 5.0)
+        assertEquals(2.0, s.climb, 0.0)
+        s.location(33000, 40.00002, -88.0, 150.0, 5.0)
+        assertEquals(2.0, s.climb, 0.0)
+        s.location(34000, 40.00003, -88.0, 152.0, 5.0)
+        assertEquals(4.0, s.climb, 0.0)
+        assertEquals(90.0, s.distance, 0.0)
+        assertEquals(3.0, s.speed, 0.0)
+        s.biometrics.totals(null, null, 12.0)
+        s.location(51000, 40.00004, -88.0, 200.0, 5.0)
+        assertEquals(12.0, s.climb, 0.0)
+    }
+
+    @Test
     fun jumpIsRejectedWithoutChangingNativeMetricsAndNextFixRecovers() {
         val s = RunSession(1000, "synthetic")
         s.metrics(3.0, 3.0)

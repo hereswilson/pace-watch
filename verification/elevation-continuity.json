@@ -1,0 +1,33 @@
+{
+  "baseCommit": "ad76840",
+  "status": "GPS ascent continuity locally verified; M1 remains in progress",
+  "red": {
+    "path": "build/verification/elevation-continuity/red-core.xml",
+    "sha256": "ba59b828be449e3e1b22a6d2582d402994adf35446abac00ae1bb3c44d00f919",
+    "failures": 2,
+    "observed": "Both pause and gap cases expected 2m but received 50m"
+  },
+  "checks": {
+    "core": {
+      "tests": 15,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "app": {
+      "tests": 177,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  },
+  "build": "spotlessApply :core:test :app:testDebugUnitTest :app:assembleDebug :app:lintDebug succeeded",
+  "sourceSha256": {
+    "core/src/main/kotlin/dev/wilson/pacewatch/domain/RunSession.kt": "db74ee468b58addfd03f0936207f998fe38011f703c8a748631b1382c4d19b27",
+    "core/src/test/kotlin/dev/wilson/pacewatch/RouteQualityTest.kt": "12ef52bf1dbca1d2ef12c20d1bc69db7b83c4317d8d9a2acbe4af8d14f5e81c4"
+  },
+  "debugApkSha256": "e68783365c59ba8041206b8e4581d0102b755a096f7a9f0c3e3b7e31e2711b87",
+  "scope": "Pure domain continuity change; JVM tests exercise the production RunSession and existing app Runna envelope tests. Debug build/lint passed. No new native, optimized release, physical-watch or live Runna execution claimed; final release validation stays open. Unchanged backup results reused.",
+  "policy": "No GPS-derived ascent across recorded pauses or accepted-fix gaps >15s; reacquire anchor and resume from later continuous fixes. Exactly15s remains continuous. Native gain overrides fallback. No new altitude filtering or route/export schema changes.",
+  "next": "Define nullable altitude and vertical-confidence treatment end-to-end, then reproduce and fix noise/spikes with persistence/export evidence."
+}

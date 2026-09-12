@@ -476,13 +476,13 @@ class RunSession(
         }
         if (!active) return
         val previous = lastPoint
-        if (
+        val continuousFix =
             previous != null && !pausedSincePreviousFix && at - lastSample <= ROUTE_METRIC_WINDOW_MS
-        ) {
+        if (continuousFix) {
             // A generous running bound, expanded by both reported horizontal errors.
             // This filters route coordinates only; Health Services owns distance and pace.
             val allowance =
-                20.0 * ((at - lastSample) / 1000.0) + previous.getDouble("accuracy") + accuracy
+                20.0 * ((at - lastSample) / 1000.0) + previous!!.getDouble("accuracy") + accuracy
             if (
                 geodesicMeters(
                     previous.getDouble("latitude"),
@@ -498,7 +498,8 @@ class RunSession(
         lastSample = at
         minElevation = minOf(minElevation, elevation)
         maxElevation = max(maxElevation, elevation)
-        lastElevation?.let { if (elevation > it) gpsClimb += elevation - it }
+        // Do not infer active ascent across a pause or a gap with no accepted route fixes.
+        if (continuousFix) lastElevation?.let { if (elevation > it) gpsClimb += elevation - it }
         lastElevation = elevation
         val point =
             JSONObject()
