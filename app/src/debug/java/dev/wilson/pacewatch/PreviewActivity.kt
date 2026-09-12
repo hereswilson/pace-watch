@@ -141,6 +141,13 @@ class PreviewActivity : MainActivity() {
 
                 override suspend fun review(id: String): RunReview {
                     checkDetailRead()
+                    if (scenario == "finished-long-review")
+                        return RunReview(
+                            (1..24).map {
+                                RunSplit("Section %02d".format(it), 200.0, 60000, 3.0, 4.0)
+                            },
+                            (1..12).map { RunSplit("Auto lap %02d".format(it), 1000.0, 300000) },
+                        )
                     return if (scenario == "finished-old")
                         RunReview(
                             listOf(RunSplit("Lap 1", 2500.0, 900000)),

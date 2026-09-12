@@ -1,0 +1,29 @@
+{
+  "passed": true,
+  "apkSha256": "ffd032207ea54b7564570c8d805dde616a967ac4ec4bf966e29de1ad926a085c",
+  "fontScales": [
+    "1.0",
+    "1.3",
+    "2.0"
+  ],
+  "journeys": [
+    {
+      "fontScale": "1.0",
+      "readableLabels": 36,
+      "swipes": 58
+    },
+    {
+      "fontScale": "1.3",
+      "readableLabels": 36,
+      "swipes": 61
+    },
+    {
+      "fontScale": "2.0",
+      "readableLabels": 36,
+      "swipes": 84
+    }
+  ],
+  "scope": "Synthetic 24 sections and 12 automatic laps, fully readable row-label traversal and Back navigation through production UI; no real recording or account",
+  "size": "Physical size: 498x498",
+  "density": "Physical density: 340"
+}
