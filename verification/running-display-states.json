@@ -1,0 +1,305 @@
+{
+  "interactive-failure": {
+    "counters": {
+      "releaseDebuggable": false,
+      "runs": [
+        {
+          "frames": 288,
+          "jankyFrames": 62,
+          "jankPercent": 21.52777777777778,
+          "p95Ms": 19,
+          "movingDeltaMs": 9020
+        },
+        {
+          "frames": 261,
+          "jankyFrames": 116,
+          "jankPercent": 44.44444444444444,
+          "p95Ms": 18,
+          "movingDeltaMs": 9018
+        },
+        {
+          "frames": 246,
+          "jankyFrames": 100,
+          "jankPercent": 40.65040650406504,
+          "p95Ms": 18,
+          "movingDeltaMs": 8016
+        }
+      ],
+      "width": 498,
+      "height": 498,
+      "fontScale": 1,
+      "settingsControl": {
+        "releaseDebuggable": false,
+        "runs": [
+          {
+            "frames": 518,
+            "jankyFrames": 2,
+            "jankPercent": 0.3861003861003861,
+            "p95Ms": 24,
+            "movingDeltaMs": 0
+          },
+          {
+            "frames": 514,
+            "jankyFrames": 0,
+            "jankPercent": 0,
+            "p95Ms": 24,
+            "movingDeltaMs": 0
+          },
+          {
+            "frames": 517,
+            "jankyFrames": 1,
+            "jankPercent": 0.19342359767891681,
+            "p95Ms": 27,
+            "movingDeltaMs": 0
+          }
+        ],
+        "width": 498,
+        "height": 498,
+        "fontScale": 1
+      },
+      "passed": false,
+      "budgets": {
+        "minimumFrames": 100,
+        "p95Ms": 34,
+        "jankPercent": 10
+      },
+      "appSha256": "5f7ba09be316185400260497ab45eb7aff97454f46a753101f10b0400078da41",
+      "testSha256": "887bbb0cb08379f9f147a72358f1a6f94443d67b57932f3a443f494f534dfe74"
+    },
+    "states": [
+      {
+        "control": true,
+        "visibleText": [
+          "SETTINGS",
+          "Heart-rate zones",
+          "Runna connection",
+          "Voice cues"
+        ],
+        "checkpoint": "measuredEnd",
+        "sampleCount": 65,
+        "stateCounts": [
+          {
+            "interactive": true,
+            "displayState": 2,
+            "count": 65
+          }
+        ]
+      },
+      {
+        "control": false,
+        "visibleText": [
+          "Easy effort",
+          "Now 12:00 /\u2060mi",
+          "62.14 mi left",
+          "Easy effort",
+          "Pause",
+          "RUN TOTALS",
+          "0.02 mi",
+          "0:09 moving"
+        ],
+        "checkpoint": "totalsPreflight",
+        "sampleCount": 3,
+        "stateCounts": [
+          {
+            "interactive": true,
+            "displayState": 2,
+            "count": 3
+          }
+        ]
+      },
+      {
+        "control": false,
+        "visibleText": [
+          "2/3  Cruise",
+          "SECTION AVERAGE",
+          "--:-- /\u2060mi",
+          "Easy effort",
+          "Now 12:00 /\u2060mi",
+          "62.13 mi left",
+          "Easy effort",
+          "Pause"
+        ],
+        "checkpoint": "pacePreflight",
+        "sampleCount": 5,
+        "stateCounts": [
+          {
+            "interactive": true,
+            "displayState": 2,
+            "count": 5
+          }
+        ]
+      },
+      {
+        "control": false,
+        "visibleText": [
+          "Now 12:00 /\u2060mi",
+          "62.10 mi left",
+          "Easy effort",
+          "Pause",
+          "RUN TOTALS",
+          "0.06 mi",
+          "0:37 moving"
+        ],
+        "checkpoint": "measuredEnd",
+        "sampleCount": 70,
+        "stateCounts": [
+          {
+            "interactive": true,
+            "displayState": 2,
+            "count": 70
+          }
+        ]
+      }
+    ]
+  },
+  "interactive-traced": {
+    "counters": {
+      "releaseDebuggable": false,
+      "runs": [
+        {
+          "frames": 248,
+          "jankyFrames": 0,
+          "jankPercent": 0,
+          "p95Ms": 9,
+          "movingDeltaMs": 9017
+        },
+        {
+          "frames": 245,
+          "jankyFrames": 0,
+          "jankPercent": 0,
+          "p95Ms": 8,
+          "movingDeltaMs": 8023
+        },
+        {
+          "frames": 311,
+          "jankyFrames": 5,
+          "jankPercent": 1.607717041800643,
+          "p95Ms": 20,
+          "movingDeltaMs": 9021
+        }
+      ],
+      "width": 498,
+      "height": 498,
+      "fontScale": 1,
+      "settingsControl": {
+        "releaseDebuggable": false,
+        "runs": [
+          {
+            "frames": 537,
+            "jankyFrames": 3,
+            "jankPercent": 0.5586592178770949,
+            "p95Ms": 29,
+            "movingDeltaMs": 0
+          },
+          {
+            "frames": 523,
+            "jankyFrames": 0,
+            "jankPercent": 0,
+            "p95Ms": 22,
+            "movingDeltaMs": 0
+          },
+          {
+            "frames": 521,
+            "jankyFrames": 0,
+            "jankPercent": 0,
+            "p95Ms": 21,
+            "movingDeltaMs": 0
+          }
+        ],
+        "width": 498,
+        "height": 498,
+        "fontScale": 1
+      },
+      "passed": true,
+      "budgets": {
+        "minimumFrames": 100,
+        "p95Ms": 34,
+        "jankPercent": 10
+      },
+      "appSha256": "5f7ba09be316185400260497ab45eb7aff97454f46a753101f10b0400078da41",
+      "testSha256": "887bbb0cb08379f9f147a72358f1a6f94443d67b57932f3a443f494f534dfe74"
+    },
+    "states": [
+      {
+        "control": true,
+        "visibleText": [
+          "SETTINGS",
+          "Heart-rate zones",
+          "Runna connection",
+          "Voice cues"
+        ],
+        "checkpoint": "measuredEnd",
+        "sampleCount": 65,
+        "stateCounts": [
+          {
+            "interactive": true,
+            "displayState": 2,
+            "count": 65
+          }
+        ]
+      },
+      {
+        "control": false,
+        "visibleText": [
+          "Now 12:00 /\u2060mi",
+          "62.14 mi left",
+          "Easy effort",
+          "Pause",
+          "RUN TOTALS",
+          "0.02 mi",
+          "0:09 moving"
+        ],
+        "checkpoint": "totalsPreflight",
+        "sampleCount": 3,
+        "stateCounts": [
+          {
+            "interactive": true,
+            "displayState": 2,
+            "count": 3
+          }
+        ]
+      },
+      {
+        "control": false,
+        "visibleText": [
+          "2/3  Cruise",
+          "SECTION AVERAGE",
+          "--:-- /\u2060mi",
+          "Easy effort",
+          "Now 12:00 /\u2060mi",
+          "62.13 mi left",
+          "Easy effort",
+          "Pause"
+        ],
+        "checkpoint": "pacePreflight",
+        "sampleCount": 7,
+        "stateCounts": [
+          {
+            "interactive": true,
+            "displayState": 2,
+            "count": 7
+          }
+        ]
+      },
+      {
+        "control": false,
+        "visibleText": [
+          "Pause",
+          "RUN TOTALS",
+          "0.06 mi",
+          "0:38 moving",
+          "Lock touch"
+        ],
+        "checkpoint": "measuredEnd",
+        "sampleCount": 72,
+        "stateCounts": [
+          {
+            "interactive": true,
+            "displayState": 2,
+            "count": 72
+          }
+        ]
+      }
+    ]
+  }
+}

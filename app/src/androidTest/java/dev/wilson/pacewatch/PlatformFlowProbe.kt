@@ -762,7 +762,40 @@ class PlatformFlowProbe {
             context.applicationInfo.flags and android.content.pm.ApplicationInfo.FLAG_DEBUGGABLE,
         )
         val metrics = context.resources.displayMetrics
+        val power = context.getSystemService(PowerManager::class.java)
+        val displays = context.getSystemService(android.hardware.display.DisplayManager::class.java)
+        val observations = org.json.JSONArray()
+        fun observe(phase: String) {
+            observations.put(
+                JSONObject()
+                    .put("phase", phase)
+                    .put("uptimeMs", SystemClock.uptimeMillis())
+                    .put("interactive", power.isInteractive)
+                    .put(
+                        "displayState",
+                        displays.getDisplay(android.view.Display.DEFAULT_DISPLAY)?.state,
+                    )
+            )
+        }
+        fun diagnostic(phase: String) {
+            observe(phase)
+            val report =
+                JSONObject()
+                    .put("control", control)
+                    .put("observations", observations)
+                    .put(
+                        "visibleText",
+                        org.json.JSONArray(
+                            nodes().filter { it.isVisibleToUser }.mapNotNull { it.text?.toString() }
+                        ),
+                    )
+            instrumentation.sendStatus(
+                2,
+                android.os.Bundle().apply { putString("frameState", report.toString()) },
+            )
+        }
         fun swipe(up: Boolean) {
+            observe(if (up) "beforeUp" else "beforeDown")
             val top = (metrics.heightPixels * .25).toInt()
             val bottom = (metrics.heightPixels * .65).toInt()
             shell(
@@ -773,8 +806,10 @@ class PlatformFlowProbe {
             nodes().any { it.isVisibleToUser && it.text?.toString() == label }
         if (!control) {
             repeat(6) { if (!visible("RUN TOTALS")) swipe(true) }
+            diagnostic("totalsPreflight")
             assertTrue("Running totals must be reachable", visible("RUN TOTALS"))
             repeat(6) { if (!visible("SECTION AVERAGE")) swipe(false) }
+            diagnostic("pacePreflight")
             assertTrue("Pace page must remain reachable", visible("SECTION AVERAGE"))
         }
         repeat(2) {
@@ -829,6 +864,7 @@ class PlatformFlowProbe {
                 putString(if (control) "settingsControl" else "runningFrames", report.toString())
             },
         )
+        diagnostic("measuredEnd")
         if (control) return
         for (i in 0 until reports.length()) {
             val run = reports.getJSONObject(i)

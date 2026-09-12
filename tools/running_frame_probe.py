@@ -28,6 +28,8 @@ out.mkdir(parents=True, exist_ok=True)
 (out/'results.json').unlink(missing_ok=True)
 result = call('shell','am','instrument','-w','-e','class',package+'.PlatformFlowProbe#realWorkoutSurvivesAmbientBackgroundAndRecreation','-e','runningFrames','true',package+'.test/androidx.test.runner.AndroidJUnitRunner')
 (out/'instrumentation.txt').write_text(result, encoding='utf-8')
+states = [json.loads(m.group(1)) for m in re.finditer(r'INSTRUMENTATION_STATUS: frameState=(\{[^\r\n]*\})', result)]
+(out/'display-states.json').write_text(json.dumps(states,indent=2)+'\n',encoding='utf-8')
 match = re.search(r'INSTRUMENTATION_STATUS: runningFrames=(\{[^\r\n]*\})', result)
 if match:
     report = json.loads(match.group(1))
