@@ -7,6 +7,44 @@ import org.junit.Test
 
 class RunSessionTest {
     @Test
+    fun exactDistanceDoesNotInventSpeedAcrossAWideGap() {
+        val s = RunSession(1000, "Rate gap", timestamped = true)
+        s.metricsAt(2000, 3.0, null)
+        s.location(2000, 40.0, -88.0, 100.0, 5.0)
+        s.metricsAt(61000, 180.0, null)
+        s.location(61000, 40.001, -88.0, 100.0, 5.0)
+        s.metricsAt(62000, 183.0, null)
+        s.location(62000, 40.0011, -88.0, 100.0, 5.0)
+        assertEquals(2, s.points.length())
+        assertEquals(1, s.droppedRouteSamples)
+        assertEquals(62000L, s.points.getJSONObject(1).getLong("timestamp"))
+        assertEquals(3.0, s.points.getJSONObject(1).getDouble("speed"), 0.0)
+        assertEquals(183.0, s.distance, 0.0)
+    }
+
+    @Test
+    fun routeInterpolationHasAnInclusiveFifteenSecondWindowAndDoesNotBlockFreshFixes() {
+        for (gap in listOf(15000L, 15001L, 59000L)) {
+            val s = RunSession(1000, "Gap test", timestamped = true)
+            s.metricsAt(2000, 3.0, 3.0)
+            s.location(2000, 40.0, -88.0, 100.0, 5.0)
+            val middle = 2000 + gap / 2
+            s.location(middle, 40.0001, -88.0, 100.0, 5.0)
+            val end = 2000 + gap
+            val meters = 3.0 + gap * .003
+            s.metricsAt(end, meters, 3.0)
+            s.location(end, 40.0002, -88.0, 100.0, 5.0)
+            s.flushLocations()
+            assertEquals("Gap $gap", if (gap == 15000L) 3 else 2, s.points.length())
+            assertEquals(if (gap == 15000L) 0 else 1, s.droppedRouteSamples)
+            assertEquals(meters, s.distance, 0.0)
+            assertEquals(end, s.points.getJSONObject(s.points.length() - 1).getLong("timestamp"))
+            if (gap == 15000L)
+                assertEquals(25.5, s.points.getJSONObject(1).getDouble("distance"), 0.0)
+        }
+    }
+
+    @Test
     fun pauseLapAndEnvelopePreserveUnits() {
         val s = RunSession(1000, "Test watch")
         s.metrics(100.0, 3.0)

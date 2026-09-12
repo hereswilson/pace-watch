@@ -123,6 +123,40 @@ class SensorReplayTest {
     }
 
     @Test
+    fun wideMetricGapDropsUnmatchedGpsWithoutInventingPaceOrBlockingRecovery() {
+        val s = session()
+        assertTrue(apply(s, 1, listOf(delta(1), speed(1), location(1))))
+        assertTrue(apply(s, 30, listOf(location(30))))
+        assertNull(s.currentPace.speedAt(epoch + 30000))
+        assertEquals(1, s.points.length())
+        assertTrue(apply(s, 60, listOf(total(60, 180.0), speed(60), location(60))))
+        assertEquals(2, s.points.length())
+        assertEquals(1, s.droppedRouteSamples)
+        assertEquals(180.0, s.distance, 0.0)
+        assertEquals(3.0, s.currentPace.speedAt(epoch + 60000)!!, 0.0)
+        assertEquals(epoch + 60000, s.points.getJSONObject(1).getLong("timestamp"))
+        assertEquals(180.0, s.points.getJSONObject(1).getDouble("distance"), 0.0)
+    }
+
+    @Test
+    fun geographicJumpDoesNotBecomeNativeDistanceOrPace() {
+        val s = session()
+        assertTrue(apply(s, 1, listOf(delta(1), speed(1), location(1))))
+        val jumped =
+            SampleDataPoint(
+                DataType.LOCATION,
+                LocationData(41.0, -88.0, 100.0, 0.0),
+                time(2),
+                accuracy = LocationAccuracy(5.0),
+            )
+        assertTrue(apply(s, 2, listOf(delta(2), speed(2), jumped)))
+        assertEquals(6.0, s.distance, 0.0)
+        assertEquals(3.0, s.currentPace.speedAt(epoch + 2000)!!, 0.0)
+        assertEquals(41.0, s.points.getJSONObject(1).getDouble("latitude"), 0.0)
+        assertEquals(6.0, s.points.getJSONObject(1).getDouble("distance"), 0.0)
+    }
+
+    @Test
     fun oversizedNativeBatchStopsBeforeApplyingItsCumulativeDistance() {
         val s = session()
         val points =

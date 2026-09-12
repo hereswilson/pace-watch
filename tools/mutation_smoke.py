@@ -1,7 +1,8 @@
-"""Three deliberate faults; require assertion failures, restore each source byte-for-byte.
+"""Deliberate faults; require assertion failures, restore each source byte-for-byte.
 Run only when no other build/editor is changing these files. Full verify must follow.
 """
 from pathlib import Path
+import argparse
 import hashlib, json, os, subprocess, time, xml.etree.ElementTree as ET
 root = Path(__file__).resolve().parents[1]
 out = root/"build/mutations"
@@ -11,7 +12,13 @@ cases = [
     ("stale-pace", "core/src/main/kotlin/dev/wilson/pacewatch/domain/CurrentPace.kt", "now - time in 0..5000", "now - time in 0..6000", ":core:test", "CurrentPaceTest", "invalidReadingsFreshnessBoundaryAndLongGapsAreExplicit"),
     ("missed-lap-boundary", "core/src/main/kotlin/dev/wilson/pacewatch/domain/DistanceLaps.kt", "while (distance >= (records.size + 1) * interval)", "while (distance > (records.size + 1) * interval)", ":app:testDebugUnitTest", "DistanceLapsTest", "oneThousandMileBoundariesDoNotLoseFloatingPointCrossings"),
     ("publish-unfinished-save", "app/src/main/java/dev/wilson/pacewatch/data/RecordingFiles.kt", "check(value.ended)", "check(true)", ":app:testDebugUnitTest", "RecordingFilesTest", "unfinishedSaveIsRejectedWithoutPublishingARecording"),
+    ("wide-route-gap", "core/src/main/kotlin/dev/wilson/pacewatch/domain/RunSession.kt", "after.key - before.key > ROUTE_METRIC_WINDOW_MS", "after.key - before.key > Long.MAX_VALUE", ":app:testDebugUnitTest", "RunSessionTest", "routeInterpolationHasAnInclusiveFifteenSecondWindowAndDoesNotBlockFreshFixes"),
 ]
+parser = argparse.ArgumentParser()
+parser.add_argument('--case', choices=[case[0] for case in cases])
+selected = parser.parse_args().case
+if selected:
+    cases = [case for case in cases if case[0] == selected]
 results = []
 for name, relative, old, new, task, test, expected in cases:
     file = root/relative
@@ -38,4 +45,4 @@ for name, relative, old, new, task, test, expected in cases:
         file.write_bytes(original)
         assert hashlib.sha256(file.read_bytes()).digest() == hashlib.sha256(original).digest()
         (out/"results.json").write_text(json.dumps(results, indent=2))
-print("All three faults caught; original source restored. Run full verify next.", flush=True)
+print("All selected faults caught; original source restored. Run full verify next.", flush=True)

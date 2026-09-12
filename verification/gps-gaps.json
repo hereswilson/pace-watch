@@ -1,0 +1,49 @@
+{
+  "baseline": "3c2dea1",
+  "scope": "Bounded historical route reconstruction and native GPS gap replay",
+  "policyWindowMs": 15000,
+  "red": "Gap 15001 expected 2 route points but was 3 before fix",
+  "mutation": {
+    "fault": "wide-route-gap",
+    "caughtByAssertions": true,
+    "failingTests": [
+      "routeInterpolationHasAnInclusiveFifteenSecondWindowAndDoesNotBlockFreshFixes"
+    ]
+  },
+  "jvm": {
+    "core": {
+      "tests": 7,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "backup": {
+      "tests": 11,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "app": {
+      "tests": 150,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "phone": {
+      "tests": 20,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  },
+  "ordinaryWatchAndroidTests": 68,
+  "emulator": "emulator-5554",
+  "physical": false,
+  "fullGate": "Passed after mutation source restoration",
+  "apkSha256": "3aa5116d17812e9496a6c40c2bb8649dde976831287b628e2f4c85757a556c92",
+  "limits": [
+    "Raw coordinate spikes are preserved, not filtered",
+    "Wide brackets may discard fixes resolvable by later-arriving metrics",
+    "No physical accuracy or current live Runna verification"
+  ]
+}

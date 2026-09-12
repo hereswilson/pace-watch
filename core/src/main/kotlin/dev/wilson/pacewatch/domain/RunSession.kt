@@ -18,6 +18,7 @@ class RunSession(
 ) {
     companion object {
         const val SAMPLE_ENTRY_LIMIT = 4096
+        private const val ROUTE_METRIC_WINDOW_MS = 15000L
     }
 
     var bufferLimitReached = false
@@ -377,14 +378,38 @@ class RunSession(
         val iterator = pendingLocations.entries.iterator()
         while (iterator.hasNext()) {
             val fix = iterator.next().value
+            val before = distances.floorEntry(fix.at)
+            val after = distances.ceilingEntry(fix.at)
+            // A wide bracket cannot locate this fix reliably within the covered distance.
+            if (
+                before != null && after != null && after.key - before.key > ROUTE_METRIC_WINDOW_MS
+            ) {
+                droppedRouteSamples++
+                iterator.remove()
+                continue
+            }
             val meters = distanceAt(fix.at) ?: break
-            val speedPoint = speeds.floorEntry(fix.at)?.takeIf { fix.at - it.key <= 15000 }?.value
+            val speedPoint =
+                speeds
+                    .floorEntry(fix.at)
+                    ?.takeIf { fix.at - it.key <= ROUTE_METRIC_WINDOW_MS }
+                    ?.value
             val low = distances.lowerEntry(fix.at) ?: distances.floorEntry(fix.at)
             val high =
                 distances.ceilingEntry(fix.at)?.takeIf { it.key != low?.key }
                     ?: distances.higherEntry(fix.at)
             val duration =
                 if (low != null && high != null) moving(high.key) - moving(low.key) else 0L
+            if (
+                speedPoint == null &&
+                    low != null &&
+                    high != null &&
+                    high.key - low.key > ROUTE_METRIC_WINDOW_MS
+            ) {
+                droppedRouteSamples++
+                iterator.remove()
+                continue
+            }
             val rate =
                 speedPoint
                     ?: if (duration > 0) (high!!.value - low!!.value) / (duration / 1000.0)
