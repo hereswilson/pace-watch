@@ -1,0 +1,52 @@
+{
+  "baseline": "9f88343",
+  "productionChanged": false,
+  "scope": "Controlled service command completion with oversized native callback",
+  "physical": false,
+  "emulator": "emulator-5554",
+  "cases": [
+    {
+      "action": "pause",
+      "distance": 43.52798843383789,
+      "platformEndCalls": 1,
+      "sealedWhileBusy": true,
+      "saved": true
+    },
+    {
+      "action": "resume",
+      "distance": 43.52798843383789,
+      "platformEndCalls": 1,
+      "sealedWhileBusy": true,
+      "saved": true
+    },
+    {
+      "action": "finish",
+      "distance": 43.52798843383789,
+      "platformEndCalls": 1,
+      "sealedWhileBusy": true,
+      "saved": true
+    },
+    {
+      "action": "discard",
+      "distance": 43.52798843383789,
+      "platformEndCalls": 1,
+      "sealedWhileBusy": true,
+      "saved": false
+    }
+  ],
+  "checks": [
+    "sealed and paused while busy",
+    "unchanged distance after rejected batch",
+    "exact saved GPS and heart counts",
+    "local stop reason",
+    "explicit discard intent",
+    "one platform end call",
+    "no owned exercise after completion"
+  ],
+  "build": "Test APK, formatting and watch lint passed",
+  "limits": [
+    "Not arbitrary scheduling or platform-request failures",
+    "Intermediate database write count not instrumented",
+    "No heap or physical or live Runna claim"
+  ]
+}

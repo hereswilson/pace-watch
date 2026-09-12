@@ -610,6 +610,18 @@ class PlatformFlowProbe {
                     .exerciseTrackedStatus,
             )
             waitFor("Timed section transition") { live.sectionIndex == 1 }
+            InstrumentationRegistry.getArguments().getString("pressureAction")?.let {
+                waitFor("Accepted GPS checkpoint before pressure") {
+                    ArchiveProvider.get(context)
+                        .database
+                        .recordings()
+                        .run(runId!!)
+                        ?.pointCount
+                        ?.let { count -> count > 0 } == true
+                }
+                exerciseServicePressure(context, it, runId!!)
+                return
+            }
             if (revokeToken != null) {
                 java.util.UUID.fromString(revokeToken)
                 waitFor("Committed checkpoint before permission loss") {
