@@ -122,7 +122,6 @@ class RunService : Service() {
             speech?.stop()
             cueFocus.close()
             s.cuePolicy.section(s, now(), settings.read())?.let { deliver(it) }
-            Log.i("PaceWatch", "Section transition index=${s.stepIndex} distance=${s.distance}")
             if (timedStepWakeLock.isHeld) timedStepWakeLock.release()
             scheduleSection()
         }

@@ -3,7 +3,7 @@
   "artifacts": [
     {
       "apk": "app/build/outputs/apk/release/app-release.apk",
-      "sha256": "3a22eb06fc77270b88350e9af9b160c8d599c6cc54df69855b7ae2d04e9d6eae",
+      "sha256": "c019db2f6f53c30684c32ee2c1454829737b6f27de88f34ed946236a25ed87fc",
       "allowBackup": false,
       "resource": "res/4j.xml",
       "cloud_backup_excluded_domains": [

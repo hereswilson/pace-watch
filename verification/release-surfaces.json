@@ -1,0 +1,221 @@
+{
+  "scope": "Compiled component configuration and absence of the removed diagnostic; not a runtime unauthorized-caller or comprehensive log-leak test.",
+  "artifacts": [
+    {
+      "apk": "app/build/outputs/apk/release/app-release.apk",
+      "sha256": "c019db2f6f53c30684c32ee2c1454829737b6f27de88f34ed946236a25ed87fc",
+      "components": [
+        {
+          "kind": "activity",
+          "name": "dev.wilson.pacewatch.MainActivity",
+          "exported": "true"
+        },
+        {
+          "kind": "activity-alias",
+          "name": "dev.wilson.pacewatch.RunnaConnectionActivity",
+          "exported": "false"
+        },
+        {
+          "kind": "service",
+          "name": "dev.wilson.pacewatch.platform.MusicAccessService",
+          "permission": "android.permission.BIND_NOTIFICATION_LISTENER_SERVICE",
+          "exported": "true"
+        },
+        {
+          "kind": "service",
+          "name": "dev.wilson.pacewatch.platform.RunService",
+          "exported": "false"
+        },
+        {
+          "kind": "provider",
+          "name": "androidx.startup.InitializationProvider",
+          "exported": "false"
+        },
+        {
+          "kind": "service",
+          "name": "androidx.work.impl.background.systemalarm.SystemAlarmService",
+          "exported": "false"
+        },
+        {
+          "kind": "service",
+          "name": "androidx.work.impl.background.systemjob.SystemJobService",
+          "permission": "android.permission.BIND_JOB_SERVICE",
+          "exported": "true"
+        },
+        {
+          "kind": "service",
+          "name": "androidx.work.impl.foreground.SystemForegroundService",
+          "exported": "false"
+        },
+        {
+          "kind": "receiver",
+          "name": "androidx.work.impl.utils.ForceStopRunnable$BroadcastReceiver",
+          "exported": "false"
+        },
+        {
+          "kind": "receiver",
+          "name": "androidx.work.impl.background.systemalarm.ConstraintProxy$BatteryChargingProxy",
+          "exported": "false"
+        },
+        {
+          "kind": "receiver",
+          "name": "androidx.work.impl.background.systemalarm.ConstraintProxy$BatteryNotLowProxy",
+          "exported": "false"
+        },
+        {
+          "kind": "receiver",
+          "name": "androidx.work.impl.background.systemalarm.ConstraintProxy$StorageNotLowProxy",
+          "exported": "false"
+        },
+        {
+          "kind": "receiver",
+          "name": "androidx.work.impl.background.systemalarm.ConstraintProxy$NetworkStateProxy",
+          "exported": "false"
+        },
+        {
+          "kind": "receiver",
+          "name": "androidx.work.impl.background.systemalarm.RescheduleReceiver",
+          "exported": "false"
+        },
+        {
+          "kind": "receiver",
+          "name": "androidx.work.impl.background.systemalarm.ConstraintProxyUpdateReceiver",
+          "exported": "false"
+        },
+        {
+          "kind": "receiver",
+          "name": "androidx.work.impl.diagnostics.DiagnosticsReceiver",
+          "permission": "android.permission.DUMP",
+          "exported": "true"
+        },
+        {
+          "kind": "service",
+          "name": "androidx.room.MultiInstanceInvalidationService",
+          "exported": "false"
+        },
+        {
+          "kind": "activity",
+          "name": "com.google.android.gms.common.api.GoogleApiActivity",
+          "exported": "false"
+        },
+        {
+          "kind": "service",
+          "name": "androidx.health.services.client.VersionApiService",
+          "permission": "com.google.android.wearable.healthservices.permission.PASSIVE_DATA_BINDING",
+          "exported": "true"
+        },
+        {
+          "kind": "receiver",
+          "name": "androidx.profileinstaller.ProfileInstallReceiver",
+          "permission": "android.permission.DUMP",
+          "exported": "true"
+        }
+      ],
+      "debuggable": false,
+      "removed_distance_log_absent": true,
+      "passed": true
+    },
+    {
+      "apk": "phone/build/outputs/apk/release/phone-release-unsigned.apk",
+      "sha256": "0e6597d7c21617eaa2cbd6bccd1d71d9fdcb402dcf2fa4a90e639fdf5f17c2e2",
+      "components": [
+        {
+          "kind": "activity",
+          "name": "dev.wilson.pacewatch.phone.AccountActivity",
+          "exported": "false"
+        },
+        {
+          "kind": "activity",
+          "name": "dev.wilson.pacewatch.phone.MainActivity",
+          "exported": "true"
+        },
+        {
+          "kind": "service",
+          "name": "dev.wilson.pacewatch.phone.platform.BackupListener",
+          "exported": "true"
+        },
+        {
+          "kind": "activity",
+          "name": "com.google.android.gms.common.api.GoogleApiActivity",
+          "exported": "false"
+        },
+        {
+          "kind": "provider",
+          "name": "androidx.startup.InitializationProvider",
+          "exported": "false"
+        },
+        {
+          "kind": "service",
+          "name": "androidx.work.impl.background.systemalarm.SystemAlarmService",
+          "exported": "false"
+        },
+        {
+          "kind": "service",
+          "name": "androidx.work.impl.background.systemjob.SystemJobService",
+          "permission": "android.permission.BIND_JOB_SERVICE",
+          "exported": "true"
+        },
+        {
+          "kind": "service",
+          "name": "androidx.work.impl.foreground.SystemForegroundService",
+          "exported": "false"
+        },
+        {
+          "kind": "receiver",
+          "name": "androidx.work.impl.utils.ForceStopRunnable$BroadcastReceiver",
+          "exported": "false"
+        },
+        {
+          "kind": "receiver",
+          "name": "androidx.work.impl.background.systemalarm.ConstraintProxy$BatteryChargingProxy",
+          "exported": "false"
+        },
+        {
+          "kind": "receiver",
+          "name": "androidx.work.impl.background.systemalarm.ConstraintProxy$BatteryNotLowProxy",
+          "exported": "false"
+        },
+        {
+          "kind": "receiver",
+          "name": "androidx.work.impl.background.systemalarm.ConstraintProxy$StorageNotLowProxy",
+          "exported": "false"
+        },
+        {
+          "kind": "receiver",
+          "name": "androidx.work.impl.background.systemalarm.ConstraintProxy$NetworkStateProxy",
+          "exported": "false"
+        },
+        {
+          "kind": "receiver",
+          "name": "androidx.work.impl.background.systemalarm.RescheduleReceiver",
+          "exported": "false"
+        },
+        {
+          "kind": "receiver",
+          "name": "androidx.work.impl.background.systemalarm.ConstraintProxyUpdateReceiver",
+          "exported": "false"
+        },
+        {
+          "kind": "receiver",
+          "name": "androidx.work.impl.diagnostics.DiagnosticsReceiver",
+          "permission": "android.permission.DUMP",
+          "exported": "true"
+        },
+        {
+          "kind": "service",
+          "name": "androidx.room.MultiInstanceInvalidationService",
+          "exported": "false"
+        },
+        {
+          "kind": "receiver",
+          "name": "androidx.profileinstaller.ProfileInstallReceiver",
+          "permission": "android.permission.DUMP",
+          "exported": "true"
+        }
+      ],
+      "debuggable": false,
+      "removed_distance_log_absent": true,
+      "passed": true
+    }
+  ]
+}
