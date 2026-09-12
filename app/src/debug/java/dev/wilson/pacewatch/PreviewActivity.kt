@@ -310,6 +310,7 @@ class PreviewActivity : MainActivity() {
                             if (scenario == "gps-low") "GPS weak" else "GPS good",
                             5.0,
                             savedId = saved,
+                            storageFailed = scenario == "storage-error" && sample != null,
                         )
                 }
 

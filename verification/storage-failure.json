@@ -1,0 +1,71 @@
+{
+  "baseline": "11eb3b6",
+  "scope": "Persistent storage warning and retry throttle; sample cap remains open",
+  "jvm": {
+    "core": {
+      "tests": 7,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "backup": {
+      "tests": 11,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "app": {
+      "tests": 145,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "phone": {
+      "tests": 20,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  },
+  "android": {
+    "physical": false,
+    "serial": "emulator-5554",
+    "passed": 61
+  },
+  "ui": [
+    {
+      "widthDp": 192,
+      "fontScale": "1.0",
+      "runningWarningAndPauseVisible": true,
+      "pausedWarningPresent": true
+    },
+    {
+      "widthDp": 192,
+      "fontScale": "1.3",
+      "runningWarningAndPauseVisible": true,
+      "pausedWarningPresent": true
+    },
+    {
+      "widthDp": 227,
+      "fontScale": "1.0",
+      "runningWarningAndPauseVisible": true,
+      "pausedWarningPresent": true
+    },
+    {
+      "widthDp": 227,
+      "fontScale": "1.3",
+      "runningWarningAndPauseVisible": true,
+      "pausedWarningPresent": true
+    }
+  ],
+  "resumeReachability": "Passed in all four UI configurations",
+  "fullGate": "Passed; final paused-warning placement followed by build/lint, four UI journeys and 61 Android tests",
+  "redEvidence": "New regression initially could not compile without storageFailed API; no claim of pre-fix runtime assertion failure",
+  "sqliteFault": "Real INSERT trigger failure: rollback, retained samples, retry suppression through 4999ms, successful explicit retry clears flag",
+  "watchApkSha256": "d0c095421e3afc4c4313ccc430af77c4f53671e669720beeb58bfd44e1be15c9",
+  "limits": [
+    "Uncommitted sample buffer still unbounded during prolonged write failure",
+    "UI fixture verifies rendering, not real sensor-to-warning latency",
+    "No physical watch or live network test"
+  ]
+}

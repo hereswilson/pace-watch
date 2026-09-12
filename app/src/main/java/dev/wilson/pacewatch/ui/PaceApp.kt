@@ -277,6 +277,7 @@ fun PaceApp(
                         Screen.PAUSED ->
                             Page {
                                 Metric("PAUSED", MaterialTheme.typography.titleMedium, Amber, 28)
+                                if (state.live.storageFailed) Status(state)
                                 Metric(
                                     RunText.distance(state.live.distance, state.preferences),
                                     MaterialTheme.typography.numeralMedium,
@@ -302,7 +303,7 @@ fun PaceApp(
                                 ) {
                                     onAction(Action.TogglePaceMute)
                                 }
-                                Status(state)
+                                if (!state.live.storageFailed) Status(state)
                                 Spacer(Modifier.height(24.dp))
                                 ActionButton(
                                     "Discard recording",
@@ -685,20 +686,22 @@ private fun LockedRun(state: UiState, onAction: (Action) -> Unit) {
 @Composable
 private fun Status(state: UiState) {
     val message =
-        state.message.ifBlank {
-            state.live.status
-                .takeUnless {
-                    it in
-                        listOf(
-                            "Ready",
-                            "Recording",
-                            "Paused",
-                            "Saved on watch",
-                            "Free run selected",
-                        ) || it.startsWith("Selected:")
-                }
-                .orEmpty()
-        }
+        if (state.live.storageFailed) "Storage error: recent data is not saved"
+        else
+            state.message.ifBlank {
+                state.live.status
+                    .takeUnless {
+                        it in
+                            listOf(
+                                "Ready",
+                                "Recording",
+                                "Paused",
+                                "Saved on watch",
+                                "Free run selected",
+                            ) || it.startsWith("Selected:")
+                    }
+                    .orEmpty()
+            }
     if (message.isNotBlank())
         Box(Modifier.semantics { liveRegion = LiveRegionMode.Polite }) {
             Metric(message, MaterialTheme.typography.bodySmall, Amber, 24)
@@ -795,7 +798,7 @@ private fun Running(state: UiState, onAction: (Action) -> Unit, visible: Boolean
                     Metric(
                         cue,
                         MaterialTheme.typography.bodySmall,
-                        if (cue in listOf("Speed up", "Slow down")) Amber
+                        if (s.storageFailed || cue in listOf("Speed up", "Slow down")) Amber
                         else if (s.currentSpeed == null) Muted else Lime,
                         15,
                     )

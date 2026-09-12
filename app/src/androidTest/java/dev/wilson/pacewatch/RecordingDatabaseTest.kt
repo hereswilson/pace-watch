@@ -411,6 +411,48 @@ class RecordingDatabaseTest {
 
     @OptIn(ExperimentalCoroutinesApi::class)
     @Test
+    fun failedWriteStaysVisibleAndThrottledUntilCommittedRetry() = runTest {
+        val s = session()
+        val j = RecordingJournal(s)
+        val persistence = JournalPersistence(archive, this, StandardTestDispatcher(testScheduler))
+        sample(s, 0)
+        db.openHelper.writableDatabase.execSQL(
+            "CREATE TRIGGER reject_samples BEFORE INSERT ON recorded_samples BEGIN SELECT RAISE(FAIL, 'synthetic storage failure'); END"
+        )
+        var failures = 0
+        assertTrue(
+            persistence.checkpoint(
+                1000,
+                { j.capture(1000, 1.0, .9) },
+                j::acknowledge,
+                { failures++ },
+            )
+        )
+        runCurrent()
+        assertTrue(persistence.storageFailed)
+        assertEquals(1, failures)
+        assertNull(db.recordings().run(s.id))
+        assertTrue(s.points.length() > 0)
+        for (at in listOf(1001L, 2000L, 5999L)) {
+            assertFalse(
+                persistence.checkpoint(
+                    at,
+                    { error("Failed writes must remain throttled") },
+                    j::acknowledge,
+                    { failures++ },
+                )
+            )
+            assertTrue(persistence.storageFailed)
+        }
+        db.openHelper.writableDatabase.execSQL("DROP TRIGGER reject_samples")
+        persistence.checkpointNow({ j.capture(6000, 1.0, .9) }, j::acknowledge)
+        assertFalse(persistence.storageFailed)
+        assertEquals(0, s.points.length())
+        assertEquals(3, db.recordings().sampleCount(s.id))
+    }
+
+    @OptIn(ExperimentalCoroutinesApi::class)
+    @Test
     fun finishWaitsForPendingCommitBeforeCapturingItsSuffix() = runTest {
         val s = session()
         val j = RecordingJournal(s)

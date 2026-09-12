@@ -40,6 +40,7 @@ object RunText {
         }
 
     fun cue(s: RecordingSnapshot): String {
+        if (s.storageFailed) return "Storage error: not saved"
         val speed = s.currentSpeed ?: return "Waiting for speed"
         val slow = s.slow
         val fast = s.fast

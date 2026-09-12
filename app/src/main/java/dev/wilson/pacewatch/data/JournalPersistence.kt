@@ -12,6 +12,20 @@ class JournalPersistence(
     private var lastRequested: Long? = null
     private var terminal = false
     private var commandActive = false
+    var storageFailed = false
+        private set
+
+    private suspend fun commit(action: suspend () -> Unit) {
+        try {
+            action()
+            storageFailed = false
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            storageFailed = true
+            throw e
+        }
+    }
 
     fun checkpoint(
         at: Long,
@@ -26,17 +40,26 @@ class JournalPersistence(
                 lastRequested?.let { at - it < 5000 } == true
         )
             return false
-        val batch = capture()
         lastRequested = at
+        val batch =
+            try {
+                capture()
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                storageFailed = true
+                throw e
+            }
         pending =
             scope.launch {
                 try {
-                    withContext(io) { archive.append(batch) }
-                    acknowledge(batch)
+                    commit {
+                        withContext(io) { archive.append(batch) }
+                        acknowledge(batch)
+                    }
                 } catch (e: CancellationException) {
                     throw e
                 } catch (e: Exception) {
-                    lastRequested = null
                     onError(e)
                 }
             }
@@ -50,9 +73,11 @@ class JournalPersistence(
         commandActive = true
         try {
             pending?.join()
-            val batch = capture()
-            withContext(io) { archive.append(batch) }
-            acknowledge(batch)
+            commit {
+                val batch = capture()
+                withContext(io) { archive.append(batch) }
+                acknowledge(batch)
+            }
         } finally {
             commandActive = false
         }
@@ -61,14 +86,16 @@ class JournalPersistence(
     suspend fun finish(capture: () -> RecordingBatch, acknowledge: (RecordingBatch) -> Unit) {
         terminal = true
         pending?.join()
-        val batch = capture()
-        withContext(io) { archive.finish(batch) }
-        acknowledge(batch)
+        commit {
+            val batch = capture()
+            withContext(io) { archive.finish(batch) }
+            acknowledge(batch)
+        }
     }
 
     suspend fun discard(id: String) {
         terminal = true
         pending?.join()
-        withContext(io) { archive.delete(id) }
+        commit { withContext(io) { archive.delete(id) } }
     }
 }

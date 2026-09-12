@@ -49,6 +49,7 @@ class RunService : Service() {
                 preparing,
                 busy,
                 savedId,
+                persistence.storageFailed,
             )
     }
 
@@ -358,7 +359,7 @@ class RunService : Service() {
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
-                status = "Storage error: recording remains in memory"
+                publish()
             }
         } catch (e: CancellationException) {
             throw e
@@ -613,7 +614,7 @@ class RunService : Service() {
                 } catch (e: CancellationException) {
                     throw e
                 } catch (e: Exception) {
-                    status = "Storage error: recording remains in memory"
+                    publish()
                 }
             }
         }
@@ -632,7 +633,7 @@ class RunService : Service() {
                 at,
                 { j.capture(at, batteryStart, battery()) },
                 j::acknowledge,
-                { status = "Storage error: recording remains in memory" },
+                { publish() },
             )
         }
     }

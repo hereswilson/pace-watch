@@ -13,6 +13,7 @@ fun recordingSnapshot(
     preparing: Boolean = false,
     busy: Boolean = false,
     savedId: String? = null,
+    storageFailed: Boolean = false,
 ): RecordingSnapshot {
     if (s == null)
         return RecordingSnapshot(
@@ -33,7 +34,7 @@ fun recordingSnapshot(
         s.paused,
         preparing,
         busy,
-        status,
+        if (storageFailed) "$status\nStorage error: recent data is not saved" else status,
         gps,
         accuracy,
         savedId,
@@ -63,5 +64,6 @@ fun recordingSnapshot(
         },
         s.paceMuted,
         s.automaticLaps?.completed?.size ?: 0,
+        storageFailed,
     )
 }
