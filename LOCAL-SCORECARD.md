@@ -27,6 +27,6 @@ Grades describe demonstrated local readiness: A+ requires every applicable agree
 4. Complete representative release readiness/performance and clean-build/upgrade evidence. Use declared fixtures and budgets; avoid expanding into every possible workload or optional backlog feature.
 5. Run the appropriate final milestone gates, reconcile source/APK provenance, and regrade all 12 rows. Keep the goal open until the original applicable criteria pass. If sign-in is still unavailable, report that specific remaining dependency without claiming overall A+.
 
-The latest broad production-change gate recorded 188 JVM and 68 ordinary watch Android tests passing. Later targeted phone tests and release measurements have their own evidence. These are separate runs on identified revisions, not one newly executed all-platform certification.
+The latest broad local gate at 98d2f91 records 192 JVM tests passing (verification/startup-route-milestone.json). The latest ordinary watch Android gate remains the earlier 68-test run. Later targeted phone tests and release measurements have their own evidence. These are separate runs on identified revisions, not one newly executed all-platform certification.
 
 No physical sensor accuracy, Samsung battery/thermal behavior, outdoor readability, wet-hand usability or paired-watch reliability is certified here. Optional backlog features are not implicitly added to this engineering acceptance scope.

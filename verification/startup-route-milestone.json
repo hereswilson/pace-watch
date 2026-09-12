@@ -1,0 +1,127 @@
+{
+  "jvm": {
+    "core": {
+      "tests": 7,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "backup": {
+      "tests": 11,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "app": {
+      "tests": 154,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "phone": {
+      "tests": 20,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  },
+  "scope": "JVM execution only; Android integration and device results recorded separately",
+  "coverage": {
+    "INSTRUCTION": {
+      "covered": 22498,
+      "missed": 44273
+    },
+    "BRANCH": {
+      "covered": 2030,
+      "missed": 3606
+    },
+    "LINE": {
+      "covered": 2978,
+      "missed": 5759
+    },
+    "COMPLEXITY": {
+      "covered": 1245,
+      "missed": 3232
+    },
+    "METHOD": {
+      "covered": 608,
+      "missed": 1087
+    },
+    "CLASS": {
+      "covered": 139,
+      "missed": 279
+    }
+  },
+  "criticalClassCoverage": {
+    "dev/wilson/pacewatch/data/RunUploadContract": {
+      "BRANCH": {
+        "covered": 91,
+        "missed": 45
+      },
+      "LINE": {
+        "covered": 71,
+        "missed": 0
+      }
+    },
+    "dev/wilson/pacewatch/data/RecordingFiles": {
+      "BRANCH": {
+        "covered": 108,
+        "missed": 112
+      },
+      "LINE": {
+        "covered": 194,
+        "missed": 94
+      }
+    },
+    "dev/wilson/pacewatch/domain/CurrentPace": {
+      "BRANCH": {
+        "covered": 50,
+        "missed": 10
+      },
+      "LINE": {
+        "covered": 53,
+        "missed": 0
+      }
+    },
+    "dev/wilson/pacewatch/domain/DistanceLaps": {
+      "BRANCH": {
+        "covered": 31,
+        "missed": 7
+      },
+      "LINE": {
+        "covered": 39,
+        "missed": 1
+      }
+    },
+    "dev/wilson/pacewatch/domain/RunSession": {
+      "BRANCH": {
+        "covered": 293,
+        "missed": 91
+      },
+      "LINE": {
+        "covered": 337,
+        "missed": 9
+      }
+    },
+    "dev/wilson/pacewatch/domain/RouteReducer": {
+      "BRANCH": {
+        "covered": 87,
+        "missed": 29
+      },
+      "LINE": {
+        "covered": 99,
+        "missed": 1
+      }
+    },
+    "dev/wilson/pacewatch/presentation/RunViewModel": {
+      "BRANCH": {
+        "covered": 244,
+        "missed": 143
+      },
+      "LINE": {
+        "covered": 318,
+        "missed": 49
+      }
+    }
+  }
+}
