@@ -1,0 +1,27 @@
+{
+  "baseline": "f75c6f5",
+  "passed": true,
+  "emulator": "emulator-5556",
+  "fontScales": [1.3, 2.0],
+  "screen": [1080, 2400],
+  "flows": [
+    "Actual field input and synthetic sign-in",
+    "Failed replacement retains saved account message and supports connection check",
+    "Watch selection, cancel link dialog, reopen and confirm synthetic link",
+    "Cancel sign-out, reopen and confirm, return to signed-out state"
+  ],
+  "visualReview": "Inspected signed-in and replacement error at 200 percent; both confirmation dialogs at 130 and 200 percent. Text readable and controls visible; 200 percent sign-out buttons stack.",
+  "screenshots": "build/verification/phone-account-layout",
+  "result": "build/verification/phone-account-layout/results.json",
+  "fontScaleRestored": 1.0,
+  "phoneApkSha256": "1897bbd860fb009baab9471c35657c9da3e4165332422bcebbf64f43e15d0475",
+  "syntheticOnly": true,
+  "liveService": false,
+  "productionChanged": false,
+  "limits": [
+    "One portrait phone geometry; script refuses a different size or system-bar geometry",
+    "Representative service failure and ordinary watch name, not every dynamic string",
+    "Not TalkBack or physical-device acceptance",
+    "Geometry precondition added after the journeys and checked separately against the same unchanged emulator"
+  ]
+}

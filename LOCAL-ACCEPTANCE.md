@@ -35,6 +35,8 @@ Grade all 12 categories from the evaluation: running usefulness; measurement cor
 
 ## Progress
 
+- Enlarged companion account journeys pass at 130/200% with actual taps: sign-in, failed replacement with retained-session guidance, connection check, link cancel/confirm and sign-out cancel/confirm. Representative screenshots inspected; native dialog buttons remain readable and reachable. [Evidence](verification/phone-account-layout.json). No production changes or live credentials; remaining dynamic variants and TalkBack remain open.
+
 - Companion inset defects fixed: the focused password remains above the keyboard and scrolled text stays below system bars, including at 200% text. Native parent-container insets and an actual-inset geometry probe pass at 100/130/200%; 20 phone JVM and 12 ordinary phone Android tests pass, with build/format/lint. Two regression assertions failed before implementation. [Phone layout findings](PHONE-LAYOUT.md) and [evidence](verification/phone-layout.json). Signed-in/error/dialog enlarged layouts, TalkBack and remaining phone journeys stay open; this is bounded layout acceptance.
 
 - Phone discovery/link UI recovery now passes against the production error classification: empty/failed discovery, unconfirmed acknowledgement, pending cancellation warning and successful synthetic retry. Five targeted account UI tests, phone builds, formatting and lint pass. [Evidence](verification/phone-account-flows.json). Actual Data Layer transport and live authentication remain separate open criteria.
