@@ -8,6 +8,7 @@ import com.google.common.util.concurrent.SettableFuture
 import dev.wilson.pacewatch.platform.*
 import java.lang.reflect.Proxy
 import kotlinx.coroutines.*
+import kotlinx.coroutines.test.*
 import org.junit.Assert.*
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -17,6 +18,8 @@ import org.junit.runner.RunWith
 class ExerciseAccessTest {
     private fun client(
         status: Int,
+        info: com.google.common.util.concurrent.ListenableFuture<ExerciseInfo> =
+            Futures.immediateFuture(ExerciseInfo(status, ExerciseType.RUNNING)),
         ended: () -> com.google.common.util.concurrent.ListenableFuture<Void>,
     ): ExerciseClient =
         Proxy.newProxyInstance(
@@ -24,12 +27,60 @@ class ExerciseAccessTest {
             arrayOf(ExerciseClient::class.java),
         ) { _, method, _ ->
             when (method.name) {
-                "getCurrentExerciseInfoAsync" ->
-                    Futures.immediateFuture(ExerciseInfo(status, ExerciseType.RUNNING))
+                "getCurrentExerciseInfoAsync" -> info
                 "endExerciseAsync" -> ended()
                 else -> error("Unexpected exercise operation: ${method.name}")
             }
         } as ExerciseClient
+
+    @OptIn(ExperimentalCoroutinesApi::class)
+    @Test
+    fun unresponsiveOwnershipAndOrphanCleanupFailWithinTenSeconds() = runTest {
+        for (orphan in listOf(false, true)) {
+            val info = SettableFuture.create<ExerciseInfo>()
+            val end = SettableFuture.create<Void>()
+            if (orphan)
+                info.set(
+                    ExerciseInfo(
+                        ExerciseTrackedStatus.OWNED_EXERCISE_IN_PROGRESS,
+                        ExerciseType.RUNNING,
+                    )
+                )
+            val c = client(ExerciseTrackedStatus.NO_EXERCISE_IN_PROGRESS, info) { end }
+            val result = async { runCatching { ensureExerciseAvailable(c, false) } }
+            try {
+                runCurrent()
+                advanceTimeBy(9999)
+                runCurrent()
+                assertFalse(result.isCompleted)
+                advanceTimeBy(1)
+                runCurrent()
+                assertTrue("Unresponsive Health Services must release startup", result.isCompleted)
+                val failure = result.await().exceptionOrNull()
+                assertTrue(failure is IllegalStateException)
+                assertEquals("Watch sensors did not respond. Try again.", failure?.message)
+                assertTrue(if (orphan) end.isCancelled else info.isCancelled)
+            } finally {
+                result.cancelAndJoin()
+            }
+        }
+    }
+
+    @OptIn(ExperimentalCoroutinesApi::class)
+    @Test
+    fun sensorResponsePreservesSuccessServiceFailureAndCallerCancellation() = runTest {
+        assertEquals("ready", Futures.immediateFuture("ready").awaitSensorResponse())
+        val serviceError = IllegalArgumentException("Service refused")
+        val failure = runCatching {
+            Futures.immediateFailedFuture<String>(serviceError).awaitSensorResponse()
+        }
+        assertSame(serviceError, failure.exceptionOrNull())
+        val pending = SettableFuture.create<String>()
+        val result = async { runCatching { withTimeout(100) { pending.awaitSensorResponse() } } }
+        advanceUntilIdle()
+        assertTrue(result.await().exceptionOrNull() is TimeoutCancellationException)
+        assertTrue(pending.isCancelled)
+    }
 
     @Test
     fun orphanCleanupWaitsAndNeedsNoRecordingRow() = runBlocking {

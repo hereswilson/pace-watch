@@ -2,17 +2,28 @@ package dev.wilson.pacewatch.platform
 
 import androidx.health.services.client.ExerciseClient
 import androidx.health.services.client.data.*
+import com.google.common.util.concurrent.ListenableFuture
+import kotlinx.coroutines.*
 import kotlinx.coroutines.guava.await
+
+/** Bound Binder responses; preserve caller cancellation rather than presenting it as failure. */
+suspend fun <T> ListenableFuture<T>.awaitSensorResponse(): T =
+    try {
+        withTimeout(10_000) { await() }
+    } catch (e: TimeoutCancellationException) {
+        currentCoroutineContext().ensureActive()
+        throw IllegalStateException("Watch sensors did not respond. Try again.", e)
+    }
 
 /** Resolves only this app's orphan exercise; no saved-row precondition. */
 @android.annotation.SuppressLint("RestrictedApi")
 suspend fun ensureExerciseAvailable(client: ExerciseClient, preparing: Boolean) {
-    val ownership = client.getCurrentExerciseInfoAsync().await().exerciseTrackedStatus
+    val ownership = client.getCurrentExerciseInfoAsync().awaitSensorResponse().exerciseTrackedStatus
     check(ownership != ExerciseTrackedStatus.OTHER_APP_IN_PROGRESS) {
         "Another app has a workout active. End it there first."
     }
     if (ownership == ExerciseTrackedStatus.OWNED_EXERCISE_IN_PROGRESS && !preparing)
-        client.endExerciseAsync().await()
+        client.endExerciseAsync().awaitSensorResponse()
 }
 
 fun recordingDataTypes(supported: Set<DataType<*, *>>, heartGranted: Boolean): Set<DataType<*, *>> =

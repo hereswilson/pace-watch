@@ -290,7 +290,7 @@ class RunService : Service() {
                     }
             ensureExerciseAvailable(client, preparing)
             platformEnded = false
-            val capabilities = client.getCapabilitiesAsync().await()
+            val capabilities = client.getCapabilitiesAsync().awaitSensorResponse()
             if (ExerciseType.RUNNING !in capabilities.supportedExerciseTypes)
                 error("Running is unavailable on this device")
             val supported =
@@ -321,7 +321,7 @@ class RunService : Service() {
                     .prepareExerciseAsync(
                         WarmUpConfig(ExerciseType.RUNNING, setOf(DataType.LOCATION))
                     )
-                    .await()
+                    .awaitSensorResponse()
                 status = "GPS check active"
                 return
             }
@@ -356,7 +356,7 @@ class RunService : Service() {
                         isGpsEnabled = true,
                     )
                 )
-                .await()
+                .awaitSensorResponse()
             scheduleSection()
             Log.i("PaceWatch", "Requested metrics: ${types.joinToString()}")
             status = "Recording"
@@ -390,7 +390,7 @@ class RunService : Service() {
         }
         val ownership =
             try {
-                client.getCurrentExerciseInfoAsync().await().exerciseTrackedStatus
+                client.getCurrentExerciseInfoAsync().awaitSensorResponse().exerciseTrackedStatus
             } catch (e: CancellationException) {
                 throw e
             } catch (_: Exception) {
@@ -413,7 +413,7 @@ class RunService : Service() {
         platformEnded = noOwnedExercise
         if (ownership == ExerciseTrackedStatus.OWNED_EXERCISE_IN_PROGRESS) {
             try {
-                client.pauseExerciseAsync().await()
+                client.pauseExerciseAsync().awaitSensorResponse()
             } catch (e: CancellationException) {
                 throw e
             } catch (_: Exception) {

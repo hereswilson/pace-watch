@@ -1,0 +1,20 @@
+{
+  "sourceBase": "212d0a5",
+  "passed": true,
+  "tests": 6,
+  "failures": 0,
+  "appSha256": "11380f1cff24f1f2831b1a6c02be442d7c839ee673c2245e956916afcad798bb",
+  "testApkSha256": "6e2d002edbc0c9de07a58066d128bcb8f0706f3bed68385c4615359aeeb2f84f",
+  "scope": "API30 native ExerciseAccessTest using real ListenableFuture objects, proxy ExerciseClient and coroutine virtual time. Not a live Binder timeout or optimized-release UI test.",
+  "before": "New deadline test failed because stalled ownership lookup did not complete after 10000 virtual ms.",
+  "after": [
+    "Ownership lookup and orphan cleanup fail at 10000 virtual ms, remain pending at 9999, and cancel their futures",
+    "Ordinary service exceptions preserve identity",
+    "Successful values survive unchanged",
+    "Shorter enclosing timeout propagates cancellation instead of a retry error",
+    "Another app workout is never ended and owned preparation stays active"
+  ],
+  "productionCallSites": "Ownership/orphan preflight; startup capabilities, preparation and start; unconfirmed-start ownership and pause recovery. Ten seconds per awaited response, not a ten-second deadline for the entire flow.",
+  "rawBefore": "build/verification/api30/exercise-timeout-before.txt",
+  "rawAfter": "build/verification/api30/exercise-timeout-after.txt"
+}
