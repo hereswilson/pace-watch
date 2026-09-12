@@ -1,0 +1,59 @@
+{
+  "scope": "Release artifacts on local emulators; Android non-exported component rejection from shell UID. No app-data clearing, real credentials, recording or upload. Not a third-party app Binder callback test.",
+  "passed": true,
+  "results": [
+    {
+      "serial": "emulator-5554",
+      "api": "37",
+      "apk": "app/build/outputs/apk/release/app-release.apk",
+      "sha256": "c019db2f6f53c30684c32ee2c1454829737b6f27de88f34ed946236a25ed87fc",
+      "unsigned_source_sha256": null,
+      "caller_uid": 2000,
+      "app_uid": 10134,
+      "installed_bytes_verified": true,
+      "debuggable": false,
+      "attempts": [
+        {
+          "component": ".RunnaConnectionActivity",
+          "operation": "start",
+          "exit_code": 255,
+          "output": "Starting: Intent { cmp=dev.wilson.pacewatch/.RunnaConnectionActivity }\n\nException occurred while executing 'start':\njava.lang.SecurityException: Permission Denial: starting Intent { flg=0x10000000 xflg=0x4 cmp=dev.wilson.pacewatch/.RunnaConnectionActivity } from null (pid=3626, uid=2000) not exported from uid 10134\n\tat com.android.server.wm.Task$$ExternalSyntheticBUOutline0.m(go/retraceme 37bfc07a5bc01cc5dc08920941221e8f02e1c2c994d51c25214bb8fdb77bddc7:33)\n\tat com.android.server.wm.ActivityTaskSupervisor.checkStartAnyActivityPermission(go/retraceme 37bfc07a5bc01cc5dc08920941221e8f02e1c2c994d51c25214bb8fdb77bddc7:615)\n\tat com.android.server.wm.ActivityStarter.executeRequest(go/retraceme 37bfc07a5bc01cc5dc08920941221e8f02e1c2c994d51c25214bb8fdb77bddc7:1301)\n\tat com.android.server.wm.ActivityStarter.execute(go/retraceme 37bfc07a5bc01cc5dc08920941221e8f02e1c2c994d51c25214bb8fdb77bddc7:424)\n\tat com.android.server.wm.ActivityTaskManagerService.startActivityAsUser(go/retraceme 37bfc07a5bc01cc5dc08920941221e8f02e1c2c994d51c25214bb8fdb77bddc7:121)\n\tat com.android.server.am.ActivityManagerService.startActivityAsUserWithFeature(go/retraceme 37bfc07a5bc01cc5dc08920941221e8f02e1c2c994d51c25214bb8fdb77bddc7:26)\n\tat com.android.server.am.ActivityManagerShellCommand.runStartActivity(go/retraceme 37bfc07a5bc01cc5dc08920941221e8f02e1c2c994d51c25214bb8fdb77bddc7:782)\n\tat com.android.server.am.ActivityManagerShellCommand.onCommand(go/retraceme 37bfc07a5bc01cc5dc08920941221e8f02e1c2c994d51c25214bb8fdb77bddc7:1128)\n\tat com.android.modules.utils.BasicShellCommandHandler.exec(BasicShellCommandHandler.java:97)\n\tat android.os.ShellCommand.exec(ShellCommand.java:39)\n\tat com.android.server.am.ActivityManagerService.onShellCommand(go/retraceme 37bfc07a5bc01cc5dc08920941221e8f02e1c2c994d51c25214bb8fdb77bddc7:13)\n\tat android.os.Binder.shellCommand(Binder.java:1088)\n\tat android.os.Binder.onTransact(Binder.java:946)\n\tat android.app.IActivityManager$Stub.onTransact(IActivityManager.java:5876)\n\tat com.android.server.am.ActivityManagerService.onTransact(go/retraceme 37bfc07a5bc01cc5dc08920941221e8f02e1c2c994d51c25214bb8fdb77bddc7:121)\n\tat android.os.Binder.execTransactInternal(Binder.java:1369)\n\tat android.os.Binder.execTransact(Binder.java:1323)",
+          "rejected_as_not_exported": true
+        },
+        {
+          "component": ".platform.RunService",
+          "operation": "startservice",
+          "exit_code": 255,
+          "output": "Starting service: Intent { cmp=dev.wilson.pacewatch/.platform.RunService }\nError: Requires permission not exported from uid 10134",
+          "rejected_as_not_exported": true
+        }
+      ],
+      "no_app_process_started": true,
+      "service_state_after_denial": "ACTIVITY MANAGER SERVICES (dumpsys activity services)\n  User 0 active services:\n  * ServiceRecord{6cae987 u0 dev.wilson.pacewatch/.platform.RunService c:com.android.shell}\n    intent={cmp=dev.wilson.pacewatch/.platform.RunService}\n    packageName=dev.wilson.pacewatch\n    processName=dev.wilson.pacewatch\n    targetSdkVersion=35\n    baseDir=/data/app/~~LsHC86bcBDHlbRtxFFrO6Q==/dev.wilson.pacewatch-1bFeWiS3tkd4DUJv8vW8eA==/base.apk\n    dataDir=/data/user/0/dev.wilson.pacewatch\n    app=null\n    useNewWiuLogic_forCapabilities()=true\n    useNewWiuLogic_forStart()=true\n    useNewBfslLogic()=true\n    mAllowWiu_noBinding=DENIED\n    mAllowWiu_inBindService=DENIED\n    mAllowWiu_byBindings=DENIED\n    getFgsAllowWiu_legacy=DENIED\n    getFgsAllowWiu_new=DENIED\n    getFgsAllowWiu_forStart=DENIED\n    getFgsAllowWiu_forCapabilities=DENIED\n    allowUiJobScheduling=false\n    recentCallingPackage=com.android.shell\n    recentCallingUid=2000\n    mAllowStart_noBinding=DENIED\n    mAllowStart_inBindService=DENIED\n    mAllowStart_byBindings=DENIED\n    getFgsAllowStart_legacy=DENIED\n    getFgsAllowStart_new=DENIED\n    getFgsAllowStart=DENIED\n    startForegroundCount=0\n    infoAllowStartForeground=null\n    createTime=-58ms startingBgTimeout=--\n    lastActivity=-58ms restartTime=-- createdFromFg=true\n",
+      "inert_record_cleared": true
+    },
+    {
+      "serial": "emulator-5556",
+      "api": "35",
+      "apk": "build/verification/phone-release-local-security.apk",
+      "sha256": "e9f25abbfede489d64aadd229c40b04fc67fd7915d0a77cff0cac88da90e4291",
+      "unsigned_source_sha256": "0e6597d7c21617eaa2cbd6bccd1d71d9fdcb402dcf2fa4a90e639fdf5f17c2e2",
+      "caller_uid": 2000,
+      "app_uid": 10213,
+      "installed_bytes_verified": true,
+      "debuggable": false,
+      "attempts": [
+        {
+          "component": ".phone.AccountActivity",
+          "operation": "start",
+          "exit_code": 255,
+          "output": "Starting: Intent { cmp=dev.wilson.pacewatch/.phone.AccountActivity }\n\nException occurred while executing 'start':\njava.lang.SecurityException: Permission Denial: starting Intent { flg=0x10000000 cmp=dev.wilson.pacewatch/.phone.AccountActivity } from null (pid=19079, uid=2000) not exported from uid 10213\n\tat com.android.server.wm.ActivityTaskSupervisor.checkStartAnyActivityPermission(ActivityTaskSupervisor.java:1170)\n\tat com.android.server.wm.ActivityStarter.executeRequest(ActivityStarter.java:1118)\n\tat com.android.server.wm.ActivityStarter.execute(ActivityStarter.java:782)\n\tat com.android.server.wm.ActivityTaskManagerService.startActivityAsUser(ActivityTaskManagerService.java:1312)\n\tat com.android.server.wm.ActivityTaskManagerService.startActivityAsUser(ActivityTaskManagerService.java:1257)\n\tat com.android.server.am.ActivityManagerService.startActivityAsUserWithFeature(ActivityManagerService.java:3339)\n\tat com.android.server.am.ActivityManagerShellCommand.runStartActivity(ActivityManagerShellCommand.java:800)\n\tat com.android.server.am.ActivityManagerShellCommand.onCommand(ActivityManagerShellCommand.java:246)\n\tat com.android.modules.utils.BasicShellCommandHandler.exec(BasicShellCommandHandler.java:97)\n\tat android.os.ShellCommand.exec(ShellCommand.java:38)\n\tat com.android.server.am.ActivityManagerService.onShellCommand(ActivityManagerService.java:10471)\n\tat android.os.Binder.shellCommand(Binder.java:1230)\n\tat android.os.Binder.onTransact(Binder.java:1043)\n\tat android.app.IActivityManager$Stub.onTransact(IActivityManager.java:5675)\n\tat com.android.server.am.ActivityManagerService.onTransact(ActivityManagerService.java:2812)\n\tat android.os.Binder.execTransactInternal(Binder.java:1505)\n\tat android.os.Binder.execTransact(Binder.java:1444)",
+          "rejected_as_not_exported": true
+        }
+      ],
+      "no_app_process_started": true,
+      "service_state_after_denial": "ACTIVITY MANAGER SERVICES (dumpsys activity services)\n  (nothing)\n",
+      "inert_record_cleared": true
+    }
+  ]
+}
