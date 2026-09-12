@@ -1,0 +1,249 @@
+{
+  "accepted": false,
+  "scope": "Diagnostic frozen production UI with recorder shutdown, not live-run acceptance.",
+  "launches": [
+    {
+      "releaseDebuggable": false,
+      "staticRecording": true,
+      "runs": [
+        {
+          "frames": 494,
+          "jankyFrames": 10,
+          "jankPercent": 2.0242914979757085,
+          "p95Ms": 18,
+          "movingDeltaMs": 0
+        },
+        {
+          "frames": 492,
+          "jankyFrames": 14,
+          "jankPercent": 2.845528455284553,
+          "p95Ms": 18,
+          "movingDeltaMs": 0
+        },
+        {
+          "frames": 481,
+          "jankyFrames": 20,
+          "jankPercent": 4.158004158004158,
+          "p95Ms": 19,
+          "movingDeltaMs": 0
+        },
+        {
+          "frames": 483,
+          "jankyFrames": 20,
+          "jankPercent": 4.140786749482402,
+          "p95Ms": 18,
+          "movingDeltaMs": 0
+        },
+        {
+          "frames": 481,
+          "jankyFrames": 21,
+          "jankPercent": 4.365904365904366,
+          "p95Ms": 18,
+          "movingDeltaMs": 0
+        },
+        {
+          "frames": 480,
+          "jankyFrames": 20,
+          "jankPercent": 4.166666666666667,
+          "p95Ms": 18,
+          "movingDeltaMs": 0
+        },
+        {
+          "frames": 477,
+          "jankyFrames": 24,
+          "jankPercent": 5.031446540880503,
+          "p95Ms": 18,
+          "movingDeltaMs": 0
+        },
+        {
+          "frames": 481,
+          "jankyFrames": 21,
+          "jankPercent": 4.365904365904366,
+          "p95Ms": 18,
+          "movingDeltaMs": 0
+        },
+        {
+          "frames": 480,
+          "jankyFrames": 21,
+          "jankPercent": 4.375,
+          "p95Ms": 18,
+          "movingDeltaMs": 0
+        }
+      ],
+      "width": 498,
+      "height": 498,
+      "fontScale": 1,
+      "settingsControl": {
+        "releaseDebuggable": false,
+        "staticRecording": false,
+        "runs": [
+          {
+            "frames": 507,
+            "jankyFrames": 1,
+            "jankPercent": 0.19723865877712032,
+            "p95Ms": 22,
+            "movingDeltaMs": 0
+          },
+          {
+            "frames": 501,
+            "jankyFrames": 1,
+            "jankPercent": 0.1996007984031936,
+            "p95Ms": 21,
+            "movingDeltaMs": 0
+          },
+          {
+            "frames": 504,
+            "jankyFrames": 0,
+            "jankPercent": 0,
+            "p95Ms": 22,
+            "movingDeltaMs": 0
+          }
+        ],
+        "width": 498,
+        "height": 498,
+        "fontScale": 1
+      },
+      "graphicsRenderer": "GLES: Google (Intel), Android Emulator OpenGL ES Translator (Intel(R) Arc(TM) Graphics), OpenGL ES 3.0 (4.5.0 - Build 32.0.101.8991)",
+      "passed": true,
+      "budgets": {
+        "minimumFrames": 100,
+        "p95Ms": 34,
+        "jankPercent": 10
+      },
+      "appSha256": "7db87069df8c283b3c39eb5c89efa00dfcdabbf7df574bfd0659389356834e7d",
+      "testSha256": "07b05ab26d5818607d5d1b2cbf009fde505d462a72be19d9c25e32328b169bd2"
+    },
+    {
+      "releaseDebuggable": false,
+      "staticRecording": true,
+      "runs": [
+        {
+          "frames": 493,
+          "jankyFrames": 11,
+          "jankPercent": 2.231237322515213,
+          "p95Ms": 18,
+          "movingDeltaMs": 0
+        },
+        {
+          "frames": 488,
+          "jankyFrames": 11,
+          "jankPercent": 2.2540983606557377,
+          "p95Ms": 18,
+          "movingDeltaMs": 0
+        },
+        {
+          "frames": 493,
+          "jankyFrames": 10,
+          "jankPercent": 2.028397565922921,
+          "p95Ms": 18,
+          "movingDeltaMs": 0
+        },
+        {
+          "frames": 493,
+          "jankyFrames": 10,
+          "jankPercent": 2.028397565922921,
+          "p95Ms": 19,
+          "movingDeltaMs": 0
+        },
+        {
+          "frames": 493,
+          "jankyFrames": 11,
+          "jankPercent": 2.231237322515213,
+          "p95Ms": 18,
+          "movingDeltaMs": 0
+        },
+        {
+          "frames": 492,
+          "jankyFrames": 10,
+          "jankPercent": 2.032520325203252,
+          "p95Ms": 18,
+          "movingDeltaMs": 0
+        },
+        {
+          "frames": 491,
+          "jankyFrames": 10,
+          "jankPercent": 2.0366598778004072,
+          "p95Ms": 18,
+          "movingDeltaMs": 0
+        },
+        {
+          "frames": 493,
+          "jankyFrames": 10,
+          "jankPercent": 2.028397565922921,
+          "p95Ms": 18,
+          "movingDeltaMs": 0
+        },
+        {
+          "frames": 493,
+          "jankyFrames": 10,
+          "jankPercent": 2.028397565922921,
+          "p95Ms": 18,
+          "movingDeltaMs": 0
+        },
+        {
+          "frames": 449,
+          "jankyFrames": 51,
+          "jankPercent": 11.35857461024499,
+          "p95Ms": 18,
+          "movingDeltaMs": 0
+        },
+        {
+          "frames": 273,
+          "jankyFrames": 219,
+          "jankPercent": 80.21978021978022,
+          "p95Ms": 18,
+          "movingDeltaMs": 0
+        },
+        {
+          "frames": 277,
+          "jankyFrames": 216,
+          "jankPercent": 77.9783393501805,
+          "p95Ms": 18,
+          "movingDeltaMs": 0
+        }
+      ],
+      "width": 498,
+      "height": 498,
+      "fontScale": 1,
+      "settingsControl": {
+        "releaseDebuggable": false,
+        "staticRecording": false,
+        "runs": [
+          {
+            "frames": 505,
+            "jankyFrames": 0,
+            "jankPercent": 0,
+            "p95Ms": 22,
+            "movingDeltaMs": 0
+          },
+          {
+            "frames": 507,
+            "jankyFrames": 0,
+            "jankPercent": 0,
+            "p95Ms": 21,
+            "movingDeltaMs": 0
+          },
+          {
+            "frames": 506,
+            "jankyFrames": 0,
+            "jankPercent": 0,
+            "p95Ms": 21,
+            "movingDeltaMs": 0
+          }
+        ],
+        "width": 498,
+        "height": 498,
+        "fontScale": 1
+      },
+      "graphicsRenderer": "GLES: Google (Intel), Android Emulator OpenGL ES Translator (Intel(R) Arc(TM) Graphics), OpenGL ES 3.0 (4.5.0 - Build 32.0.101.8991)",
+      "passed": false,
+      "budgets": {
+        "minimumFrames": 100,
+        "p95Ms": 34,
+        "jankPercent": 10
+      },
+      "appSha256": "7db87069df8c283b3c39eb5c89efa00dfcdabbf7df574bfd0659389356834e7d",
+      "testSha256": "07b05ab26d5818607d5d1b2cbf009fde505d462a72be19d9c25e32328b169bd2"
+    }
+  ]
+}

@@ -6,6 +6,7 @@ import android.graphics.Rect
 import android.os.PowerManager
 import android.os.SystemClock
 import android.view.accessibility.AccessibilityNodeInfo
+import androidx.activity.compose.setContent
 import androidx.health.services.client.HealthServices
 import androidx.test.core.app.ActivityScenario
 import androidx.test.platform.app.InstrumentationRegistry
@@ -616,7 +617,26 @@ class PlatformFlowProbe {
             )
             waitFor("Timed section transition") { live.sectionIndex == 1 }
             if (InstrumentationRegistry.getArguments().getString("runningFrames") == "true") {
-                runningFrames()
+                val static =
+                    InstrumentationRegistry.getArguments().getString("staticFrames") == "true"
+                if (static) {
+                    val frozen =
+                        dev.wilson.pacewatch.presentation.UiState(
+                            screen = dev.wilson.pacewatch.presentation.Screen.RUNNING,
+                            live = live,
+                            preferences = LocalSettings(context).read(),
+                        )
+                    RunService.current?.command("discard")
+                    waitFor("Recorder stopped for static UI comparison") {
+                        live.id == null && RunService.current == null
+                    }
+                    activity.onActivity { host ->
+                        host.setContent {
+                            dev.wilson.pacewatch.ui.PaceApp(frozen, false, "12:00", {})
+                        }
+                    }
+                }
+                runningFrames(static = static)
                 return
             }
             InstrumentationRegistry.getArguments().getString("pressureAction")?.let {
@@ -756,7 +776,7 @@ class PlatformFlowProbe {
         }
     }
 
-    private fun runningFrames(control: Boolean = false) {
+    private fun runningFrames(control: Boolean = false, static: Boolean = false) {
         assertEquals(
             0,
             context.applicationInfo.flags and android.content.pm.ApplicationInfo.FLAG_DEBUGGABLE,
@@ -858,7 +878,11 @@ class PlatformFlowProbe {
             val janky = number("^Janky frames:\\s*(\\d+)")
             val p95 = number("^95th percentile:\\s*(\\d+)ms")
             assertEquals(before.id, live.id)
-            if (!control) {
+            if (static) {
+                assertNull(live.id)
+                assertNull(RunService.current)
+            }
+            if (!control && !static) {
                 assertFalse(live.paused || live.ended)
                 assertTrue(
                     "Moving clock must advance during rendering",
@@ -879,6 +903,7 @@ class PlatformFlowProbe {
         val report =
             JSONObject()
                 .put("releaseDebuggable", false)
+                .put("staticRecording", static)
                 .put("runs", reports)
                 .put("width", metrics.widthPixels)
                 .put("height", metrics.heightPixels)

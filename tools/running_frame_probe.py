@@ -11,6 +11,7 @@ import argparse
 root = Path(__file__).resolve().parents[1]
 parser = argparse.ArgumentParser()
 parser.add_argument('--serial', required=True)
+parser.add_argument('--static', action='store_true', help='Diagnostic only: frozen UI after recorder shutdown')
 parser.add_argument('--repetitions', type=int, choices=range(3,13), default=3)
 args = parser.parse_args()
 adb = os.environ.get('ADB') or shutil.which('adb')
@@ -28,7 +29,7 @@ for apk in apks:
 out = root/'build/verification/running-frames'
 out.mkdir(parents=True, exist_ok=True)
 (out/'results.json').unlink(missing_ok=True)
-result = call('shell','am','instrument','-w','-e','class',package+'.PlatformFlowProbe#realWorkoutSurvivesAmbientBackgroundAndRecreation','-e','runningFrames','true','-e','frameRepetitions',str(args.repetitions),package+'.test/androidx.test.runner.AndroidJUnitRunner')
+result = call('shell','am','instrument','-w','-e','class',package+'.PlatformFlowProbe#realWorkoutSurvivesAmbientBackgroundAndRecreation','-e','runningFrames','true','-e','frameRepetitions',str(args.repetitions),'-e','staticFrames',str(args.static).lower(),package+'.test/androidx.test.runner.AndroidJUnitRunner')
 (out/'instrumentation.txt').write_text(result, encoding='utf-8')
 states = [json.loads(m.group(1)) for m in re.finditer(r'INSTRUMENTATION_STATUS: frameState=(\{[^\r\n]*\})', result)]
 (out/'display-states.json').write_text(json.dumps(states,indent=2)+'\n',encoding='utf-8')

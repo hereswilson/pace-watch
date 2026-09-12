@@ -83,3 +83,5 @@ Grade all 12 categories from the evaluation: running usefulness; measurement cor
 - Nine continuous running-frame windows captured the actual performance transition under lightweight tracing: first three pass, remaining six report 37-48% jank. FrameTimeline completion and presentation classifications differ; detailed wait analysis remains open. Evidence: verification/running-continuous-trace.json. No production changes; performance B.
 
 - Identified software graphics (SwiftShader) in the Wear emulator; restarted it with verified Intel Arc host acceleration. Same APKs passed nine untraced windows at 1.8-2.3% jank with stable frame counts. Repeated host acceptance remains pending; software failures retained. Renderer is now recorded in future benchmark reports. See verification/running-host-gpu.json.
+
+- Host GPU repeatability failed on the third launch (84-99% jank). A frozen production running UI also reproduced 78-80% jank after the synthetic recorder was stopped, narrowing the remaining investigation to UI/gesture/rendering rather than requiring active sensor or storage work. See verification/static-running-frames.json.
