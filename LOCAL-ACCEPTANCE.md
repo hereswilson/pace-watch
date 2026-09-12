@@ -269,3 +269,9 @@ The recorder now consumes ended preparation callbacks without an active RunSessi
 ## Confirmed preparation closure — 2026-09-12
 
 Five native preparation scenarios and nine ownership/timeout tests now pass after four meaningful red failures. Confirmed cancellation succeeds, asynchronous idle-service cleanup happens before fixture teardown, and unknown ownership blocks startup/recovery. Watch build/lint and 170 app JVM tests passed; 18 core/backup results reused. See verification/confirmed-preparation-cleanup.json. R1b is locally verified; its distance-milestone obligation is preserved as pending R1d, and active-run no-response/no-callback R1c remains open. No grades changed and the full A+ goal remains active.
+
+## Withheld active-run requests - 2026-09-12
+
+Four native debug cases pass using `tools/platform_probe.py --serial emulator-5554 --mode stalled-request`: pause, resume, finish and discard. The target method is never forwarded, so there is no corresponding completion or requested-state transition. Existing provider updates continue. Timeout releases controls, cancels the pending future, preserves the committed checkpoint and permits retry after real responses are restored. No production code changed. The test APK build and four verification-tool tests pass; installed app/test hashes were checked against the recorded artifacts. See [stalled-command-requests.json](verification/stalled-command-requests.json).
+
+This covers a transient withheld request, not a completed operation with both response and callback hidden, nor a sustained provider outage. Finish withholds end after a real pause. R1c remains in progress, R1d remains pending, and no category grade is raised. Physical watch and live Runna testing remain deferred.

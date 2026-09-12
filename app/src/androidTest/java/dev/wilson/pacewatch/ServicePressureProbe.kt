@@ -19,7 +19,7 @@ import java.util.concurrent.atomic.AtomicInteger
 import org.json.JSONObject
 import org.junit.Assert.*
 
-/** Test-only interception: platform executes the command, but its completion is held for replay. */
+/** Emulator-only fault interception: hold responses, reject requests, or withhold a request. */
 internal fun exerciseServicePressure(
     context: Context,
     action: String,
@@ -27,9 +27,11 @@ internal fun exerciseServicePressure(
     reject: Boolean = false,
     loseResponse: Boolean = false,
     stallResponse: Boolean = false,
+    stallRequest: Boolean = false,
 ) {
     check(android.os.Build.HARDWARE in setOf("ranchu", "goldfish"))
     require(!stallResponse || loseResponse)
+    require(!stallRequest || (!reject && !loseResponse && !stallResponse))
     require(action in setOf("pause", "resume", "finish", "discard"))
     val service = requireNotNull(RunService.current)
     fun field(name: String) =
@@ -70,7 +72,9 @@ internal fun exerciseServicePressure(
         when (action) {
             "resume" -> "resumeExerciseAsync"
             "discard" -> "endExerciseAsync"
-            "finish" -> if (reject || loseResponse) "endExerciseAsync" else "pauseExerciseAsync"
+            "finish" ->
+                if (reject || loseResponse || stallRequest) "endExerciseAsync"
+                else "pauseExerciseAsync"
             else -> "pauseExerciseAsync"
         }
     val proxy =
@@ -78,6 +82,10 @@ internal fun exerciseServicePressure(
             ExerciseClient::class.java.classLoader,
             arrayOf(ExerciseClient::class.java),
         ) { _, method, args ->
+            if (stallRequest && method.name == methodToHold) {
+                rejection.complete(Unit)
+                return@newProxyInstance held
+            }
             if (reject && method.name == methodToHold && !rejection.isDone) {
                 rejection.complete(Unit)
                 return@newProxyInstance SettableFuture.create<Void>().apply {
@@ -93,7 +101,7 @@ internal fun exerciseServicePressure(
         } as ExerciseClient
     try {
         onOwner { delegateField.set(service, lazyOf(proxy)) }
-        if (reject || loseResponse) {
+        if (reject || loseResponse || stallRequest) {
             val before = requireNotNull(ArchiveProvider.get(context).database.recordings().run(id))
             val commandAt = SystemClock.elapsedRealtime()
             service.command(action)
@@ -106,12 +114,12 @@ internal fun exerciseServicePressure(
                 RecordingBus.mutable.value.let {
                     !it.busy &&
                         it.status.contains(
-                            if (stallResponse) "Watch sensors did not respond"
+                            if (stallResponse || stallRequest) "Watch sensors did not respond"
                             else "Synthetic request rejected"
                         )
                 }
             }
-            if (stallResponse) {
+            if (stallResponse || stallRequest) {
                 assertTrue(
                     "Command must release within 15 seconds",
                     SystemClock.elapsedRealtime() - commandAt < 15000,
@@ -177,7 +185,7 @@ internal fun exerciseServicePressure(
             File(context.filesDir, "platform-probe")
                 .apply { mkdirs() }
                 .resolve(
-                    "${if (stallResponse) "stalled-response" else if (loseResponse) "lost-response" else "rejection"}-$action.json"
+                    "${if (stallRequest) "stalled-request" else if (stallResponse) "stalled-response" else if (loseResponse) "lost-response" else "rejection"}-$action.json"
                 )
                 .writeText(
                     JSONObject()
@@ -187,6 +195,8 @@ internal fun exerciseServicePressure(
                         .put("pausedAfterError", retained.paused)
                         .put("responseLostAfterSuccess", loseResponse)
                         .put("responseStalled", stallResponse)
+                        .put("requestNotForwarded", stallRequest)
+                        .put("sensorUpdatesSuppressed", false)
                         .put("committedSamplesPreserved", true)
                         .put("retryPassed", true)
                         .put("saved", action != "discard")

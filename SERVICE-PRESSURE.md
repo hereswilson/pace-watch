@@ -57,3 +57,9 @@ Four expected failures were captured: UNKNOWN ownership incorrectly permitting p
 The preparation runner now covers five scenarios. Crucially, both asynchronous closure assertions occur before fixture cleanup; explicit cleanup is not counted as production success. Nine ExerciseAccessTest cases pass, including known/unknown ownership, failure, cancellation and bounded futures. Final watch debug/test builds, lint and 170 app JVM tests pass; 18 core/backup results were reused unchanged. Evidence and artifact hashes: [confirmed-preparation-cleanup.json](verification/confirmed-preparation-cleanup.json).
 
 The active-run absent-response/absent-callback case and distance-goal fault acceptance remain open as R1c/R1d. This is not full Android/release, physical, or live Runna acceptance, and no category grade is increased by this milestone alone.
+
+## Withheld active-run requests - 2026-09-12
+
+Four native debug cases pass using `tools/platform_probe.py --serial emulator-5554 --mode stalled-request`: pause, resume, finish and discard. The target method is never forwarded, so there is no corresponding completion or requested-state transition. Existing provider updates continue. Timeout releases controls, cancels the pending future, preserves the committed checkpoint and permits retry after real responses are restored. No production code changed. The test APK build and four verification-tool tests pass; installed app/test hashes were checked against the recorded artifacts. See [stalled-command-requests.json](verification/stalled-command-requests.json).
+
+This covers a transient withheld request, not a completed operation with both response and callback hidden, nor a sustained provider outage. Finish withholds end after a real pause. R1c remains in progress, R1d remains pending, and no category grade is raised. Physical watch and live Runna testing remain deferred.

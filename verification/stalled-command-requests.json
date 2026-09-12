@@ -1,0 +1,102 @@
+{
+  "passed": true,
+  "source_base": "2ec81c4",
+  "scope": "R1c partial acceptance: the target command is not forwarded, so neither its response nor its requested-state callback arrives. Existing provider metric/state updates continue. Debug API37 emulator only.",
+  "native_cases": 4,
+  "results": {
+    "pause": {
+      "action": "pause",
+      "rejectedMethod": "pauseExerciseAsync",
+      "retainedId": true,
+      "pausedAfterError": false,
+      "responseLostAfterSuccess": false,
+      "responseStalled": false,
+      "requestNotForwarded": true,
+      "sensorUpdatesSuppressed": false,
+      "committedSamplesPreserved": true,
+      "retryPassed": true,
+      "saved": true
+    },
+    "resume": {
+      "action": "resume",
+      "rejectedMethod": "resumeExerciseAsync",
+      "retainedId": true,
+      "pausedAfterError": true,
+      "responseLostAfterSuccess": false,
+      "responseStalled": false,
+      "requestNotForwarded": true,
+      "sensorUpdatesSuppressed": false,
+      "committedSamplesPreserved": true,
+      "retryPassed": true,
+      "saved": true
+    },
+    "finish": {
+      "action": "finish",
+      "rejectedMethod": "endExerciseAsync",
+      "retainedId": true,
+      "pausedAfterError": true,
+      "responseLostAfterSuccess": false,
+      "responseStalled": false,
+      "requestNotForwarded": true,
+      "sensorUpdatesSuppressed": false,
+      "committedSamplesPreserved": true,
+      "retryPassed": true,
+      "saved": true
+    },
+    "discard": {
+      "action": "discard",
+      "rejectedMethod": "endExerciseAsync",
+      "retainedId": true,
+      "pausedAfterError": false,
+      "responseLostAfterSuccess": false,
+      "responseStalled": false,
+      "requestNotForwarded": true,
+      "sensorUpdatesSuppressed": false,
+      "committedSamplesPreserved": true,
+      "retryPassed": true,
+      "saved": false
+    }
+  },
+  "acceptance": [
+    "Controls released with timeout error within 15 seconds of dispatch; underlying wait is 10 seconds",
+    "Timed-out future cancelled",
+    "Unperformed command does not invent a paused, resumed or ended platform state",
+    "Committed distance and GPS sample count do not decrease",
+    "Restoring provider responses permits retry and save/discard",
+    "No active app service remains after fixture cleanup"
+  ],
+  "limitations": [
+    "This is not a completed operation whose response and callback are both suppressed",
+    "This is not a total or sustained provider outage",
+    "Finish case forwards its initial pause and withholds end; missing initial-pause response is covered by the pause case only",
+    "Data conservation assertions cover committed checkpoints and final row; not every in-flight sample",
+    "Retry is invoked through the real service command API; recovery UI is not independently exercised",
+    "No new production fix or expected pre-fix failure: these regressions pass on the existing timeout implementation",
+    "No release, physical watch, live Runna or grade acceptance"
+  ],
+  "build": "spotlessApply :app:assembleDebugAndroidTest passed (55 tasks; 7 executed, 48 up-to-date)",
+  "verification_tool_tests": 4,
+  "jvm_lint": "Not rerun: no production source changed. Previous results remain scoped to their prior evidence.",
+  "source_sha256": {
+    "app/src/androidTest/java/dev/wilson/pacewatch/ServicePressureProbe.kt": "908ca7fc413fc62f9b877a2640b1bd08dbeeda11d7b9c770e8a5fe0be7b7fe82",
+    "app/src/androidTest/java/dev/wilson/pacewatch/PlatformFlowProbe.kt": "536842f432111f8c3c9885b701ecc72f7cbf1fafd79e374f202397885eedc64c",
+    "tools/platform_probe.py": "5ad6b67e8e052faab4c861a0312adf8dd3f0580ad03fbf725e3a1d46de4f928d",
+    "app/src/main/java/dev/wilson/pacewatch/platform/RunService.kt": "a07d0f86064477b9d76a074f1aeb405acd98ec2d16cb0eee8d459736d0f18ecd",
+    "app/src/main/java/dev/wilson/pacewatch/platform/ExerciseAccess.kt": "076dc717b57b1f7f2e5c539fc96cd1699ecf8b27ee7605988ed3a7b2f770ceb1"
+  },
+  "apk_sha256": {
+    "app/build/outputs/apk/debug/app-debug.apk": "338d916d0bbde6ddc349e536ca7ba9bf0ee2548f882e0e76ffe08121e0df138c",
+    "app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk": "9baf617ff825d18df14105d034e742ef3c4b3ed326a28f53066b9b86446d9087"
+  },
+  "installed_package_sha256": {
+    "dev.wilson.pacewatch": "338d916d0bbde6ddc349e536ca7ba9bf0ee2548f882e0e76ffe08121e0df138c",
+    "dev.wilson.pacewatch.test": "9baf617ff825d18df14105d034e742ef3c4b3ed326a28f53066b9b86446d9087"
+  },
+  "native_log_sha256": {
+    "build/verification/platform/stalled-request-pause.txt": "7f55b7c33063f788caa55182d61dbcb1c9c088708d924cebfe750627072964de",
+    "build/verification/platform/stalled-request-resume.txt": "94494065d2798823837142309bc712a3e73be83354bd4d538bd77bcb11a9c1e5",
+    "build/verification/platform/stalled-request-finish.txt": "203408a8c52f1911dcb9e2f260fa58491bb6709891337cc94f2212ff57225c47",
+    "build/verification/platform/stalled-request-discard.txt": "e7f1efecbee59fd60b182b50afb188945d8081840356064310dcb3d403378fd8"
+  },
+  "final_services": "ACTIVITY MANAGER SERVICES (dumpsys activity services)\n  (nothing)"
+}
