@@ -10,7 +10,8 @@ import review_ui as u
 assert u.adb('shell','getprop','ro.kernel.qemu').strip()==b'1'
 assert b'feature:android.hardware.type.watch' in u.adb('shell','pm','list','features')
 assert b'RunService' not in u.adb('shell','dumpsys','activity','services','dev.wilson.pacewatch')
-u.OUT=root/('build/verification/optimized-release-frames' if args.frame_repetitions else 'build/verification/optimized-release-ui');u.OUT.mkdir(parents=True,exist_ok=True)
+u.OUT=root/('build/verification/optimized-release-frames' if args.frame_repetitions else 'build/verification/optimized-release-ui')/str(time.time_ns());u.OUT.mkdir(parents=True,exist_ok=True)
+print(u.OUT,flush=True)
 apk=root/'app/build/outputs/apk/release/app-release.apk'
 assert b'Success' in u.adb('install','-r','-g',str(apk))
 original=u.adb('shell','settings','get','system','screen_off_timeout').decode().strip()
@@ -27,6 +28,7 @@ try:
     u.adb('shell','input','keyevent','224')
     u.adb('shell','am','start','-n','dev.wilson.pacewatch/.MainActivity')
     wait_for('Start run')
+    assert 'Free run' in u.texts(), 'Select the synthetic Free run fixture before this probe'
     u.tap('Start run')
     if 'Start this run?' in u.texts():u.tap('Start')
     wait_for('Pause')

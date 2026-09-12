@@ -1,0 +1,496 @@
+{
+  "passed": false,
+  "source_base": "bb949ae",
+  "scope": "P1 current optimized release baseline; native synthetic Free run on API37 Wear emulator. Same workload and thresholds, separate fresh launches. No physical watch or live service.",
+  "appSha256": "c95fd0a71780585f9c63f705289502cdfccf25df463731aa7e0ac519d92eccd5",
+  "fingerprint": "google/sdk_gwear_x86_64/emu64xa:17/CP2A.260330.028.E2/15706224:user/release-keys",
+  "renderer": "GLES: Google (Intel), Android Emulator OpenGL ES Translator (Intel(R) Arc(TM) Graphics), OpenGL ES 3.0 (4.5.0 - Build 32.0.101.8991)",
+  "traced": {
+    "directory": "build/verification/optimized-release-frames/1789239177321452800",
+    "workload": {
+      "passed": true,
+      "runs": [
+        {
+          "frames": 533,
+          "jankPercent": 0.0,
+          "p95Ms": 5
+        },
+        {
+          "frames": 530,
+          "jankPercent": 0.0,
+          "p95Ms": 5
+        },
+        {
+          "frames": 524,
+          "jankPercent": 0.0,
+          "p95Ms": 5
+        }
+      ],
+      "packageFlags": "HAS_CODE ALLOW_CLEAR_USER_DATA",
+      "renderer": "GLES: Google (Intel), Android Emulator OpenGL ES Translator (Intel(R) Arc(TM) Graphics), OpenGL ES 3.0 (4.5.0 - Build 32.0.101.8991)",
+      "size": "Physical size: 498x498",
+      "budgets": {
+        "minimumFrames": 100,
+        "jankPercent": 10,
+        "p95Ms": 34
+      },
+      "scope": "External ADB free-run gestures, live native emulator recording, optimized release. Same gesture geometry/duration and budgets as earlier probe, different host orchestration and free-run content; not a controlled comparison to instrumented section runs."
+    },
+    "traceSha256": "a76b5b6efd0700245bfee0f94e8cad967203b9e02f1b1cd6885310ae4122de71",
+    "traceErrors": [],
+    "traceConfig": "build/verification/optimized-release-frames/1789239177321452800/trace-config.pbtxt",
+    "windowAnalysis": [
+      {
+        "workload": "free-run",
+        "repetition": 1,
+        "pid": 13825,
+        "startNs": 11078245677227,
+        "endNs": 11087435000000,
+        "frames": [
+          {
+            "jank_type": "Buffer Stuffing",
+            "present_type": "On-time Present",
+            "on_time_finish": "1",
+            "jank_severity_type": "None",
+            "frames": "532",
+            "meanMs": "3.306000"
+          }
+        ],
+        "slices": [
+          {
+            "name": "Recomposer:animation",
+            "samples": "49",
+            "meanMs": "0.337000",
+            "maxMs": "0.734000"
+          },
+          {
+            "name": "Recomposer:recompose",
+            "samples": "81",
+            "meanMs": "0.254000",
+            "maxMs": "2.820000"
+          },
+          {
+            "name": "Record View#draw()",
+            "samples": "550",
+            "meanMs": "0.260000",
+            "maxMs": "3.788000"
+          },
+          {
+            "name": "dequeueBuffer",
+            "samples": "532",
+            "meanMs": "0.028000",
+            "maxMs": "0.651000"
+          },
+          {
+            "name": "waitForBufferRelease",
+            "samples": "123",
+            "meanMs": "0.104000",
+            "maxMs": "0.645000"
+          }
+        ],
+        "expectedDurations": [
+          {
+            "deadlineMs": "16.667000",
+            "frames": "532"
+          }
+        ]
+      },
+      {
+        "workload": "free-run",
+        "repetition": 2,
+        "pid": 13825,
+        "startNs": 11087501701741,
+        "endNs": 11096625000000,
+        "frames": [
+          {
+            "jank_type": "Buffer Stuffing",
+            "present_type": "On-time Present",
+            "on_time_finish": "1",
+            "jank_severity_type": "None",
+            "frames": "528",
+            "meanMs": "3.083000"
+          },
+          {
+            "jank_type": "Non Animating",
+            "present_type": "Unspecified Present",
+            "on_time_finish": "1",
+            "jank_severity_type": "None",
+            "frames": "1",
+            "meanMs": "3.146000"
+          },
+          {
+            "jank_type": "Prediction Error",
+            "present_type": "Early Present",
+            "on_time_finish": "1",
+            "jank_severity_type": "Partial",
+            "frames": "1",
+            "meanMs": "4.758000"
+          }
+        ],
+        "slices": [
+          {
+            "name": "Recomposer:animation",
+            "samples": "46",
+            "meanMs": "0.288000",
+            "maxMs": "0.902000"
+          },
+          {
+            "name": "Recomposer:recompose",
+            "samples": "77",
+            "meanMs": "0.206000",
+            "maxMs": "2.392000"
+          },
+          {
+            "name": "Record View#draw()",
+            "samples": "543",
+            "meanMs": "0.213000",
+            "maxMs": "1.856000"
+          },
+          {
+            "name": "dequeueBuffer",
+            "samples": "530",
+            "meanMs": "0.029000",
+            "maxMs": "0.690000"
+          },
+          {
+            "name": "waitForBufferRelease",
+            "samples": "132",
+            "meanMs": "0.100000",
+            "maxMs": "0.684000"
+          }
+        ],
+        "expectedDurations": [
+          {
+            "deadlineMs": "16.667000",
+            "frames": "530"
+          }
+        ]
+      },
+      {
+        "workload": "free-run",
+        "repetition": 3,
+        "pid": 13825,
+        "startNs": 11096676321063,
+        "endNs": 11105740000000,
+        "frames": [
+          {
+            "jank_type": "Buffer Stuffing",
+            "present_type": "On-time Present",
+            "on_time_finish": "1",
+            "jank_severity_type": "None",
+            "frames": "524",
+            "meanMs": "2.996000"
+          }
+        ],
+        "slices": [
+          {
+            "name": "Recomposer:animation",
+            "samples": "43",
+            "meanMs": "0.282000",
+            "maxMs": "0.646000"
+          },
+          {
+            "name": "Recomposer:recompose",
+            "samples": "75",
+            "meanMs": "0.222000",
+            "maxMs": "2.372000"
+          },
+          {
+            "name": "Record View#draw()",
+            "samples": "544",
+            "meanMs": "0.212000",
+            "maxMs": "1.918000"
+          },
+          {
+            "name": "dequeueBuffer",
+            "samples": "523",
+            "meanMs": "0.029000",
+            "maxMs": "0.537000"
+          },
+          {
+            "name": "waitForBufferRelease",
+            "samples": "134",
+            "meanMs": "0.099000",
+            "maxMs": "0.530000"
+          }
+        ],
+        "expectedDurations": [
+          {
+            "deadlineMs": "16.667000",
+            "frames": "524"
+          }
+        ]
+      }
+    ]
+  },
+  "untraced": {
+    "directory": "build/verification/optimized-release-frames/1789239355590243900",
+    "workload": {
+      "passed": false,
+      "runs": [
+        {
+          "frames": 527,
+          "jankPercent": 3.415559772296015,
+          "p95Ms": 18
+        },
+        {
+          "frames": 527,
+          "jankPercent": 3.415559772296015,
+          "p95Ms": 18
+        },
+        {
+          "frames": 528,
+          "jankPercent": 2.840909090909091,
+          "p95Ms": 18
+        },
+        {
+          "frames": 523,
+          "jankPercent": 3.632887189292543,
+          "p95Ms": 18
+        },
+        {
+          "frames": 524,
+          "jankPercent": 3.6259541984732824,
+          "p95Ms": 18
+        },
+        {
+          "frames": 527,
+          "jankPercent": 3.225806451612903,
+          "p95Ms": 18
+        },
+        {
+          "frames": 526,
+          "jankPercent": 3.2319391634980987,
+          "p95Ms": 19
+        },
+        {
+          "frames": 526,
+          "jankPercent": 3.4220532319391634,
+          "p95Ms": 18
+        },
+        {
+          "frames": 445,
+          "jankPercent": 22.471910112359552,
+          "p95Ms": 18
+        },
+        {
+          "frames": 316,
+          "jankPercent": 67.0886075949367,
+          "p95Ms": 18
+        },
+        {
+          "frames": 350,
+          "jankPercent": 50.857142857142854,
+          "p95Ms": 18
+        },
+        {
+          "frames": 336,
+          "jankPercent": 57.44047619047619,
+          "p95Ms": 18
+        }
+      ],
+      "packageFlags": "HAS_CODE ALLOW_CLEAR_USER_DATA",
+      "renderer": "GLES: Google (Intel), Android Emulator OpenGL ES Translator (Intel(R) Arc(TM) Graphics), OpenGL ES 3.0 (4.5.0 - Build 32.0.101.8991)",
+      "size": "Physical size: 498x498",
+      "budgets": {
+        "minimumFrames": 100,
+        "jankPercent": 10,
+        "p95Ms": 34
+      },
+      "scope": "External ADB free-run gestures, live native emulator recording, optimized release. Same gesture geometry/duration and budgets as earlier probe, different host orchestration and free-run content; not a controlled comparison to instrumented section runs."
+    },
+    "recordingSavedAndReopened": true,
+    "summary": [
+      "SAVED ON WATCH",
+      "0.21 mi",
+      "2:32",
+      "11:49 /\u2060mi average",
+      "Done",
+      "Review splits"
+    ]
+  },
+  "retained_sample_comparison": [
+    {
+      "window": 1,
+      "retainedFrames": 119,
+      "metrics": {
+        "FrameDeadline-IntendedVsync": {
+          "medianMs": 33.333,
+          "maxMs": 33.333
+        },
+        "FrameCompleted-IntendedVsync": {
+          "medianMs": 17.632,
+          "maxMs": 19.277
+        },
+        "CommandSubmissionCompleted-IntendedVsync": {
+          "medianMs": 3.245,
+          "maxMs": 7.829
+        },
+        "GpuCompleted-CommandSubmissionCompleted": {
+          "medianMs": 14.511,
+          "maxMs": 17.24
+        },
+        "vsyncIntervals": {
+          "16.7": 115,
+          "33.3": 3
+        }
+      }
+    },
+    {
+      "window": 8,
+      "retainedFrames": 119,
+      "metrics": {
+        "FrameDeadline-IntendedVsync": {
+          "medianMs": 33.333,
+          "maxMs": 33.333
+        },
+        "FrameCompleted-IntendedVsync": {
+          "medianMs": 17.582,
+          "maxMs": 20.333
+        },
+        "CommandSubmissionCompleted-IntendedVsync": {
+          "medianMs": 3.251,
+          "maxMs": 6.671
+        },
+        "GpuCompleted-CommandSubmissionCompleted": {
+          "medianMs": 14.505,
+          "maxMs": 17.766
+        },
+        "vsyncIntervals": {
+          "16.7": 115,
+          "33.3": 3
+        }
+      }
+    },
+    {
+      "window": 9,
+      "retainedFrames": 119,
+      "metrics": {
+        "FrameDeadline-IntendedVsync": {
+          "medianMs": 16.667,
+          "maxMs": 33.333
+        },
+        "FrameCompleted-IntendedVsync": {
+          "medianMs": 17.95,
+          "maxMs": 19.841
+        },
+        "CommandSubmissionCompleted-IntendedVsync": {
+          "medianMs": 3.331,
+          "maxMs": 6.521
+        },
+        "GpuCompleted-CommandSubmissionCompleted": {
+          "medianMs": 14.421,
+          "maxMs": 17.191
+        },
+        "vsyncIntervals": {
+          "33.3": 60,
+          "16.7": 56,
+          "50.0": 2
+        }
+      }
+    },
+    {
+      "window": 10,
+      "retainedFrames": 119,
+      "metrics": {
+        "FrameDeadline-IntendedVsync": {
+          "medianMs": 16.667,
+          "maxMs": 33.333
+        },
+        "FrameCompleted-IntendedVsync": {
+          "medianMs": 17.603,
+          "maxMs": 19.372
+        },
+        "CommandSubmissionCompleted-IntendedVsync": {
+          "medianMs": 3.3,
+          "maxMs": 5.623
+        },
+        "GpuCompleted-CommandSubmissionCompleted": {
+          "medianMs": 14.306,
+          "maxMs": 16.36
+        },
+        "vsyncIntervals": {
+          "33.3": 75,
+          "16.7": 40,
+          "50.0": 3
+        }
+      }
+    },
+    {
+      "window": 12,
+      "retainedFrames": 119,
+      "metrics": {
+        "FrameDeadline-IntendedVsync": {
+          "medianMs": 16.667,
+          "maxMs": 33.333
+        },
+        "FrameCompleted-IntendedVsync": {
+          "medianMs": 17.871,
+          "maxMs": 18.901
+        },
+        "CommandSubmissionCompleted-IntendedVsync": {
+          "medianMs": 3.469,
+          "maxMs": 5.556
+        },
+        "GpuCompleted-CommandSubmissionCompleted": {
+          "medianMs": 14.403,
+          "maxMs": 16.244
+        },
+        "vsyncIntervals": {
+          "50.0": 4,
+          "33.3": 63,
+          "16.7": 51
+        }
+      }
+    }
+  ],
+  "interpretation": [
+    "Untraced windows 1-8 pass, then 9-12 fail at 22.47/67.09/50.86/57.44 percent jank; three traced windows pass. This reproduces the sustained failure on the current release, not just an older APK.",
+    "The last 119 valid framestats rows per selected window are a ring-buffer subset, not all frames counted by gfxinfo.",
+    "Across windows 8 to 10, median CPU submission remains about 3.25-3.30ms and submission-to-GPU-completion about 14.5-14.3ms, while the median reported deadline contracts from 33.33 to 16.67ms and more intended-vsync gaps become 33.3ms.",
+    "The observed deadline/cadence transition with stable CPU timing narrows investigation toward scheduling/fence completion. It does not establish actual GPU execution time, thermal behavior, physical refresh rate, or a causal platform defect.",
+    "Detailed tracing produces much shorter GPU-completion samples and cannot certify the untraced workload. No budgets changed and no production caching/threading/pager modification was made."
+  ],
+  "next": "Capture the failing transition with reduced tracing that omits gfx, then compare actual presentation/deadline and scheduling events for passing and failing windows on this same APK.",
+  "tool_changes": [
+    "Each optimized recording probe writes a unique evidence directory and requires Free run before starting. Prior captures remain intact.",
+    "The existing trace analyzer accepts --external-free-run to analyze frames-N.txt without inventing Settings controls; its original instrumented mode remains available."
+  ],
+  "source_sha256": {
+    "tools/review_optimized_recording.py": "0295cfd66c4fb29563b943a2eafbfc736b633e4a2dc4262cd4c953d0d4e626f2",
+    "tools/analyze_running_trace.py": "b0834f6fd00634f4d8195dba45023878cb8581dbc6cda992b844df9bdde06cd3",
+    "tools/optimized_frame_workload.py": "3bda463f0ef932841866b5ae6f431b6e50ec56452bc99073cb769c58e168187a"
+  },
+  "evidence_sha256": {
+    "build/verification/optimized-release-frames/1789239177321452800/frames-1.txt": "619c41b5625cac6ff5e9ec92ac315919069c5e7af62f48b58e13799e2a08b8ff",
+    "build/verification/optimized-release-frames/1789239177321452800/frames-2.txt": "8b529e422b76b53d1e465138601d2ff2c11f3142d9890bd0f1d659b732f8109d",
+    "build/verification/optimized-release-frames/1789239177321452800/frames-3.txt": "5d925853d48a708090e74d4a60a7576aec151b80f7d78fe9207f34f1f795d168",
+    "build/verification/optimized-release-frames/1789239177321452800/native-metrics.xml": "7e7073d3265a6a2adf512164b4c4e999fe4e0c5fe9e02c6d46a6cdb88ac8b726",
+    "build/verification/optimized-release-frames/1789239177321452800/native-paused.xml": "46a19975dd6c468d0f345e6f29e675e8f598f9df414c68f58ff63221398c8343",
+    "build/verification/optimized-release-frames/1789239177321452800/native-reopened.xml": "58c7548cf1d05dfe38ed22e6c55cb8d59ad113c896fceb019bce1b0360bcad05",
+    "build/verification/optimized-release-frames/1789239177321452800/native-running.xml": "9643cdfe8c4e7a6b404168dff6632ba2827ec9de67fdea5577f58e27b1ef8411",
+    "build/verification/optimized-release-frames/1789239177321452800/native-saved.xml": "58c7548cf1d05dfe38ed22e6c55cb8d59ad113c896fceb019bce1b0360bcad05",
+    "build/verification/optimized-release-frames/1789239177321452800/recording-result.json": "bf54fc295aa70753a2d053c153c1d8f514d3b20100108739a268fc3e1dce5a6f",
+    "build/verification/optimized-release-frames/1789239177321452800/trace-analysis.json": "fae93903f353be00e3202e399916efd119d5c89be53ba1399af2f792d351d2ad",
+    "build/verification/optimized-release-frames/1789239177321452800/trace-config.pbtxt": "9240bb962a13aa74f62c106c529fe156e1874006b5fc7b66eac2ae89e133c315",
+    "build/verification/optimized-release-frames/1789239355590243900/frames-1.txt": "8bd623e67a0b45ceee2134d216814c13ee7287974330b28eaa37305c5ccc86b4",
+    "build/verification/optimized-release-frames/1789239355590243900/frames-10.txt": "a49a2e762a92c559bcd7d3abacfe6f6e3540de8e9c4608b41ed9ac9d1d65e68b",
+    "build/verification/optimized-release-frames/1789239355590243900/frames-11.txt": "df39a4501285f5e9929ef70ea7801fb1d5fc6e55b54f93e2d87dee0387da1019",
+    "build/verification/optimized-release-frames/1789239355590243900/frames-12.txt": "4d2689f90db0fdc43de02d68483c57bc3f775ef635803c68d749868b532f87b5",
+    "build/verification/optimized-release-frames/1789239355590243900/frames-2.txt": "0dad2cc1f392c8aa5197450d6b8f1b19a9f25c96784e49bd2aba867d4e9cc554",
+    "build/verification/optimized-release-frames/1789239355590243900/frames-3.txt": "f53e4e1172e1b3b330fe8350bb146924334431d66e819d10b5d2a31c797853f1",
+    "build/verification/optimized-release-frames/1789239355590243900/frames-4.txt": "4ea4827e615a85c1a9977269d3b7b818d32cb288f4ddc404c2a50347aed0a984",
+    "build/verification/optimized-release-frames/1789239355590243900/frames-5.txt": "4a07c52c5dc78e5d88827960680db13fbab8b81eb112b0bf4aaf0562b1e52b15",
+    "build/verification/optimized-release-frames/1789239355590243900/frames-6.txt": "70ee05b823ab72297e47f09d15391607bbce58195eb9fbf9e9a32f86ee45f37a",
+    "build/verification/optimized-release-frames/1789239355590243900/frames-7.txt": "97fa8c391121061d7f6e87e446655a56d69ff486ff6ba751d077e5affb9a382e",
+    "build/verification/optimized-release-frames/1789239355590243900/frames-8.txt": "67dfa024ba38b0b31cfe880ffe01eb75a75c2c7df18f47295a62bc65dedc46c6",
+    "build/verification/optimized-release-frames/1789239355590243900/frames-9.txt": "2887d2912e1c200ea129f1c39dc5e20d50f5932436f10c640427e4a70d64c605",
+    "build/verification/optimized-release-frames/1789239355590243900/native-metrics.xml": "80884cf5fd14a1a8c61dfbfbd4c79ea28183c5ce84f74843ffb7128dbcb2d8d6",
+    "build/verification/optimized-release-frames/1789239355590243900/native-paused.xml": "e90db21f869a34c54f762479ddb1a10272e63cdedf461d126c00c5e30356688d",
+    "build/verification/optimized-release-frames/1789239355590243900/native-reopened.xml": "447b63aa6756f2b726d4e83aa312634bab08774d2a4e22d22221aa89e4a7deed",
+    "build/verification/optimized-release-frames/1789239355590243900/native-running.xml": "9643cdfe8c4e7a6b404168dff6632ba2827ec9de67fdea5577f58e27b1ef8411",
+    "build/verification/optimized-release-frames/1789239355590243900/native-saved.xml": "77fe1a51f01f42bb8ec8ddd2d00ac1fb2a980d92c9c1f32d8bc6bee2aa76a3fb",
+    "build/verification/optimized-release-frames/1789239355590243900/recording-result.json": "a61835f4aa2fbf36949a8936d7ba2d87fddeee63d0e6e0adaaa8da752f697b99",
+    "build/verification/optimized-release-frames/1789239355590243900/sample-breakdown.json": "e3b8763ff5c9a0ce9dd8baffae998820f6f6b0eecb68df541588b442925a4823"
+  }
+}

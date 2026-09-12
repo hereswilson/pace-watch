@@ -14,6 +14,7 @@ parser.add_argument('--trace', required=True, type=Path)
 parser.add_argument('--frames', required=True, type=Path)
 parser.add_argument('--output', required=True, type=Path)
 parser.add_argument('--repetitions', type=int, choices=range(3,13), default=3)
+parser.add_argument('--external-free-run', action='store_true', help='Analyze frames-N.txt without instrumented Settings controls')
 args = parser.parse_args()
 
 def query(sql):
@@ -22,8 +23,9 @@ def query(sql):
     return list(csv.DictReader(io.StringIO(result.stdout)))
 
 reports = []
-for workload, prefix in [('settings', 'control'), ('running', 'run')]:
-    for repetition in range(1, (args.repetitions if workload == 'running' else 3)+1):
+workloads = [('free-run', 'frames')] if args.external_free_run else [('settings', 'control'), ('running', 'run')]
+for workload, prefix in workloads:
+    for repetition in range(1, (3 if workload == 'settings' else args.repetitions)+1):
         raw = (args.frames/f'{prefix}-{repetition}.txt').read_text(encoding='utf-8')
         pid = int(re.search(r'Graphics info for pid (\d+) \[dev\.wilson\.pacewatch\]', raw).group(1))
         begin = int(re.search(r'Stats since: (\d+)ns', raw).group(1))
