@@ -1,0 +1,66 @@
+{
+  "releaseDebuggable": false,
+  "runs": [
+    {
+      "frames": 489,
+      "jankyFrames": 17,
+      "jankPercent": 3.476482617586912,
+      "p95Ms": 18,
+      "movingDeltaMs": 9022
+    },
+    {
+      "frames": 483,
+      "jankyFrames": 20,
+      "jankPercent": 4.140786749482402,
+      "p95Ms": 18,
+      "movingDeltaMs": 8017
+    },
+    {
+      "frames": 485,
+      "jankyFrames": 21,
+      "jankPercent": 4.329896907216495,
+      "p95Ms": 18,
+      "movingDeltaMs": 9017
+    }
+  ],
+  "width": 498,
+  "height": 498,
+  "fontScale": 1,
+  "settingsControl": {
+    "releaseDebuggable": false,
+    "runs": [
+      {
+        "frames": 523,
+        "jankyFrames": 0,
+        "jankPercent": 0,
+        "p95Ms": 25,
+        "movingDeltaMs": 0
+      },
+      {
+        "frames": 518,
+        "jankyFrames": 0,
+        "jankPercent": 0,
+        "p95Ms": 25,
+        "movingDeltaMs": 0
+      },
+      {
+        "frames": 512,
+        "jankyFrames": 0,
+        "jankPercent": 0,
+        "p95Ms": 24,
+        "movingDeltaMs": 0
+      }
+    ],
+    "width": 498,
+    "height": 498,
+    "fontScale": 1
+  },
+  "passed": true,
+  "budgets": {
+    "minimumFrames": 100,
+    "p95Ms": 34,
+    "jankPercent": 10
+  },
+  "appSha256": "5f7ba09be316185400260497ab45eb7aff97454f46a753101f10b0400078da41",
+  "testSha256": "887bbb0cb08379f9f147a72358f1a6f94443d67b57932f3a443f494f534dfe74"
+}

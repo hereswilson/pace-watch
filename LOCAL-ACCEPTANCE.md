@@ -75,3 +75,5 @@ Grade all 12 categories from the evaluation: running usefulness; measurement cor
 - Next: peak memory, full-readiness and remaining UI frame workloads, remaining start/request-failure schedules, raw route outlier handling and broader adapter mutations. Full UI/phone/offline, current live integration and release/clean-environment criteria remain open; do not mark the A+ goal complete.
 
 - Perfetto follow-up found a passing unchanged traced frame run after a navigation-preflight failure. Windowed analysis shows buffer waits and power-mode transitions; the earlier frame failure remains unresolved, and performance stays B. See FRAME-ACCEPTANCE.md and verification/running-trace.json. No production or physical-device changes.
+
+- Running frame preflight now requires settled pages and full-page setup gestures. The restored production source passes one corrected untraced workload (2.0-3.3% jank); repeated acceptance and rapid partial-gesture assessment remain open. The ineffective production experiment was reverted. See FRAME-ACCEPTANCE.md and verification/running-settled-frames.json.

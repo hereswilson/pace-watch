@@ -1,0 +1,174 @@
+{
+  "traceSha256": "9b8d17d5757bface2c37a6b2e6e280ac22b4f07fa858d1c83f811c9271f6b90a",
+  "traceErrors": [],
+  "windows": [
+    {
+      "workload": "settings",
+      "repetition": 1,
+      "pid": 24799,
+      "startNs": 35689672590900,
+      "endNs": 35698375000000,
+      "frames": [
+        {
+          "jank_type": "Buffer Stuffing",
+          "present_type": "On-time Present",
+          "frames": "502",
+          "meanMs": "18.133000"
+        },
+        {
+          "jank_type": "PowerModeChange in progress",
+          "present_type": "Early Present",
+          "frames": "4",
+          "meanMs": "26.074000"
+        },
+        {
+          "jank_type": "PowerModeChange in progress",
+          "present_type": "Late Present",
+          "frames": "12",
+          "meanMs": "22.942000"
+        },
+        {
+          "jank_type": "PowerModeChange in progress",
+          "present_type": "Unspecified Present",
+          "frames": "5",
+          "meanMs": "25.266000"
+        }
+      ],
+      "slices": []
+    },
+    {
+      "workload": "settings",
+      "repetition": 2,
+      "pid": 24799,
+      "startNs": 35698421600300,
+      "endNs": 35707043000000,
+      "frames": [
+        {
+          "jank_type": "Buffer Stuffing",
+          "present_type": "On-time Present",
+          "frames": "513",
+          "meanMs": "16.940000"
+        },
+        {
+          "jank_type": "PowerModeChange in progress",
+          "present_type": "Late Present",
+          "frames": "1",
+          "meanMs": "21.893000"
+        },
+        {
+          "jank_type": "PowerModeChange in progress",
+          "present_type": "Unspecified Present",
+          "frames": "4",
+          "meanMs": "24.373000"
+        }
+      ],
+      "slices": []
+    },
+    {
+      "workload": "settings",
+      "repetition": 3,
+      "pid": 24799,
+      "startNs": 35707088151100,
+      "endNs": 35715630000000,
+      "frames": [
+        {
+          "jank_type": "Buffer Stuffing",
+          "present_type": "On-time Present",
+          "frames": "510",
+          "meanMs": "15.245000"
+        },
+        {
+          "jank_type": "PowerModeChange in progress",
+          "present_type": "Late Present",
+          "frames": "1",
+          "meanMs": "6.049000"
+        },
+        {
+          "jank_type": "PowerModeChange in progress",
+          "present_type": "Unspecified Present",
+          "frames": "1",
+          "meanMs": "23.230000"
+        },
+        {
+          "jank_type": "SurfaceFlinger Scheduling",
+          "present_type": "Late Present",
+          "frames": "1",
+          "meanMs": "28.514000"
+        }
+      ],
+      "slices": []
+    },
+    {
+      "workload": "running",
+      "repetition": 1,
+      "pid": 24799,
+      "startNs": 35732547793100,
+      "endNs": 35741043000000,
+      "frames": [
+        {
+          "jank_type": "Buffer Stuffing",
+          "present_type": "On-time Present",
+          "frames": "488",
+          "meanMs": "10.376000"
+        }
+      ],
+      "slices": []
+    },
+    {
+      "workload": "running",
+      "repetition": 2,
+      "pid": 24799,
+      "startNs": 35741062528000,
+      "endNs": 35749492000000,
+      "frames": [
+        {
+          "jank_type": "Buffer Stuffing",
+          "present_type": "On-time Present",
+          "frames": "476",
+          "meanMs": "10.228000"
+        },
+        {
+          "jank_type": "PowerModeChange in progress",
+          "present_type": "Early Present",
+          "frames": "3",
+          "meanMs": "11.874000"
+        },
+        {
+          "jank_type": "PowerModeChange in progress",
+          "present_type": "Late Present",
+          "frames": "3",
+          "meanMs": "9.589000"
+        }
+      ],
+      "slices": []
+    },
+    {
+      "workload": "running",
+      "repetition": 3,
+      "pid": 24799,
+      "startNs": 35749509738600,
+      "endNs": 35757989000000,
+      "frames": [
+        {
+          "jank_type": "Buffer Stuffing",
+          "present_type": "On-time Present",
+          "frames": "481",
+          "meanMs": "10.462000"
+        },
+        {
+          "jank_type": "PowerModeChange in progress",
+          "present_type": "Early Present",
+          "frames": "2",
+          "meanMs": "11.893000"
+        },
+        {
+          "jank_type": "PowerModeChange in progress",
+          "present_type": "Late Present",
+          "frames": "1",
+          "meanMs": "5.229000"
+        }
+      ],
+      "slices": []
+    }
+  ]
+}

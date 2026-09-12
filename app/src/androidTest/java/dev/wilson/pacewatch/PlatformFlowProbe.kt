@@ -794,10 +794,10 @@ class PlatformFlowProbe {
                 android.os.Bundle().apply { putString("frameState", report.toString()) },
             )
         }
-        fun swipe(up: Boolean) {
+        fun swipe(up: Boolean, fullPage: Boolean = false) {
             observe(if (up) "beforeUp" else "beforeDown")
-            val top = (metrics.heightPixels * .25).toInt()
-            val bottom = (metrics.heightPixels * .65).toInt()
+            val top = (metrics.heightPixels * if (fullPage) .10 else .25).toInt()
+            val bottom = (metrics.heightPixels * if (fullPage) .70 else .65).toInt()
             shell(
                 "input swipe ${metrics.widthPixels / 2} ${if (up) bottom else top} ${metrics.widthPixels / 2} ${if (up) top else bottom} 400"
             )
@@ -805,12 +805,33 @@ class PlatformFlowProbe {
         fun visible(label: String) =
             nodes().any { it.isVisibleToUser && it.text?.toString() == label }
         if (!control) {
-            repeat(6) { if (!visible("RUN TOTALS")) swipe(true) }
+            fun settled(label: String, otherPageLabel: String): Boolean {
+                var previous: Rect? = null
+                var stable = 0
+                repeat(12) {
+                    val matching =
+                        nodes().firstOrNull { it.isVisibleToUser && it.text?.toString() == label }
+                    val bounds = matching?.let { Rect().also(it::getBoundsInScreen) }
+                    if (bounds != null && bounds == previous && !visible(otherPageLabel)) stable++
+                    else stable = 0
+                    if (stable >= 3) return true
+                    previous = bounds
+                    SystemClock.sleep(100)
+                }
+                return false
+            }
+            fun navigate(label: String, otherPageLabel: String, up: Boolean) {
+                repeat(6) {
+                    swipe(up, fullPage = true)
+                    if (settled(label, otherPageLabel)) return
+                }
+                diagnostic("navigationFailure")
+                fail("Page must settle on $label without $otherPageLabel")
+            }
+            navigate("RUN TOTALS", "Pause", true)
             diagnostic("totalsPreflight")
-            assertTrue("Running totals must be reachable", visible("RUN TOTALS"))
-            repeat(6) { if (!visible("SECTION AVERAGE")) swipe(false) }
+            navigate("SECTION AVERAGE", "RUN TOTALS", false)
             diagnostic("pacePreflight")
-            assertTrue("Pace page must remain reachable", visible("SECTION AVERAGE"))
         }
         repeat(2) {
             swipe(true)
