@@ -662,18 +662,29 @@ class PlatformFlowProbe {
                         ?.let { count -> count > 0 } == true
                 }
                 if (it == "outage") {
-                    exerciseSustainedOutage(
-                        context,
-                        runId!!,
-                        InstrumentationRegistry.getArguments().getString("failLocalSave") == "true",
-                    ) { retry ->
-                        shell("input keyevent KEYCODE_WAKEUP")
-                        fun capture(name: String) {
+                    fun capture(name: String, pages: Boolean = true) {
+                        val metrics = context.resources.displayMetrics
+                        fun scrollNode(action: Int) =
+                            nodes().lastOrNull { node ->
+                                node.isScrollable &&
+                                    node.isVisibleToUser &&
+                                    node.actionList.any { it.id == action }
+                            }
+                        fun swipe(up: Boolean) {
+                            val x = metrics.widthPixels / 2
+                            val top = metrics.heightPixels * 45 / 100
+                            val bottom = metrics.heightPixels * 65 / 100
+                            shell(
+                                "input swipe $x ${if (up) bottom else top} $x ${if (up) top else bottom} 800"
+                            )
+                            SystemClock.sleep(350)
+                        }
+                        var finished = !pages
+                        for (page in 0 until if (pages) 24 else 2) {
                             SystemClock.sleep(300)
                             val bitmap = requireNotNull(automation.takeScreenshot())
-                            File(context.filesDir, "platform-probe")
-                                .apply { mkdirs() }
-                                .resolve("$name.png")
+                            val suffix = if (page == 0) "" else "-page$page"
+                            File(context.filesDir, "platform-probe/$name$suffix.png")
                                 .outputStream()
                                 .use {
                                     bitmap.compress(
@@ -683,7 +694,32 @@ class PlatformFlowProbe {
                                     )
                                 }
                             bitmap.recycle()
+                            if (!pages && page == 1) break
+                            if (scrollNode(AccessibilityNodeInfo.ACTION_SCROLL_FORWARD) == null) {
+                                finished = true
+                                break
+                            }
+                            swipe(true)
                         }
+                        check(finished) { "Scroll capture did not reach the end: $name" }
+                        for (page in 0 until 24) {
+                            val scroller =
+                                scrollNode(AccessibilityNodeInfo.ACTION_SCROLL_BACKWARD) ?: return
+                            check(
+                                scroller.performAction(AccessibilityNodeInfo.ACTION_SCROLL_BACKWARD)
+                            ) {
+                                "Could not restore scroll position: $name"
+                            }
+                            SystemClock.sleep(500)
+                        }
+                        error("Scroll capture did not restore the top: $name")
+                    }
+                    exerciseSustainedOutage(
+                        context,
+                        runId!!,
+                        InstrumentationRegistry.getArguments().getString("failLocalSave") == "true",
+                    ) { retry ->
+                        shell("input keyevent KEYCODE_WAKEUP")
                         if (retry) {
                             capture("outage-write-error")
                             tap("Retry local save")
@@ -754,13 +790,7 @@ class PlatformFlowProbe {
                             .put("warningReopenedFromHistory", true)
                             .toString()
                     )
-                    val reopened = requireNotNull(automation.takeScreenshot())
-                    File(context.filesDir, "platform-probe/outage-reopened.png")
-                        .outputStream()
-                        .use {
-                            reopened.compress(android.graphics.Bitmap.CompressFormat.PNG, 100, it)
-                        }
-                    reopened.recycle()
+                    capture("outage-reopened", pages = false)
                     return
                 }
                 if (it == "goal") {
