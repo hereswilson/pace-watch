@@ -151,6 +151,7 @@ class NativeMemoryProbe {
                                 }
                         }
                         val stalled = session()
+                        val emptyBufferHeap = heap()
                         var stoppedAt = 0
                         for (second in 1..5000) {
                             if (!apply(stalled, second, metrics(second))) {
@@ -168,9 +169,33 @@ class NativeMemoryProbe {
                                 stalled.totalHeartCount,
                             )
                         val stoppedHeap = heap()
+                        val stoppedEntries = stalled.bufferedSampleEntries
+                        val filledBufferGrowth = stoppedHeap - emptyBufferHeap
+                        val stalledJournal = RecordingJournal(stalled)
+                        val captureAllocationStart = allocated()
+                        // The first capture compacts biometric summary history. Measure its
+                        // allocation cost, then isolate detached retention against the compacted
+                        // session baseline so freed history cannot hide checkpoint memory.
+                        val materializedRows =
+                            stalledJournal.capture(epoch + stoppedAt * 1000L, 1.0, .9).samples.size
+                        val captureAllocatedBytes = allocated() - captureAllocationStart
+                        val compactedHeap = heap()
+                        val detached = stalledJournal.capture(epoch + stoppedAt * 1000L, 1.0, .9)
+                        val detachedHeapGrowth = heap() - compactedHeap
+                        assertEquals(materializedRows, detached.samples.size)
+                        // Keep both representations live across the post-GC observation.
+                        assertEquals(stalled.id, detached.run.id)
+                        assertEquals(
+                            stalled.totalPointCount +
+                                stalled.totalHeartCount +
+                                stalled.biometrics.totalCadenceCount,
+                            detached.samples.size,
+                        )
+                        val stoppedWithBatchHeap = heap()
                         val rejected = metrics(stoppedAt + 1)
                         repeat(100000) { assertFalse(apply(stalled, stoppedAt + 1, rejected)) }
-                        val stoppedGrowth = heap() - stoppedHeap
+                        val stoppedGrowth = heap() - stoppedWithBatchHeap
+                        assertEquals(stalled.totalPointCount, detached.run.pointCount)
                         assertEquals(
                             sealed,
                             Triple(
@@ -188,7 +213,13 @@ class NativeMemoryProbe {
                             .put("meanAdapterMicroseconds", nanos / 21600.0 / 1000)
                             .put("maxBufferedEntries", maxEntries)
                             .put("stoppedAtSecond", stoppedAt)
-                            .put("stoppedEntries", stalled.bufferedSampleEntries)
+                            .put("stoppedEntries", stoppedEntries)
+                            .put("compactedEntries", stalled.bufferedSampleEntries)
+                            .put("compactedSessionHeapChangeBytes", compactedHeap - stoppedHeap)
+                            .put("filledBufferHeapGrowthBytes", filledBufferGrowth)
+                            .put("detachedBatchHeapGrowthBytes", detachedHeapGrowth)
+                            .put("checkpointCaptureAllocatedBytes", captureAllocatedBytes)
+                            .put("detachedSampleRows", detached.samples.size)
                             .put("postStopAttempts", 100000)
                             .put("postStopHeapGrowthBytes", stoppedGrowth)
                     }
@@ -214,6 +245,18 @@ class NativeMemoryProbe {
                 )
                 assertTrue(report.getInt("maxBufferedEntries") <= RunSession.SAMPLE_ENTRY_LIMIT)
                 assertTrue(report.getInt("stoppedEntries") <= RunSession.SAMPLE_ENTRY_LIMIT)
+                assertTrue(
+                    "Filled buffer retention: $report",
+                    report.getLong("filledBufferHeapGrowthBytes") <= 8 * 1024 * 1024,
+                )
+                assertTrue(
+                    "Detached checkpoint retention: $report",
+                    report.getLong("detachedBatchHeapGrowthBytes") <= 8 * 1024 * 1024,
+                )
+                assertTrue(
+                    "Checkpoint allocation cost: $report",
+                    report.getLong("checkpointCaptureAllocatedBytes") <= 16 * 1024 * 1024,
+                )
             } finally {
                 owner.close()
                 db.close()

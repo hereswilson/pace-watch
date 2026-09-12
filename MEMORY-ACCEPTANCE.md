@@ -10,13 +10,21 @@ Use a non-debuggable release build with the same release settings as the app, lo
 
 ## Reproduction and scope
 
+### Full-buffer extension: budgets before measurement
+
+After the existing native replay warms the adapter/journal, measure post-GC managed heap before filling a new session with unacknowledged native batches and after the guard seals it. The incremental retained cost must be at most 8 MiB. Keep the sealed session alive while capturing its full pending checkpoint: the additional post-GC retained cost must be at most 8 MiB, and process-wide allocation during that capture at most 16 MiB. Verify detached row count equals accepted GPS + heart + cadence counts, and keep the detached checkpoint live through the post-stop measurement. Run three release repetitions without raising failed limits.
+
+These are local regression budgets for the existing 4,096-entry cap, not a total heap cap or a peak RSS measurement. Incoming oversized SDK containers, transient GC peaks, native memory and full-run export remain outside this extension. Final results follow below.
+
+The first three observations exposed a measurement confound: `RunBiometrics.summary` compacts its prefix history during checkpoint capture, reducing retained entries from 4,092 to 2,554. Its 184–188 KiB net heap increase therefore was not the standalone checkpoint size. The final harness records entries before compaction, measures the first capture's allocations, releases that temporary capture, then measures an identical detached checkpoint against the post-compaction session baseline. It verifies identical row counts and keeps both the final checkpoint and session live through post-stop observations. Original limits remain unchanged.
+
 Build with `build.ps1 -Tasks 'spotlessApply','-PlocalReleaseProbe',':app:assembleRelease',':app:assembleReleaseAndroidTest'`. Set `ADB` and run `tools/memory_probe.py --serial emulator-5554` with the configured Python. It refuses physical/non-Wear targets, installs both release APKs with the local test key and runs three separate instrumentation processes. The test checks the actual runtime debuggable flag. Without the property, normal debug instrumentation and release signing defaults remain unchanged. Current release settings do not enable R8 minification; this measures that existing release configuration.
 
 Each test creates and deletes a uniquely named database/cache fixture, preserving the application's account, plans and saved recordings. Reports are sent through instrumentation status (no debug-only run-as access) and retained with the release APK hash under `build/verification/memory`. No network or account is needed. Android's testing runtime shares the measured process, so the numbers include its overhead. Post-GC observations are retention measurements, not peak heap or proof that GC always occurs on demand. UI, service lifecycle, actual sensors, export peak memory, and wall-clock battery/thermal endurance remain separate checks.
 
 The initial harness omitted RunService's section-advancement stage, which also prunes time-indexed metrics, and hit the entry guard. The corrected sequence ingests native metrics, advances sections, captures the incremental journal, commits on IO and acknowledges on the recorder owner. This fixture failure was not reported as a production leak; the original budgets are unchanged.
 
-## Verified result
+## Prior native replay result
 
 Three final repetitions passed on API 37 `sdk_gwear_x86_64`, with the runtime debuggable flag off. Each preserved 64,800 metres, 21,600,000 moving milliseconds and 21,600 actual SQLite rows for each of GPS, heart rate and cadence. Row counts were queried directly, independently of recording summary counters.
 
@@ -31,4 +39,21 @@ Three final repetitions passed on API 37 `sdk_gwear_x86_64`, with the runtime de
 
 The no-acknowledgment fixture sealed at second 771; distance and counts remained unchanged afterward. Release build/test compilation, release lint, formatting and the ordinary debug build configuration checks passed. No production threading, cache or data-structure change was needed. The host parser was corrected to accept Android's inline instrumentation-status formatting; an initial successful assertion run was rejected by that parser and was not counted among the final three repetitions.
 
-Machine-readable raw observations, fixed budgets and APK identity: [native-memory.json](verification/native-memory.json). These results establish the stated replay retention/allocation criteria. They do not measure the incremental byte cost of filling the buffer, peak allocation during incoming batches/export, startup/frame timing, UI workloads, or six hours of real-time service scheduling. Those remain open in the wider acceptance goal.
+Machine-readable raw observations, fixed budgets and APK identity: [native-memory.json](verification/native-memory.json). That baseline established the stated replay retention/allocation criteria. The incremental full-buffer cost is now measured by the extension below. Peak allocation during incoming batches/export, startup/frame timing, UI workloads and six hours of real-time service scheduling remain separate.
+
+## Full-buffer final result
+
+Three corrected repetitions pass on the current non-debuggable API 37 Wear emulator release. Production code is unchanged from 5786596. The test-only extension builds and passes release lint/formatting; no full JVM suite rerun was needed for this measurement change.
+
+| Observation | Three repetitions | Declared limit |
+| --- | --- | --- |
+| Filling the buffer, retained managed bytes | 640 KiB each | 8 MiB |
+| Detached checkpoint against compacted-session baseline | 244–248 KiB | 8 MiB |
+| Allocations during the first checkpoint capture | 1,760 KiB each | 16 MiB |
+| Entries when the buffer seals / after summary compaction | 4,092 / 2,554 | 4,096 before compaction |
+| Detached sample rows | 2,310 each; accepted GPS + heart + cadence | Exact count equality |
+| Heap growth after 100,000 post-stop calls, checkpoint retained | 4 KiB each | 8 MiB |
+
+The six-hour replay assertions also pass again: exact 64,800 metres, moving time and 21,600 SQLite rows per sensor kind. Mean adapter time is 28.1–29.3 microseconds and post-warm-up heap growth 12 KiB. The buffer seals at simulated second 771; subsequent attempts cannot change its accepted distance or GPS/heart counts. The measurement correction prevents summary compaction from hiding checkpoint retention, and temporary capture objects are released before the detached-size baseline.
+
+[Full observations, fixed budgets and APK identities](verification/full-buffer-memory.json). This closes the incremental retained-buffer/checkpoint byte-cost criterion. It does not close process peak memory, incoming-container size, export peaks, physical-device memory or battery acceptance. No new cache, thread, process or production data structure was needed for this workload.

@@ -37,6 +37,7 @@ reports = []
     'sdk': call('shell', 'getprop', 'ro.build.version.sdk').strip(),
     'product': call('shell', 'getprop', 'ro.product.name').strip(),
     'releaseApkSha256': hashlib.sha256((root / 'app/build/outputs/apk/release/app-release.apk').read_bytes()).hexdigest(),
+    'testApkSha256': hashlib.sha256((root / 'app/build/outputs/apk/androidTest/release/app-release-androidTest.apk').read_bytes()).hexdigest(),
     'repetitionsRequested': args.repeats,
 }, indent=2) + '\n', encoding='utf-8')
 for run in range(1, args.repeats + 1):
@@ -52,4 +53,6 @@ for run in range(1, args.repeats + 1):
     if 'OK (1 test)' not in result or not match:
         raise SystemExit(f'Run {run} failed; inspect {out / f"run-{run}.txt"}')
     print(f'Run {run}: passed; adapter {reports[-1]["meanAdapterMicroseconds"]:.1f} us, '
-          f'heap growth {reports[-1]["maxPostWarmupHeapGrowthBytes"]} bytes', flush=True)
+          f'heap growth {reports[-1]["maxPostWarmupHeapGrowthBytes"]} bytes, '
+          f'full buffer {reports[-1]["filledBufferHeapGrowthBytes"]} bytes, '
+          f'detached checkpoint {reports[-1]["detachedBatchHeapGrowthBytes"]} bytes', flush=True)

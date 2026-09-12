@@ -1,0 +1,160 @@
+{
+  "accepted": true,
+  "scope": "Managed retention of full native recording buffer and detached checkpoint; first-capture allocations",
+  "environment": {
+    "serial": "emulator-5554",
+    "sdk": "37",
+    "product": "sdk_gwear_x86_64",
+    "releaseApkSha256": "5f7ba09be316185400260497ab45eb7aff97454f46a753101f10b0400078da41",
+    "testApkSha256": "289b4cae1b304fb5bdfc80110013d3203422c35c11b7cb922257f19c0871815d",
+    "repetitionsRequested": 3
+  },
+  "budgetsBytes": {
+    "detachedCheckpoint": 8388608,
+    "filledBuffer": 8388608,
+    "captureAllocations": 16777216
+  },
+  "productionChanged": false,
+  "observations": [
+    {
+      "releaseDebuggable": false,
+      "simulatedSeconds": 21600,
+      "hours": [
+        {
+          "hour": 1,
+          "managedHeapBytes": 2428320
+        },
+        {
+          "hour": 2,
+          "managedHeapBytes": 2436512
+        },
+        {
+          "hour": 3,
+          "managedHeapBytes": 2436512
+        },
+        {
+          "hour": 4,
+          "managedHeapBytes": 2436512
+        },
+        {
+          "hour": 5,
+          "managedHeapBytes": 2440608
+        },
+        {
+          "hour": 6,
+          "managedHeapBytes": 2440608
+        }
+      ],
+      "maxPostWarmupHeapGrowthBytes": 12288,
+      "allocationBytesPerSimulatedSecond": 15127.89037037037,
+      "meanAdapterMicroseconds": 28.08525925925926,
+      "maxBufferedEntries": 269,
+      "stoppedAtSecond": 771,
+      "stoppedEntries": 4092,
+      "compactedEntries": 2554,
+      "compactedSessionHeapChangeBytes": -61440,
+      "filledBufferHeapGrowthBytes": 655360,
+      "detachedBatchHeapGrowthBytes": 253952,
+      "checkpointCaptureAllocatedBytes": 1802240,
+      "detachedSampleRows": 2310,
+      "postStopAttempts": 100000,
+      "postStopHeapGrowthBytes": 4096
+    },
+    {
+      "releaseDebuggable": false,
+      "simulatedSeconds": 21600,
+      "hours": [
+        {
+          "hour": 1,
+          "managedHeapBytes": 2087952
+        },
+        {
+          "hour": 2,
+          "managedHeapBytes": 2096144
+        },
+        {
+          "hour": 3,
+          "managedHeapBytes": 2096144
+        },
+        {
+          "hour": 4,
+          "managedHeapBytes": 2096144
+        },
+        {
+          "hour": 5,
+          "managedHeapBytes": 2100240
+        },
+        {
+          "hour": 6,
+          "managedHeapBytes": 2100240
+        }
+      ],
+      "maxPostWarmupHeapGrowthBytes": 12288,
+      "allocationBytesPerSimulatedSecond": 14768.384444444444,
+      "meanAdapterMicroseconds": 28.558101851851852,
+      "maxBufferedEntries": 269,
+      "stoppedAtSecond": 771,
+      "stoppedEntries": 4092,
+      "compactedEntries": 2554,
+      "compactedSessionHeapChangeBytes": -57344,
+      "filledBufferHeapGrowthBytes": 655360,
+      "detachedBatchHeapGrowthBytes": 249856,
+      "checkpointCaptureAllocatedBytes": 1802240,
+      "detachedSampleRows": 2310,
+      "postStopAttempts": 100000,
+      "postStopHeapGrowthBytes": 4096
+    },
+    {
+      "releaseDebuggable": false,
+      "simulatedSeconds": 21600,
+      "hours": [
+        {
+          "hour": 1,
+          "managedHeapBytes": 2087952
+        },
+        {
+          "hour": 2,
+          "managedHeapBytes": 2096144
+        },
+        {
+          "hour": 3,
+          "managedHeapBytes": 2096144
+        },
+        {
+          "hour": 4,
+          "managedHeapBytes": 2096144
+        },
+        {
+          "hour": 5,
+          "managedHeapBytes": 2100240
+        },
+        {
+          "hour": 6,
+          "managedHeapBytes": 2100240
+        }
+      ],
+      "maxPostWarmupHeapGrowthBytes": 12288,
+      "allocationBytesPerSimulatedSecond": 14782.037777777778,
+      "meanAdapterMicroseconds": 29.306620370370368,
+      "maxBufferedEntries": 269,
+      "stoppedAtSecond": 771,
+      "stoppedEntries": 4092,
+      "compactedEntries": 2554,
+      "compactedSessionHeapChangeBytes": -61440,
+      "filledBufferHeapGrowthBytes": 655360,
+      "detachedBatchHeapGrowthBytes": 253952,
+      "checkpointCaptureAllocatedBytes": 1802240,
+      "detachedSampleRows": 2310,
+      "postStopAttempts": 100000,
+      "postStopHeapGrowthBytes": 4096
+    }
+  ],
+  "notEstablished": [
+    "peak process memory",
+    "oversized incoming SDK containers",
+    "export peak memory",
+    "physical watch memory or battery",
+    "real-time endurance"
+  ],
+  "rawEvidence": "build/verification/memory/run-{1,2,3}.txt"
+}
