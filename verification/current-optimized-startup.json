@@ -1,0 +1,90 @@
+{
+  "serial": "emulator-5554",
+  "sdk": "37",
+  "product": "sdk_gwear_x86_64",
+  "screenSize": "Physical size: 498x498",
+  "screenDensity": "Physical density: 340",
+  "fontScale": "1.0",
+  "releaseApkSha256": "5fd8db85e86906f862ec462eebb476b0aa646aabc03be23d6afd473c493c4f6b",
+  "debuggable": false,
+  "metric": "cold-process initial display, force-stop then am start -W TotalTime",
+  "budgetsMs": {
+    "median": 1500,
+    "p90": 2500,
+    "maximum": 3000
+  },
+  "samplesMs": [
+    253,
+    211,
+    202,
+    219,
+    214,
+    234,
+    227,
+    263,
+    229,
+    236
+  ],
+  "fullyDrawnSamplesMs": [
+    268,
+    229,
+    207,
+    224,
+    225,
+    250,
+    236,
+    271,
+    238,
+    261
+  ],
+  "fullyDrawnBudgetsMs": {
+    "median": 1500,
+    "p90": 2500,
+    "maximum": 3000
+  },
+  "passed": true,
+  "observedMs": {
+    "median": 228.0,
+    "p90": 253,
+    "maximum": 263
+  },
+  "fullyDrawnObservedMs": {
+    "median": 237.0,
+    "p90": 268,
+    "maximum": 271
+  },
+  "sourceBaseline": "05e02a3; production unchanged",
+  "rawDirectory": "build/verification/startup-history/1789259528283747400",
+  "installedShaVerified": true,
+  "noRecordingService": true,
+  "deviceFingerprint": "google/sdk_gwear_x86_64/emu64xa:17/CP2A.260330.028.E2/15706224:user/release-keys",
+  "scopeLimits": [
+    "Cold process via force-stop; OS storage cache was not flushed",
+    "Existing small archive, not 10k-row history or six-hour route",
+    "No main-thread disk trace, peak-memory or route-performance acceptance",
+    "Prior startup directory preserved separately; no grade or P2 closure"
+  ],
+  "rawHashes": {
+    "fully-drawn-1.txt": "9228793662319cda5ce7ca66996196736fef582b83857b73c3e482b0e0045a45",
+    "fully-drawn-10.txt": "ab24cee3f19f48f874d295fd88547de84047e580cecac95a4399d1907e4bd66a",
+    "fully-drawn-2.txt": "34c363ad892381e8e5fbe5dba4bfc797288df7fc81b8fbba66a68b270e95faf2",
+    "fully-drawn-3.txt": "d34ccc65fbe4ce31729de2231855888d49622d77524205326e125f923929ebf1",
+    "fully-drawn-4.txt": "c91e26bffa7315d18ba95abf89b4e8fc458f201b6405b7bc01ece2b5fc57d517",
+    "fully-drawn-5.txt": "0444d3962b831234d7ad0602c723aeabd8c79925eb01a91049408aa5f652448c",
+    "fully-drawn-6.txt": "caded2af62542ae8626b13ae69ae828162deb05b2d5e361e7327c50a1ff6e909",
+    "fully-drawn-7.txt": "1cae92f61e4bf96d560479608bbac40049cf26089e8b67510f3f07a2fe4c1cd4",
+    "fully-drawn-8.txt": "91fe407d855d28e9caf4358417153699ef904bdef8dc13cafc3e7a536189023c",
+    "fully-drawn-9.txt": "08423e3347c2fac7e9c257f58868e853f7e0693190ee92095eebb4bdaf078c0f",
+    "results.json": "4d89bc5afce65f4983e1557c375d8157fc7d6712d523662127fc51406d40fa7c",
+    "run-1.txt": "82b67ae51984ef162ab6e67952444a39917c0f631a89c01be8e144bf7a7c2b2e",
+    "run-10.txt": "3755c8a636f838b1c1847c2b52856e7981096c287b5d4596c8f803eebc7a90c5",
+    "run-2.txt": "99c50b155db4440fcfef92c13cffd86c38b7896747a9b2255c273f4e2dc35b04",
+    "run-3.txt": "715f3e4081d8f42e507a4cd6e8448b408be116ede8879028e7a3ab4204c0506e",
+    "run-4.txt": "368cab508469715ffb81b64466bb4314f26cac876b23bff284d33a2e3bfcae5d",
+    "run-5.txt": "8c521251dd1a49b9f7c96ad5b1f797999cb46885967583542acdffda0bfe94fe",
+    "run-6.txt": "e8e5fdecf2500d17c1a200ad636bdf568a2076e84eb4c13eb070b595b4f0ced5",
+    "run-7.txt": "74552cdb91b71ac217cd35d32b62ae69be6ad9edbdb4d622661588d9cdee5872",
+    "run-8.txt": "ba9fa6608ef045ebd085440929468cfa2eabdeadd678d18325e386240cb13aa2",
+    "run-9.txt": "7ca9f0666cdaee702c32793fb6cfc41b06b06cab76d30d04f241ac82be03e766"
+  }
+}
