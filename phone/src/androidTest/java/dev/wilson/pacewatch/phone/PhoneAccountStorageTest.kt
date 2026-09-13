@@ -213,6 +213,50 @@ class PhoneAccountStorageTest {
         }
 
     @Test
+    fun replacementSurvivesRecreationAndSignOutDestroysItsKey() = runBlocking {
+        var id = token()
+        var calls = 0
+        val client = http { request ->
+            calls++
+            if (request.url.host.startsWith("cognito")) 200 to login(id)
+            else {
+                assertEquals(id, request.header("Authorization"))
+                200 to verified
+            }
+        }
+        val repository = PhoneAccountStore(context, RunnaPasswordAuth(client))
+        val keys = java.security.KeyStore.getInstance("AndroidKeyStore").apply { load(null) }
+        val alias = "pacewatch.phone.runna.v1"
+        repository.signOut()
+        try {
+            repository.signIn("a@b.com", "p".toCharArray())
+            id = token("replacement-account")
+            repository.signIn("c@d.com", "p".toCharArray())
+            // Renewal rejects identity changes: this succeeds only if replacement persisted.
+            assertTrue(PhoneAccountStore(context, RunnaPasswordAuth(client)).check().connected)
+            val retained = file.readBytes()
+            assertTrue(keys.containsAlias(alias))
+            repository.signOut()
+            assertFalse(file.exists())
+            assertFalse(keys.containsAlias(alias))
+            file.writeBytes(retained)
+            try {
+                PhoneAccountStore(context).current()
+                fail("Restored signed-out credentials")
+            } catch (e: PhoneAccountFailure) {
+                assertEquals(PhoneAccountProblem.STORAGE, e.problem)
+            }
+            assertEquals(6, calls)
+            assertFalse("Read must not recreate the destroyed key", keys.containsAlias(alias))
+            repository.signOut()
+            assertTrue(repository.signIn("c@d.com", "p".toCharArray()).connected)
+        } finally {
+            repository.signOut()
+            client.dispatcher.executorService.shutdown()
+        }
+    }
+
+    @Test
     fun tamperedCiphertextFailsClosedAndCanBeRemoved() = runBlocking {
         val client = http { request ->
             200 to if (request.url.host.startsWith("cognito")) login() else verified

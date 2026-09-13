@@ -1,0 +1,41 @@
+{
+  "scope": "Phone API 35 debug; actual Keystore and private debug ContentProvider; synthetic auth responses",
+  "appSha256": "a6b03b5957206150b8cc387fa5a5e9a41e85179b35aa7cb6ace3d617689808be",
+  "testSha256": "72d8924f643aae80a7261b9a984c09406f794c88e4161a3a20cca4146b881de2",
+  "restoredReleaseSha256": "d7b8aa9d83ecf411b3e86775d9e15b6cef80ba04590ef8b5259d00491c6a9db3",
+  "rawDirectory": "build/verification/phone-lifecycle/1789257739535372500",
+  "passed": true,
+  "outputSha256": "c3245838262d94d87b447f6052720c32bb83c99b374e2510848f26abc057f274",
+  "releaseAccountTestsPassed": true,
+  "releaseOutputSha256": "0fef65463f44182bee39be786f8ad902a8e8800e068fccedf2e297902b1db028",
+  "sourceBaseline": "019644a; production unchanged",
+  "build": "spotlessApply :phone:assembleDebug :phone:assembleDebugAndroidTest; 69 tasks, 10 executed, 59 up-to-date; 42 seconds",
+  "nonDebuggableCheck": "adb shell run-as dev.wilson.pacewatch id: package not debuggable after release restore",
+  "checks": [
+    "Replacement survives recreation and subsequent identity-checked renewal",
+    "Sign-out removes encrypted file and Keystore alias",
+    "Restored ciphertext cannot restore credentials and does not recreate a key",
+    "Fresh sign-in remains possible",
+    "Existing verification-before-save, rejected replacement, revoked refresh and tamper rejection pass",
+    "Debug export rejects file and HTTPS destinations without modifying sentinel file",
+    "Debug content-provider output exactly matches original ZIP or TCX; ZIP fixture contains only four expected recording entries"
+  ],
+  "sourceReview": [
+    "PhoneStore accepts only validated backup id/digest and content URI; opens chosen output in write/truncate mode",
+    "MainActivity invokes ACTION_CREATE_DOCUMENT from an explicit export button and saves only with RESULT_OK and pending selection",
+    "BackupBundle exports allowlisted filenames with verified digest; receipt requires exactly the four allowed archive entries",
+    "Phone and watch keep credentials in noBackupFilesDir; manifests disable automatic backup and extraction rules exclude app data"
+  ],
+  "limits": [
+    "No production defect or fix; additional tests passed existing behavior",
+    "Release account tests use synthetic intercepted auth responses and real Keystore; not live Runna or Wearable linking",
+    "Phone release is non-debuggable but not minified",
+    "Export runtime check uses a debug-only private ContentProvider; real system-picker, cancellation/recreation and external-provider grant flow on final release remain open",
+    "Final optimized watch account lifecycle and remaining exported surfaces remain open",
+    "No grade increase or full-suite claim"
+  ],
+  "testSources": {
+    "phone\\src\\androidTest\\java\\dev\\wilson\\pacewatch\\phone\\PhoneAccountStorageTest.kt": "c2d56d224b50337610e8a60cad8fbacf5405313562c25d1cb980a2ff3aa66731",
+    "phone\\src\\androidTest\\java\\dev\\wilson\\pacewatch\\phone\\PhoneBackupTest.kt": "6d9da1c29e4b8d5e5bec1dc16aa8383db4eeef72a870ef83f9ec019c0c962b32"
+  }
+}

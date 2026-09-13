@@ -36,6 +36,26 @@ class PhoneBackupTest {
         archive.inputStream().use { BackupBundle.receive(repository.root, id, digest, it) }
         val backup = repository.list(0).single { it.id == id }
         assertEquals(5000.0, backup.distance, 0.0)
+        java.util.zip.ZipFile(archive).use { zip ->
+            assertEquals(
+                setOf("manifest.json", "recording.json", "metrics.json", "activity.tcx"),
+                zip.entries().asSequence().map { it.name }.toSet(),
+            )
+        }
+        val forbidden = File(context.cacheDir, "forbidden-export")
+        forbidden.writeText("unchanged")
+        try {
+            for (destination in
+                listOf(forbidden.toURI().toString(), "https://example.invalid/run")) {
+                try {
+                    repository.save(backup, BackupFormat.ZIP, destination)
+                    fail("Accepted a non-document destination")
+                } catch (_: IllegalArgumentException) {}
+                assertEquals("unchanged", forbidden.readText())
+            }
+        } finally {
+            forbidden.delete()
+        }
         for (format in BackupFormat.entries) {
             repository.save(backup, format, "content://dev.wilson.pacewatch.saveprobe/export")
             val saved = File(context.cacheDir, "saved-probe")
