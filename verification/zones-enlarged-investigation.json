@@ -1,0 +1,99 @@
+{
+  "source": "a69e2509abfbd92e2391e3899b5da3ab5f9c0f1a",
+  "appSha256": "d7d136e31d5606342896a3e0eaf5e96b35b356973dde3f39e9f681c3363cb393",
+  "fontScale": 2.0,
+  "serial": "emulator-5554",
+  "scope": "Optimized release, empty zone validation and native keyboard exploration",
+  "acceptanceComplete": false,
+  "verified": [
+    "Empty Save displays Enter four increasing BPM values, 25-250",
+    "Inspected error text and Save/Clear/Cancel across scroll positions",
+    "Cancel and keyboard Back leave original zones unconfigured",
+    "Original font restored; no active recording involved"
+  ],
+  "open": [
+    "Valid native keyboard commit, save and reopen",
+    "Full input instruction and field visibility",
+    "100/130 percent layouts",
+    "Invalid value variants and accessible interaction"
+  ],
+  "observations": [
+    "First driver required entire enlarged field inside a restricted rectangle and stopped before entering values",
+    "Second driver assumed Back only dismisses keyboard; actual app returned to Settings, so Save lookup failed",
+    "Third attempt confirmed focused native EditText and captured full-screen keyboard containing entered digits; app accessibility text still showed empty draft, then Back returned to Settings",
+    "This does not prove normal keyboard commit is broken. Current BasicTextField is multiline with no explicit Done action; investigate native commit behavior before changing code."
+  ],
+  "evidence": [
+    {
+      "path": "build/verification/zones-ui/1789262993164735100/editor-top.png",
+      "sha256": "d98a00e50ae6d1352e13d6eef232714b9c2df69d0861e9eef63d3cb29a5c5f0c"
+    },
+    {
+      "path": "build/verification/zones-ui/1789262993164735100/input-entered.png",
+      "sha256": "071fd1c83a0119e7b688843f5a33e86e0aab54d1f9e1a4c6624d619d3a2a2008"
+    },
+    {
+      "path": "build/verification/zones-ui/1789262993164735100/input-focus.png",
+      "sha256": "1aaf9352faeafef2145b2def7ddd57544d9f87f61d691a4045022e62372c9ed6"
+    },
+    {
+      "path": "build/verification/zones-ui/1789262993164735100/invalid-0.png",
+      "sha256": "2546a798319ec8a9e452539a5ce499f04e974b2cf15228cccc463fc2491c0eda"
+    },
+    {
+      "path": "build/verification/zones-ui/1789262993164735100/invalid-1.png",
+      "sha256": "3d5da27e68cec285fc2bd0d95d99272266e5da1342c1b8c6729faacab0105cce"
+    },
+    {
+      "path": "build/verification/zones-ui/1789262993164735100/invalid-2.png",
+      "sha256": "584faa728b9e3640fdc652f7ba43d3dbfe06c15b08c455560e83a0cf67c79ae5"
+    },
+    {
+      "path": "build/verification/zones-ui/1789262993164735100/invalid-3.png",
+      "sha256": "584faa728b9e3640fdc652f7ba43d3dbfe06c15b08c455560e83a0cf67c79ae5"
+    },
+    {
+      "path": "build/verification/zones-ui/1789262993164735100/keyboard-back.png",
+      "sha256": "6081454e065d39aa32d2d271f58917839147e0166b5c05342ad55a1d8ca6e033"
+    },
+    {
+      "path": "build/verification/zones-ui/1789262993164735100/editor-top.xml",
+      "sha256": "92da03e8ea8f71a2e2738ae52e19899544717a8a0d6d0ab951410b2ab7ef7b7c"
+    },
+    {
+      "path": "build/verification/zones-ui/1789262993164735100/input-entered.xml",
+      "sha256": "62011311d23474c4ab118275ff6666685214200c5056c208f9d00f1642b2f26b"
+    },
+    {
+      "path": "build/verification/zones-ui/1789262993164735100/input-focus.xml",
+      "sha256": "62011311d23474c4ab118275ff6666685214200c5056c208f9d00f1642b2f26b"
+    },
+    {
+      "path": "build/verification/zones-ui/1789262993164735100/invalid-0.xml",
+      "sha256": "ad4dcde44453046590c60bafe4aadd5b8b3fa48ff12b7b0fcf5711ecf00f840d"
+    },
+    {
+      "path": "build/verification/zones-ui/1789262993164735100/invalid-1.xml",
+      "sha256": "0e170e0878ab5b95b1b7da41fea21887d05e9db1f4cdfdb1112d171ec05d8ef3"
+    },
+    {
+      "path": "build/verification/zones-ui/1789262993164735100/invalid-2.xml",
+      "sha256": "036949ea7470920e3ea82d5e4069b3ed78cc269807d1d7196f9be9728dd9ec61"
+    },
+    {
+      "path": "build/verification/zones-ui/1789262993164735100/invalid-3.xml",
+      "sha256": "036949ea7470920e3ea82d5e4069b3ed78cc269807d1d7196f9be9728dd9ec61"
+    },
+    {
+      "path": "build/verification/zones-ui/1789262993164735100/keyboard-back.xml",
+      "sha256": "f4a217dbf9dd0f72554177e84a24c1c5d89d636c6f4410c53ee0df52f9f1a0b8"
+    }
+  ],
+  "visuallyInspected": [
+    "editor-top.png",
+    "invalid-0.png",
+    "invalid-1.png",
+    "invalid-3.png",
+    "input-entered.png"
+  ]
+}
