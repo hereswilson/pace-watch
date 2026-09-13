@@ -1,6 +1,7 @@
 package dev.wilson.pacewatch.data
 
 import android.content.Context
+import android.os.Trace
 import android.util.JsonReader
 import android.util.JsonToken
 import android.util.JsonWriter
@@ -190,9 +191,14 @@ class RecordingArchive(private val files: RecordingFiles, val database: Recordin
 
     @Synchronized
     fun history(offset: Int = 0, limit: Int = 50): List<SavedRun> {
-        require(offset >= 0 && limit in 1..100)
-        indexLegacy()
-        return dao.history(offset, limit).map { listing(it) }
+        Trace.beginSection("Pace.history")
+        try {
+            require(offset >= 0 && limit in 1..100)
+            indexLegacy()
+            return dao.history(offset, limit).map { listing(it) }
+        } finally {
+            Trace.endSection()
+        }
     }
 
     @Synchronized
@@ -200,32 +206,40 @@ class RecordingArchive(private val files: RecordingFiles, val database: Recordin
         id: String,
         checkCancelled: () -> Unit = {},
     ): dev.wilson.pacewatch.contracts.RoutePreview {
-        checkCancelled()
-        indexLegacy()
-        val row = dao.run(id) ?: error("Recording not found")
-        check(row.state == "saved" && row.readable) {
-            "Save or recover the run before reviewing its route"
-        }
-        if (row.legacy) return files.route(id, checkCancelled)
-        val reducer =
-            RouteReader.reducer(JSONObject(row.envelope).getJSONObject("workout"), row.pointCount)
-        var after = -1
-        var next = 0
-        while (true) {
+        Trace.beginSection("Pace.route")
+        try {
             checkCancelled()
-            val page = dao.samples(id, 0, after, 128)
-            if (page.isEmpty()) break
-            for (sample in page) {
-                checkCancelled()
-                check(sample.sequence >= next)
-                reducer.missing(sample.sequence - next)
-                RouteReader.add(reducer, JSONObject(sample.json))
-                next = sample.sequence + 1
-                after = sample.sequence
+            indexLegacy()
+            val row = dao.run(id) ?: error("Recording not found")
+            check(row.state == "saved" && row.readable) {
+                "Save or recover the run before reviewing its route"
             }
+            if (row.legacy) return files.route(id, checkCancelled)
+            val reducer =
+                RouteReader.reducer(
+                    JSONObject(row.envelope).getJSONObject("workout"),
+                    row.pointCount,
+                )
+            var after = -1
+            var next = 0
+            while (true) {
+                checkCancelled()
+                val page = dao.samples(id, 0, after, 128)
+                if (page.isEmpty()) break
+                for (sample in page) {
+                    checkCancelled()
+                    check(sample.sequence >= next)
+                    reducer.missing(sample.sequence - next)
+                    RouteReader.add(reducer, JSONObject(sample.json))
+                    next = sample.sequence + 1
+                    after = sample.sequence
+                }
+            }
+            reducer.missing(row.pointCount - next)
+            return reducer.finish()
+        } finally {
+            Trace.endSection()
         }
-        reducer.missing(row.pointCount - next)
-        return reducer.finish()
     }
 
     @Synchronized

@@ -13,6 +13,7 @@
     <uses-permission android:name="android.permission.WAKE_LOCK" />
     <queries><package android:name="com.spotify.music" /><package android:name="com.google.android.apps.youtube.music" /><package android:name="com.google.android.wearable.healthservices" /><intent><action android:name="android.intent.action.TTS_SERVICE" /></intent></queries>
     <application android:label="Pace Watch" android:theme="@android:style/Theme.Material.NoActionBar" android:allowBackup="false" android:dataExtractionRules="@xml/data_extraction_rules" android:supportsRtl="true">
+        <profileable android:shell="true" />
         <meta-data android:name="com.google.android.wearable.standalone" android:value="true" />
         <activity android:name=".MainActivity" android:launchMode="singleTop" android:exported="true"><intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter></activity>
         <activity-alias android:name=".RunnaConnectionActivity" android:targetActivity=".MainActivity" android:exported="false" />

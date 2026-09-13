@@ -1,0 +1,81 @@
+{
+  "sourceBaseline": "da6fc5b",
+  "rawDirectory": "build/verification/archive-tracing/1789260431044999400",
+  "artifact": {
+    "tracePid": "16333",
+    "appPid": "16306",
+    "remoteTrace": "/data/misc/perfetto-traces/pace-archive-1789260431044999400.pftrace",
+    "releaseSha256": "d7d136e31d5606342896a3e0eaf5e96b35b356973dde3f39e9f681c3363cb393"
+  },
+  "traceSha256": "74e0797c20ff390e8b6ae6cf765d0d4e819c119e46a7bc3974c1e7c05884506b",
+  "sections": [
+    {
+      "pid": "16306",
+      "tid": "16338",
+      "thread": "[NULL]",
+      "name": "Pace.history",
+      "milliseconds": "50.940068"
+    },
+    {
+      "pid": "16306",
+      "tid": "16339",
+      "thread": "[NULL]",
+      "name": "Pace.route",
+      "milliseconds": "272.745652"
+    }
+  ],
+  "traceStats": [
+    {
+      "name": "traced_chunks_discarded",
+      "value": "1"
+    }
+  ],
+  "checks": {
+    "appJvm": 177,
+    "nativeRouteStorage": 23,
+    "debugBuildLint": "passed;92 tasks,26 executed,66 up-to-date;2m33s",
+    "optimizedBuildLint": "passed;60 tasks,24 executed,36 up-to-date;2m56s",
+    "fixturePrepareCleanup": true,
+    "originalRunIdsPreserved": true,
+    "optimizedReleaseRestored": true
+  },
+  "measurementSupport": [
+    "Fixed platform Trace sections Pace.history and Pace.route; balanced finally paths",
+    "Profileable by shell in compiled manifest, non-debuggable optimized target",
+    "No added library, production test API, credential labels or R8 keep rule"
+  ],
+  "setupFailures": [
+    "Package dump lacked expected PROFILEABLE_BY_SHELL name; not a failed app trace",
+    "AAPT uses full Android namespace; initial regex assumed short namespace. Compiled element confirmed before capture."
+  ],
+  "limits": [
+    "One observed first-page history and one six-hour route operation; no repeatability or complete P2 acceptance",
+    "Durations exclude synchronized-monitor acquisition and final UI rendering",
+    "Trace reports one discarded chunk; no general loss-free trace claim; both requested sections have positive complete durations and exact target PID",
+    "No populated offsets5000/9951, export allocation/timing, native replay peak memory or cold storage acceptance",
+    "Internal app-owned release runner remains unsupported; no repair claimed",
+    "Frame results remain governed by untraced P1 failures"
+  ],
+  "sources": [
+    "https://developer.android.com/topic/performance/benchmarking/macrobenchmark-overview",
+    "https://developer.android.com/topic/performance/benchmarking/macrobenchmark-metrics",
+    "https://android.googlesource.com/platform/frameworks/support/+/5f46cf5b34082a0efcbb7d32ef43873ad0300696"
+  ],
+  "rawHashes": {
+    "archive.pbtxt": "62557bd209d8f589a9c8b3ad86a0eee82df497b3c81f1de0ca4d0fc533386fb5",
+    "cleanup.txt": "e86dd7df54d0f4ba3aa384bb823db59be411e15ba04e1704490afdd513540c2b",
+    "compiled-manifest.txt": "5b9b9243aa96f6fe30a3887820621a3a30325d54b540d7d75818b6fa2092946d",
+    "history-0.xml": "3d38517c340508e3ca70405e1ec4108492aea5baf8f61698ba4a16de6f81c9ff",
+    "history-1.xml": "40cfa9cf86ecc290ab041fe19e6f344aa3296357b1aee31d4cc2d923d11adedc",
+    "history-2.xml": "e1b91cacb3d3199fe219841de96309aae63c8d91ec6401adbc882a5b6a226409",
+    "history-3.xml": "adc90813a6a6283466e320c8044872d660179022c5e8cb2474e969941184fb83",
+    "native.txt": "0cc4b480331633294ed8ef8f61e6e4e95fb39c9a8ec7729af0e0cf6e0d8198d6",
+    "prepare.txt": "b5a9d4edf59107434fd47402a82e16a14cc5438f1148186a1a2cd8d01b226bf3",
+    "route-0.xml": "041805c24856e58dd80fdeacaa658f3ae50e8dadfbe11d1a0e6f91d6a79a800f",
+    "route-1.xml": "14445366d95d0731df7aff8d6fe9cd9a3ac8207f999a452880de5477f9445704",
+    "route-result.xml": "b8afa88f872560b45b16f2b256758d49b526890327e9cd364cba560d06a83bbe",
+    "sections.csv": "95ea9a0ac79b8c2b32d4a70c51cee66c52b5f0e6da4af8cbee64f8084b8029e7",
+    "summary-0.xml": "ff2988d543c5f23da7b32438c96235c24ae92a33b4735e83867e257e03b0625a",
+    "trace-stats.csv": "191bddb03cc6c4043e386a21fae39ee5068c03bfdb0b69e731d20d33e5779140"
+  }
+}
