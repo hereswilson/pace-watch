@@ -1,0 +1,60 @@
+{
+  "source": "5ae00ec",
+  "candidateChange": "singleLine=true and KeyboardOptions(imeAction=Done)",
+  "candidateSha256": "61322503dcbf9470ee5d334c63caced7afc4ea303391b4f053e1c91411b1522f",
+  "build": "Optimized release build/lintVital passed; 57 tasks, 12 executed; 3m 4s",
+  "result": "Rejected: synthetic adb input text appeared in keyboard but not app draft after visible action; same result as original",
+  "sourceChangeReverted": true,
+  "scopeLimit": "Synthetic key events are not yet direct native keyboard taps; no claim normal manual input is broken",
+  "next": "Use direct keyboard taps and capture input connection/lifecycle behavior",
+  "captures": [
+    {
+      "path": "build/verification/zones-keyboard/enter-action.png",
+      "sha256": "a311453ee72f25761c4fb54f1a3af2c126621d233ad70eb158544613a45d8a36"
+    },
+    {
+      "path": "build/verification/zones-keyboard/enter-action.xml",
+      "sha256": "03e5b32dbe73f713077215d3861b650b35582c9eb267e063c428e7a02fafe2d1"
+    },
+    {
+      "path": "build/verification/zones-keyboard/entered.png",
+      "sha256": "2e93441a501113f0f691695f19e245d17a73c0575aeaa2baa8ac07a5d9052edd"
+    },
+    {
+      "path": "build/verification/zones-keyboard/entered.xml",
+      "sha256": "9db375214d3322354edc76e5206adcbd141cd8dc952c73b84ef710ff6ec9dd56"
+    },
+    {
+      "path": "build/verification/zones-keyboard/ime-after-enter.txt",
+      "sha256": "c43f4e4179750c8114e34f254cedf9804679948cbbcfedcede1161e456d03130"
+    },
+    {
+      "path": "build/verification/zones-keyboard/ime.txt",
+      "sha256": "6890907dc17b5e2cc382d78665665e0c3f94cde2b8a67d8baaac21540591ca44"
+    },
+    {
+      "path": "build/verification/zones-keyboard/window.txt",
+      "sha256": "ef65f19026b5ab0ad6a7b471d21f067b6e496289bc6e7e5a2f584acb98ba03e8"
+    },
+    {
+      "path": "build/verification/zones-keyboard/candidate/committed.png",
+      "sha256": "b593c0fcfd438fa2c31dcbebd53d19546a335fc99afb57fa29e7fa83429fc418"
+    },
+    {
+      "path": "build/verification/zones-keyboard/candidate/committed.xml",
+      "sha256": "9db375214d3322354edc76e5206adcbd141cd8dc952c73b84ef710ff6ec9dd56"
+    },
+    {
+      "path": "build/verification/zones-keyboard/candidate/entered.png",
+      "sha256": "5805f4a474ef67f4127ddce0e0e863ef2835efcbb2095558eb0d23da8da0683d"
+    },
+    {
+      "path": "build/verification/zones-keyboard/candidate/entered.xml",
+      "sha256": "03e5b32dbe73f713077215d3861b650b35582c9eb267e063c428e7a02fafe2d1"
+    },
+    {
+      "path": "build/verification/zones-keyboard/candidate/ime.txt",
+      "sha256": "d767bb08cfc67e1faaf59e4ff4652787e3ac1a76f8dac3f8792c877dc9d4cc49"
+    }
+  ]
+}
