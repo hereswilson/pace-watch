@@ -1,5 +1,8 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
-    <queries><package android:name="dev.wilson.pacewatch" /></queries>
+    <queries>
+        <package android:name="dev.wilson.pacewatch" />
+        <package android:name="com.google.android.wearable.healthservices" />
+    </queries>
     <!-- No UI; individual emulator probes enforce their target device role. -->
     <application android:label="Pace release checks" android:allowBackup="false" />
 </manifest>

@@ -1,0 +1,385 @@
+{
+  "sourceBaseline": "66fc484; no production changes",
+  "scope": "Compiled release component inventory and backup policy, ordinary app UID protected-service binding, and current phone callback UID rejection",
+  "artifacts": [
+    {
+      "serial": "emulator-5554",
+      "apk": "app/build/outputs/apk/release/app-release.apk",
+      "sha256": "5fd8db85e86906f862ec462eebb476b0aa646aabc03be23d6afd473c493c4f6b",
+      "installedVerified": true
+    },
+    {
+      "serial": "emulator-5556",
+      "apk": "build/verification/release-document-export/1789257969378203300/phone-release.apk",
+      "sha256": "19ca0dc53d08d57120bc63aaaec2211c75a29148daada79955ad9ff4fd6dd532",
+      "installedVerified": true
+    }
+  ],
+  "watch": {
+    "watch": true,
+    "callerUid": 10093,
+    "targetUid": 10134,
+    "services": [
+      {
+        "component": "androidx.work.impl.background.systemjob.SystemJobService",
+        "permission": "android.permission.BIND_JOB_SERVICE",
+        "securityException": true
+      },
+      {
+        "component": "dev.wilson.pacewatch.platform.MusicAccessService",
+        "permission": "android.permission.BIND_NOTIFICATION_LISTENER_SERVICE",
+        "securityException": true
+      },
+      {
+        "component": "androidx.health.services.client.VersionApiService",
+        "permission": "com.google.android.wearable.healthservices.permission.PASSIVE_DATA_BINDING",
+        "securityException": true
+      }
+    ],
+    "dumpNotGranted": true
+  },
+  "phone": {
+    "watch": false,
+    "callerUid": 10209,
+    "targetUid": 10213,
+    "services": [
+      {
+        "component": "androidx.work.impl.background.systemjob.SystemJobService",
+        "permission": "android.permission.BIND_JOB_SERVICE",
+        "securityException": true
+      }
+    ],
+    "dumpNotGranted": true
+  },
+  "callback": {
+    "callerUid": 10209,
+    "targetUid": 10213,
+    "targetPid": "9841",
+    "rejectedCallbacks": 2,
+    "remoteBinder": true,
+    "sameTargetProcessAlive": true,
+    "scope": "Empty data-change parcels rejected by the SDK UID guard; no live Data Layer event, backup contents or account operation"
+  },
+  "compiledSurfaces": {
+    "scope": "Compiled component configuration and absence of the removed diagnostic; not a runtime unauthorized-caller or comprehensive log-leak test.",
+    "artifacts": [
+      {
+        "apk": "app/build/outputs/apk/release/app-release.apk",
+        "sha256": "5fd8db85e86906f862ec462eebb476b0aa646aabc03be23d6afd473c493c4f6b",
+        "components": [
+          {
+            "kind": "activity",
+            "name": "dev.wilson.pacewatch.MainActivity",
+            "exported": "true"
+          },
+          {
+            "kind": "activity-alias",
+            "name": "dev.wilson.pacewatch.RunnaConnectionActivity",
+            "exported": "false"
+          },
+          {
+            "kind": "service",
+            "name": "dev.wilson.pacewatch.platform.MusicAccessService",
+            "permission": "android.permission.BIND_NOTIFICATION_LISTENER_SERVICE",
+            "exported": "true"
+          },
+          {
+            "kind": "service",
+            "name": "dev.wilson.pacewatch.platform.RunService",
+            "exported": "false"
+          },
+          {
+            "kind": "provider",
+            "name": "androidx.startup.InitializationProvider",
+            "exported": "false"
+          },
+          {
+            "kind": "service",
+            "name": "androidx.work.impl.background.systemalarm.SystemAlarmService",
+            "exported": "false"
+          },
+          {
+            "kind": "service",
+            "name": "androidx.work.impl.background.systemjob.SystemJobService",
+            "permission": "android.permission.BIND_JOB_SERVICE",
+            "exported": "true"
+          },
+          {
+            "kind": "service",
+            "name": "androidx.work.impl.foreground.SystemForegroundService",
+            "exported": "false"
+          },
+          {
+            "kind": "receiver",
+            "name": "androidx.work.impl.utils.ForceStopRunnable$BroadcastReceiver",
+            "exported": "false"
+          },
+          {
+            "kind": "receiver",
+            "name": "androidx.work.impl.background.systemalarm.ConstraintProxy$BatteryChargingProxy",
+            "exported": "false"
+          },
+          {
+            "kind": "receiver",
+            "name": "androidx.work.impl.background.systemalarm.ConstraintProxy$BatteryNotLowProxy",
+            "exported": "false"
+          },
+          {
+            "kind": "receiver",
+            "name": "androidx.work.impl.background.systemalarm.ConstraintProxy$StorageNotLowProxy",
+            "exported": "false"
+          },
+          {
+            "kind": "receiver",
+            "name": "androidx.work.impl.background.systemalarm.ConstraintProxy$NetworkStateProxy",
+            "exported": "false"
+          },
+          {
+            "kind": "receiver",
+            "name": "androidx.work.impl.background.systemalarm.RescheduleReceiver",
+            "exported": "false"
+          },
+          {
+            "kind": "receiver",
+            "name": "androidx.work.impl.background.systemalarm.ConstraintProxyUpdateReceiver",
+            "exported": "false"
+          },
+          {
+            "kind": "receiver",
+            "name": "androidx.work.impl.diagnostics.DiagnosticsReceiver",
+            "permission": "android.permission.DUMP",
+            "exported": "true"
+          },
+          {
+            "kind": "service",
+            "name": "androidx.room.MultiInstanceInvalidationService",
+            "exported": "false"
+          },
+          {
+            "kind": "activity",
+            "name": "com.google.android.gms.common.api.GoogleApiActivity",
+            "exported": "false"
+          },
+          {
+            "kind": "service",
+            "name": "androidx.health.services.client.VersionApiService",
+            "permission": "com.google.android.wearable.healthservices.permission.PASSIVE_DATA_BINDING",
+            "exported": "true"
+          },
+          {
+            "kind": "receiver",
+            "name": "androidx.profileinstaller.ProfileInstallReceiver",
+            "permission": "android.permission.DUMP",
+            "exported": "true"
+          }
+        ],
+        "debuggable": false,
+        "removed_distance_log_absent": true,
+        "passed": true
+      },
+      {
+        "apk": "phone/build/outputs/apk/release/phone-release-unsigned.apk",
+        "sha256": "127493c3f1fd59695c8a856a5623dbf19a1c390c719694187da6dceef8fa0faf",
+        "components": [
+          {
+            "kind": "activity",
+            "name": "dev.wilson.pacewatch.phone.AccountActivity",
+            "exported": "false"
+          },
+          {
+            "kind": "activity",
+            "name": "dev.wilson.pacewatch.phone.MainActivity",
+            "exported": "true"
+          },
+          {
+            "kind": "service",
+            "name": "dev.wilson.pacewatch.phone.platform.BackupListener",
+            "exported": "true"
+          },
+          {
+            "kind": "activity",
+            "name": "com.google.android.gms.common.api.GoogleApiActivity",
+            "exported": "false"
+          },
+          {
+            "kind": "provider",
+            "name": "androidx.startup.InitializationProvider",
+            "exported": "false"
+          },
+          {
+            "kind": "service",
+            "name": "androidx.work.impl.background.systemalarm.SystemAlarmService",
+            "exported": "false"
+          },
+          {
+            "kind": "service",
+            "name": "androidx.work.impl.background.systemjob.SystemJobService",
+            "permission": "android.permission.BIND_JOB_SERVICE",
+            "exported": "true"
+          },
+          {
+            "kind": "service",
+            "name": "androidx.work.impl.foreground.SystemForegroundService",
+            "exported": "false"
+          },
+          {
+            "kind": "receiver",
+            "name": "androidx.work.impl.utils.ForceStopRunnable$BroadcastReceiver",
+            "exported": "false"
+          },
+          {
+            "kind": "receiver",
+            "name": "androidx.work.impl.background.systemalarm.ConstraintProxy$BatteryChargingProxy",
+            "exported": "false"
+          },
+          {
+            "kind": "receiver",
+            "name": "androidx.work.impl.background.systemalarm.ConstraintProxy$BatteryNotLowProxy",
+            "exported": "false"
+          },
+          {
+            "kind": "receiver",
+            "name": "androidx.work.impl.background.systemalarm.ConstraintProxy$StorageNotLowProxy",
+            "exported": "false"
+          },
+          {
+            "kind": "receiver",
+            "name": "androidx.work.impl.background.systemalarm.ConstraintProxy$NetworkStateProxy",
+            "exported": "false"
+          },
+          {
+            "kind": "receiver",
+            "name": "androidx.work.impl.background.systemalarm.RescheduleReceiver",
+            "exported": "false"
+          },
+          {
+            "kind": "receiver",
+            "name": "androidx.work.impl.background.systemalarm.ConstraintProxyUpdateReceiver",
+            "exported": "false"
+          },
+          {
+            "kind": "receiver",
+            "name": "androidx.work.impl.diagnostics.DiagnosticsReceiver",
+            "permission": "android.permission.DUMP",
+            "exported": "true"
+          },
+          {
+            "kind": "service",
+            "name": "androidx.room.MultiInstanceInvalidationService",
+            "exported": "false"
+          },
+          {
+            "kind": "receiver",
+            "name": "androidx.profileinstaller.ProfileInstallReceiver",
+            "permission": "android.permission.DUMP",
+            "exported": "true"
+          }
+        ],
+        "debuggable": false,
+        "removed_distance_log_absent": true,
+        "passed": true
+      }
+    ]
+  },
+  "backupPolicy": {
+    "scope": "Compiled release manifests and XML configuration; no actual cloud restore or manufacturer device transfer tested.",
+    "artifacts": [
+      {
+        "apk": "app/build/outputs/apk/release/app-release.apk",
+        "sha256": "5fd8db85e86906f862ec462eebb476b0aa646aabc03be23d6afd473c493c4f6b",
+        "allowBackup": false,
+        "resource": "res/4j.xml",
+        "cloud_backup_excluded_domains": [
+          "database",
+          "device_database",
+          "device_file",
+          "device_root",
+          "device_sharedpref",
+          "external",
+          "file",
+          "root",
+          "sharedpref"
+        ],
+        "device_transfer_excluded_domains": [
+          "database",
+          "device_database",
+          "device_file",
+          "device_root",
+          "device_sharedpref",
+          "external",
+          "file",
+          "root",
+          "sharedpref"
+        ],
+        "passed": true
+      },
+      {
+        "apk": "phone/build/outputs/apk/release/phone-release-unsigned.apk",
+        "sha256": "127493c3f1fd59695c8a856a5623dbf19a1c390c719694187da6dceef8fa0faf",
+        "allowBackup": false,
+        "resource": "res/4j.xml",
+        "cloud_backup_excluded_domains": [
+          "database",
+          "device_database",
+          "device_file",
+          "device_root",
+          "device_sharedpref",
+          "external",
+          "file",
+          "root",
+          "sharedpref"
+        ],
+        "device_transfer_excluded_domains": [
+          "database",
+          "device_database",
+          "device_file",
+          "device_root",
+          "device_sharedpref",
+          "external",
+          "file",
+          "root",
+          "sharedpref"
+        ],
+        "passed": true
+      }
+    ]
+  },
+  "rawDirectory": "build/verification/service-permissions/1789258695790344800",
+  "builds": [
+    "Current optimized watch plus host build/lint:124 tasks,19 executed,105 up-to-date;2m46s",
+    "Package visibility correction:host build/lint72 tasks,18 executed,54 up-to-date;35s",
+    "Final test-only correction:47 tasks,6 executed,41 up-to-date;23s"
+  ],
+  "failures": [
+    "Host could not read Health Services permission metadata until a scoped package-visibility query was added",
+    "Exception wording did not contain the permission; removed wording assumption, retained SecurityException plus service/permission assertions and matching actions. Watch system log independently names all three required permissions."
+  ],
+  "limits": [
+    "No production security defect found",
+    "DUMP receiver permission metadata and denial to host verified; receivers were not sent live broadcasts",
+    "No legitimate notification/Health Services callback functionality claim",
+    "No comprehensive log-leak, private component rerun, optimized account lifecycle or final grade claim",
+    "Phone is non-debuggable but not minified; watch is R8 optimized"
+  ],
+  "testArtifacts": {
+    "release-probe/build/outputs/apk/debug/release-probe-debug.apk": "cecf534e770912f39e4224f4ace8dbcad7c3e0e209563a7d92f30719e1436ec6",
+    "release-probe/build/outputs/apk/androidTest/debug/release-probe-debug-androidTest.apk": "78bf45e868b14372b6bfec82b3b7059c10b80ffa2d5a9c996d8ce3a19a2eeafe"
+  },
+  "rawHashes": {
+    "artifacts.json": "f23d6823f4638b1624fa74d355402c2885ed2b5fe17d1d7e5133f7b5e0917ea2",
+    "callback-final.json": "78a11dfcf36964cc2670c43291869aa745c94ce079891141c4b2e7fc546e40a4",
+    "check_backup_policy.json": "8828d78b4d16df80cf9216c0ff9f4553011261d753efc982c72f0f597081b7f4",
+    "check_release_surfaces.json": "72f8ee1533453e58ed19db04d8a4ebd0c50f5a44431ae43282115f0fa9c73ce1",
+    "phone-denials.txt": "a9a838a88fcf387d725f26cc79dad18f959d159608011e71b57ea650e4cfb4de",
+    "phone-final.json": "1a98efee48c3a65c08e94b639ef120e9c01669f8cfbcbbcc1f5e0158b6daed87",
+    "phone-final.txt": "8b77705892f05f3d9d5e9483efb9f24094830578ccb05b89667b4ffeab892237",
+    "phone.json": "1a98efee48c3a65c08e94b639ef120e9c01669f8cfbcbbcc1f5e0158b6daed87",
+    "phone.txt": "f94891df5d953ab412e963ba1a0bbc5543614e016a2b567c3c2388f4994ea3dc",
+    "watch-denials.txt": "d809dcaf695a0d90980c22fd07492b45ee846c305c0f207722d20e6e730e4894",
+    "watch-final.json": "58215e60a7cc2cd5bf5545e3b444ebdc8fee79773474b5b5228e7018ad720f83",
+    "watch-final.txt": "e39dd27e484fe8d0082a4f7aea6e397b3e20a86add25e95fd622cb0168ec4da4",
+    "watch-message-assumption-failure.txt": "faae361a21d5406450c752ba1fe7eef6be48feb8f9d22c7c6b77e040c549ee8f",
+    "watch-visibility-failure.txt": "1f67def4ea1ea88b56dc001719bb3f749fcfd087ca4e5f315ec2d05abb6642ec",
+    "watch.txt": "1f67def4ea1ea88b56dc001719bb3f749fcfd087ca4e5f315ec2d05abb6642ec"
+  }
+}
