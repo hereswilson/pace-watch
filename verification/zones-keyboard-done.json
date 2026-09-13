@@ -1,0 +1,58 @@
+{
+  "passed": true,
+  "scope": "Optimized Wear emulator API37, 498px, 100% text; direct native keyboard taps",
+  "appSha256": "61322503dcbf9470ee5d334c63caced7afc4ea303391b4f053e1c91411b1522f",
+  "sourceFileSha256": "d51e542141328f79206c02b1c6aa0bbd801de86051a49d48229431a3cad91157",
+  "change": "Zone editor is single-line with explicit Done; saving remains a separate action",
+  "before": "Direct keyboard action inserted a newline and kept keyboard open",
+  "after": "Direct Done dismissed keyboard and retained exact draft; Save/reopen preserved values; Clear restored original unconfigured zones",
+  "correction": "Earlier adb input text failures did not reproduce direct keyboard input. The rejected candidate was retested with direct taps and passed. Earlier failed experiment remains historical, not evidence of a broken manual input connection.",
+  "build": "Retained exact optimized candidate: release build and lintVital passed in 3m 4s, 57 tasks / 12 executed",
+  "limits": [
+    "Normal text size only; enlarged correction flows remain open",
+    "No physical watch or complete keyboard/device matrix",
+    "No full-suite rerun for this isolated UI field change"
+  ],
+  "evidence": [
+    {
+      "path": "build/verification/zones-keyboard-regression/1789264277676883300/done.png",
+      "sha256": "bf2189a2a78ee6f1f0b4e8cdedf0a848b48c9a450c2c8db9607df61bd1f53f25"
+    },
+    {
+      "path": "build/verification/zones-keyboard-regression/1789264277676883300/done.xml",
+      "sha256": "e6340dfe90a66d16246e249c2776057e2e85ca7c4b59cb01a70800b00634bc82"
+    },
+    {
+      "path": "build/verification/zones-keyboard-regression/1789264277676883300/ime-after-done.txt",
+      "sha256": "76efd8696f00060f4dc659aeac2b1e04ee614c1ddf848d678ed449ab41a9b5a2"
+    },
+    {
+      "path": "build/verification/zones-keyboard-regression/1789264277676883300/numeric-keyboard.png",
+      "sha256": "3a89793a4ff98ce5dc3c61b070a079fd22a9c9171c0c9066fbdc7684647316ac"
+    },
+    {
+      "path": "build/verification/zones-keyboard-regression/1789264277676883300/numeric-keyboard.xml",
+      "sha256": "a1421eb36e263b274554cc3b4d4e92be6d7120312c05f0dd10d42280325b9ddc"
+    },
+    {
+      "path": "build/verification/zones-keyboard-regression/1789264277676883300/reopened.png",
+      "sha256": "92a84b1628cd358c19907b1a64a439315c07d6a2a9a52804f4094c5f2fd12f86"
+    },
+    {
+      "path": "build/verification/zones-keyboard-regression/1789264277676883300/reopened.xml",
+      "sha256": "f8e48d1e069e41280ab04848e3135a5ba0d7d6285f83d92a44b91f7efe03d29b"
+    },
+    {
+      "path": "build/verification/zones-keyboard-regression/1789264277676883300/result.json",
+      "sha256": "ee0d51c96c07bbbe8202b327fa791eb4980ed5b856a1edcf0053a66df08d2c14"
+    },
+    {
+      "path": "build/verification/zones-keyboard-regression/1789264277676883300/typed.png",
+      "sha256": "2c44b7c5390ab67661f00c3cb2814cead32a02159a3934c553b9a1b5de10aa37"
+    },
+    {
+      "path": "build/verification/zones-keyboard-regression/1789264277676883300/typed.xml",
+      "sha256": "e6340dfe90a66d16246e249c2776057e2e85ca7c4b59cb01a70800b00634bc82"
+    }
+  ]
+}
