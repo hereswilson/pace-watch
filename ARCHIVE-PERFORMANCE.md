@@ -25,3 +25,9 @@ Every repetition independently counted 21,600 JSON waypoints, 21,600 JSON heart 
 [Full observations, limits and APK identities](verification/archive-performance.json). These allocations describe total churn, not retained or peak heap. Existing streaming/paged paths meet this tested workload without a cache or concurrency change. `indexLegacy` still scans known identities when listing; passing at 10,001 rows does not prove constant-time behavior or performance at arbitrary catalog sizes. UI frames/readiness, cold storage, route preview and hardware remain open.
 
 Reproduce: build the release probe with `-PlocalReleaseProbe`, then run `tools/memory_probe.py --serial emulator-5554 --repeats 3`. Archive observations are nested under `archive` in each report. Only synthetic metadata is added, in the private fixture database that is deleted afterward.
+
+## Current optimized UI baseline
+
+The opt-in `LargeArchiveReleaseProbe` prepares 10,000 metadata entries and one six-hour route in the emulator's normal archive. Run its `prepareOrCleanArchive` method with `archivePhase=prepare` under the debug test APK, then install the same-signed optimized release without uninstalling. Run startup/navigation measurements there. Reinstall debug solely for `archivePhase=cleanup`, which removes the recorded fixture IDs, verifies original run IDs, and deletes the marker; restore the optimized release afterward. Preparation refuses an unfinished fixture. Do not run this on a physical device or during a recording.
+
+[Current evidence](verification/optimized-large-archive-baseline.json) verifies populated cold-process startup and actual route display, with checkpoint memory observations. This is separate from the historical timed archive API/export benchmark above; those current optimized budgets and peak-memory measurements remain unverified.

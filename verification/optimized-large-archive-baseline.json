@@ -1,0 +1,147 @@
+{
+  "sourceBaseline": "c1ffce2; production unchanged",
+  "rawDirectory": "build/verification/large-archive-release/1789259812255029100",
+  "artifact": {
+    "releaseSha256": "5fd8db85e86906f862ec462eebb476b0aa646aabc03be23d6afd473c493c4f6b"
+  },
+  "fixture": {
+    "additionalMetadataRows": 10000,
+    "routeGpsPoints": 21600,
+    "routeHeartSamples": 21600,
+    "durationMs": 21600000,
+    "originalRunCount": 66,
+    "preparation": "Domain RunSession/journal/database; debug setup only, not native Health Services replay or a performance measurement"
+  },
+  "startup": {
+    "serial": "emulator-5554",
+    "sdk": "37",
+    "product": "sdk_gwear_x86_64",
+    "screenSize": "Physical size: 498x498",
+    "screenDensity": "Physical density: 340",
+    "fontScale": "1.0",
+    "releaseApkSha256": "5fd8db85e86906f862ec462eebb476b0aa646aabc03be23d6afd473c493c4f6b",
+    "debuggable": false,
+    "metric": "cold-process initial display, force-stop then am start -W TotalTime",
+    "budgetsMs": {
+      "median": 1500,
+      "p90": 2500,
+      "maximum": 3000
+    },
+    "samplesMs": [
+      260,
+      227,
+      228,
+      257,
+      227,
+      234,
+      243,
+      231,
+      261,
+      256
+    ],
+    "fullyDrawnSamplesMs": [
+      271,
+      235,
+      233,
+      265,
+      241,
+      244,
+      262,
+      237,
+      269,
+      271
+    ],
+    "fullyDrawnBudgetsMs": {
+      "median": 1500,
+      "p90": 2500,
+      "maximum": 3000
+    },
+    "passed": true,
+    "observedMs": {
+      "median": 238.5,
+      "p90": 260,
+      "maximum": 261
+    },
+    "fullyDrawnObservedMs": {
+      "median": 253.0,
+      "p90": 271,
+      "maximum": 271
+    }
+  },
+  "ui": {
+    "pid": "15428",
+    "sameProcess": true,
+    "routeUsablePoints": 21600,
+    "scope": "UI functionality and checkpoint PSS/RSS only; no peak-memory or latency budget acceptance"
+  },
+  "routeScreenshotInspected": true,
+  "cleanup": {
+    "passed": true,
+    "originalRunIdsPreserved": true,
+    "optimizedReleaseRestoredAndHashVerified": true
+  },
+  "build": "55 tasks,7 executed,48 up-to-date;53s; formatting and debug test assembly passed",
+  "memoryCheckpoints": [
+    {
+      "screen": "ready",
+      "PSSKiB": 25800,
+      "RSSKiB": 148588,
+      "VmHWMKiB": 154652
+    },
+    {
+      "screen": "history",
+      "PSSKiB": 36655,
+      "RSSKiB": 161684,
+      "VmHWMKiB": 165120
+    },
+    {
+      "screen": "summary",
+      "PSSKiB": 36123,
+      "RSSKiB": 161440,
+      "VmHWMKiB": 165120
+    },
+    {
+      "screen": "route",
+      "PSSKiB": 36822,
+      "RSSKiB": 162452,
+      "VmHWMKiB": 199032
+    }
+  ],
+  "limits": [
+    "No timed archive API pages, export latency/allocation, peak PSS or active-run memory acceptance",
+    "Cold process only; OS storage cache not flushed",
+    "Single UI traversal; memory readings are diagnostics rather than a repeatable leak test",
+    "Metadata rows share a synthetic summary and do not each have a full recording",
+    "Route screenshot confirms trace and markers, not complete scroll/text/accessibility coverage",
+    "No production optimization needed based on these observations; P2 and grades unchanged"
+  ],
+  "testApkSha256": "da2c19cacb14142c6c3bb9a7ef0bfce00887b908d6c33fc18b5f0e80ae5a1ce1",
+  "rawHashes": {
+    "artifact.json": "9b20153d5c51a4ac8508fa580c18670a7e9a1d8fa577750ff7937d6559433ca8",
+    "cleanup.txt": "f8d2463aeb0e49154bd9f23e7ff17f6dbcc926c844cb8803451af59f975ee8f3",
+    "fixture.json": "058be7b0967a4ab069debac6d5e7735e6e81215129beda0e8b38dd36979fec82",
+    "history-meminfo.txt": "ea14cd88003d6b423f3f6cdc33c27de10e3d9f3217a2e860661a6e188935375f",
+    "history-nav-0.xml": "67450c69ecd2aa32ca8dc921bb9a50312e89dff6b149e6e7acf66bb1faf98abd",
+    "history-nav-1.xml": "d3d928341c4dcfe672954992671b9ff20d3c2f90495d5487d2748dce83efd207",
+    "history-nav-2.xml": "d82c70f6ce79ee9f8748dda4584f9a5882d514687d4c939d777dd35c5b96ec78",
+    "history-nav-3.xml": "48dee5d3d9d8ad43a1d663a2e7081662b7d0f5cda8739026b64e2db74d50eb06",
+    "history-status.txt": "7211ab3a354b367e7153347484eae3a9a3d340030529250ab6a3d3e99a0e0a53",
+    "history.xml": "a877a886919e9824a4d7c63759a2035a07d0bde14760f35452604ad0b0368d18",
+    "prepare.txt": "b890be45c877c3d186b4bb615610634a98d46f53c9e899ab302b75107c3c45b9",
+    "ready-meminfo.txt": "56b5b016c597a3c305985b9f9f3d9a07ff5119ac2fe23c0a2621dd6ff4384fd2",
+    "ready-status.txt": "4f4798ee38ea309b6574651e2481780dbd9ed7aaa5f79279b803e4e9576cf9e3",
+    "ready.xml": "67450c69ecd2aa32ca8dc921bb9a50312e89dff6b149e6e7acf66bb1faf98abd",
+    "route-meminfo.txt": "078e39708d751a1a8aa550ec46b2562d2620c9125d9d9640a2ea927787cf6134",
+    "route-nav-0.xml": "4a960f21e71995697d4782f543304dd281ed191926338caf1b89508abef5faf5",
+    "route-nav-1.xml": "b3eb22bd0904f23a0a6c6c00e6b618398661bc91bab1f842dd1b836d52412a2f",
+    "route-status.txt": "03a5098e43dd27ae36bf91dabb93d84751e050c04bc4f828b18187df3054eff5",
+    "route.png": "c131d28f27f44ae98e8898f2542234b39dff8688fdaa9c86d0f8fe7587d353dd",
+    "route.xml": "65680bed4806afc732eae2bd49b6a9c5d72fc5483de7dd6e70efa91b00d04157",
+    "startup-execution.txt": "bdb395e2e764a03510477bc1f587977062054aa9c82c1b8ad95006d927cddea9",
+    "summary-meminfo.txt": "993b4cbf8506e3025543b6b01653f97abb99beed4cea575b81da36b597efbeda",
+    "summary-nav-0.xml": "a877a886919e9824a4d7c63759a2035a07d0bde14760f35452604ad0b0368d18",
+    "summary-status.txt": "b3c1286b3bd9577e7dfdbf16e59ed73f583c1763fb1169f5c9a2c3e36bc13c18",
+    "summary.xml": "4a960f21e71995697d4782f543304dd281ed191926338caf1b89508abef5faf5",
+    "ui-result.json": "32955e56e311b3e11af184a4a0ff608bc605d590c8dd2470a7ee53f8fdaca851"
+  }
+}
