@@ -1,0 +1,108 @@
+{
+  "token": "19be7edf-80b8-41e6-aa75-89e5ef1ab83b",
+  "serial": "emulator-5558",
+  "passed": true,
+  "baselineSha256": "ea654d7a1f1085722e0878684772b9ca73d74cdb3b780c0dbbde155272523fee",
+  "candidateSha256": "19ca0dc53d08d57120bc63aaaec2211c75a29148daada79955ad9ff4fd6dd532",
+  "testSha256": "72d8924f643aae80a7261b9a984c09406f794c88e4161a3a20cca4146b881de2",
+  "phases": [
+    "prepare",
+    "verify"
+  ],
+  "module": "phone",
+  "limits": [
+    "Phone release is not minified",
+    "Existing cached JDK/SDK/dependencies; not clean prerequisite provisioning",
+    "Watch optimized release upgrade remains open",
+    "No physical device, live service, signing rotation, schema migration, installer power-loss, or production distribution key proof"
+  ],
+  "baselineVersion": 1,
+  "candidateVersion": 2,
+  "date": "2026-09-12",
+  "sourceAtVerification": "d3979ab95378b2c4febb5b0d5e24a62021dc6c6b",
+  "baselineSource": "d65881c",
+  "avd": "PaceReleaseUpgradePhone",
+  "api": 35,
+  "releaseProperties": {
+    "bothNonDebuggable": true,
+    "phoneMinified": false,
+    "sameLocalDebugSigningKey": true,
+    "candidateRunAsRejected": true
+  },
+  "assertions": [
+    "Encrypted account file hash unchanged across replacement",
+    "Account decrypts after update and fake renewal succeeds",
+    "Received backup remains listed with distance 5000m",
+    "Recording JSON hash unchanged",
+    "Synthetic account signed out after successful verification",
+    "Installed baseline and candidate APK hashes match supplied artifacts"
+  ],
+  "setupFailure": "Generated AVD image.sysdir.1 had redundant sdk prefix; startup failed before test. Corrected only new AVD image path.",
+  "provenance": {
+    "baselineSource": "d65881c",
+    "sourceFilesChecked": [
+      "phone/build.gradle.kts",
+      "phone/src/main/java/dev/wilson/pacewatch/phone/AccountActivity.kt",
+      "phone/src/main/java/dev/wilson/pacewatch/phone/MainActivity.kt",
+      "phone/src/main/java/dev/wilson/pacewatch/phone/data/PhoneAccountSender.kt",
+      "phone/src/main/java/dev/wilson/pacewatch/phone/data/PhoneAccountStore.kt",
+      "phone/src/main/java/dev/wilson/pacewatch/phone/data/PhoneStore.kt",
+      "phone/src/main/java/dev/wilson/pacewatch/phone/data/RunnaPasswordAuth.kt",
+      "phone/src/main/java/dev/wilson/pacewatch/phone/platform/BackupListener.kt",
+      "phone/src/main/java/dev/wilson/pacewatch/phone/presentation/PhoneAccountViewModel.kt",
+      "phone/src/main/java/dev/wilson/pacewatch/phone/presentation/PhoneViewModel.kt",
+      "backup/src/main/kotlin/dev/wilson/pacewatch/backup/AccountLinkWire.kt",
+      "backup/src/main/kotlin/dev/wilson/pacewatch/backup/BackupBundle.kt",
+      "core/src/main/kotlin/dev/wilson/pacewatch/contracts/Contracts.kt",
+      "core/src/main/kotlin/dev/wilson/pacewatch/contracts/Music.kt",
+      "core/src/main/kotlin/dev/wilson/pacewatch/contracts/PhoneAccount.kt",
+      "core/src/main/kotlin/dev/wilson/pacewatch/contracts/PhoneBackup.kt",
+      "core/src/main/kotlin/dev/wilson/pacewatch/domain/CuePolicy.kt",
+      "core/src/main/kotlin/dev/wilson/pacewatch/domain/CurrentPace.kt",
+      "core/src/main/kotlin/dev/wilson/pacewatch/domain/DistanceLaps.kt",
+      "core/src/main/kotlin/dev/wilson/pacewatch/domain/DistanceTracker.kt",
+      "core/src/main/kotlin/dev/wilson/pacewatch/domain/GpsStatus.kt",
+      "core/src/main/kotlin/dev/wilson/pacewatch/domain/RouteReducer.kt",
+      "core/src/main/kotlin/dev/wilson/pacewatch/domain/RunBiometrics.kt",
+      "core/src/main/kotlin/dev/wilson/pacewatch/domain/RunSession.kt",
+      "core/src/main/kotlin/dev/wilson/pacewatch/domain/SectionCountdown.kt",
+      "core/src/main/kotlin/dev/wilson/pacewatch/domain/WorkoutPlan.kt"
+    ],
+    "baselineSha256": "ea654d7a1f1085722e0878684772b9ca73d74cdb3b780c0dbbde155272523fee",
+    "unsignedZipEntriesPreserved": true
+  },
+  "rawEvidence": [
+    {
+      "path": "build/local-upgrade/phone-release-upgrade.json",
+      "sha256": "a2029e25c90d87f31f50e340cc7954825b8877dbdf664bcf444b61b1443c328e"
+    },
+    {
+      "path": "build/local-upgrade/phone-release-upgrade.log",
+      "sha256": "f9106cd33ead46ad8e56293091ca9b47292f465d5883570cef78706317433199"
+    },
+    {
+      "path": "build/local-upgrade/phone-release-provenance.json",
+      "sha256": "de000d6ab8113e819b2fd9d1af6a1b467e001473f673d9f01185da2b8638593b"
+    },
+    {
+      "path": "build/local-upgrade/baseline-release-badging.txt",
+      "sha256": "fe868b32b049156c76d13d35305ccc3621695d82efec721dedf99e7b2d68d631"
+    },
+    {
+      "path": "build/local-upgrade/candidate-release-badging.txt",
+      "sha256": "863993db91b8189a3c0b633930bb455184b5e4f600060d55b82b337d6d5e999a"
+    },
+    {
+      "path": "build/local-upgrade/candidate-release-package.txt",
+      "sha256": "8bf5eaca4c203a1f8d16a3550db6fa9c0f5fadfe1e9082ae2fce117e64a832bc"
+    },
+    {
+      "path": "build/local-upgrade/phone-emulator.stdout.log",
+      "sha256": "82a63ac7e402fccbed165edc257af1f0aab199e15141bdcc5ff3999e534b7b7a"
+    },
+    {
+      "path": "build/local-upgrade/phone-emulator-fixed.stdout.log",
+      "sha256": "937bc7410731274474d48761b4b678615532566adee26aafc1413bf2eb1215a4"
+    }
+  ]
+}

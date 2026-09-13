@@ -21,10 +21,16 @@ A failed prepare/verify intentionally retains its state for diagnosis. Do not bl
 
 ## Evidence limits
 
-These checks validate app data across actual Android package replacement on emulators. They do not prove installer power-loss behavior, migration between different Room schema versions, Samsung firmware updates, release-signing key management or physical transport behavior. Current schema-version migration is not applicable because no schema change exists. Earlier SQLite transaction-death tests complement this check but must not be represented as interruption of the Android installer. Release-build verification remains a separate open criterion.
+These checks validate app data across actual Android package replacement on emulators. They do not prove installer power-loss behavior, migration between different Room schema versions, Samsung firmware updates, release-signing key management or physical transport behavior. Current schema-version migration is not applicable because no schema change exists. Earlier SQLite transaction-death tests complement this check but must not be represented as interruption of the Android installer. Optimized watch release verification remains open; the phone release result below covers its scoped install-over contract.
 
 An initial probe attempt failed JUnit initialization because its Kotlin expression inferred a non-void return type. That test-harness failure was corrected with an explicit Unit return and is not app failure or passing upgrade evidence.
 
 ## Result
 
 Both higher-version replacements passed on emulator-5554 (watch) and emulator-5556 (phone). The separate prepare and verify phases passed with matching installed APK hashes; reports are [watch-upgrade.json](verification/watch-upgrade.json) and [phone-upgrade.json](verification/phone-upgrade.json). Baseline builds used an isolated Git archive of d65881c with the installed JDK/SDK and dependency caches. The full local gate passed (182 JVM results, formatting, architecture, coverage, both builds and lint), and ordinary Android suites passed 60 watch and 6 phone tests. Upgrade probes remain excluded from ordinary runs. No physical device or live service was used.
+
+## Phone release result, 2026-09-12
+
+A fresh API 35 phone emulator passes version 1 to version 2 replacement with non-debuggable release APKs, signed using the same local test key. The current instrumentation probe runs both phases against the installed production repositories. Account ciphertext and recording hashes survive; account decryption/fake renewal and the 5000m backup listing pass. Installed APK hashes match; Android rejects run-as on the final package. See [phone-release-upgrade.json](verification/phone-release-upgrade.json) for identities, source provenance and raw evidence.
+
+Use the phone command above with signed release APK paths on a fresh emulator; retain the candidate instrumentation APK. Sign copies of unsigned outputs and verify their original ZIP entries are unchanged. The phone release is not minified. Existing dependency caches were used, so this is not clean prerequisite provisioning. Do not apply this internal instrumentation approach to the optimized watch: its original internal release runner remains unsupported.
