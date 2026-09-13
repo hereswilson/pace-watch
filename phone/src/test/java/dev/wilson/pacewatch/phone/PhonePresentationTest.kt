@@ -49,6 +49,44 @@ class PhonePresentationTest {
     }
 
     @Test
+    fun restoredDocumentResultWaitsForInitialRefreshAndSavesExactlyOnce() {
+        val refresh = CompletableDeferred<Unit>()
+        val written = CompletableDeferred<Unit>()
+        val backup = PhoneBackup("id", "digest", "Run", 0, 0.0, 0)
+        var calls = 0
+        val vm =
+            PhoneViewModel(
+                object : PhoneBackupRepository {
+                    override suspend fun list(offset: Int): List<PhoneBackup> {
+                        refresh.await()
+                        return listOf(backup)
+                    }
+
+                    override suspend fun save(
+                        backup: PhoneBackup,
+                        format: BackupFormat,
+                        destination: String,
+                    ) {
+                        assertEquals("content://chosen-document", destination)
+                        calls++
+                        written.await()
+                    }
+                }
+            )
+        vm.refresh()
+        vm.save(backup, BackupFormat.TCX, "content://chosen-document")
+        vm.save(backup, BackupFormat.TCX, "content://chosen-document")
+        assertEquals(0, calls)
+        refresh.complete(Unit)
+        assertEquals("Restored document result must not be discarded by refresh", 1, calls)
+        assertTrue(vm.state.value.busy)
+        assertEquals(listOf(backup), vm.state.value.backups)
+        written.complete(Unit)
+        assertFalse(vm.state.value.busy)
+        assertTrue(vm.state.value.message.contains("Document saved"))
+    }
+
+    @Test
     fun failedDestinationDoesNotClaimSuccess() {
         val vm =
             PhoneViewModel(

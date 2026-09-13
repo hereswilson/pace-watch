@@ -1,0 +1,77 @@
+{
+  "releaseSha256": "19ca0dc53d08d57120bc63aaaec2211c75a29148daada79955ad9ff4fd6dd532",
+  "fixtureSha256": "91815e7de769310e2d62fa46501392a70d84223130d459b0a5e8e328aecafa2e",
+  "cases": [
+    {
+      "format": "tcx",
+      "oldPid": "9470",
+      "newPid": "9661",
+      "absentWhilePickerOpen": true,
+      "outputSha256": "dfaad89876b011fce43746815bf22f5be185e3c2a63f84b3f98514758df8c3ea",
+      "bytes": 227273,
+      "matchesFixture": true
+    },
+    {
+      "format": "zip",
+      "oldPid": "9661",
+      "newPid": "9841",
+      "absentWhilePickerOpen": true,
+      "outputSha256": "91815e7de769310e2d62fa46501392a70d84223130d459b0a5e8e328aecafa2e",
+      "bytes": 17407,
+      "matchesFixture": true
+    }
+  ],
+  "finalReleaseCancellation": true,
+  "rawDirectory": "build/verification/release-document-export/1789257969378203300",
+  "baseline": "b51a6ec; previous release d7b8aa9d83ecf411b3e86775d9e15b6cef80ba04590ef8b5259d00491c6a9db3",
+  "red": {
+    "native": "Kill background app while system picker open, then Save: zero-byte TCX and no success/error message on restored app",
+    "unit": "Restored document result must not be discarded by refresh expected 1 but was 0; 21 tests, 1 failure",
+    "driverFailure": "Initial Back assumed keyboard visible and cancelled picker; retained separately, retry omitted Back"
+  },
+  "fix": "Save waits for prior refresh instead of silently returning; separate saving guard retains duplicate suppression.",
+  "validation": {
+    "phoneJvmTests": 21,
+    "phoneJvmFailures": 0,
+    "releaseBuildAndLint": "passed; 80 tasks, 22 executed, 58 up-to-date; 1m16s",
+    "installedShaVerified": true,
+    "unsignedZipEntriesPreserved": true,
+    "runAs": "package not debuggable",
+    "device": "Phone API35 emulator; native DocumentsUI Downloads provider"
+  },
+  "limits": [
+    "No production account or private data; existing synthetic fixture",
+    "No cloud document provider or broader accessibility/visual acceptance claim",
+    "Automatic interruption during the write itself remains existing explicit incomplete-destination behavior",
+    "Security overall and other engineering categories remain open; no grade increase"
+  ],
+  "rawHashes": {
+    "cancelled.xml": "b03b1e358391e2a265e4e0005b32bdf4d780a45843c2e8e14fde48581743d443",
+    "final-cancel-picker.xml": "15338f658c812e6387d39e73b2dc1faa4544878f3739b2b57a39ecd0493d0d53",
+    "final-cancel-return.xml": "b03b1e358391e2a265e4e0005b32bdf4d780a45843c2e8e14fde48581743d443",
+    "final-cancel-start.xml": "f3d2fa774349c1d3c2ed7e5b180f89c425817592d8525ad1809dad5661d8d93c",
+    "final-result.json": "f588a3661aa5c8bdee15ce30e0066a2533fd227718f0ba600677266b9823790f",
+    "final-tcx-dead.xml": "65c363de466b2a3300b8793a02ba7e800bc313e881c2858ca0444a08adecad85",
+    "final-tcx-picker.xml": "61b18ac2ff9d42bf3d3231528d3fd448694f52f4d94529bdbf8d401437937d0f",
+    "final-tcx-renamed.xml": "65c363de466b2a3300b8793a02ba7e800bc313e881c2858ca0444a08adecad85",
+    "final-tcx-saved.xml": "f3d2fa774349c1d3c2ed7e5b180f89c425817592d8525ad1809dad5661d8d93c",
+    "final-tcx-start.xml": "30928330f23a624ca7357fa159f684458968c3958da8c6ea4a737cc5174a0b9a",
+    "final-zip-dead.xml": "01ef4e38e82c9304f8cb67f876890fade2ec0b05227d5ac1ad25e2c8f317b615",
+    "final-zip-picker.xml": "188cd500a4a48928f08709f1aa99e985ec3f2d230ec54bd4a5e30fad055279fe",
+    "final-zip-renamed.xml": "01ef4e38e82c9304f8cb67f876890fade2ec0b05227d5ac1ad25e2c8f317b615",
+    "final-zip-saved.xml": "f3d2fa774349c1d3c2ed7e5b180f89c425817592d8525ad1809dad5661d8d93c",
+    "final-zip-start.xml": "f3d2fa774349c1d3c2ed7e5b180f89c425817592d8525ad1809dad5661d8d93c",
+    "green-unit.xml": "e694004cea4a7cce71953a9c02cee7299b3c8e87aafd8a35867ffbe7422971f1",
+    "pace-security-final-1789257969378203300.tcx": "dfaad89876b011fce43746815bf22f5be185e3c2a63f84b3f98514758df8c3ea",
+    "picker-after-process-death.xml": "b2cb6a54fe439e9a7f3cda2aa52d7207a702f7f5cec4f0b559e41566f59c343b",
+    "picker-before-cancel.xml": "0e464129fe4a7c0b89e61d24da9a045f57e983aa7141745b5711709b000759f9",
+    "picker-renamed.xml": "b03b1e358391e2a265e4e0005b32bdf4d780a45843c2e8e14fde48581743d443",
+    "picker-tcx.xml": "0e464129fe4a7c0b89e61d24da9a045f57e983aa7141745b5711709b000759f9",
+    "red-empty.tcx": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "red-unit.xml": "971a90ae6dd65fce3bd84e876552cb45a6e39ba738b395c5fbc1169a8b94b2a5",
+    "retry-picker.xml": "1b6f6ba4e0834a4efa91d0a4f941d2fa78e2dc1155bd51ded1a89af504364c90",
+    "retry-renamed.xml": "b2cb6a54fe439e9a7f3cda2aa52d7207a702f7f5cec4f0b559e41566f59c343b",
+    "retry-start.xml": "b03b1e358391e2a265e4e0005b32bdf4d780a45843c2e8e14fde48581743d443",
+    "saved-after-process-death.xml": "30928330f23a624ca7357fa159f684458968c3958da8c6ea4a737cc5174a0b9a"
+  }
+}

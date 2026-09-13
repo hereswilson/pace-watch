@@ -17,6 +17,7 @@ class PhoneViewModel(private val repository: PhoneBackupRepository) : ViewModel(
     private val mutable = MutableStateFlow(PhoneState())
     val state = mutable.asStateFlow()
     private var job: Job? = null
+    private var saving = false
 
     fun refresh(more: Boolean = false) {
         if (job?.isActive == true) return
@@ -46,11 +47,15 @@ class PhoneViewModel(private val repository: PhoneBackupRepository) : ViewModel(
     }
 
     fun save(backup: PhoneBackup, format: BackupFormat, destination: String) {
-        if (job?.isActive == true) return
+        if (saving) return
+        saving = true
+        val previous = job
         job =
             viewModelScope.launch {
-                mutable.update { it.copy(busy = true, message = "Saving document...") }
                 try {
+                    // A restored picker result can arrive during the initial backup refresh.
+                    previous?.join()
+                    mutable.update { it.copy(busy = true, message = "Saving document...") }
                     repository.save(backup, format, destination)
                     notice("Document saved. Your phone backup is retained.")
                 } catch (e: CancellationException) {
@@ -60,6 +65,7 @@ class PhoneViewModel(private val repository: PhoneBackupRepository) : ViewModel(
                         "Could not finish saving. The destination may be incomplete; your phone backup is safe."
                     )
                 } finally {
+                    saving = false
                     mutable.update { it.copy(busy = false) }
                 }
             }
