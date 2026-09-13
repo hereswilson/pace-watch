@@ -53,3 +53,11 @@ adb -s emulator-5556 exec-out run-as dev.wilson.pacewatch.releaseprobe cat files
 ```
 
 The test binds the declared data-change service action and sends two valid empty DataHolder parcels using transaction 1 of the pinned Wearable 20.0.1 interface. It requires two explicit SDK rejection logs naming the host's non-shell UID, a distinct target UID, a remote Binder, and the same live target process afterward. This verifies rejection before callback posting; it does not prove legitimate backup delivery or all malformed/inherited transactions. Revalidate the parcel contract when updating the SDK. Current evidence and exact artifacts: [callback UID boundary](verification/callback-uid-boundary.json). The phone release is non-debuggable but is not configured for R8 minification; the optimized-watch qualification above does not apply to it.
+
+## Optimized watch sign-out fixture
+
+`AccountReleaseProbe` is opt-in under the existing `UpgradeProbe` exclusion. On a disposable Wear emulator with no account or active run, install the debug app/test APK and instrument `dev.wilson.pacewatch.AccountReleaseProbe` with `accountPhase=prepare`. This refuses an existing account/fixture and prepares only synthetic encrypted credentials using an intercepted verification response.
+
+Install the same-signed optimized release without uninstalling. Verify its installed SHA, then use Settings > Runna connection > Sign out and confirm. Reinstall debug without launching the activity and run the same probe with `accountPhase=verify`. Verification asserts the encrypted file and key are absent before attempting restored-ciphertext rejection, then removes the fixture. Restore the identified release afterward. Do not invoke normal account tests between these phases because they intentionally sign out.
+
+This establishes the optimized UI sign-out operation with subsequent native private-state verification; it does not prove live linking, optimized token renewal or account replacement. Exact evidence: [watch release sign-out](verification/watch-release-signout.json).

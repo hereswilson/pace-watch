@@ -1,0 +1,42 @@
+{
+  "releaseSha256": "5fd8db85e86906f862ec462eebb476b0aa646aabc03be23d6afd473c493c4f6b",
+  "prepared": true,
+  "verified": true,
+  "releaseRestored": true,
+  "testSha256": "bb6bcaff6859cb78dd40f23fdd811b963df2bb909fe64a0d49e1c2ec8808b69a",
+  "debugSha256": "a6d6037ac7440dcb37dfd505d19cd5d96f39be558a175a14e24345d233a52ca5",
+  "sourceBaseline": "9c47c64; production unchanged",
+  "rawDirectory": "build/verification/watch-release-account/1789259222996602200",
+  "steps": [
+    "Debug-only opt-in fixture refuses existing account, creates verified synthetic encrypted session and retains ciphertext",
+    "Install current optimized release without uninstalling; verify installed SHA",
+    "Native Settings > Runna connection shows saved session; Sign out > confirmation > Sign out reports completion",
+    "Reinstall same-signed debug APK without launching activity; instrumentation asserts credential file absent and Android Keystore alias absent before any cleanup",
+    "Restore retained ciphertext; uploadOwner rejects it; remove synthetic fixture and restore exact optimized release"
+  ],
+  "build": "73 tasks,7 executed,66 up-to-date;54s; debug app/test assembly and formatting passed",
+  "limits": [
+    "Synthetic verification interceptor used only for preparation; no live account or Wearable link",
+    "Release UI performs actual sign-out; private-state assertions run in subsequent debug instrumentation",
+    "Saved-session status alone does not demonstrate optimized decryption, replacement or refresh",
+    "No full visual/accessibility, full-suite, grade increase or overall S1 completion claim"
+  ],
+  "rawHashes": {
+    "confirm-0.xml": "9c9032667173ebd329af291c0f564562bd1f1cb978d6dab6a519591ad0726dcc",
+    "confirmation.xml": "9c9032667173ebd329af291c0f564562bd1f1cb978d6dab6a519591ad0726dcc",
+    "connected.xml": "01822b2968416c4538c58e99ae71522da7cce2e760c1a0727be8b59e8fdb0811",
+    "connection-0.xml": "bf203e1e79c6b782dfb5334f32e39db831abd3c516af1e397d4866f101f56d55",
+    "prepare.txt": "3bb96a1f89d8980dcd2aa4b94570327637d083843bcf5c0dc32ebdad71bb276c",
+    "result.json": "604dff05c9cc91ef98c3c08843efeb9849ad4500e03df23198f1313294607f4b",
+    "settings-0.xml": "67450c69ecd2aa32ca8dc921bb9a50312e89dff6b149e6e7acf66bb1faf98abd",
+    "settings-1.xml": "fedc471f6a460f4335bbb8d6475df260428004ff9708ce2c809639bd1c5eb8ed",
+    "settings-2.xml": "50ff05dcaf955d98f61e8c965a89cf0a6c33b8db8008bd1b0b910956f7af6ca3",
+    "settings-3.xml": "f52a8efd64ca701520c3d55d7ce73f0a15f4ecafd01078f9e05adecd2f5c4346",
+    "sign-out-0.xml": "01822b2968416c4538c58e99ae71522da7cce2e760c1a0727be8b59e8fdb0811",
+    "sign-out-1.xml": "96212f49511cf987992011a05ba3191e2fdd1488a14310032782634bd848b89a",
+    "signed-out.xml": "4b7130822cb30df498019b006c1f0346df4926824dabe7181b694b97ccc0c21a",
+    "start.xml": "67450c69ecd2aa32ca8dc921bb9a50312e89dff6b149e6e7acf66bb1faf98abd",
+    "state.json": "fd52c5d0723f721cb69931e7193b76b9c4993c26ce9fa7dfd4554bccae1a4f23",
+    "verify.txt": "27d594d4794f398043bfbc6f0baa957f75d35d61552c561f6e7ac72e77c7fa44"
+  }
+}
