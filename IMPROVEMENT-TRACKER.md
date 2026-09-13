@@ -2,11 +2,32 @@
 
 Baseline: current-code review of 6ee1e59, recorded in b661d60. Goal: satisfy the agreed local A+ criteria in each of the twelve categories. This tracker governs closure; grades remain in [LOCAL-SCORECARD.md](LOCAL-SCORECARD.md), findings in [CURRENT-CODE-REVIEW.md](CURRENT-CODE-REVIEW.md), and individual UI cases in [UI-STATE-INVENTORY.md](UI-STATE-INVENTORY.md).
 
-## Workflow and status
+## Bounded execution policy (user correction, 2026-09-12)
 
-For each item: define observable acceptance -> capture a failing test or measurement -> make the smallest appropriate change -> run targeted checks -> run broader checks when shared contracts/release behavior warrant them -> retain source/APK evidence -> reassess affected grades. A code change alone is not completion.
+The twelve-category acceptance criteria below remain intact. A+ is a final assessment, not permission for unlimited investigation. This policy supersedes the earlier unbounded execution order. The app goal is paused at this checkpoint; these document changes do not resume the scheduler.
 
-Statuses: pending; in progress; implemented (acceptance still pending); locally verified; waiting for live service; deferred physical validation. Record failures as well as passes. No percentages or aggregate A+ grade. Do not expand this finite engineering scope with optional backlog features.
+- One active item at a time. Before tools, state the observable user problem or missing acceptance, the existing evidence, one hypothesis, the smallest discriminating check, and the stop condition. Prefer an existing check or direct interaction before building new test infrastructure.
+- Maximum 30 elapsed minutes per work batch, including builds/waits. Maximum 20 minutes or two hypotheses per investigation, whichever comes first. A build still running at the boundary is a verified wait: retain its handle and report it; do not restart it or begin another investigation. Settling that existing process is allowed; it does not renew the batch.
+- Two inconclusive experiments stop the investigation. Record what was ruled out, the precise remaining uncertainty and what new evidence would justify returning. Move no acceptance criterion to passed merely to stay within budget.
+- Automatic goal continuations do not reset these limits. After the batch checkpoint, another batch requires the user's instruction to continue. Never mark the overall goal complete or blocked merely because a time limit was reached.
+- Prioritize data loss, incorrect recording/guidance, broken primary flows and security defects. Then close material verification gaps. Cosmetic expansion and exhaustive matrices wait until that queue is clear; their original obligations remain open.
+- Use failing behavior or measurements before fixes. If automation and the screen disagree, test direct native interaction within the first two experiments. Do not infer an app defect from an input-driver or screenshot failure.
+- Use targeted checks for isolated changes; broaden only for affected shared contracts, new failures, or the final milestone. Reuse evidence that still applies. Do not rerun a full suite solely for a document change or a grade discussion.
+- One coherent evidence record per issue, including failed hypotheses. Update its result and limits; avoid a new report/commit for each inconclusive attempt. Preserve raw evidence locally. No bookkeeping-only commit counts as a fixed defect.
+- End each batch with elapsed time, defects fixed, acceptance items closed, still-open blockers, tests actually run, and the proposed next item. Explicitly say when no app defect was fixed. Reassess grades once at a decision checkpoint, not after every narrow test.
+
+For each item: observable acceptance -> failing check if needed -> smallest appropriate fix -> targeted verification -> retain relevant evidence -> close only that contract. Statuses: pending; in progress; implemented (acceptance pending); locally verified; waiting for live service; deferred physical validation. No aggregate percentage, grade inflation, optional features or publishing.
+
+## Next work batches
+
+| Priority | Bounded outcome | Stop / decision |
+|---|---|---|
+| 1 | Reconcile the U2 failed finish/save/retry primary flow against existing R1 evidence. Run one missing native journey only if needed; fix a reproduced defect. | 30-minute batch; report exactly which primary-flow acceptance is now closed or still missing. Do not start another layout matrix. |
+| 2 | S1 optimized watch account replacement/refresh: choose one supported path and verify its contract. | 20-minute investigation / two hypotheses. If the release harness blocks it, retain that dependency rather than developing another harness indefinitely. |
+| 3 | D1 optimized watch install-over preservation using existing release/fixture capabilities. | Same limits; existing phone upgrade and fresh-cache/SDK builds are reused. Fresh OS/JDK installation remains an explicit limitation. |
+| Parked investigation | P1 frame discrepancy has many observations but no demonstrated cause. | Re-enter only with a specific experiment that distinguishes app work from emulator/presentation timing. No additional equivalent traced/untraced repetitions. Failure remains open. |
+| Later acceptance | Remaining P2 workloads and U2 inventory cases, then G1 category reassessment. | Process one contract per bounded batch after higher-impact items; preserve original budgets and outstanding criteria. |
+| External dependency | I1 live Runna and H1 physical Samsung. | No synthetic test substitutes for live results. Physical validation stays deferred. |
 
 | ID | Phase / item | Status | Completion criteria | Evidence / next action |
 |---|---|---|---|---|
@@ -30,20 +51,9 @@ Statuses: pending; in progress; implemented (acceptance still pending); locally 
 
 ## Current work checkpoint
 
-Locally verified items: R1a-R1d recording recovery, T1 external optimized-release harness, T2 visibility checks, U1 scoped phone feedback, M1 measurement policy and C1 scoped emulator compatibility. Each status applies only to its linked acceptance contract. Category grades remain at the recorded review baseline until G1 reassessment.
+Paused after the user's execution-policy correction. No fresh engineering batch started. The previously tested keyboard change is finalized in d40e72b: direct native taps, Done, Save/reopen and Clear/restoration pass at 100% on the optimized Wear emulator. The earlier synthetic text-injection failures were misleading; enlarged correction variants remain open. See verification/zones-keyboard-done.json.
 
-D1 phone release upgrade now passes on the fresh API 35 emulator: both fixture phases, installed artifact identities, retained account ciphertext, renewed synthetic identity and unchanged backup recording bytes. The phone release is not minified. Fresh-cache full verification and an isolated-SDK build also pass ([evidence](verification/fresh-cache-build.json)). Next address the optimized watch install-over path and reconcile the remaining provisioning limits: existing JDK, SDK command-line tool and license acceptance were reused.
-
-Remaining work proceeds by acceptance item:
-
-1. P1: reproduce and resolve untraced active-run frame failures; traced passes do not close the unchanged budget.
-2. P2: complete repeated archive offsets, export, cold IO and peak-memory evidence. Current UI pages advance by 50, so UI navigation cannot directly exercise the agreed offset 9951; do not silently substitute a nearby offset.
-3. U2: close the finite UI-state inventory, including remaining error, recovery and accessibility cases.
-4. S1: finish optimized watch account replacement/refresh and reconcile final security/export evidence.
-5. D1: finish both supported release upgrades and clean-prerequisite checks.
-6. G1: run appropriate final gates on identified artifacts and reassess all twelve categories against the same rubric.
-
-Independent items may proceed when another investigation stalls; retain its failure and next action. I1 awaits private live-service interaction. H1 physical Samsung validation remains deferred. Optional backlog features are outside this improvement pass.
+Completed local contracts remain R1a-R1d, T1/T2, U1, M1 and C1 within their linked scope. Phone release upgrade, fresh-cache full verification (233 JVM tests), isolated SDK builds, and several security/export checks add evidence without closing their whole categories. P1/P2, remaining U2/S1/D1, I1 and G1 remain open. No category has been newly graded A+. Resume with priority 1 above only when requested.
 
 ## Execution log
 
@@ -126,3 +136,5 @@ Independent items may proceed when another investigation stalls; retain its fail
 - U2 zones investigation: optimized release empty submission shows readable error and Save/Clear/Cancel across inspected 200% scroll positions. Valid correction is not accepted: first driver required full enlarged-field visibility, second assumed Back only dismisses the keyboard; actual Back returns to Settings. Focus and entered native full-screen keyboard text captured, but normal commit remains unresolved. Original unconfigured zones and font restored, installed release hash verified. No production fix or grade increase. Evidence: verification/zones-enlarged-investigation.json.
 
 - U2 keyboard candidate rejected: original editor advertises unspecified multiline IME action. A single-line/Done candidate builds as optimized release but the same synthetic-key-event commit test still leaves the draft empty. The candidate is reverted, with original release restored. This does not establish that manual keyboard input fails; next use actual native keyboard taps to distinguish automation from input-connection/lifecycle behavior. No production fix or grade increase. Evidence: verification/zones-keyboard-candidate.json.
+
+- Execution correction: finalized the already-tested keyboard fix and replaced unbounded continuation with 30-minute batches, 20-minute/two-hypothesis investigation limits, explicit stopping/reporting rules and a ranked next-work queue. Prior acceptance criteria and unresolved failures remain intact. Goal stays paused; no new investigation or full-suite rerun was started.
