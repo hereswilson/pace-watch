@@ -1,0 +1,121 @@
+{
+  "source": "d4cdd2b14c6eb6badc6236a88a7c50fc6e9443c0",
+  "scope": "Fresh local clone, initially empty Gradle user home, current machine JDK/SDK",
+  "passed": true,
+  "gradleTasks": {
+    "executed": 116,
+    "total": 116
+  },
+  "gradleDuration": "10m 8s",
+  "jvm": {
+    "core": {
+      "tests": 24,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "backup": {
+      "tests": 11,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "app": {
+      "tests": 177,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "phone": {
+      "tests": 21,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  },
+  "toolTests": 4,
+  "repositoryGuardFiles": 382,
+  "checks": [
+    "Pinned Gradle downloaded through wrapper into initially empty cache",
+    "No local.properties or generated build outputs copied into clone",
+    "Both debug APKs built",
+    "Formatting, architecture tests, coverage report checks and Android lint passed"
+  ],
+  "isolatedSdk": {
+    "installed": true,
+    "packages": [
+      "platforms;android-35 (revision 2)",
+      "build-tools;35.0.0",
+      "platform-tools (37.0.1)"
+    ],
+    "buildAcceptance": "Passed both debug APK builds from another fresh checkout; 73 of 73 tasks executed in 2m 22s",
+    "reused": [
+      "Existing SDK command-line tool",
+      "Previously accepted SDK licenses",
+      "Existing JDK 17.0.20.1"
+    ],
+    "source": "d4cdd2b14c6eb6badc6236a88a7c50fc6e9443c0",
+    "cache": "Reused the Gradle cache populated by the preceding fresh-cache verification; no build outputs copied"
+  },
+  "limitations": [
+    "No clean operating-system/JDK/CLI installation",
+    "Existing Android SDK used for this full verify run",
+    "No release, emulator, physical-watch, hosted CI or live-service acceptance",
+    "Gradle download initially stalled, then completed without restart or cache substitution",
+    "SDK CLI deprecation and SDK XML compatibility warnings retained"
+  ],
+  "evidence": [
+    {
+      "path": "build/verification/fresh-build/1789262019760/verify.log",
+      "sha256": "102336e2ca13f9b21a56bb35cb4113903bfe6eb88cb88fe476bc7e49661ed294"
+    },
+    {
+      "path": "build/verification/fresh-build/1789262019760/sdk-install.log",
+      "sha256": "0c0100fcf3f88efc6e4deda77615d6c5ab56eb6e77c0ac5b5f1a36136ffb6492"
+    },
+    {
+      "path": "build/verification/fresh-build/1789262019760/source/build/verification/tests.json",
+      "sha256": "2a291702f9b3e753fea793be5e29303565360133c514ac90c5d324c4f4177185"
+    },
+    {
+      "path": "build/verification/fresh-build/1789262019760/source/app/build/outputs/apk/debug/app-debug.apk",
+      "sha256": "20017ec7b55ffc174b47e4880aaa9af99523caa7d070f3f745cfcff5c527a0ba"
+    },
+    {
+      "path": "build/verification/fresh-build/1789262019760/source/phone/build/outputs/apk/debug/phone-debug.apk",
+      "sha256": "b27afb901bf60e4621f6bc7703357dce316d032e7c287632dd5cd190af009751"
+    },
+    {
+      "path": "build/verification/fresh-build/1789262019760/source/app/build/reports/lint-results-debug.xml",
+      "sha256": "510702b741b7e6a8026e07c3e49c7be25b68316766feec24b20dd8805bbec564"
+    },
+    {
+      "path": "build/verification/fresh-build/1789262019760/source/phone/build/reports/lint-results-debug.xml",
+      "sha256": "582eea109608ed4433eacf88acb6f9a0b66c0f324b9cfc079d7351849050c8bb"
+    },
+    {
+      "path": "build/verification/fresh-build/1789262019760/isolated-sdk-build.log",
+      "sha256": "a9871baac227c6c3e3346cdaf8d1d00e119f3e84f128e4395d97d29ad78357d0"
+    },
+    {
+      "path": "build/verification/fresh-build/1789262019760/isolated-sdk-source/app/build/outputs/apk/debug/app-debug.apk",
+      "sha256": "20017ec7b55ffc174b47e4880aaa9af99523caa7d070f3f745cfcff5c527a0ba"
+    },
+    {
+      "path": "build/verification/fresh-build/1789262019760/isolated-sdk-source/phone/build/outputs/apk/debug/phone-debug.apk",
+      "sha256": "b27afb901bf60e4621f6bc7703357dce316d032e7c287632dd5cd190af009751"
+    },
+    {
+      "path": "build/verification/fresh-build/1789262019760/android-sdk/platform-tools/source.properties",
+      "sha256": "2dccd788c0234d8cf7f7457377e57f57527a86a629c6ed54feb8af0f549dac38"
+    },
+    {
+      "path": "build/verification/fresh-build/1789262019760/android-sdk/build-tools/35.0.0/source.properties",
+      "sha256": "084847d70abc41284feee7ea717e7c92eab0d1be05f048c27445a359cfe109d8"
+    },
+    {
+      "path": "build/verification/fresh-build/1789262019760/android-sdk/platforms/android-35/source.properties",
+      "sha256": "2c3764446f335ad2cc44383a0360fe247620b7c774ec100d5087771ac8ed3b28"
+    }
+  ]
+}
