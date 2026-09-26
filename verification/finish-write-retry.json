@@ -1,0 +1,95 @@
+{
+  "passed": true,
+  "sourceBase": "9df6aa88416082fc9f11b9a23c21a46fb24ce02e",
+  "scope": "Ordinary Finish & save SQLite sealing failure, retained recording, plain-language error and actual UI retry. API37 Wear emulator, debug app, 100% font; no physical watch or live Runna.",
+  "defect": "Ordinary finish exposed the raw SQLite exception after a failed write. Local recovery already used a readable save-failure message.",
+  "fix": "Reuse the local save-failure message when finish encounters a storage failure; preserve the existing unsaved-data warning and retry path.",
+  "trophy": {
+    "boundary": "Real RunService, Health Services emulator exercise, Room transaction, archive and production UI. Only SQLite sealing is fault-injected for the synthetic run.",
+    "oracle": "Fixed expected human-readable message and saved/recording states; same run identity and nondecreasing committed samples/distance; explicit JUnit pass required.",
+    "reused": "Existing R1 sensor-outage recovery, journal conservation and transaction/export tests remain separate evidence; no repeated outage/layout matrix."
+  },
+  "meaningfulRed": {
+    "log": "build/verification/finish-write-retry/before.txt",
+    "failure": "JUnit ComparisonFailure: raw SQLITE_CONSTRAINT_TRIGGER instead of readable save guidance; recording retention assertions passed first.",
+    "finalTestAdjustment": "The final expected message also pins the existing unsaved-data suffix; the raw SQLite error remains rejected.",
+    "artifacts": {
+      "app/build/outputs/apk/debug/app-debug.apk": "5ebe4053820e29ea04c08584aa99af1f4a53f1f5fe75951ab3cf1402a4c5ddb3",
+      "app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk": "1f36880740afa1ec828417b63091e58bb85446234261c6fb6b336fc5f90ab996"
+    }
+  },
+  "native": {
+    "passed": true,
+    "sameRecordingPreserved": true,
+    "cancelPreservesRun": true,
+    "plainLanguageError": true,
+    "retryThroughUi": true,
+    "nativeExerciseStopped": true
+  },
+  "visualReview": "Inspected finish-write-error.png: STOPPED, complete readable error and unsaved-data warning, distance/time, and Finish & save action at 498x498/340dpi/font 1.0. Actual retry taps succeed.",
+  "validation": {
+    "command": "build.ps1 -Tasks spotlessApply,verify,:app:assembleDebugAndroidTest; python tools/report_tests.py; python -m unittest discover -s tools -p test_*.py; python tools/platform_probe.py --serial emulator-5554 --mode finish-write",
+    "build": "Passed in 3m20s; 144 tasks, 36 executed, 108 up-to-date; both debug builds/lint, formatting, architecture, JVM and coverage checks.",
+    "jvm": {
+      "core": {
+        "tests": 24,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "backup": {
+        "tests": 11,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "app": {
+        "tests": 177,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "phone": {
+        "tests": 21,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    },
+    "freshJvmTests": 177,
+    "reusedJvmTests": 56,
+    "freshToolingTests": 5,
+    "nativeTests": 1,
+    "nativeSeconds": 23.241
+  },
+  "artifacts": {
+    "testedInstalledApks": {
+      "dev.wilson.pacewatch": "619bf7dfe6e76379799f987ee65e28ea664eac0f347ff99109e8d0c627e0d10d",
+      "dev.wilson.pacewatch.test": "02ddda3c3b1cac125fe8d557a01f33ec2861a53b524666227870fbd9315570a8"
+    },
+    "restoredOriginalAppSha256": "61322503dcbf9470ee5d334c63caced7afc4ea303391b4f053e1c91411b1522f",
+    "api": "37",
+    "fontScale": "1.0",
+    "screen": "Physical size: 498x498",
+    "density": "Physical density: 340"
+  },
+  "sourceSha256": {
+    "app/src/main/java/dev/wilson/pacewatch/platform/RunService.kt": "5e11d9244d98a3338a568ad0960aeeabcd30acba6743ff6e90458a2a18772bad",
+    "app/src/androidTest/java/dev/wilson/pacewatch/PlatformFlowProbe.kt": "4c47a012dc271479d13730eedc9f73ba4dcb544b112f4c19a0e31236a5c757db",
+    "tools/platform_probe.py": "196d3462c4b92400d0373184c7c54a9db1f0c062ed0e9dba1ed5456668bd5ceb"
+  },
+  "evidenceSha256": {
+    "build/verification/finish-write-retry/before.txt": "306b0c8045e440bf2f6aaddbc20d8d9823cac3b7bd9ccc62f8cd158f1c4f20ce",
+    "build/verification/finish-write-retry/finish-write-retry.txt": "3b172f43e35726f59c5ebf6629638bb3571b63fcd9c4367d37a8fb9e90e0c9fe",
+    "build/verification/finish-write-retry/finish-write-retry.json": "8febe2d0876096b273af6039c463dcf3d84e7187520d217b3c6f8b7f6e56c607",
+    "build/verification/finish-write-retry/finish-write-error.png": "56043bbfbc1ea7f7d2c4caf39af93ff9e49c94d21c46c2a36eb6e7b5a6984e48",
+    "build/verification/finish-write-retry/build.txt": "27f76347045e48112d577e2e9f316e878ee9dfa253f9c604c1269d6531f5e3a9"
+  },
+  "limits": [
+    "No new optimized-release or full Android suite run.",
+    "No enlarged ordinary-finish error layout, busy-state variants, arbitrary storage exhaustion, or process-death claim.",
+    "No performance, security, delivery, live-service or category-grade closure.",
+    "Original emulator app restored and no recorder service remains; test fixture removes its trigger/run and restores the plan."
+  ],
+  "elapsedMinutesApproximate": 16
+}

@@ -599,7 +599,7 @@ class RunService : Service() {
                 throw e
             } catch (e: Exception) {
                 status =
-                    if (action == "save_local")
+                    if (action == "save_local" || (action == "finish" && persistence.storageFailed))
                         "Could not save locally. Your data is retained; try again."
                     else e.message ?: "Action failed; recording retained"
                 if (action in setOf("pause", "resume", "finish", "discard", "save_local")) {

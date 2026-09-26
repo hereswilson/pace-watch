@@ -661,6 +661,98 @@ class PlatformFlowProbe {
                         ?.pointCount
                         ?.let { count -> count > 0 } == true
                 }
+                if (it == "save-write") {
+                    val id = requireNotNull(runId)
+                    File(context.filesDir, "platform-probe").mkdirs()
+                    val database = ArchiveProvider.get(context).database
+                    val before = requireNotNull(database.recordings().run(id))
+                    java.util.UUID.fromString(id)
+                    tap("Pause")
+                    waitFor("Paused before failed finish") { live.paused && !live.busy }
+                    // Reject only sealing this synthetic run; ordinary checkpoints still work.
+                    database.openHelper.writableDatabase.execSQL(
+                        "CREATE TRIGGER pace_finish_probe BEFORE UPDATE ON recorded_runs WHEN OLD.id = '$id' AND NEW.state = 'ready' BEGIN SELECT RAISE(ABORT, 'Synthetic finish write failure'); END"
+                    )
+                    var triggerCreated = true
+                    try {
+                        tap("Finish & save")
+                        tap("Cancel")
+                        assertFalse(live.ended)
+                        assertEquals(id, live.id)
+                        tap("Finish & save")
+                        tap("Save")
+                        waitFor("Failed finish releases controls") {
+                            live.id == id && live.ended && live.storageFailed && !live.busy
+                        }
+                        val retained = requireNotNull(database.recordings().run(id))
+                        assertEquals("recording", retained.state)
+                        assertTrue(retained.pointCount >= before.pointCount)
+                        assertTrue(retained.distance >= before.distance)
+                        assertNull(live.savedId)
+                        assertTrue(live.paused)
+                        assertEquals(
+                            "Could not save locally. Your data is retained; try again.\n" +
+                                "Storage error: recent data is not saved",
+                            live.status,
+                        )
+                        waitFor("Stopped error UI") {
+                            nodes().any { it.text?.toString() == "STOPPED" }
+                        }
+                        assertFalse(nodes().any { it.text?.toString() == "Resume" })
+                        val bitmap = requireNotNull(automation.takeScreenshot())
+                        File(context.filesDir, "platform-probe/finish-write-error.png")
+                            .outputStream()
+                            .use {
+                                bitmap.compress(android.graphics.Bitmap.CompressFormat.PNG, 100, it)
+                            }
+                        bitmap.recycle()
+                        database.openHelper.writableDatabase.execSQL(
+                            "DROP TRIGGER pace_finish_probe"
+                        )
+                        triggerCreated = false
+                        tap("Finish & save")
+                        tap("Save")
+                        waitFor("Retry durably saves the same run") {
+                            live.id == null && live.savedId == id
+                        }
+                        val saved = requireNotNull(database.recordings().run(id))
+                        assertEquals("saved", saved.state)
+                        assertTrue(saved.pointCount >= retained.pointCount)
+                        assertTrue(saved.distance >= retained.distance)
+                        assertFalse(
+                            JSONObject(saved.biometrics).optBoolean("sensorStopUnconfirmed")
+                        )
+                        waitFor("Saved summary after retry") {
+                            nodes().any { it.text?.toString() == "SAVED ON WATCH" }
+                        }
+                        assertEquals(
+                            androidx.health.services.client.data.ExerciseTrackedStatus
+                                .NO_EXERCISE_IN_PROGRESS,
+                            HealthServices.getClient(context)
+                                .exerciseClient
+                                .getCurrentExerciseInfoAsync()
+                                .get(5, TimeUnit.SECONDS)
+                                .exerciseTrackedStatus,
+                        )
+                        File(context.filesDir, "platform-probe/finish-write-retry.json")
+                            .writeText(
+                                JSONObject()
+                                    .put("passed", true)
+                                    .put("sameRecordingPreserved", true)
+                                    .put("cancelPreservesRun", true)
+                                    .put("plainLanguageError", true)
+                                    .put("retryThroughUi", true)
+                                    .put("nativeExerciseStopped", true)
+                                    .toString()
+                            )
+                    } finally {
+                        if (triggerCreated)
+                            database.openHelper.writableDatabase.execSQL(
+                                "DROP TRIGGER pace_finish_probe"
+                            )
+                    }
+                    return
+                }
                 if (it == "outage") {
                     fun capture(name: String, pages: Boolean = true) {
                         val metrics = context.resources.displayMetrics

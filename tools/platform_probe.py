@@ -14,7 +14,7 @@ import uuid
 root = Path(__file__).resolve().parents[1]
 parser = argparse.ArgumentParser()
 parser.add_argument('--serial', required=True)
-parser.add_argument('--mode', choices=['workout', 'api30', 'pressure', 'rejection', 'lost-response', 'stalled-response', 'stalled-request', 'hidden-completion', 'distance-goal', 'sustained-outage', 'preparation-failure', 'start-failure', 'matrix', 'permissions', 'capabilities', 'design'], required=True)
+parser.add_argument('--mode', choices=['workout', 'api30', 'pressure', 'rejection', 'lost-response', 'stalled-response', 'stalled-request', 'hidden-completion', 'distance-goal', 'sustained-outage', 'finish-write', 'preparation-failure', 'start-failure', 'matrix', 'permissions', 'capabilities', 'design'], required=True)
 args = parser.parse_args()
 adb = os.environ.get('ADB') or shutil.which('adb')
 if not adb: raise SystemExit('Set ADB or put adb on PATH')
@@ -62,6 +62,10 @@ elif args.mode == 'start-failure':
         instrument('rejectedOrUnconfirmedStartRemainsRecoverable', test_class='StartFailureProbe',
                    loseResponse=lost, matrixLabel='start-'+label)
         fetch('start-'+label+'.json')
+elif args.mode == 'finish-write':
+    instrument('realWorkoutSurvivesAmbientBackgroundAndRecreation', pressureAction='save-write', matrixLabel='finish-write-retry')
+    fetch('finish-write-retry.json')
+    fetch('finish-write-error.png')
 elif args.mode == 'sustained-outage':
     instrument('realWorkoutSurvivesAmbientBackgroundAndRecreation', pressureAction='outage', matrixLabel='sustained-outage')
     fetch('sustained-outage.json')
