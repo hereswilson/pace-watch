@@ -1,0 +1,193 @@
+{
+  "batch": "B02",
+  "date": "2026-09-26",
+  "sourceBaseline": "7610782",
+  "startedUtc": "2026-09-26 10:18:41 UTC",
+  "scope": "Version-1 non-debuggable watch release to version-2 R8 optimized release on a fresh Wear API37 emulator, font 1.0; subsequent debug private inspection",
+  "scenarios": [
+    "B02.1",
+    "B02.2",
+    "B02.3"
+  ],
+  "scopedContractsVerified": true,
+  "applicationDefectsFixed": 0,
+  "outcome": "Actual direct release install-over preserves public history/settings/recovery and subsequently inspected storage/account/uncertain-upload state. No production code change was necessary.",
+  "baseline": {
+    "source": "d65881c",
+    "verifiedProductionAndBuildInputs": 61,
+    "sourceEvidence": "build\\verification\\watch-release-upgrade\\baseline-source.json",
+    "minified": false,
+    "preparation": "Existing opt-in WatchUpgradeProbe copied into isolated old source as test-only fixture. Old production/build files matched Git byte-for-byte; old release and its AndroidTest built successfully.",
+    "unsignedZipEntriesUnchanged": true
+  },
+  "artifacts": [
+    {
+      "path": "build\\verification\\watch-release-upgrade\\baseline-v1-release.apk",
+      "sha256": "0130dbb8921f158118733dcfc062c4a0e3ea564b718edc0cdcfc1aeb3d56949d",
+      "package": "package: name='dev.wilson.pacewatch' versionCode='1' versionName='0.1' platformBuildVersionName='15' platformBuildVersionCode='35' compileSdkVersion='35' compileSdkVersionCodename='15'",
+      "debuggable": false,
+      "signerSha256": "9f96585c0ec8446a68609ba6bcaca9ce0dcf182ea6a907febbdb9e443cec51a7"
+    },
+    {
+      "path": "app\\build\\outputs\\apk\\release\\app-release.apk",
+      "sha256": "ed301ad36062f3af9fde100c66a796eb15272f048395ab3570845576163cf564",
+      "package": "package: name='dev.wilson.pacewatch' versionCode='2' versionName='0.1.1' platformBuildVersionName='15' platformBuildVersionCode='35' compileSdkVersion='35' compileSdkVersionCodename='15'",
+      "debuggable": false,
+      "signerSha256": "9f96585c0ec8446a68609ba6bcaca9ce0dcf182ea6a907febbdb9e443cec51a7"
+    }
+  ],
+  "mappingSha256": "cd7059b410623ce67ceb08f5c543d2f3536bad6626161e0f3decc9e50037936b",
+  "fixtureTestSha256": "6842b3d3c0202d35cb98fd11174a139c17413ea0fab39203e962cffa6cfd9e80",
+  "inspectionApkSha256": "0b013669a7ec7a210af777b165174afc10f17b15bbf2adba289a02dc43b5d40d",
+  "inspectionTestSha256": "90989b36362eb8f4cb03cc3174e1a58b96f62047d12fdca8909d57bb8d7b8b68",
+  "externalHostSha256": "bceb3c9131729dffd7ca9537638f4690adc8ee36e26981ebfa8f1bd918b0e758",
+  "externalTestSha256": "379f588bb399789309831e5894cddf26d267249527489dd37609b783b1c8ffd0",
+  "runtime": {
+    "api": "37",
+    "fingerprint": "google/sdk_gwear_x86_64/emu64xa:17/CP2A.260330.028.E2/15706224:user/release-keys",
+    "size": "Physical size: 498x498",
+    "density": "Physical density: 340",
+    "fontScale": "1.0",
+    "avd": "PaceWatchUpgradeB02",
+    "serial": "emulator-5560"
+  },
+  "sequence": [
+    "Fresh disposable emulator, no Pace Watch packages; radios disabled before fixture preparation.",
+    "Install same-key baseline v1 release; prepare through its real repositories and Keystore with fake account transport.",
+    "Force-stop and directly install v2 optimized release using adb install -r; installed hash and increasing version verified. No debug install, uninstall or data clearing across this upgrade.",
+    "External host drives optimized public settings/history, explicit recovery cancellation and confirmation. First typography assertion corrected, then same upgraded installation passes.",
+    "Only after public UI passes, install same-version current debug app and candidate AndroidTest for private verification; require original checkpoint already saved by release UI.",
+    "Remove synthetic account/marker, restore optimized release and original radio/timeout settings, verify no RunService, stop emulator."
+  ],
+  "independentOracles": {
+    "preferences": {
+      "miles": false,
+      "targetSecondsPerKm": 317,
+      "voice": false,
+      "zones": [
+        121,
+        143,
+        166,
+        185
+      ],
+      "countdown": true
+    },
+    "savedRun": {
+      "title": "SYNTHETIC UPGRADE",
+      "distanceMeters": 30,
+      "movingMillis": 10000,
+      "gpsRows": 10,
+      "heartRows": 10,
+      "sectionSlowMetersPerSecond": 2.5,
+      "sectionFastMetersPerSecond": 3.5,
+      "workoutId": "upgrade-plan"
+    },
+    "interruptedRun": {
+      "distanceMeters": 12,
+      "displayedMovingTime": "0:04",
+      "recovery": "Cancel retains interrupted state; confirm saves original pre-upgrade checkpoint ID."
+    },
+    "upload": {
+      "phase": "checking",
+      "attempts": 2,
+      "checks": 3,
+      "subject": "upgrade-synthetic",
+      "scheduled": false
+    },
+    "invariants": "Baseline records run/checkpoint IDs, ciphertext hash, exported recording hash and upload snapshot hash before replacement; later reads must match. Literal row counts/values support these invariants."
+  },
+  "verification": {
+    "baselineBuild": "Passed, 4m28s; 98 tasks (76 executed, 22 up-to-date).",
+    "candidateProbeBuild": "Passed, 1m19s; 122 tasks (14 executed, 108 up-to-date); current app AndroidTest and external host build/lint.",
+    "correctedExternalProbeBuild": "Passed with JDK17, 38s; 56 tasks (9 executed, 47 up-to-date); formatting and host lint.",
+    "prepare": "OK (1 test), 0.087s, old release real storage.",
+    "optimizedPublicUi": "OK (1 test), 18.665s, corrected external host on unchanged upgraded release.",
+    "privateStorage": "OK (1 test), 0.186s, only after debug reinstall.",
+    "python": "Driver AST parse and all five existing tooling tests pass; these five tests do not exercise upgrade orchestration.",
+    "noFreshFullSuite": "No production/build/dependency/schema changes. B01 full JVM/build/lint/architecture and real queue evidence reused only at existing scope; exact B01 optimized/debug APK hashes reused.",
+    "finalReview": "Tracked diff and PR testing-trophy checklist reviewed; no production/dependency/schema/build inputs changed. Driver syntax and updated documentation links verified; repository and whitespace guards required before commit."
+  },
+  "screenshots": {
+    "inspected": [
+      "upgrade-target.png",
+      "upgrade-saved.png",
+      "upgrade-interrupted.png",
+      "upgrade-recovered.png"
+    ],
+    "observations": "Retained 5:17/km visible; saved 0.03 km and 0:10 visible; interrupted recovery message/action visible; recovered 0.01 km, 0:04 and Done visible. Recovered heading is above current scroll position but native semantics asserts SAVED ON WATCH. These are scoped upgrade views, not whole-page/enlarged-layout certification."
+  },
+  "retainedFailures": [
+    {
+      "evidence": "first-ui-log.txt / first-ui.json / first-result.json",
+      "reason": "First test expected plain /km but actual pace text deliberately contains U+2060 word joiner. Corrected literal test expectation; no app change. Baseline preparation and actual upgrade had already succeeded."
+    },
+    {
+      "evidence": "first-result.json",
+      "reason": "Windows default cp1252 could not decode UTF-8 native failure log. Driver now explicitly uses UTF-8. Initial report remains passed=false."
+    },
+    {
+      "evidence": "probe-corrected-build.txt",
+      "reason": "One follow-up build inherited Java11; failed before compilation. Repeated with documented JDK17; final build passes."
+    },
+    {
+      "evidence": "release-ui.txt / upgrade.json",
+      "reason": "Corrected native UI passed and all captures were fetched. One-off continuation then used default cp1252 when reading its UTF-8 JSON; corrected local file decoding only, no UI rerun or app reinstall before private verification."
+    }
+  ],
+  "cleanup": {
+    "accountFileAndMarkerRemoved": true,
+    "optimizedCandidateRestored": true,
+    "networkBefore": {
+      "wifi_on": "1",
+      "mobile_data": "1",
+      "airplane_mode_on": "0"
+    },
+    "networkAfter": {
+      "wifi_on": "1",
+      "mobile_data": "1",
+      "airplane_mode_on": "0"
+    },
+    "screenTimeoutRestored": "2147483647",
+    "recordingServiceAbsent": true,
+    "emulatorStopped": true,
+    "adbInventoryAfterStop": "No attached devices; synthetic recordings/settings/ledger remain only in stopped disposable AVD."
+  },
+  "reuse": [
+    "Historical watch-upgrade.json remains debug-to-debug evidence, not relabeled optimized.",
+    "Existing phone-release-upgrade.json retained; no phone behavior changed or new phone run.",
+    "Current RunUploadQueue/Room/Keystore contracts unchanged in this batch; B01 gate reused for queue behavior. Offline unscheduled ledger retention is not live delivery validation."
+  ],
+  "limits": [
+    "Private fields are inspected after debug reinstall, not inside optimized process; optimized public UI executes first.",
+    "Final corrected driver was executed in scoped stages after first failure, not rerun end-to-end on another fresh emulator. Raw failed report retained alongside successful continuation.",
+    "Both databases remain schema version 1. No schema/signing-key migration, installer interruption, production-distribution signing or Samsung OS upgrade tested.",
+    "No physical watch, live Runna, actual upload or Pace Insights. No enlarged layout, full Android suite, performance or battery claim.",
+    "D1 clean prerequisites remain B11; final candidate regression B12 and grades B13 remain open. Broader goal remains paused."
+  ],
+  "review": "Testing trophy: literal fixture values and pre-upgrade identity/hash invariants; real Android storage/Keystore; small independent public-UI layer on actual optimized app. No fake production API, keep-rule workaround, new dependency or unique test removal. No fabricated red/prod fix for already-correct behavior.",
+  "nextReadyBatch": "B03",
+  "rawHashes": {
+    "build\\verification\\watch-release-upgrade\\baseline-source.json": "34e3c3f0a6928d1b62bd9fc1252c8eaa33e8cd08aa5617fe9458e4d3ec14238f",
+    "build\\verification\\watch-release-upgrade\\artifacts.json": "d95fe3a341c69c36bbce89b017b8aae732ee96fc58324e5e17c8139c31c057e3",
+    "build\\verification\\watch-release-upgrade\\baseline-build.txt": "8f7e9141edfd52cc17e2d360d7790e083fd00b549d2f62e9f90d969b848b7bba",
+    "build\\verification\\watch-release-upgrade\\probe-build.txt": "fbf56a0d9508266f36c4ae5d1db2429e447324b50ffed2b61ba49643719c0240",
+    "build\\verification\\watch-release-upgrade\\probe-corrected-build.txt": "7725c64dd72c03fbbfa3988b0745d96f733f70d80014faf262cd43171535e501",
+    "build\\verification\\watch-release-upgrade\\probe-final-build.txt": "eea3837985c7248a3f8972b458a731f844198eb5489d3a13f34b56968af814a6",
+    "build\\verification\\watch-release-upgrade\\first-result.json": "76266dde0faba59b52e13dc8d4d180425ab8f3da63760f711a0c5ea74531db5c",
+    "build\\verification\\watch-release-upgrade\\first-ui-log.txt": "f06ca0621f297123b805933398ea1282a705597d4f9ce7530498bbb588e59cd2",
+    "build\\verification\\watch-release-upgrade\\first-ui.json": "8fe0a732f40280701f5db40263e59b1f15b01a52b7a18ee252dc34f630aa46c0",
+    "build\\verification\\watch-release-upgrade\\prepare.txt": "7fa3396b1d5dabbe47f729ce0030a41f7058c6292d7819eb1b463286963919e6",
+    "build\\verification\\watch-release-upgrade\\release-ui.txt": "cccb960db91039b79982ea5f285914e5aa1a60ba1cf5bdc480c9413746100b9f",
+    "build\\verification\\watch-release-upgrade\\upgrade.json": "f146f1ebb3899cc099c20ddc322bf2cc4f8cdb43bcd7092fec24ed1e878db0a0",
+    "build\\verification\\watch-release-upgrade\\upgrade-target.png": "9ac23cfd7f570d1dd709f5edf81ef5239197a6f4e0e7238f214756f95eeec2ca",
+    "build\\verification\\watch-release-upgrade\\upgrade-saved.png": "a7d26e26657ace20f3c9c5989df4c2299e129f711ada025bd25c858bd15978d8",
+    "build\\verification\\watch-release-upgrade\\upgrade-interrupted.png": "5ab8400a485b07105a19ce3abf02e24eb695d4f5611473e50c3b9a05bb61e935",
+    "build\\verification\\watch-release-upgrade\\upgrade-recovered.png": "3ac8c4cb7af709d69e5fc075da56e9f0ea7652c93d3ea85b6735f25718b8fd64",
+    "build\\verification\\watch-release-upgrade\\corrected-host.json": "6de17e6ff1d6f916e24a139b3dcbaf5b1aea6ceb97034f7805897d763c39b604",
+    "build\\verification\\watch-release-upgrade\\verify.txt": "49733202f8618035a1da3108eb0db79d15b10c037764b5fec586607e48d38bcd",
+    "build\\verification\\watch-release-upgrade\\continued-result.json": "fc2dabbf17b3bef322e7f2af824f99be1cbc5b9328aff2b1f7d62b34a252b176",
+    "build\\verification\\watch-release-upgrade\\emulator-stop.txt": "483d31d727a891b284fe65f3b042180f0dcf884ee845c457e261de7a6e891804"
+  },
+  "completedChecksUtc": "2026-09-26 10:41:00 UTC",
+  "elapsedMinutesAtFinalReview": 22.3
+}

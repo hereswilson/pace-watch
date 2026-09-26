@@ -25,7 +25,7 @@ The up-front [acceptance-test specification](ACCEPTANCE-TESTS.md) defines scenar
 | ID | Bounded outcome | Tracker owner | Entry condition | Planning status |
 |---|---|---|---|---|
 | B01 | Watch account failure preservation and optimized lifecycle feasibility | S1, U2 CONNECTION | Idle disposable Wear emulator; synthetic account only | Offline failure path verified at 100%; remaining account visuals and successful renewal/replacement stay open ([evidence](verification/account-offline-release.json)) |
-| B02 | Optimized watch install-over preservation | D1 | Identified older-version baseline, current candidate, same test signing key; supported inspection path | Ready for prerequisite check; internal release runner is not a valid shortcut |
+| B02 | Optimized watch install-over preservation | D1 | Identified older-version baseline, current candidate, same test signing key; supported inspection path | Scoped release install-over verified at 100%; subsequent private inspection is debug-only ([evidence](verification/watch-release-upgrade.json)) |
 | B03 | Recording controls and recovery UI gaps | U2 RUNNING/PAUSED | Reconcile R1 and finish-write evidence | Ready |
 | B04 | Offline plans, readiness and preview transitions | U2 READY/READINESS/PLANS/PREVIEW | Existing synthetic plan/controller fixtures | Ready; live retrieval belongs to X01 |
 | B05 | Saved-run review, upload uncertainty and phone-transfer feedback | U2 HISTORY/SUMMARY/REVIEW/ROUTE | Existing storage/queue/transfer fixtures | Ready; real delivery/Pace Insights belongs to X01 |
@@ -61,6 +61,8 @@ Default order is B01-B07, B08 only if ready, B09-B11, then B12-B13. Skip a block
 **Check:** prove baseline/candidate version and signing identity, then seed a disposable baseline with a saved recording, interrupted checkpoint, targets/settings, encrypted synthetic account and uncertain upload ledger. Install the optimized candidate without uninstall/data clearing or an intermediate debug install across the actual upgrade. Verify visible history/settings/recovery in the optimized app; use subsequent private-state inspection only with its limitation stated. Compare independent recorded IDs, sample counts, setting values, encrypted bytes and ledger attempts/phase; uncertain uploads must not become fresh POSTs.
 
 **Exit:** current optimized install-over preservation with artifact identities and exact observed scope. If baseline provisioning or private inspection depends on the unsupported release runner, stop after the feasibility limit; do not turn this into runner reconstruction. Schema/signing migrations not present in the product, OS installer power-loss, and production-distribution signing remain distinct limitations.
+
+**B02 result (2026-09-26):** actual same-key non-debuggable v1 -> optimized v2 upgrade passes on a fresh offline Wear API37 emulator. Public target/history/recovery cancellation and confirmation pass before separate debug-only storage inspection; original IDs, literal totals/sample counts, targets/preferences, ciphertext/export/snapshot bytes and uncertain ledger counters survive. No app defect or production change. Retained typography/UTF-8 harness errors and one Java11 setup failure; corrected stages pass without repeating the actual upgrade. Synthetic account removed, release/settings restored, emulator stopped. See [one batch record](verification/watch-release-upgrade.json). D1 clean provisioning remains B11; next independent ready batch is B03.
 
 ### B03 — Running, stopped and recovery controls
 

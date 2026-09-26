@@ -151,6 +151,7 @@ class WatchUpgradeProbe {
                     assertEquals(10, saved.pointCount)
                     assertEquals(10, db.recordings().samples(id, 0, -1, 128).size)
                     assertEquals(10, saved.heartCount)
+                    assertEquals(10, db.recordings().samples(id, 1, -1, 128).size)
                     val target =
                         JSONObject(saved.biometrics)
                             .getJSONObject("reviewPlan")
@@ -174,8 +175,16 @@ class WatchUpgradeProbe {
                         hash(UploadFiles(context.filesDir).file(id)),
                     )
                     val interrupted = expected.getString("checkpoint")
-                    assertEquals("recording", db.recordings().run(interrupted)!!.state)
-                    archive.recover(interrupted)
+                    if (args.getString("upgradeUiRecovered") == "true") {
+                        assertEquals(
+                            "Release UI recovered the original checkpoint",
+                            "saved",
+                            db.recordings().run(interrupted)!!.state,
+                        )
+                    } else {
+                        assertEquals("recording", db.recordings().run(interrupted)!!.state)
+                        archive.recover(interrupted)
+                    }
                     assertEquals("saved", db.recordings().run(interrupted)!!.state)
                     assertEquals(12.0, db.recordings().run(interrupted)!!.distance, 0.0)
                     account.signOut()

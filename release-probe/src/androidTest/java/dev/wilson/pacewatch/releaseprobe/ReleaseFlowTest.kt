@@ -98,6 +98,65 @@ class ReleaseFlowTest {
     }
 
     @Test
+    fun upgradedReleasePreservesHistorySettingsAndRecovery() {
+        check(Build.HARDWARE in setOf("ranchu", "goldfish")) { "Emulator only" }
+        val context = instrumentation.targetContext
+        assertTrue(context.packageManager.hasSystemFeature("android.hardware.type.watch"))
+        assertEquals(
+            0,
+            context.packageManager.getApplicationInfo(app, 0).flags and
+                ApplicationInfo.FLAG_DEBUGGABLE,
+        )
+        assertEquals(2L, context.packageManager.getPackageInfo(app, 0).longVersionCode)
+        val network = context.getSystemService(android.net.ConnectivityManager::class.java)
+        assertEquals("Synthetic upgrade account must remain offline", 0, network.allNetworks.size)
+        assertFalse(shell("dumpsys activity services $app").contains("RunService"))
+        val report = JSONObject().put("passed", false)
+        try {
+            openApp()
+            tap("Settings")
+            tap("Free run target")
+            waitFor("Retained target and units") { "Current: 5:17 /\u2060km" in labels() }
+            report.put("targetLabels", JSONArray(labels()))
+            shot("upgrade-target")
+            tap("Back")
+            tap("Done")
+            tap("Saved runs")
+            waitFor("Retained saved recording") {
+                labels().any { it.endsWith("\nSYNTHETIC UPGRADE") }
+            }
+            tap(labels().first { it.endsWith("\nSYNTHETIC UPGRADE") })
+            waitFor("Saved summary") { "SAVED ON WATCH" in labels() }
+            assertTrue("0.03 km" in labels())
+            assertTrue("0:10" in labels())
+            report.put("savedLabels", JSONArray(labels()))
+            shot("upgrade-saved")
+            tap("Done")
+            tap("Saved runs")
+            waitFor("Retained checkpoint") { labels().any { it.endsWith(" (interrupted)") } }
+            tap(labels().first { it.endsWith(" (interrupted)") })
+            waitFor("Recovery remains explicit") { "INTERRUPTED RUN" in labels() }
+            shot("upgrade-interrupted")
+            tap("Recover & save")
+            waitFor("Recovery consent") { "Recover this run?" in labels() }
+            tap("Cancel")
+            assertTrue("Cancel must retain recoverable checkpoint", "INTERRUPTED RUN" in labels())
+            tap("Recover & save")
+            tap("Save")
+            waitFor("Recovered checkpoint saved") { "SAVED ON WATCH" in labels() }
+            assertTrue("0.01 km" in labels())
+            assertTrue("0:04" in labels())
+            report.put("recoveredLabels", JSONArray(labels()))
+            shot("upgrade-recovered")
+            assertEquals(0, network.allNetworks.size)
+            report.put("passed", true)
+        } finally {
+            shell("am force-stop $app")
+            File(output, "upgrade.json").writeText(report.toString(2))
+        }
+    }
+
+    @Test
     fun offlineAccountCheckReleasesControlsAndPreservesPresentation() {
         check(Build.HARDWARE in setOf("ranchu", "goldfish")) { "Emulator only" }
         val context = instrumentation.targetContext
