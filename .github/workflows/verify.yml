@@ -21,6 +21,8 @@ jobs:
         run: python3 -m unittest discover -s tools -p 'test_*.py'
       - name: Format, tests, coverage, build and lint
         run: bash ./gradlew --no-daemon --console=plain verify
+      - name: Validate JVM reports and critical coverage inputs
+        run: python3 tools/report_tests.py
       - name: Retain verification reports
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
@@ -28,5 +30,6 @@ jobs:
           name: verification-reports
           path: |
             build/reports/
+            build/verification/tests.json
             */build/reports/
             */build/test-results/

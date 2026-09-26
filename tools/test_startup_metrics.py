@@ -1,4 +1,6 @@
+import importlib.util
 import unittest
+from unittest.mock import patch
 from startup_metrics import fully_drawn, summarize
 
 # Fixed Android log contract: never derive fixtures from the parser under test.
@@ -28,6 +30,30 @@ class StartupMetricsTest(unittest.TestCase):
         for values in [[], [1]*9, [1]*11, [-1]+[1]*9]:
             with self.assertRaises(ValueError):
                 summarize(values)
+
+class StartupOracleIndependenceTest(unittest.TestCase):
+    def test_wrong_activity_marker_is_caught_by_contract_assertions(self):
+        # Run the real contract tests against a wrong production marker. If their
+        # fixtures start importing MARKER again, this guard must fail too.
+        result = unittest.TestResult()
+        with patch('startup_metrics.MARKER', 'Fully drawn BROKEN/.MainActivity: +'):
+            # Reload fixtures after the fault so imported constants cannot hide
+            # their dependence on the production marker at module-load time.
+            spec = importlib.util.spec_from_file_location('_startup_oracle_contract', __file__)
+            contract = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(contract)
+            suite = unittest.defaultTestLoader.loadTestsFromTestCase(contract.StartupMetricsTest)
+            suite.run(result)
+        self.assertFalse(result.errors, 'Setup/runtime errors do not kill a mutation')
+        self.assertFalse(result.skipped, 'Skipped contracts cannot verify an oracle')
+        self.assertEqual(
+            {
+                'test_only_new_event_is_selected',
+                'test_ambiguous_or_malformed_events_fail',
+            },
+            {test.id().rsplit('.', 1)[-1] for test, _ in result.failures},
+            'The independent Android log fixtures must reject the wrong activity',
+        )
 
 if __name__ == '__main__':
     unittest.main()

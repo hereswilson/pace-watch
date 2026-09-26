@@ -16,6 +16,36 @@ Use a testing trophy, adapted for a sensor-driven Android app. The [web.dev comp
 
 Do not turn every arithmetic or error-case combination into an emulator journey. Conversely, a mocked repository result is not evidence that Room, Android permissions, the keyboard, or Runna itself works. Pure numeric running logic still deserves strong fast tests even though the overall emphasis is integration. Avoid a UI-heavy crab/ice-cone approach as the default; the recent keyboard and profiling work demonstrates its cost in this project. Honeycomb's microservice emphasis does not match this app's architecture.
 
+## Enforcement for future changes
+
+[AGENTS.md](AGENTS.md) makes this the repository's development policy. Use the
+[PR review checklist](.github/pull_request_template.md) for local changes as well
+as pull requests: name the observable contract, the failure a test should catch,
+the independent expectation, the relevant real boundary, and the actual evidence
+or remaining gap. Existing tests can satisfy a change; no test-count quota or
+forced new test file is required.
+
+The automated gate already runs repository checks, formatting, compilation,
+architecture rules, JVM tests, lint and coverage reporting through
+`./verify.ps1`. The GitHub workflow also invokes the same report validator, which
+rejects missing module reports, failed tests and absent/unexercised critical
+coverage classes. This checks the evidence pipeline, not a coverage percentage.
+
+The tooling test discovery now includes a small oracle-independence regression:
+it runs the actual startup contract tests against an in-memory incorrect activity
+marker and requires the expected assertion failures with no errors or skips.
+Normal contract tests must also pass. Reintroducing fixtures derived from the
+parser's marker makes this guard fail. It changes no source files and adds no
+dependency or whole-repository mutation run.
+
+Automation cannot establish that every test has a meaningful independent oracle
+or that a mocked boundary needs a real Android test. Those are mandatory review
+judgments, not something a ratio or source-text linter can certify. Document any
+unavailable Android/physical/live-service acceptance; do not mark it passed.
+The workflow is prepared but has not run on GitHub, and no remote branch
+protection exists for this local-only repository. A required hosted status check
+can be configured when a remote is chosen.
+
 ## What the audit found
 
 Inspected 18 complete JVM/Python test files plus selected Android storage/upload and account/presentation examples. This was a targeted sample, not a random sample or whole-suite count of tautologies. It does not support calling most tests tautological. The clearest issue was shared or weak expected results, rather than literal assertions of a value against itself.
@@ -44,4 +74,4 @@ Before keeping a test, identify the user-visible or boundary contract and a plau
 
 Replace an assertion with a stronger one before deleting its unique protection. Remove duplicate implementation checks only when another check demonstrably covers the same contract. Use a small deliberate mutation when an oracle is suspect; do not introduce a large mutation-testing framework or require whole-repository mutation runs. Do not chase test counts or a blanket coverage percentage.
 
-This review changes tests only. No new test dependency, device session, live authentication, application feature or production behavior is introduced. Remaining API/physical acceptance and unrelated tracker items stay open. See verification/test-oracle-review.json for this batch's verification outcome.
+The initial oracle review changed tests only. No new test dependency, device session, live authentication, application feature or production behavior is introduced. Remaining API/physical acceptance and unrelated tracker items stay open. See verification/test-oracle-review.json for this batch's verification outcome.

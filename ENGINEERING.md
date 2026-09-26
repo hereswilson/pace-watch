@@ -27,7 +27,7 @@ Record build SHA, watch model/OS, permissions, headphone/player setup and batter
 
 ## Review policy
 
-Test selection and independent expectations follow [TEST-STRATEGY.md](TEST-STRATEGY.md): focused domain units, substantial real component/integration checks, and a small critical release/UI layer.
+Test selection and independent expectations follow [TEST-STRATEGY.md](TEST-STRATEGY.md): focused domain units, substantial real component/integration checks, and a small critical release/UI layer. [AGENTS.md](AGENTS.md) makes this persistent development policy; use the [.github/pull_request_template.md](.github/pull_request_template.md) checklist for local reviews too. Automated checks enforce executable contracts and report integrity; a reviewer must assess whether a test has the right boundary and an independent expectation.
 
 Small UI edits: build and local UI review. Isolated logic: targeted tests then related regressions. Recording/storage/auth/upload or architecture changes: full JVM gate, relevant Android tests, build and lint. Milestones: full Android suite and UI review. Re-run broad checks only after changes that invalidate their evidence.
 
@@ -35,7 +35,8 @@ Small UI edits: build and local UI review. Isolated logic: targeted tests then r
 
 Install JDK 17, Android SDK platform 35 / build-tools 35.0.0 / platform-tools, Git and Python 3. Set JAVA_HOME and ANDROID_HOME (or use standard Android local.properties for sdk.dir). PowerShell 7 runs verify.ps1 on Windows. PACE_PYTHON optionally selects the Python executable. UI scripts accept ADB or use adb on PATH / ANDROID_HOME. No Codex-specific runtime location is required by tracked build scripts.
 
-- `./verify.ps1`: repository/wrapper guard, formatter check, JVM tests and architecture rules, coverage, both debug APK builds, lint and JSON test summary.
+- `./verify.ps1`: repository/wrapper guard, tooling tests (including the startup oracle mutation guard), formatter check, JVM tests and architecture rules, coverage, both debug APK builds, lint and JSON test summary.
+- `python -m unittest discover -s tools -p 'test_*.py'`: fast tooling/oracle checks without Gradle or a device.
 - `./verify.ps1 -Mode targeted -Module core -Test dev.wilson.pacewatch.CurrentPaceTest`: focused JVM test; other module values are app, phone and backup.
 - `./gradlew.bat spotlessApply`: pinned ktfmt formatting (review its diff separately).
 - `python tools/mutation_smoke.py`: three deliberate faults, each restored byte-for-byte; run full verification afterward. Do not run concurrently with builds or edits.
