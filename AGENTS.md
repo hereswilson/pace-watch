@@ -39,3 +39,9 @@ Keep changes within the bounded execution policy in IMPROVEMENT-TRACKER.md:
 no automatic continuation into another batch. The broader A+ goal remains
 paused unless the user resumes it. Physical-watch/live-service acceptance stays
 separate and is never inferred from emulator or synthetic results.
+
+For remaining goal work, select the next ready authorized batch in
+[REMAINING-BATCHES.md](REMAINING-BATCHES.md). Reuse applicable evidence first,
+retain blocked criteria, and do not silently add batches or follow superseded
+next-step suggestions in historical reports. Planning alone does not authorize
+execution or resume automatic goal work.

@@ -39,6 +39,10 @@ For each destination, acceptance requires its applicable content/loading/empty/e
 
 Phone synthetic error acceptance: INPUT, CREDENTIALS, ADDITIONAL_STEP, TRY_LATER, NETWORK, STORAGE, SERVICE and INVALID_RESPONSE display recovery guidance with and without a saved account. Failed replacement retains connected presentation; password clears and inputs re-enable; a subsequent connection check succeeds against the synthetic repository. A separate discovery/link-operation fixture now verifies empty discovery, LINK_UNCONFIRMED, pending-link cancellation guidance and successful retry. Five targeted phone UI tests pass; see [phone flow evidence](verification/phone-account-flows.json). This is programmatic view/controller acceptance, not visual or actual transport certification.
 
+## Batch ownership
+
+[REMAINING-BATCHES.md](REMAINING-BATCHES.md) assigns every destination, shared confirmation, progress state and companion surface to a bounded batch. Its coverage map governs execution order; this inventory retains the individual acceptance obligations. Old root review_* scripts listed as existing sources may be untracked historical tools; their names are not fresh verification evidence.
+
 ## Completion rule
 
 Close each open item with an existing scoped report, a newly executed check and retained screenshot where visual evidence is required, or a source-based explanation that the state cannot occur. Do not close it merely because a fixture or test exists. Preserve live-service and physical-device distinctions. This inventory bounds the current app; optional backlog features do not add destinations until implemented.
