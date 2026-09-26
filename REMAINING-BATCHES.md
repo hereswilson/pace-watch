@@ -6,6 +6,8 @@ There are **13 planned local batches**, **one conditional performance-fix batch 
 
 A batch is a bounded work slot, not a promise that an unknown defect can be fixed in 30 minutes. Every remaining obligation has an owner below. A stopped batch keeps its unmet criteria open. Do not silently add another attempt, weaken acceptance, or describe the finite schedule as guaranteed A+ completion.
 
+The up-front [acceptance-test specification](ACCEPTANCE-TESTS.md) defines scenarios, independent expectations, useful test layers, reuse points and plausible failures for every batch. Implement executable tests and fixes one authorized batch at a time; the specification is not execution evidence.
+
 ## Execution rules
 
 - One active batch. Start the next ready ID only when the user authorizes more work; this planning task does not resume automatic goal execution.

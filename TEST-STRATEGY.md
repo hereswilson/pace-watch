@@ -16,6 +16,10 @@ Use a testing trophy, adapted for a sensor-driven Android app. The [web.dev comp
 
 Do not turn every arithmetic or error-case combination into an emulator journey. Conversely, a mocked repository result is not evidence that Room, Android permissions, the keyboard, or Runna itself works. Pure numeric running logic still deserves strong fast tests even though the overall emphasis is integration. Avoid a UI-heavy crab/ice-cone approach as the default; the recent keyboard and profiling work demonstrates its cost in this project. Honeycomb's microservice emphasis does not match this app's architecture.
 
+## Up-front contracts, incremental executable tests
+
+[ACCEPTANCE-TESTS.md](ACCEPTANCE-TESTS.md) specifies the remaining batches before implementation. Reuse applicable coverage, then write the smallest missing test for the active batch. Demonstrate the intended assertion failure before fixing a defect; an already-passing expectation needs no artificial production change. Complete that batch before implementing another. Measurement prerequisites and live-service acceptance remain explicit; simulated tests cannot close them.
+
 ## Enforcement for future changes
 
 [AGENTS.md](AGENTS.md) makes this the repository's development policy. Use the
