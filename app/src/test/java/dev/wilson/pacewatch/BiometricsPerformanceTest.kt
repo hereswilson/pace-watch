@@ -39,9 +39,19 @@ class BiometricsPerformanceTest {
     fun delayedSamplesTruncateTheProvisionalTail() {
         val b = RunBiometrics()
         b.sample(b.heart, 1000, 140.0)
-        b.summary(20000, { it }, 0)
+        val before = b.summary(20000, { it }, 0)
+        assertEquals(15000L, before.getLong("heartCoverageMs"))
+        assertEquals(140.0, before.getDouble("heartAverage"), 0.0)
         b.sample(b.heart, 5000, 180.0)
-        assertEquals(b.summary(20000, { it }).toString(), b.summary(20000, { it }, 0).toString())
+        val corrected = b.summary(20000, { it }, 0)
+        // Four seconds at 140 BPM plus fifteen at 180; the late sample replaces the tail.
+        // Use hand-calculated expectations, not the full-scan branch of the same function.
+        assertEquals(19000L, corrected.getLong("heartCoverageMs"))
+        assertEquals(171.57894736842104, corrected.getDouble("heartAverage"), 1e-9)
+        assertEquals(180.0, corrected.getDouble("heartMax"), 0.0)
+        val later = b.summary(21000, { it }, 0)
+        assertEquals("Expired tail must not add coverage", 19000L, later.getLong("heartCoverageMs"))
+        assertEquals(171.57894736842104, later.getDouble("heartAverage"), 1e-9)
     }
 
     @Test

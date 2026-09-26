@@ -1,0 +1,47 @@
+# Testing strategy and oracle review
+
+Reviewed 2026-09-25. This is a bounded review of test value, not a new certification or an A+ claim.
+
+## Strategy for this app
+
+Use a testing trophy, adapted for a sensor-driven Android app. The [web.dev comparison](https://web.dev/articles/ta-strategies) describes the trophy as static analysis, focused unit tests, an emphasis on integration, and a small UI/E2E layer. That is the closest fit here. The exact mix below is our recommendation for this repository; no numerical ratio or coverage target is implied.
+
+| Layer | What earns its place here | When to run |
+|---|---|---|
+| Static analysis | Kotlin compiler, lint, formatting, executable module/architecture rules | Affected build; full gate at a milestone |
+| Focused unit tests | Independent pace/time/distance/elevation calculations, threshold boundaries, pause invariants and deterministic state-machine faults | Relevant domain/presentation change |
+| Component/integration | Real repositories and codecs with fixed inputs; real files/Room/Keystore; command ownership, recovery, queue/account isolation and exported artifacts. Fake the external transport/sensors where necessary, not the behavior under test. | Affected recording, persistence, auth, upload or lifecycle contract |
+| Small release/UI layer | Start/pause/resume/finish/save/reopen; failed-save recovery; offline plan start; phone export; native keyboard and permission handoff where unit tests cannot establish behavior | Related platform/UI changes and final release milestone |
+| Physical/manual acceptance | Measured outdoor distance/pace, ambient return, battery/thermal, audio/haptics, wet-hand usability and a real linked Runna journey | Explicitly authorized device/service session; remains separate from emulator passes |
+
+Do not turn every arithmetic or error-case combination into an emulator journey. Conversely, a mocked repository result is not evidence that Room, Android permissions, the keyboard, or Runna itself works. Pure numeric running logic still deserves strong fast tests even though the overall emphasis is integration. Avoid a UI-heavy crab/ice-cone approach as the default; the recent keyboard and profiling work demonstrates its cost in this project. Honeycomb's microservice emphasis does not match this app's architecture.
+
+## What the audit found
+
+Inspected 18 complete JVM/Python test files plus selected Android storage/upload and account/presentation examples. This was a targeted sample, not a random sample or whole-suite count of tautologies. It does not support calling most tests tautological. The clearest issue was shared or weak expected results, rather than literal assertions of a value against itself.
+
+| Test | Previous blind spot | Replacement |
+|---|---|---|
+| tools/test_startup_metrics.py | Test logs imported the parser's MARKER. A wrong activity name changed both parser and fixtures, so all four tests still passed. | Independent fixed Android log prefix. The same mutation now triggers assertion failures while the normal tests pass. |
+| AccountLinkTest.versionOnePacketsMatchIndependentWireFixtures | Encoder-to-decoder round-trip alone could hide coordinated changes to the wire format; it also omitted an independent hello-packet contract. | Fixed synthetic version-1 offer/hello/receipt packets. Check decoding those packets and parse encoded JSON independently to check field names, values and version; keep wrong-receipt and redaction checks. |
+| RecordingFilesTest.readsFrozenRecordingContractWithoutSidecar | The purported legacy input came from today's envelope writer, so it did not independently pin the stored format. | A literal synthetic pre-sidecar recording with exact identity/title/timestamp/distance/moving-time/speed expectations, plus unchanged source bytes. It is a format fixture, not a captured personal recording. |
+| BiometricsPerformanceTest.delayedSamplesTruncateTheProvisionalTail | Compared two branches of the same summary method; a shared arithmetic defect could affect both. | Hand-calculated 4 seconds at 140 BPM plus 15 seconds at 180 BPM: 19,000 ms coverage, 171.57894736842104 BPM average, 180 maximum, and no further coverage after expiry. |
+
+Retained tests that already earn their cost:
+
+- CurrentPaceTest: fixed numeric result, exact freshness boundary, and a specified cue timeline.
+- RunSessionTest, MigrationBehaviorTest, AutomaticTcxLapsTest: independently expected moving/elapsed time, distance and section/lap behavior.
+- RecordingPersistenceTest and RecordingFilesTest: actual files, partial-write failure, retained checkpoint, retry and no publication of unfinished data.
+- PhonePresentationTest and PhoneAccountTest examples: pending operations, duplicate suppression, cancellation and stale-result races. A call count is useful when duplicate save/login is the defect being prevented.
+- StreamingSessionTest and the broader cached-versus-full-scan test: differential checks remain useful for optimization equivalence. They complement independent numeric tests; they cannot establish correctness alone.
+- MaterialPresentationTest source rules belong to static policy checks. They do not certify actual appearance. Existing native visibility and layout checks provide different evidence.
+
+Complete files inspected: MigrationBehaviorTest, RunnaContractTest, MaterialPresentationTest, RunTextTest, StorageStatusTest, CurrentPaceTest, test_startup_metrics.py, RunUploadContractTest, StreamingSessionTest, AutomaticTcxLapsTest, AccountLinkTest, RecordingPersistenceTest, PhonePresentationTest, RunBiometricsTest, RunSessionTest, PlanCatalogTest, BiometricsPerformanceTest and RecordingFilesTest.
+
+## Rule for future additions and removals
+
+Before keeping a test, identify the user-visible or boundary contract and a plausible defect that should make it fail. Build expected values from that contract, a fixed versioned fixture, hand calculations, or an independent invariant. Do not generate expected output using the production transformation being tested. A before/after equality can still be correct evidence of immutability; a round-trip can still be a useful supplement.
+
+Replace an assertion with a stronger one before deleting its unique protection. Remove duplicate implementation checks only when another check demonstrably covers the same contract. Use a small deliberate mutation when an oracle is suspect; do not introduce a large mutation-testing framework or require whole-repository mutation runs. Do not chase test counts or a blanket coverage percentage.
+
+This review changes tests only. No new test dependency, device session, live authentication, application feature or production behavior is introduced. Remaining API/physical acceptance and unrelated tracker items stay open. See verification/test-oracle-review.json for this batch's verification outcome.

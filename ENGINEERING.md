@@ -27,6 +27,8 @@ Record build SHA, watch model/OS, permissions, headphone/player setup and batter
 
 ## Review policy
 
+Test selection and independent expectations follow [TEST-STRATEGY.md](TEST-STRATEGY.md): focused domain units, substantial real component/integration checks, and a small critical release/UI layer.
+
 Small UI edits: build and local UI review. Isolated logic: targeted tests then related regressions. Recording/storage/auth/upload or architecture changes: full JVM gate, relevant Android tests, build and lint. Milestones: full Android suite and UI review. Re-run broad checks only after changes that invalidate their evidence.
 
 ## Reproduce locally

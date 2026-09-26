@@ -16,18 +16,36 @@ class AccountLinkTest {
             .put("refreshToken", "private-refresh")
 
     @Test
-    fun roundTripRequiresMatchingChallengeAndReceipt() {
-        val bytes = AccountLinkWire.offer(session(), nonce, request, 1000)
-        val packet = AccountLinkWire.readOffer(bytes, 1001)
+    fun versionOnePacketsMatchIndependentWireFixtures() {
+        // These synthetic packets are the public wire contract, not codec-generated expectations.
+        val offer =
+            """{"version":1,"nonce":"10000000-0000-0000-0000-000000000001","requestId":"20000000-0000-0000-0000-000000000002","issuedAt":1000,"session":{"issuer":"issuer","clientId":"client","idToken":"private-id","refreshToken":"private-refresh"}}"""
+        val hello = """{"version":1,"nonce":"10000000-0000-0000-0000-000000000001"}"""
+        val receipt =
+            """{"version":1,"status":"stored","requestId":"20000000-0000-0000-0000-000000000002"}"""
+        val encoded = AccountLinkWire.offer(session(), nonce, request, 1000)
+        assertTrue(
+            "Encoding must retain the version-1 schema",
+            JSONObject(offer).similar(JSONObject(encoded.toString(Charsets.UTF_8))),
+        )
+        val packet = AccountLinkWire.readOffer(offer.toByteArray(Charsets.UTF_8), 1001)
         assertEquals(nonce, packet.nonce)
         assertEquals(request, packet.requestId)
-        assertEquals("private-id", packet.session.getString("idToken"))
+        assertTrue(JSONObject(offer).getJSONObject("session").similar(packet.session))
         assertFalse(packet.toString().contains("private"))
-        AccountLinkWire.confirm(AccountLinkWire.receipt(request), request)
-        try {
-            AccountLinkWire.confirm(AccountLinkWire.receipt(nonce), request)
-            fail("Accepted unrelated receipt")
-        } catch (_: IllegalArgumentException) {}
+        assertEquals(nonce, AccountLinkWire.readHello(hello.toByteArray(Charsets.UTF_8)))
+        assertTrue(
+            JSONObject(hello)
+                .similar(JSONObject(AccountLinkWire.hello(nonce).toString(Charsets.UTF_8)))
+        )
+        assertTrue(
+            JSONObject(receipt)
+                .similar(JSONObject(AccountLinkWire.receipt(request).toString(Charsets.UTF_8)))
+        )
+        AccountLinkWire.confirm(receipt.toByteArray(Charsets.UTF_8), request)
+        assertThrows(IllegalArgumentException::class.java) {
+            AccountLinkWire.confirm(receipt.toByteArray(Charsets.UTF_8), nonce)
+        }
     }
 
     @Test

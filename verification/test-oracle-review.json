@@ -1,0 +1,130 @@
+{
+  "date": "2026-09-25",
+  "sourceBefore": "fe92956608f7dc662571b067f69470f72998c363",
+  "scope": "Bounded targeted review, 18 complete JVM/Python test files and selected native/account examples; not a whole-suite tautology percentage",
+  "productionChanged": false,
+  "replacements": [
+    "Startup parser fixture independent of production MARKER",
+    "Version-1 wire input and output pinned independently of AccountLinkWire",
+    "Frozen synthetic recording read without current envelope writer",
+    "Delayed biometric tail checked with hand-calculated coverage/average/maximum"
+  ],
+  "kept": "Differential optimization checks and fake-controlled lifecycle tests remain; neither is inherently tautological",
+  "freshJvm": [
+    {
+      "suite": "dev.wilson.pacewatch.BiometricsPerformanceTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "dev.wilson.pacewatch.RecordingFilesTest",
+      "tests": 6,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "dev.wilson.pacewatch.backup.AccountLinkTest",
+      "tests": 5,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "dev.wilson.pacewatch.backup.BackupBundleTest",
+      "tests": 6,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  ],
+  "freshJvmCount": 20,
+  "reused": "24 unchanged core JVM results were UP-TO-DATE; not freshly executed",
+  "pythonBaseline": {
+    "tests": 4,
+    "passed": true,
+    "failures": [],
+    "errors": []
+  },
+  "mutation": {
+    "fault": "Incorrect activity marker",
+    "before": "All four prior tests passed with the wrong marker",
+    "after": {
+      "tests": 4,
+      "passed": false,
+      "failures": [
+        "test_ambiguous_or_malformed_events_fail (updated_tests.StartupMetricsTest.test_ambiguous_or_malformed_events_fail)",
+        "test_only_new_event_is_selected (updated_tests.StartupMetricsTest.test_only_new_event_is_selected)"
+      ],
+      "errors": []
+    },
+    "method": "Temporary in-memory module attribute, restored in finally; no production file mutation"
+  },
+  "gradle": {
+    "result": "BUILD SUCCESSFUL",
+    "duration": "2m 42s",
+    "tasks": 37,
+    "executed": 11,
+    "upToDate": 26,
+    "command": "./build.ps1 -Tasks spotlessApply,':app:testDebugUnitTest','--tests','dev.wilson.pacewatch.BiometricsPerformanceTest','--tests','dev.wilson.pacewatch.RecordingFilesTest'"
+  },
+  "limits": [
+    "No full suite or Android/device checks rerun; only test expectations changed",
+    "No live Runna verification or grade increase",
+    "Reviewed sample is targeted, not a statistical prevalence estimate"
+  ],
+  "evidence": [
+    {
+      "path": "build/verification/test-oracle-review/app-TEST-dev.wilson.pacewatch.BiometricsPerformanceTest.xml",
+      "sha256": "d91afd97ab269eaf2b167cc11c8b3a27a46bd820788faaee1cd953dac2af2b0f"
+    },
+    {
+      "path": "build/verification/test-oracle-review/app-TEST-dev.wilson.pacewatch.RecordingFilesTest.xml",
+      "sha256": "eb263f5e829c30036addf9e3530edafe0406cfe7e16311485ca3d221febde989"
+    },
+    {
+      "path": "build/verification/test-oracle-review/backup-TEST-dev.wilson.pacewatch.backup.AccountLinkTest.xml",
+      "sha256": "ee385460bd87fba45460ca18d1b85a2dc812e14a1d2e3a77aa413c52c5db5f39"
+    },
+    {
+      "path": "build/verification/test-oracle-review/backup-TEST-dev.wilson.pacewatch.backup.BackupBundleTest.xml",
+      "sha256": "f25a943a7928e00dea571d1d3c8b71f9fb392e90ef7b9971e72073246fbbb9f4"
+    },
+    {
+      "path": "build/verification/test-oracle-review/startup-baseline-after.txt",
+      "sha256": "2a4246f44567cb7bd41b8d53f7307ef16d230d58d9e55391592a903e0ac85731"
+    },
+    {
+      "path": "build/verification/test-oracle-review/startup-mutant-before.txt",
+      "sha256": "ab7c83cc01aba2e60f4a84b0a8f88f3ce4418efa950295f8c3d22910c238d67c"
+    },
+    {
+      "path": "build/verification/test-oracle-review/startup-wrong-activity-after.txt",
+      "sha256": "aa375557c6d34c61a69056e78d29769dcffb4fbcbb32f701785d5f5b7ac08b10"
+    },
+    {
+      "path": "build/verification/test-oracle-review/startup-mutation.json",
+      "sha256": "c6e8771f20c77d2cedde6e1db5bc3ddb31a035625e4cb808902d82e8b7531373"
+    }
+  ],
+  "tests": [
+    {
+      "path": "tools/test_startup_metrics.py",
+      "sha256": "75dbbdb3d41520ac329ab8ab9d9106c922e0a114cf2b1b91953f471efa0a4435"
+    },
+    {
+      "path": "app/src/test/java/dev/wilson/pacewatch/BiometricsPerformanceTest.kt",
+      "sha256": "caf409afbeca6fc4db9019f8c084d81b599129d215aa8e52c7373de2141826dc"
+    },
+    {
+      "path": "app/src/test/java/dev/wilson/pacewatch/RecordingFilesTest.kt",
+      "sha256": "f5f9bb60bcc246e90703a2a029fd58b6f7e1a6b7c272f9983bdcacf4cb329d9a"
+    },
+    {
+      "path": "backup/src/test/kotlin/dev/wilson/pacewatch/backup/AccountLinkTest.kt",
+      "sha256": "663daa0924a7f0c79c8242046d93afcecd684c292502f3a677cbf5c312a3c3f8"
+    }
+  ]
+}

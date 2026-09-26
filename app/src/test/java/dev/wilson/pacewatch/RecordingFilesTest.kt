@@ -76,15 +76,24 @@ class RecordingFilesTest {
     }
 
     @Test
-    fun readsLegacyWithoutSidecar() {
-        val s = RunSession(1000, "Test")
-        s.finish(11000)
-        val f = temp.root.resolve("outbox/${s.id}.json")
-        requireNotNull(f.parentFile).mkdirs()
-        f.writeText(s.envelope(11000, 1.0, .9).toString())
-        val saved = RecordingFiles(temp.root).run(s.id)
+    fun readsFrozenRecordingContractWithoutSidecar() {
+        // Synthetic pre-sidecar schema fixture, deliberately independent of today's encoder.
+        val id = "10000000-0000-0000-0000-000000000001"
+        val fixture =
+            """{"workout":{"id":"10000000-0000-0000-0000-000000000001","name":"Legacy tempo","summary":{"startTimestamp":1000,"distance":150.0,"movingTime":20000,"averageSpeed":7.5}}}"""
+        val file = temp.root.resolve("outbox/$id.json")
+        requireNotNull(file.parentFile).mkdirs()
+        file.writeText(fixture)
+        val saved = RecordingFiles(temp.root).run(id)
+        assertEquals(id, saved.id)
+        assertEquals("Legacy tempo", saved.title)
+        assertEquals(1000L, saved.start)
+        assertEquals(150.0, saved.distance, 0.0)
+        assertEquals(20000L, saved.moving)
+        assertEquals(7.5, saved.averageSpeed, 0.0)
         assertNull(saved.bio)
         assertTrue(saved.readable)
+        assertEquals("Reading must not rewrite legacy data", fixture, file.readText())
     }
 
     @Test
