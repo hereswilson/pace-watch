@@ -24,7 +24,7 @@ The up-front [acceptance-test specification](ACCEPTANCE-TESTS.md) defines scenar
 
 | ID | Bounded outcome | Tracker owner | Entry condition | Planning status |
 |---|---|---|---|---|
-| B01 | Watch account failure preservation and optimized lifecycle feasibility | S1, U2 CONNECTION | Idle disposable Wear emulator; synthetic account only | Ready; successful release renewal/replacement may depend on X01 |
+| B01 | Watch account failure preservation and optimized lifecycle feasibility | S1, U2 CONNECTION | Idle disposable Wear emulator; synthetic account only | Offline failure path verified at 100%; remaining account visuals and successful renewal/replacement stay open ([evidence](verification/account-offline-release.json)) |
 | B02 | Optimized watch install-over preservation | D1 | Identified older-version baseline, current candidate, same test signing key; supported inspection path | Ready for prerequisite check; internal release runner is not a valid shortcut |
 | B03 | Recording controls and recovery UI gaps | U2 RUNNING/PAUSED | Reconcile R1 and finish-write evidence | Ready |
 | B04 | Offline plans, readiness and preview transitions | U2 READY/READINESS/PLANS/PREVIEW | Existing synthetic plan/controller fixtures | Ready; live retrieval belongs to X01 |
@@ -49,6 +49,8 @@ Default order is B01-B07, B08 only if ready, B09-B11, then B12-B13. Skip a block
 **Reuse:** [watch-account-lifecycle](verification/watch-account-lifecycle.json), [watch-release-signout](verification/watch-release-signout.json), `WatchAccountStorageTest`, `AccountReleaseProbe`, and account-bound upload queue checks. Real Keystore/repository tests already cover rejected replacement, identity-changing/expired renewal, successful synthetic replacement and sign-out.
 
 **Check:** identify which operations the optimized public UI and existing external host can exercise. The first useful missing release case is failed connection/renewal with an existing synthetic session while network is disabled: readable failure, controls released, no account replacement, unchanged encrypted session/ownership on subsequent native inspection. Preserve the original network state and never send synthetic credentials to the service. Inspect the receive-window/cancel/timeout UI with the existing fixture; leave remaining visuals to B07 where they are on the phone.
+
+**B01 result (2026-09-25):** fixed raw connection-error feedback at the data boundary; optimized offline failure/retry/Back and subsequent encrypted-account preservation verified at 100%. Full JVM/build/lint gates pass. Retained the initial visibility-wait mistake, architecture rejection and separately verified restoration-query failure. Remaining receive-window/enlarged UI and successful live operations remain open. See [one batch record](verification/account-offline-release.json). Next independent ready batch is B02.
 
 **Exit:** applicable existing evidence plus the missing supported release failure case; separately list successful optimized replacement/renewal still needing X01 or a proven supported test route. The existing debug interceptor does not prove that an optimized release used it. No production endpoint override, weakened verification, blanket keep rules or rebuilding the failed internal runner just to make this test possible. If no supported route is found in the initial feasibility check, stop that part and retain its dependency.
 

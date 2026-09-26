@@ -59,7 +59,7 @@ for package, path in artifacts.items():
 for name in ["result.json", "running.png", "saved.png", "reopened.png"]:
     call("shell", "run-as", host, "rm", "-f", "files/release-acceptance/" + name)
 result = call("shell", "am", "instrument", "-w", "-e", "class",
-              host + ".ReleaseFlowTest", host + ".test/androidx.test.runner.AndroidJUnitRunner")
+              host + ".ReleaseFlowTest#optimizedRunSavesAndReopensAfterProcessRestart", host + ".test/androidx.test.runner.AndroidJUnitRunner")
 (out / "instrumentation.txt").write_text(result.stdout + result.stderr, encoding="utf-8")
 for name in ["result.json", "running.png", "saved.png", "reopened.png"]:
     fetched = call("exec-out", "run-as", host, "cat", "files/release-acceptance/" + name,

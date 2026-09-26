@@ -98,6 +98,64 @@ class ReleaseFlowTest {
     }
 
     @Test
+    fun offlineAccountCheckReleasesControlsAndPreservesPresentation() {
+        check(Build.HARDWARE in setOf("ranchu", "goldfish")) { "Emulator only" }
+        val context = instrumentation.targetContext
+        assertTrue(context.packageManager.hasSystemFeature("android.hardware.type.watch"))
+        assertNotEquals(app, context.packageName)
+        val info = context.packageManager.getApplicationInfo(app, 0)
+        assertEquals(0, info.flags and ApplicationInfo.FLAG_DEBUGGABLE)
+        assertFalse(shell("dumpsys activity services $app").contains("RunService"))
+        val network = context.getSystemService(android.net.ConnectivityManager::class.java)
+        assertNull("Must be offline before synthetic account use", network.activeNetwork)
+        assertEquals(
+            "No alternate network may send synthetic credentials",
+            0,
+            network.allNetworks.size,
+        )
+        val report = JSONObject().put("passed", false).put("networkCount", 0)
+        try {
+            openApp()
+            tap("Settings")
+            tap("Runna connection")
+            assertTrue("Session saved. Check connection to verify." in labels())
+            assertEquals(0, network.allNetworks.size)
+            tap("Check connection")
+            waitFor("Connection attempt finishes") {
+                ("Receive from phone" in labels() || "Check connection" in labels()) &&
+                    "Cancel" !in labels()
+            }
+            repeat(5) {
+                nodes()
+                    .lastOrNull { it.isScrollable }
+                    ?.performAction(AccessibilityNodeInfo.ACTION_SCROLL_BACKWARD)
+                SystemClock.sleep(150)
+            }
+            report.put("resultLabels", JSONArray(labels()))
+            shot("account-offline")
+            assertTrue("Session saved. Check connection to verify." in labels())
+            assertTrue(
+                "Show recovery guidance, not the transport exception",
+                "Could not connect to Runna. Check internet or try linking again." in labels(),
+            )
+            tap("Check connection")
+            waitFor("Retry finishes") {
+                ("Receive from phone" in labels() || "Check connection" in labels()) &&
+                    "Cancel" !in labels()
+            }
+            tap("Back")
+            waitFor("Back restores settings") {
+                "SETTINGS" in labels() || "Heart-rate zones" in labels()
+            }
+            assertEquals(0, network.allNetworks.size)
+            report.put("passed", true)
+        } finally {
+            shell("am force-stop $app")
+            File(output, "account-offline.json").writeText(report.toString(2))
+        }
+    }
+
+    @Test
     fun optimizedRunSavesAndReopensAfterProcessRestart() {
         check(Build.HARDWARE in setOf("ranchu", "goldfish")) { "Emulator only" }
         assertTrue(

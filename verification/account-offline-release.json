@@ -1,0 +1,134 @@
+{
+  "batch": "B01",
+  "date": "2026-09-25",
+  "sourceBaseline": "57af822",
+  "startedUtc": "2026-09-26 04:24:31 UTC",
+  "scope": "Optimized Wear API37 offline connection failure, normal text (font 1.0); subsequent debug private-state inspection; synthetic account only",
+  "scenarios": [
+    "B01.1",
+    "B01.2"
+  ],
+  "scopedContractsVerified": true,
+  "applicationDefectsFixed": 1,
+  "problem": "Failed account check exposed raw network/host exception instead of recovery guidance.",
+  "fix": "RunnaConnectionRepository translates IO failures at its connect/check boundary; existing dispatcher, cancellation, account ownership and storage behavior remain. Presentation has no new IO dependency.",
+  "red": {
+    "controllerLog": "build\\verification\\account-offline\\red-build.txt",
+    "releaseDirectory": "build\\verification\\account-offline\\before-1790397339071925800",
+    "releaseSha256": "c99ee70553ef72d7286da3f7077c8c863c50d7be04ef8b9f82ae761eb66b3a1c",
+    "assertion": "Show recovery guidance, not the transport exception",
+    "encryptedAccountPreserved": true
+  },
+  "retainedIntermediateFailures": [
+    {
+      "directory": "build\\verification\\account-offline\\before-1790397182569488100",
+      "reason": "First native wait incorrectly required an off-screen Check connection control; visible Receive from phone also establishes that pending state ended. This setup failure is not the product red assertion."
+    },
+    {
+      "log": "build\\verification\\account-offline\\green-build.txt",
+      "reason": "ArchitectureTest rejected IOException inspection in presentation. Reverted presentation production edit and moved translation into data repository. Final controller test checks failure/success state recovery; unchanged independent release message assertion tests actual translation."
+    },
+    {
+      "directory": "build\\verification\\account-offline\\after-1790398089947390600",
+      "reason": "UI and encrypted-state verification passed; original APK install succeeded but immediate pm path returned exit 1. Driver exited 1. Separate cleanup-verified.json confirms exact installed original hash/network/service state. Raw report incorrectly printed passed true without restoration confirmation; retained unchanged."
+    }
+  ],
+  "green": {
+    "releaseDirectory": "build\\verification\\account-offline\\after-1790398089947390600",
+    "nativeUi": "OK (1 test), 8.693 seconds",
+    "releaseSha256": "ed301ad36062f3af9fde100c66a796eb15272f048395ab3570845576163cf564",
+    "mappingSha256": "cd7059b410623ce67ceb08f5c543d2f3536bad6626161e0f3decc9e50037936b",
+    "artifacts": {
+      "app-debug.apk": "0b013669a7ec7a210af777b165174afc10f17b15bbf2adba289a02dc43b5d40d",
+      "app-debug-androidTest.apk": "ad15c7bfb6af996631f252ee7649c8ecad5d1072e60503df6fb96862e587c48b",
+      "app-release.apk": "ed301ad36062f3af9fde100c66a796eb15272f048395ab3570845576163cf564",
+      "release-probe-debug.apk": "bceb3c9131729dffd7ca9537638f4690adc8ee36e26981ebfa8f1bd918b0e758",
+      "release-probe-debug-androidTest.apk": "e2a4d7c993beba44b6a34573f2f3dcf5024e505163a364a2917827fec506b3eb"
+    },
+    "storage": "preserved phase checks unchanged ciphertext, literal owner release-synthetic and Keystore key",
+    "controls": "Actual failed check, reachable retry, second failed check, Back to settings",
+    "capture": "account-offline.png inspected: complete recovery message visible; no full-page or enlarged-layout certification"
+  },
+  "verification": {
+    "jvm": {
+      "core": {
+        "tests": 24,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "backup": {
+        "tests": 11,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "app": {
+        "tests": 178,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "phone": {
+        "tests": 21,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    },
+    "jvmExecution": "178 app tests executed freshly; unchanged 24 core,11 backup,21 phone reports/tasks reused in full gate",
+    "build": "Final spotless/verify, optimized release build/lint and external host build/lint passed: 3m53s,221 tasks,42 executed,179 up-to-date",
+    "buildLog": "build\\verification\\account-offline\\final-build.txt",
+    "tooling": "5 existing unittest/oracle checks pass; both Python probes parse",
+    "reportValidation": "tools/report_tests.py passed, including required exercised coverage classes",
+    "cleanupGuard": "Final driver success requires originalRestored. Actual failed-restoration report rejected by the real final status expression; same report with verified restoration accepted. One-off expression check, not a complete orchestration replay."
+  },
+  "cleanup": {
+    "originalInstalledSha256": "61322503dcbf9470ee5d334c63caced7afc4ea303391b4f053e1c91411b1522f",
+    "originalRestored": true,
+    "networkRestored": true,
+    "network": {
+      "wifi_on": "1",
+      "mobile_data": "1",
+      "airplane_mode_on": "0"
+    },
+    "recordingServiceAbsent": true,
+    "syntheticFixtureRemoved": true,
+    "note": "Original install succeeded; immediate pm path query failed. This separate follow-up verifies exact installed bytes without another installation. Raw failed orchestration report retained unchanged."
+  },
+  "emulatorStopped": true,
+  "reuse": [
+    "RunnaSession and WatchAccountHandler production behavior unchanged; existing WatchAccountStorageTest and account-bound queue evidence retained at their native/synthetic scope.",
+    "RunnaConnectionRepository status/signOut unchanged; existing optimized sign-out remains scoped historical evidence, not a fresh final-candidate sign-out run.",
+    "Presentation ownership/cancellation regressions rerun in full app JVM gate; final production RunViewModel diff is empty."
+  ],
+  "remaining": [
+    "CONNECTION receive-window/timeout/stale-receipt and remaining 130/200% layouts remain open; no whole U2 closure.",
+    "Successful optimized account replacement/renewal and actual Runna plan/upload/Pace Insights still require X01; S1 remains partial.",
+    "Private account assertions run after debug reinstall, not inside optimized process; no real Wearable handoff.",
+    "No full Android suite, general optimized recording journey or physical Samsung test in this batch; final gates remain B12.",
+    "No category grade raised or broader goal resumed. Next independent ready batch: B02."
+  ],
+  "review": "Independent fixed message and account ID, before/after ciphertext invariant, real Keystore/storage and optimized public UI; external failures controlled by actual offline device. No unique test protection removed or new production dependency introduced.",
+  "rawHashes": {
+    "build\\verification\\account-offline\\before-1790397339071925800\\account-offline.json": "4abce9a2e60665aedb664984afc97f6d84dd61abfa444a49f5e4809563beb94a",
+    "build\\verification\\account-offline\\before-1790397339071925800\\account-offline.png": "2ed2e641370a1c011e0ffaad1668167c31a8d5165d1f475fe82c169c09e10d62",
+    "build\\verification\\account-offline\\before-1790397339071925800\\cleanup.txt": "365650fb7d8b861bbb474de30e1e0e0bc170c390ef3aec248694d32e5e8ef496",
+    "build\\verification\\account-offline\\before-1790397339071925800\\offline-connectivity.txt": "5dd0fd28ed679a3df603a5a1b63982c9404460b395d77588faf3c5cc31be7627",
+    "build\\verification\\account-offline\\before-1790397339071925800\\prepare.txt": "eaa8e597216e221cb4b4796436792d89d392dfe5a0357545bbf0be457012c74b",
+    "build\\verification\\account-offline\\before-1790397339071925800\\preserved.txt": "c7928034bd7fe56915aa4f7db3e9b316699660c4b7d3f753d551db7ca20ec63c",
+    "build\\verification\\account-offline\\before-1790397339071925800\\report.json": "6c190ed847e19346d825cc43ff139ad4d317745e7ac2600d197dbff220b1d144",
+    "build\\verification\\account-offline\\before-1790397339071925800\\ui.txt": "df22635f8390e663c86c4021de4b7646b9a9349a00940dac6ea173a40050bd72",
+    "build\\verification\\account-offline\\after-1790398089947390600\\account-offline.json": "8c34376cc8ddf8afdb4775b435293f722cc2bf8ba0a0735c8267bec9317655fe",
+    "build\\verification\\account-offline\\after-1790398089947390600\\account-offline.png": "13f837cee7d25f35f45a006a445b6230c52f6867753b3a92ea6ef91f1dad3aff",
+    "build\\verification\\account-offline\\after-1790398089947390600\\cleanup-verified.json": "980b9b3bf2b354805a5e8099c886e8afe39db7ed44cbd6101c26d48c4ba424a4",
+    "build\\verification\\account-offline\\after-1790398089947390600\\cleanup.txt": "156e0e42949336eadff3c8d4d16148078405dba6221410d2b8d82e6aeb6cfa9b",
+    "build\\verification\\account-offline\\after-1790398089947390600\\offline-connectivity.txt": "803b86921b18ea5dc3e7fce0144384c9372f59b97a551d11865d3f253d122cd7",
+    "build\\verification\\account-offline\\after-1790398089947390600\\prepare.txt": "3734493b9cf7274f7c69aed3d8a1d37af436d3153bd7a725c365983de7f936ea",
+    "build\\verification\\account-offline\\after-1790398089947390600\\preserved.txt": "586d86fe0492f4800805404d1a67349a5befb89184c1ed49ad353605bea88d5c",
+    "build\\verification\\account-offline\\after-1790398089947390600\\report.json": "ce7dac52c7afd9b726757e9482f3fb23b877d72b9de5351869d50a8600b700ef",
+    "build\\verification\\account-offline\\after-1790398089947390600\\restoration-guard-check.txt": "b7561188ef5072cc35a08f44e8c765f08f6429e5d1156fa9e69730a97c93e063",
+    "build\\verification\\account-offline\\after-1790398089947390600\\ui.txt": "7947203475a581c124751128736f4f410bdce5fbee5b81a53e5bf2eb53f4a5d2"
+  },
+  "productionSourceSha256": "876fef820664d73e6ae410e3236b6d30e8ade20ccb213748f2a18f53a57161fc"
+}

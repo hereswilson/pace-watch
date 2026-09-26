@@ -1302,6 +1302,41 @@ class PresentationTest {
     }
 
     @Test
+    fun accountFailureKeepsSavedStatusAndAllowsRetry() {
+        val recorder = Recorder().apply { state.value = RecordingSnapshot() }
+        var fail = true
+        var attempts = 0
+        val account =
+            object : ConnectionRepository {
+                override suspend fun status() = "Session saved. Check connection to verify."
+
+                override suspend fun connect() = check()
+
+                override suspend fun check(): String {
+                    attempts++
+                    if (fail) error("Synthetic account check failure")
+                    return "Connected to Runna"
+                }
+
+                override suspend fun signOut(): String = error("Must not sign out")
+            }
+        val vm = RunViewModel(recorder, Store(), account)
+        vm.dispatch(Action.Navigate(Screen.CONNECTION))
+        vm.dispatch(Action.CheckConnection)
+        assertEquals("Session saved. Check connection to verify.", vm.state.value.connection)
+        assertFalse(vm.state.value.accountWorking)
+        assertTrue("Failure feedback must be visible", vm.state.value.message.isNotBlank())
+        fail = false
+        vm.dispatch(Action.CheckConnection)
+        assertEquals(2, attempts)
+        assertEquals("Connected to Runna", vm.state.value.connection)
+        assertEquals("", vm.state.value.message)
+        assertFalse(vm.state.value.accountWorking)
+        vm.dispatch(Action.Back)
+        assertEquals(Screen.SETTINGS, vm.state.value.screen)
+    }
+
+    @Test
     fun backAndSettingsDoNotWaitForAccountNetwork() = runTest {
         val r = Recorder()
         r.state.value = RecordingSnapshot()

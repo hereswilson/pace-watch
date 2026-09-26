@@ -13,7 +13,10 @@ import org.json.JSONObject
 import org.junit.Assert.*
 import org.junit.Test
 
-/** Opt-in fixture around release UI sign-out; never contacts the service or replaces an account. */
+/**
+ * Opt-in fixture around release UI account checks; never contacts the service or replaces an
+ * account.
+ */
 @UpgradeProbe
 class AccountReleaseProbe {
     @Test
@@ -21,7 +24,7 @@ class AccountReleaseProbe {
         check(android.os.Build.PRODUCT.startsWith("sdk_gwear"))
         val context = InstrumentationRegistry.getInstrumentation().targetContext
         val phase = InstrumentationRegistry.getArguments().getString("accountPhase")
-        check(phase in setOf("prepare", "verify"))
+        check(phase in setOf("prepare", "verify", "preserved", "cleanup"))
         val encrypted = File(context.noBackupFilesDir, "runna-session.enc")
         val retained = File(context.noBackupFilesDir, "account-release-retained.enc")
         val keys = KeyStore.getInstance("AndroidKeyStore").apply { load(null) }
@@ -75,6 +78,20 @@ class AccountReleaseProbe {
                 assertEquals("release-synthetic", store.uploadOwner())
                 assertTrue(keys.containsAlias(alias))
                 retained.writeBytes(encrypted.readBytes())
+            } else if (phase == "preserved" || phase == "cleanup") {
+                check(retained.isFile) { "Missing prepared fixture" }
+                assertEquals("release-synthetic", store.uploadOwner())
+                if (phase == "preserved") {
+                    assertArrayEquals(
+                        "Failed check preserves encrypted session",
+                        retained.readBytes(),
+                        encrypted.readBytes(),
+                    )
+                    assertTrue("Failed check preserves Keystore key", keys.containsAlias(alias))
+                } else {
+                    store.signOut()
+                    check(retained.delete())
+                }
             } else {
                 check(retained.isFile) { "Missing prepared fixture" }
                 assertFalse("Release UI must remove stored credentials", encrypted.exists())

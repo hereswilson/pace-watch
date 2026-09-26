@@ -190,16 +190,27 @@ class RunnaConnectionRepository(
             }
         }
 
-    override suspend fun connect() =
+    private suspend fun connectionRequest(block: suspend () -> String) =
         withContext(Dispatchers.IO) {
-            check(canChangeAccount()) { "Finish the recording before linking an account" }
-            session.removeLegacySetup()
-            receiver.receive { value, active ->
-                session.acceptPhoneSession(value) { active() && canChangeAccount() }
+            try {
+                block()
+            } catch (error: java.io.IOException) {
+                throw IllegalStateException(
+                    "Could not connect to Runna. Check internet or try linking again.",
+                    error,
+                )
             }
         }
 
-    override suspend fun check() = withContext(Dispatchers.IO) { session.checkConnection() }
+    override suspend fun connect() = connectionRequest {
+        check(canChangeAccount()) { "Finish the recording before linking an account" }
+        session.removeLegacySetup()
+        receiver.receive { value, active ->
+            session.acceptPhoneSession(value) { active() && canChangeAccount() }
+        }
+    }
+
+    override suspend fun check() = connectionRequest { session.checkConnection() }
 
     override suspend fun signOut() =
         withContext(Dispatchers.IO) {
