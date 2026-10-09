@@ -4,16 +4,16 @@ Planned 2026-09-25 against `bec52cd`. This is an execution plan, not new accepta
 
 There are **13 planned local batches**, **one conditional performance-fix batch (B08R)**, and **one separate live-service session (X01)**. The ordinary finish/write-failure fix in bec52cd is already complete and is not counted again. H1 physical Samsung validation remains excluded. This supersedes the rough 8-12 estimate: clean prerequisites, final release verification and category reassessment have explicit slots instead of being hidden inside other work.
 
-A batch is a bounded work slot, not a promise that an unknown defect can be fixed in 30 minutes. Every remaining obligation has an owner below. A stopped batch keeps its unmet criteria open. Do not silently add another attempt, weaken acceptance, or describe the finite schedule as guaranteed A+ completion.
+A batch is a defined acceptance scope, with progress checkpoints rather than a fixed duration. The 2026-10-09 execution policy supersedes earlier time/hypothesis limits; recorded past results retain their historical scope. Every remaining obligation has an owner below. A blocked criterion stays open. Do not silently expand scope, weaken acceptance, or describe this plan as guaranteed A+ completion.
 
 The up-front [acceptance-test specification](ACCEPTANCE-TESTS.md) defines scenarios, independent expectations, useful test layers, reuse points and plausible failures for every batch. Implement executable tests and fixes one authorized batch at a time; the specification is not execution evidence.
 
 ## Execution rules
 
-- One active batch. Start the next ready ID only when the user authorizes more work; this planning task does not resume automatic goal execution.
-- Maximum 30 elapsed minutes including setup/builds/waits; maximum two hypotheses per investigation. Start with at most five minutes reconciling relevant existing evidence. Plan enough time for verification, cleanup and reporting within the batch; there is no separate experiment cutoff. An already-running build can settle after the cap; no new investigation starts.
+- One active batch. Continue its already-authorized checks, fixes and verification until acceptance is complete or a specific blocker prevents meaningful progress. Starting another ID must be within authorized scope; planning alone does not resume the broader goal.
+- Reconcile relevant existing evidence first. Around every 30 elapsed minutes report concrete results, remaining uncertainty and the next useful check. Time and hypothesis counts are not hard stops; keep running builds/commands and complete verification/cleanup. After two inconclusive experiments, review the approach and require a new useful discriminator rather than repeating an exhausted check.
 - Each batch follows: observable contract -> existing evidence and source applicability -> smallest missing check -> reproduced failure if any -> minimal fix -> affected checks -> scoped result. Passing existing behavior needs no production rewrite or duplicate test.
-- At the batch boundary, if a fix is not demonstrably ready, preserve the failure and remaining dependency. Record any unvalidated working-tree change explicitly; do not call it complete. Failed/inconclusive cases require a new discriminator and explicit authorization before another batch.
+- Preserve failures and unmet dependencies. Record unvalidated changes explicitly; do not call them complete. Continue useful work within the authorized batch; park an approach with no useful next check and pursue independent criteria. A specific blocker, completion or user steering determines the next action, not a timer.
 - Reuse artifact evidence only at its recorded scope. Compare relevant source, dependency, manifest, schema and build changes; an unchanged filename or old passing count is insufficient. Final optimized runtime claims require an identified applicable artifact.
 - Use focused units for independent math/state expectations, real component/storage tests for boundaries, and native UI only for actual controls/layout/lifecycle. Run full JVM/build/lint gates for recorder/storage/auth/architecture changes per ENGINEERING.md; otherwise use affected checks. Full Android/release gates belong to B12, except missing targeted acceptance required earlier.
 - Keep the declared 100/130/200% UI obligations. Reuse already inspected states; add only missing cases and inspect full rendered text/actions across scrolling. Shared component coverage does not automatically prove every destination. Use native input early if automation disagrees with the screen.
@@ -22,7 +22,7 @@ The up-front [acceptance-test specification](ACCEPTANCE-TESTS.md) defines scenar
 
 ## Order, prerequisites and status
 
-| ID | Bounded outcome | Tracker owner | Entry condition | Planning status |
+| ID | Outcome | Tracker owner | Entry condition | Planning status |
 |---|---|---|---|---|
 | B01 | Watch account failure preservation and optimized lifecycle feasibility | S1, U2 CONNECTION | Idle disposable Wear emulator; synthetic account only | Offline failure path verified at 100%; remaining account visuals and successful renewal/replacement stay open ([evidence](verification/account-offline-release.json)) |
 | B02 | Optimized watch install-over preservation | D1 | Identified older-version baseline, current candidate, same test signing key; supported inspection path | Scoped release install-over verified at 100%; subsequent private inspection is debug-only ([evidence](verification/watch-release-upgrade.json)) |
@@ -60,7 +60,7 @@ Default order is B01-B07, B08 only if ready, B09-B11, then B12-B13. Skip a block
 
 **Check:** prove baseline/candidate version and signing identity, then seed a disposable baseline with a saved recording, interrupted checkpoint, targets/settings, encrypted synthetic account and uncertain upload ledger. Install the optimized candidate without uninstall/data clearing or an intermediate debug install across the actual upgrade. Verify visible history/settings/recovery in the optimized app; use subsequent private-state inspection only with its limitation stated. Compare independent recorded IDs, sample counts, setting values, encrypted bytes and ledger attempts/phase; uncertain uploads must not become fresh POSTs.
 
-**Exit:** current optimized install-over preservation with artifact identities and exact observed scope. If baseline provisioning or private inspection depends on the unsupported release runner, stop after the feasibility limit; do not turn this into runner reconstruction. Schema/signing migrations not present in the product, OS installer power-loss, and production-distribution signing remain distinct limitations.
+**Exit:** current optimized install-over preservation with artifact identities and exact observed scope. If baseline provisioning or private inspection depends on the unsupported release runner, record that unsupported prerequisite and pursue independent authorized checks; do not turn this into runner reconstruction. Schema/signing migrations not present in the product, OS installer power-loss, and production-distribution signing remain distinct limitations.
 
 **B02 result (2026-09-26):** actual same-key non-debuggable v1 -> optimized v2 upgrade passes on a fresh offline Wear API37 emulator. Public target/history/recovery cancellation and confirmation pass before separate debug-only storage inspection; original IDs, literal totals/sample counts, targets/preferences, ciphertext/export/snapshot bytes and uncertain ledger counters survive. No app defect or production change. Retained typography/UTF-8 harness errors and one Java11 setup failure; corrected stages pass without repeating the actual upgrade. Synthetic account removed, release/settings restored, emulator stopped. See [one batch record](verification/watch-release-upgrade.json). D1 clean provisioning remains B11; next independent ready batch is B03.
 
@@ -70,7 +70,7 @@ Default order is B01-B07, B08 only if ready, B09-B11, then B12-B13. Skip a block
 
 **Check:** reconcile current/in-range/fast/slow/stale pace, section/total values, poor/missing GPS, absent sensors, section changes, storage warning, totals/music paging and lock/ambient controls. Then target the missing ordinary finish failure at 130/200%, other command-error/busy variants, and cancellation/double-submit guards. Keep domain combinations in unit tests; use the existing native real-service failure mode only when a UI/control path is not established.
 
-**Exit:** name each covered RUNNING/PAUSED variant, readable/reachable recovery actions, preserved run identity, sealed-state no-Resume, and the remaining variants if the cap is reached. Touch-lock and synthetic media controls are included; real other-player compatibility/cue audibility remains H1. No new performance capture here; P1 owns it.
+**Exit:** name each covered RUNNING/PAUSED variant, readable/reachable recovery actions, preserved run identity, sealed-state no-Resume, and any remaining variants blocked by a specific prerequisite. Touch-lock and synthetic media controls are included; real other-player compatibility/cue audibility remains H1. No new performance capture here; P1 owns it.
 
 **B03 result (2026-10-09):** fixed unsafe Finish/Discard/Skip confirmation dispatch by binding consent to the original idle recording. Independent controller red/green and cancel/double-confirm checks pass. Ordinary finish sealing failure, full-message scrolling, Cancel and actual same-run retry pass at 130/200%; final fixed debug APK reruns 200%. Full required gate passes with 180 fresh app JVM tests and 56 unchanged module results; five tooling tests pass. One app defect fixed, no layout/dependency/schema change. Original emulator APKs/settings restored and emulator stopped. [One batch record](verification/b03-recording-controls.json) retains general command/busy, RUNNING status and enlarged lock/music gaps; this does not close all B03/U2. Next independent ready batch B04; no automatic continuation.
 
@@ -96,7 +96,7 @@ Default order is B01-B07, B08 only if ready, B09-B11, then B12-B13. Skip a block
 
 **Check:** unit/lap/target selection persistence; zone validation (empty, order, range) and corrected input -> Done -> Save -> reopen, including 130/200%; cancel preserves stored values. Verify cue toggles/cadence/mute and available/unavailable test feedback and accessible state announcements. Invalid-input combinations belong in focused tests; native keyboard/navigation needs actual input.
 
-**Exit:** independent persisted preference expectations and readable/usable missing layouts. The existing keyboard script explicitly supports only API37/498px/font1.0: do not remove that guard and call enlarged input verified. Use direct observed native input first, then the smallest driver adjustment if needed. Two inconclusive input experiments stop the batch; no general keyboard automation framework.
+**Exit:** independent persisted preference expectations and readable/usable missing layouts. The existing keyboard script explicitly supports only API37/498px/font1.0: do not remove that guard and call enlarged input verified. Use direct observed native input first, then the smallest driver adjustment if needed. After two inconclusive input experiments, review the approach and choose a new discriminator; park the input route if none exists and continue independent checks. Do not build a general keyboard automation framework.
 
 ### B07 — Companion flows and accessibility
 
@@ -110,9 +110,9 @@ Default order is B01-B07, B08 only if ready, B09-B11, then B12-B13. Skip a block
 
 **Reuse first:** [frame-renderer-investigation](verification/frame-renderer-investigation.json), [frame-timeline-reconciliation](verification/frame-timeline-reconciliation.json), [gfx-tracing-control](verification/gfx-tracing-control.json), FRAME-ACCEPTANCE.md and the current external optimized frame workload. Frozen-running, pager substitutions, display state, tracing modes and unsupported Vulkan already have retained outcomes.
 
-**Entry test:** in five minutes, state one not-yet-exhausted variable, competing predictions, and the smallest measurement that distinguishes app work from emulator/input/presentation timing. Cite what prior evidence rules out. If no new discriminator exists, leave P1 parked without another capture. Another traced/untraced pair or renderer toggle is not a new hypothesis by itself.
+**Entry test:** review existing evidence and state one not-yet-exhausted variable, competing predictions, and the smallest measurement that distinguishes app work from emulator/input/presentation timing. Cite what prior evidence rules out. If no new discriminator exists, leave P1 parked without another capture. Another traced/untraced pair or renderer toggle is not a new hypothesis by itself.
 
-**Check:** at most two experiments under the unchanged workload/settings/artifact conditions; preserve failed windows and raw counters. Use tracing diagnostically only: traced passes cannot replace the failing untraced acceptance.
+**Check:** choose discriminating experiments under the unchanged workload/settings/artifact conditions; preserve failed windows and raw counters. After two inconclusive experiments, review the approach; further work requires a useful new discriminator. Use tracing diagnostically only: traced passes cannot replace the failing untraced acceptance.
 
 **Exit:** demonstrated causal path and a bounded candidate for B08R, or a specific unresolved dependency and what new evidence would justify returning. No cache/thread/process/layout rewrite from a guess, budget relaxation, or performance-grade increase from diagnostic success.
 
@@ -152,7 +152,7 @@ Default order is B01-B07, B08 only if ready, B09-B11, then B12-B13. Skip a block
 
 **Check:** run the full local gate once; ordinary watch/phone Android suites and the supported external optimized start/pause/resume/save/restart/reopen journey. Rerun only invalidated specialized account, storage/recovery, minimum-API or upgrade evidence. Reconcile compiled backup/export/permission surfaces and independent-UID denials with tools/check_backup_policy.py, check_release_surfaces.py, check_private_components.py and the existing callback/service host tests. Check relevant logging/redaction and legitimate callback/return functionality; denial alone does not prove useful functionality.
 
-**Exit:** pass/failure and exact artifact matrix, including freshly executed versus reused results. Preserve 233-JVM-era results as historical, not a required count. Phone non-debuggable is not phone minified. A source change after this batch invalidates the affected gates; it does not silently reuse the old candidate. If the combined gate exceeds the time cap, settle the running command and report the unrun remainder explicitly.
+**Exit:** pass/failure and exact artifact matrix, including freshly executed versus reused results. Preserve 233-JVM-era results as historical, not a required count. Phone non-debuggable is not phone minified. A source change after this batch invalidates the affected gates; it does not silently reuse the old candidate. If the combined gate spans a progress checkpoint, keep the running command and report its status. Complete the remaining authorized gates unless a specific blocker prevents progress.
 
 ### B13 — Current-code regrade and documentation reconciliation
 
@@ -210,4 +210,4 @@ B13 makes the final judgment; these batches supply the missing evidence.
 
 ## Handoff record for each authorized batch
 
-Update the corresponding row status and tracker with: start/end and elapsed; source/artifact; contract and chosen failing hypothesis; evidence reused; commands/results; fixed defect or none; exact closed criteria; residual criteria/dependency and next ready ID. Keep one coherent record and stop. Another batch is an explicit decision, not an automatic continuation.
+Update the corresponding row status and tracker with: start/end and elapsed; source/artifact; contract and chosen failing hypothesis; evidence reused; commands/results; fixed defect or none; exact closed criteria; residual criteria/dependency and next ready ID. Keep one coherent record through the authorized batch. Checkpoints do not end authorization; completion or a specific blocker determines the next decision. A new batch must remain within authorized scope.

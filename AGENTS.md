@@ -34,11 +34,14 @@ For each behavior change:
    Report the checks actually run, reused evidence and remaining gaps. Test
    counts and coverage percentages are measurements, not completion criteria.
 
-Keep changes within the bounded execution policy in IMPROVEMENT-TRACKER.md:
-30 elapsed minutes per batch, two hypotheses per investigation, and
-no automatic continuation into another batch. The broader A+ goal remains
-paused unless the user resumes it. Physical-watch/live-service acceptance stays
-separate and is never inferred from emulator or synthetic results.
+Follow the execution policy in IMPROVEMENT-TRACKER.md: use progress
+checkpoints around every 30 elapsed minutes, without a time or hypothesis cap.
+After two inconclusive experiments, reconsider the approach and require a new
+useful discriminator before repeating it. Continue an authorized batch through
+its acceptance checks or until a specific blocker prevents meaningful progress;
+checkpoints do not require renewed permission. Keep work within authorized scope.
+The broader A+ goal remains paused unless the user resumes it. Physical-watch/
+live-service acceptance stays separate from emulator or synthetic results.
 
 For remaining goal work, select the next ready authorized batch in
 [REMAINING-BATCHES.md](REMAINING-BATCHES.md). Reuse applicable evidence first,
