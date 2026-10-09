@@ -860,6 +860,7 @@ class RunViewModel(
                         "Finish this run?",
                         "Save your recording on this watch.",
                         "Save",
+                        value.live.id,
                     )
             Action.Discard ->
                 if (value.live.id != null && value.live.paused)
@@ -868,6 +869,7 @@ class RunViewModel(
                         "Discard this run?",
                         "Delete this recording from the watch. This cannot be undone.",
                         "Discard",
+                        value.live.id,
                     )
             Action.Skip ->
                 if (value.live.id != null && !value.live.paused) {
@@ -877,6 +879,7 @@ class RunViewModel(
                             "Skip this section?",
                             "Keep recorded data and move to the next section.",
                             "Skip",
+                            value.live.id,
                         )
                     else recorder.command("lap")
                 }
@@ -946,11 +949,29 @@ class RunViewModel(
                         )
                             recorder.command("save_local")
                     Commit.FINISH ->
-                        if (value.live.id != null && value.live.paused) recorder.command("finish")
+                        if (
+                            value.live.id != null &&
+                                value.live.id == pending.id &&
+                                !value.live.busy &&
+                                value.live.paused
+                        )
+                            recorder.command("finish")
                     Commit.DISCARD ->
-                        if (value.live.id != null && value.live.paused) recorder.command("discard")
+                        if (
+                            value.live.id != null &&
+                                value.live.id == pending.id &&
+                                !value.live.busy &&
+                                value.live.paused
+                        )
+                            recorder.command("discard")
                     Commit.SKIP ->
-                        if (value.live.id != null && !value.live.paused) recorder.command("lap")
+                        if (
+                            value.live.id != null &&
+                                value.live.id == pending.id &&
+                                !value.live.busy &&
+                                !value.live.paused
+                        )
+                            recorder.command("lap")
                     Commit.UPLOAD -> uploadWork(requireNotNull(pending.id), true)
                     Commit.DELETE ->
                         work {

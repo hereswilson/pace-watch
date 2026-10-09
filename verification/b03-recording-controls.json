@@ -1,0 +1,286 @@
+{
+  "batch": "B03",
+  "date": "2026-10-09",
+  "sourceBaseline": "c711e36",
+  "startedUtc": "2026-10-09 05:12:41 UTC",
+  "status": "Partially verified; scoped fix and enlarged ordinary-finish recovery closed, broader UI variants remain open",
+  "applicationDefectsFixed": 1,
+  "problem": "Finish/Discard/Skip consent carried no recording ID and confirmation checked only paused state. Confirm could dispatch against a replacement or busy recording.",
+  "fix": "Capture existing live.id in each of these three confirmations; at Confirm require the same non-null ID, idle recorder and existing pause eligibility. Reuses the existing confirmation ID field and SAVE_LOCAL guard pattern.",
+  "scope": "Real controller regressions plus debug Wear API37 recording/Room/save-error/cancel/retry at 130/200%; final fixed debug APK rerun at 200%. No UI production/layout change.",
+  "trophy": {
+    "smallestUsefulLayers": "Controller units assert exact independent command lists under fixed recording identities, busy, cancel and duplicate Confirm. Native probe drives actual Compose controls, Health Services, RunService, Room and archive; only sealing the synthetic run is fault-injected.",
+    "independentExpectations": [
+      "replacement ID must receive no old command",
+      "busy recorder must receive no consent command",
+      "Cancel followed by Confirm sends nothing",
+      "valid double Confirm sends exactly one literal finish/discard/lap command",
+      "failed sealing retains same UUID and recording state, positive committed samples and no saved receipt",
+      "sealing retry saves same UUID without decreasing committed samples; native exercise stops"
+    ],
+    "noTestsRemoved": true,
+    "probeReuse": "Moved the existing bounded outage scroll capture into a private class helper and reused it for ordinary finish confirmation/error pages. Counts enumerate only this execution, preventing stale extra screenshots from being accepted."
+  },
+  "red": {
+    "log": "build\\verification\\b03-recording-controls\\consent-red.txt",
+    "xml": "build\\verification\\b03-recording-controls\\consent-red.xml",
+    "result": "One controller regression fails by AssertionError: Old or busy consent must not send Finish.",
+    "limit": "First loop branch reproduces busy dispatch and stops the test; replacement-ID risk was identified in source, not separately executed red. Final green test covers all six busy/replacement cases."
+  },
+  "green": {
+    "jvm": {
+      "core": {
+        "tests": 24,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "backup": {
+        "tests": 11,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "app": {
+        "tests": 180,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "phone": {
+        "tests": 21,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    },
+    "freshAppJvmTests": 180,
+    "reusedOtherModuleJvmTests": 56,
+    "freshToolingTests": 5,
+    "presentationTests": 57,
+    "gate": "spotlessApply verify :app:assembleDebugAndroidTest passed in 2m36s; 144 tasks (24 executed, 120 up-to-date): architecture, formatting, JVM/coverage, both debug builds and lint.",
+    "reportIntegrity": "tools/report_tests.py passes; critical classes have exercised coverage. Driver AST parses.",
+    "initialProbeBuild": "Passed in 2m11s; 64 tasks (11 executed, 53 up-to-date).",
+    "nativeRuns": {
+      "1.3": {
+        "passed": true,
+        "fontScale": 1.3,
+        "runId": "fd213e9d-cd85-4675-85fe-1c3fca6a9d34",
+        "retainedPointCount": 2,
+        "savedPointCount": 2,
+        "captureCounts": {
+          "finish-confirm": 2,
+          "finish-write-error": 8
+        },
+        "sameRecordingPreserved": true,
+        "cancelPreservesRun": true,
+        "plainLanguageError": true,
+        "retryThroughUi": true,
+        "nativeExerciseStopped": true
+      },
+      "2.0": {
+        "passed": true,
+        "fontScale": 2,
+        "runId": "50643c87-cdca-4e2b-954e-4c22ffbbd97a",
+        "retainedPointCount": 2,
+        "savedPointCount": 2,
+        "captureCounts": {
+          "finish-confirm": 4,
+          "finish-write-error": 14
+        },
+        "sameRecordingPreserved": true,
+        "cancelPreservesRun": true,
+        "plainLanguageError": true,
+        "retryThroughUi": true,
+        "nativeExerciseStopped": true
+      },
+      "final-2.0": {
+        "passed": true,
+        "fontScale": 2,
+        "runId": "a0d5bf02-f3e9-4969-8dc6-5c52ca1d5712",
+        "retainedPointCount": 2,
+        "savedPointCount": 2,
+        "captureCounts": {
+          "finish-confirm": 4,
+          "finish-write-error": 14
+        },
+        "sameRecordingPreserved": true,
+        "cancelPreservesRun": true,
+        "plainLanguageError": true,
+        "retryThroughUi": true,
+        "nativeExerciseStopped": true
+      }
+    },
+    "beforeFixDebugApks": {
+      "dev.wilson.pacewatch": "0b013669a7ec7a210af777b165174afc10f17b15bbf2adba289a02dc43b5d40d",
+      "dev.wilson.pacewatch.test": "e7a230856064fc1aefbdd91da8b5577608b6e9bae8da7143b294b32dbbb721e2"
+    },
+    "finalDebugApks": {
+      "dev.wilson.pacewatch": "05d826f4372efcd19c9741937b3fb6f9beab21b547a61b8f9327fb52a5e15d21",
+      "dev.wilson.pacewatch.test": "e7a230856064fc1aefbdd91da8b5577608b6e9bae8da7143b294b32dbbb721e2"
+    },
+    "finalNativeLog": "build\\verification\\b03-recording-controls\\final-native.txt",
+    "finalCaptureDirectory": "C:\\Users\\Wilson\\Documents\\Codex\\2026-09-09\\would-i-be-able-to-build\\pace-watch\\build\\verification\\platform\\finish-write\\1791523752643194200",
+    "repositoryAndDocumentationGuards": "Staged repository/wrapper guard (nine files), whitespace check, documentation links and evidence-status checks pass."
+  },
+  "scenarioReconciliation": {
+    "B03.1": "CurrentPaceTest, RunSessionTest, SectionGuidanceTest, SplitReviewTest, CuePolicyTest and presentation tests pass in applicable JVM gate. In/fast/slow/stale, poor/missing GPS, absent sensors and complete-section rendered matrix is still not fully reconciled at 100/130/200%. Frame timing remains P1.",
+    "B03.2": "Closed scoped ordinary-finish sealing failure at 100% historical and 130/200% fresh. STOPPED, retained warning/data, no Resume, Cancel, actual retry and same-run durable save established. Final controller fix preserves the journey at 200%.",
+    "B03.3": "Fresh controller retry/busy/ownership regressions and native finish-write recovery pass. Prior R1 timeout/pressure cases remain historical evidence; general pause/resume/finish/discard command-error/busy visual variants are not freshly certified.",
+    "B03.4": "FINISH/DISCARD/SKIP consent is now run-bound and idle-checked. Three actions each pass stale/busy, cancel and duplicate confirmation controller cases. Actual Finish cancellation and retry pass enlarged native checks. Prior SAVE_LOCAL consent/outage matrices retained; this is not new audibility or every-consent-layout acceptance.",
+    "B03.5": "Existing touch-lock controller tests rerun in full app JVM gate; new metrics remain visible and lock rejects control/Back actions in that contract. Prior platform ambient/recreation and synthetic music evidence retains dated scope. Fresh 200% lock/music/native command busy layout remains open; physical wet touch/player compatibility/cues are H1."
+  },
+  "visualReview": {
+    "inspectedBeforeFix": {
+      "1.3": [
+        "finish-confirm.png",
+        "finish-confirm-page1.png",
+        "finish-write-error.png",
+        "finish-write-error-page2.png",
+        "finish-write-error-page4.png",
+        "finish-write-error-page6.png"
+      ],
+      "2.0": [
+        "finish-confirm.png",
+        "finish-confirm-page1.png",
+        "finish-confirm-page3.png",
+        "finish-write-error.png",
+        "finish-write-error-page1.png",
+        "finish-write-error-page3.png",
+        "finish-write-error-page5.png",
+        "finish-write-error-page7.png",
+        "finish-write-error-page9.png",
+        "finish-write-error-page12.png"
+      ]
+    },
+    "inspectedFinal200": [
+      "finish-confirm.png",
+      "finish-confirm-page3.png",
+      "finish-write-error.png",
+      "finish-write-error-page7.png"
+    ],
+    "outcome": "Heading, complete human save/retention warning, totals, actual retry and Save/Cancel are readable/reachable across overlapping scroll positions. Entire content is not required to fit at once. Final messages/layout are unchanged; final current APK confirmation and retry actions succeed."
+  },
+  "reuse": [
+    {
+      "record": "verification/finish-write-retry.json",
+      "applicability": "RunService SHA remains the same; PaceApp/MainActivity show no diff from bec52cd to B03 baseline. Current native tests add enlarged evidence; only presentation consent guard changes in B03."
+    },
+    {
+      "record": "verification/outage-scroll-visibility.json",
+      "applicability": "Retain its 100/130/200% pause-outage/local-save warning inspection at recorded scope. Shared capture algorithm is reused; no outage matrix rerun or new outage/installer/process-death claim."
+    },
+    {
+      "record": "verification/stalled-command-requests.json / verification/command-response-timeouts.json",
+      "applicability": "Compared older source: later RunService local recovery, releaseOwnedExercise and error persistence changes exist, plus optional elevation. These reports are not relabeled fresh final-artifact command/UI evidence."
+    },
+    {
+      "record": "verification/platform-testing.json / verification/material-design-review.json",
+      "applicability": "Prior ambient/recreation, native sensor absence, accessibility and synthetic music remain dated scope. Rendered running/lock/music obligations are still open; no wholesale closure from shared components."
+    }
+  ],
+  "cleanup": {
+    "passed": true,
+    "originalAppRestoredSha256": "61322503dcbf9470ee5d334c63caced7afc4ea303391b4f053e1c91411b1522f",
+    "originalTestRestoredSha256": "ad15c7bfb6af996631f252ee7649c8ecad5d1072e60503df6fb96862e587c48b",
+    "settingsRestored": {
+      "system/font_scale": "1.0",
+      "system/screen_off_timeout": "2147483647",
+      "global/development_settings_enabled": "null"
+    },
+    "syntheticConfigRestored": "No result found.",
+    "recordingServiceAbsent": true,
+    "syntheticProviderStopped": true,
+    "providerMode": "Returned to default sensor provider; original provider mode not independently queried",
+    "emulatorStop": "OK: killing emulator, bye bye\n\nOK",
+    "emulatorStoppedVerifiedByAdbInventory": true
+  },
+  "remaining": [
+    "RUNNING in/fast/slow/stale/complete, GPS and sensor-status rendered variants at declared fonts need reconciliation.",
+    "General command-error/busy visual matrix, broader consent layouts and fresh 200% touch-lock/music controls remain U2.",
+    "Final R8 release build/runtime and full Android regression are B12; this fix has debug native evidence.",
+    "No new performance investigation, battery/outdoor/wet-hand/audio, physical watch or live Runna validation; grades unchanged."
+  ],
+  "nextIndependentReadyBatch": "B04; B03 remaining variants stay assigned to U2 and require an explicitly scoped continuation if revisited",
+  "review": "Call sites and PR checklist reviewed; existing ID/validation pattern retained, no schema/config/dependency/API surface change and no test protection removed.",
+  "sourceSha256": {
+    "app\\src\\main\\java\\dev\\wilson\\pacewatch\\presentation\\RunViewModel.kt": "117bdc60f2ea7aa8c12cd90a4e7b5cf94c21ec62d047d0707e27d7584e69753b",
+    "app\\src\\main\\java\\dev\\wilson\\pacewatch\\platform\\RunService.kt": "5e11d9244d98a3338a568ad0960aeeabcd30acba6743ff6e90458a2a18772bad",
+    "app\\src\\main\\java\\dev\\wilson\\pacewatch\\ui\\PaceApp.kt": "d51e542141328f79206c02b1c6aa0bbd801de86051a49d48229431a3cad91157",
+    "app\\src\\test\\java\\dev\\wilson\\pacewatch\\PresentationTest.kt": "5a9cce61b572723a96fdfd9d63a54bc18d6daebd4e326da28747a8a326d9ae65",
+    "app\\src\\androidTest\\java\\dev\\wilson\\pacewatch\\PlatformFlowProbe.kt": "3da87e728dbb424a2b55bce2c8a68e3e2abf6a22f5fb8eb278ad60d9e0e1d74a",
+    "tools\\platform_probe.py": "b0f575412f2ac8c2c09d69633131adb28fe91fc629bfc377cce3c4a7ea61597a"
+  },
+  "rawHashes": {
+    "build\\verification\\b03-recording-controls\\before.json": "3ed666f5527b85a944486e9f5a19ed6c1e25d01c7a09050b4981d2b46f6588b7",
+    "build\\verification\\b03-recording-controls\\cleanup.json": "37a370662aba23a826b8cf947fb2d061325038021bcc560b157fb9f5f79f6c6f",
+    "build\\verification\\b03-recording-controls\\consent-red.txt": "507e75d1ad657d0e599c90dfa280fc5aa1272be47fe313f69e6e138c9bdda524",
+    "build\\verification\\b03-recording-controls\\consent-red.xml": "cd93e0554ec7c1a0722d951150345231fc114f478f1466b6594eddeddeed03bd",
+    "build\\verification\\b03-recording-controls\\emulator.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "build\\verification\\b03-recording-controls\\emulator.stdout.txt": "b20e4a607a28b02ba38d2480dd035d831fc54309a705ee175adc72e1c9c1d720",
+    "build\\verification\\b03-recording-controls\\final-artifacts.json": "9736f92e412185e8c2101538545143fffe240a6c6871660338ca0d1dd47e966b",
+    "build\\verification\\b03-recording-controls\\final-native.txt": "0b972dae7b8202fc8330869fc12dfaefe3453f6d0b81e080a5ebda468f34ca38",
+    "build\\verification\\b03-recording-controls\\finish-1.3.txt": "60b88c33f244e43d85df83831fde5e0f2c0aa7370c631711ef220024b8b76961",
+    "build\\verification\\b03-recording-controls\\finish-2.0.txt": "e6843c81534556482c78d30bb1b03dacca22ad68e4e922857a298da2e161ccdf",
+    "build\\verification\\b03-recording-controls\\green-build.txt": "c48747ac324444409174d9207a0e5f8fc45d8648fce0f06a537ae67f7d2e1fda",
+    "build\\verification\\b03-recording-controls\\native-cases.json": "c760ed4847cf4adfb4b08471aeb3987a4fcf434a65902934a6749b9d280db86f",
+    "build\\verification\\b03-recording-controls\\probe-build.txt": "b7198ba8ec1fb802dbcad590cad12b1b1abcc934059614f121448d24c0efede8",
+    "build\\verification\\b03-recording-controls\\test-report.json": "e5652be508f1d71c55f324fb1ee83748992ea7d690547500d961777e90421e5d",
+    "C:\\Users\\Wilson\\Documents\\Codex\\2026-09-09\\would-i-be-able-to-build\\pace-watch\\build\\verification\\platform\\finish-write\\1791523322298598400\\finish-confirm-page1.png": "6bd5b0888cd7b3be7b986c0f8b225e9370746d4327e34f0b81279d2e5dd9e57b",
+    "C:\\Users\\Wilson\\Documents\\Codex\\2026-09-09\\would-i-be-able-to-build\\pace-watch\\build\\verification\\platform\\finish-write\\1791523322298598400\\finish-confirm.png": "7bf13666cfa49330863ed63db34b00ca63003bb1adf3a018754cd4e5cd1f57b5",
+    "C:\\Users\\Wilson\\Documents\\Codex\\2026-09-09\\would-i-be-able-to-build\\pace-watch\\build\\verification\\platform\\finish-write\\1791523322298598400\\finish-write-error-page1.png": "c3c894f9f011824a01520ed21b934e7205d321167e7f4b0cdf60de25686823e0",
+    "C:\\Users\\Wilson\\Documents\\Codex\\2026-09-09\\would-i-be-able-to-build\\pace-watch\\build\\verification\\platform\\finish-write\\1791523322298598400\\finish-write-error-page2.png": "02547753583037dc2fe41f973b16bee464f00cede21b247965819281c66640e1",
+    "C:\\Users\\Wilson\\Documents\\Codex\\2026-09-09\\would-i-be-able-to-build\\pace-watch\\build\\verification\\platform\\finish-write\\1791523322298598400\\finish-write-error-page3.png": "d2c9da7fa0f676f0e04cab696226d91a288366038332b054f63fbd2d43cfa39b",
+    "C:\\Users\\Wilson\\Documents\\Codex\\2026-09-09\\would-i-be-able-to-build\\pace-watch\\build\\verification\\platform\\finish-write\\1791523322298598400\\finish-write-error-page4.png": "18485a1ac75a9a65352b41ea6f9097a0ae670cc06d3d9f5ceac6eeb7c7f662b4",
+    "C:\\Users\\Wilson\\Documents\\Codex\\2026-09-09\\would-i-be-able-to-build\\pace-watch\\build\\verification\\platform\\finish-write\\1791523322298598400\\finish-write-error-page5.png": "bc4b40123edfa5b08d1ea9e38101c1d4b626eb23fc339d791f392eb8b244684b",
+    "C:\\Users\\Wilson\\Documents\\Codex\\2026-09-09\\would-i-be-able-to-build\\pace-watch\\build\\verification\\platform\\finish-write\\1791523322298598400\\finish-write-error-page6.png": "c38b0ea34d44942dc9aa06b5dc7249eb11d6ddbeb3062c7159ee9e289d74cd3e",
+    "C:\\Users\\Wilson\\Documents\\Codex\\2026-09-09\\would-i-be-able-to-build\\pace-watch\\build\\verification\\platform\\finish-write\\1791523322298598400\\finish-write-error-page7.png": "8ead897c000742b71290ae20ab94f70cb820033a4bb77b8d53f0a874473e13d1",
+    "C:\\Users\\Wilson\\Documents\\Codex\\2026-09-09\\would-i-be-able-to-build\\pace-watch\\build\\verification\\platform\\finish-write\\1791523322298598400\\finish-write-error.png": "63864e79a48e3ac6822e47281fe06535ec34fee8850acf38dcfd57750358edaf",
+    "C:\\Users\\Wilson\\Documents\\Codex\\2026-09-09\\would-i-be-able-to-build\\pace-watch\\build\\verification\\platform\\finish-write\\1791523322298598400\\finish-write-retry.json": "adb3c0fe80e7ac161a3a279d7ab147afc7b449cab98a159c41cac2a2ebae4248",
+    "C:\\Users\\Wilson\\Documents\\Codex\\2026-09-09\\would-i-be-able-to-build\\pace-watch\\build\\verification\\platform\\finish-write\\1791523322298598400\\finish-write-retry.txt": "9d8e110dcca683dc80cec2efc240795a22512f2dad66c732b85d850822742332",
+    "C:\\Users\\Wilson\\Documents\\Codex\\2026-09-09\\would-i-be-able-to-build\\pace-watch\\build\\verification\\platform\\finish-write\\1791523361364921200\\finish-confirm-page1.png": "373928d5d55f460ea90dce0b3b40a4c478e2e0c07bea36783fb481e8c2e3cec0",
+    "C:\\Users\\Wilson\\Documents\\Codex\\2026-09-09\\would-i-be-able-to-build\\pace-watch\\build\\verification\\platform\\finish-write\\1791523361364921200\\finish-confirm-page2.png": "12bd395fe4c4ce45bf0d65f99c37debacb01c7ed2df850bcc95f9000c6297d15",
+    "C:\\Users\\Wilson\\Documents\\Codex\\2026-09-09\\would-i-be-able-to-build\\pace-watch\\build\\verification\\platform\\finish-write\\1791523361364921200\\finish-confirm-page3.png": "62c8c7cb77eadf265ec54f248174d7b49d6750a76bc1ca9ff52c874b3d0cfdeb",
+    "C:\\Users\\Wilson\\Documents\\Codex\\2026-09-09\\would-i-be-able-to-build\\pace-watch\\build\\verification\\platform\\finish-write\\1791523361364921200\\finish-confirm.png": "b8970d387b33118ffcf7e69cff9d27393229607dc27fdf3e52db14216e61b949",
+    "C:\\Users\\Wilson\\Documents\\Codex\\2026-09-09\\would-i-be-able-to-build\\pace-watch\\build\\verification\\platform\\finish-write\\1791523361364921200\\finish-write-error-page1.png": "ad56f6cd48c7512ad9b24bbcec7732659d7d0ef640408726ab183540c6499b28",
+    "C:\\Users\\Wilson\\Documents\\Codex\\2026-09-09\\would-i-be-able-to-build\\pace-watch\\build\\verification\\platform\\finish-write\\1791523361364921200\\finish-write-error-page10.png": "90b64b82c87df6fd6e9bd5cad5ddf4e0a6488eff17e0d1447fde4ef21db2fc33",
+    "C:\\Users\\Wilson\\Documents\\Codex\\2026-09-09\\would-i-be-able-to-build\\pace-watch\\build\\verification\\platform\\finish-write\\1791523361364921200\\finish-write-error-page11.png": "b278475097ab4cebdbea922b7e3f7b4cea0e0d967841a7d4c4817bf99d2fe551",
+    "C:\\Users\\Wilson\\Documents\\Codex\\2026-09-09\\would-i-be-able-to-build\\pace-watch\\build\\verification\\platform\\finish-write\\1791523361364921200\\finish-write-error-page12.png": "272642df2a5114d25d3c3b85b1bd362acb51e5ae0130e173ca7908b86a920d75",
+    "C:\\Users\\Wilson\\Documents\\Codex\\2026-09-09\\would-i-be-able-to-build\\pace-watch\\build\\verification\\platform\\finish-write\\1791523361364921200\\finish-write-error-page13.png": "f629ddaa768c974e4ac63792864e2213d98d533c5a20d1eef6700ba7dabfaa26",
+    "C:\\Users\\Wilson\\Documents\\Codex\\2026-09-09\\would-i-be-able-to-build\\pace-watch\\build\\verification\\platform\\finish-write\\1791523361364921200\\finish-write-error-page2.png": "281ff04cf103e4e89bec01629d973acd81d3c602cd9c79385d88ac75d42b8889",
+    "C:\\Users\\Wilson\\Documents\\Codex\\2026-09-09\\would-i-be-able-to-build\\pace-watch\\build\\verification\\platform\\finish-write\\1791523361364921200\\finish-write-error-page3.png": "7dcba5cced408302856a859cfb8de6c4ce08be68f6bacfde3439228823aabcf8",
+    "C:\\Users\\Wilson\\Documents\\Codex\\2026-09-09\\would-i-be-able-to-build\\pace-watch\\build\\verification\\platform\\finish-write\\1791523361364921200\\finish-write-error-page4.png": "d033f0dae38b68181fef05f87e3cd545fbc1840bf3a9a4114c96210c84737eb1",
+    "C:\\Users\\Wilson\\Documents\\Codex\\2026-09-09\\would-i-be-able-to-build\\pace-watch\\build\\verification\\platform\\finish-write\\1791523361364921200\\finish-write-error-page5.png": "cf0b121ed6c825b2da7d593ce699f6b85760ce0435a5911dbf24156714214cb4",
+    "C:\\Users\\Wilson\\Documents\\Codex\\2026-09-09\\would-i-be-able-to-build\\pace-watch\\build\\verification\\platform\\finish-write\\1791523361364921200\\finish-write-error-page6.png": "0213dc49cfee5306d11f196abbda1b80ed705076e4ce7b695667990395b1b04d",
+    "C:\\Users\\Wilson\\Documents\\Codex\\2026-09-09\\would-i-be-able-to-build\\pace-watch\\build\\verification\\platform\\finish-write\\1791523361364921200\\finish-write-error-page7.png": "c3bdf5595877abb01e99fa25a5ed9a46aa2c9d7f9f2741426c767a8c576c3104",
+    "C:\\Users\\Wilson\\Documents\\Codex\\2026-09-09\\would-i-be-able-to-build\\pace-watch\\build\\verification\\platform\\finish-write\\1791523361364921200\\finish-write-error-page8.png": "fe788470dd772fedb74788e67f5856ff7702ef0c6f580ad1efd829c9aa030803",
+    "C:\\Users\\Wilson\\Documents\\Codex\\2026-09-09\\would-i-be-able-to-build\\pace-watch\\build\\verification\\platform\\finish-write\\1791523361364921200\\finish-write-error-page9.png": "de7602cc6dafdf2c6096afe25c4b3524bbaa07145fe596b590b4fb898ba6878a",
+    "C:\\Users\\Wilson\\Documents\\Codex\\2026-09-09\\would-i-be-able-to-build\\pace-watch\\build\\verification\\platform\\finish-write\\1791523361364921200\\finish-write-error.png": "089bc8c1b148b1a9f196d1ed64f35bb53a01bd43d9748a090ac3580248f0988d",
+    "C:\\Users\\Wilson\\Documents\\Codex\\2026-09-09\\would-i-be-able-to-build\\pace-watch\\build\\verification\\platform\\finish-write\\1791523361364921200\\finish-write-retry.json": "dba505a3a7b700715a74bbcd69b0ed3edf0ab5ba5072d331b6825e36c38d7729",
+    "C:\\Users\\Wilson\\Documents\\Codex\\2026-09-09\\would-i-be-able-to-build\\pace-watch\\build\\verification\\platform\\finish-write\\1791523361364921200\\finish-write-retry.txt": "5bbc57b44e27b79567eba0c1cc51e781e79927467cda2bc76aabd24e67e3bf24",
+    "C:\\Users\\Wilson\\Documents\\Codex\\2026-09-09\\would-i-be-able-to-build\\pace-watch\\build\\verification\\platform\\finish-write\\1791523752643194200\\finish-confirm-page1.png": "9dd3b8a8626b43483b1cb6401cdc26b88ce2e21bbcf0cf994a60f64c0025625a",
+    "C:\\Users\\Wilson\\Documents\\Codex\\2026-09-09\\would-i-be-able-to-build\\pace-watch\\build\\verification\\platform\\finish-write\\1791523752643194200\\finish-confirm-page2.png": "7547d8de9e64b42822bc990b1c5f3931d511dcdf6eab2316a8827276768ab6ef",
+    "C:\\Users\\Wilson\\Documents\\Codex\\2026-09-09\\would-i-be-able-to-build\\pace-watch\\build\\verification\\platform\\finish-write\\1791523752643194200\\finish-confirm-page3.png": "62c8c7cb77eadf265ec54f248174d7b49d6750a76bc1ca9ff52c874b3d0cfdeb",
+    "C:\\Users\\Wilson\\Documents\\Codex\\2026-09-09\\would-i-be-able-to-build\\pace-watch\\build\\verification\\platform\\finish-write\\1791523752643194200\\finish-confirm.png": "0d8d87eea156cae16e3a46dc666d84f69eefdac82e836a3f43362a575d32b616",
+    "C:\\Users\\Wilson\\Documents\\Codex\\2026-09-09\\would-i-be-able-to-build\\pace-watch\\build\\verification\\platform\\finish-write\\1791523752643194200\\finish-write-error-page1.png": "31298a55a58aa759f23b2f21c49bc7cd8e7d7d47f79dad6d09329251ceb44851",
+    "C:\\Users\\Wilson\\Documents\\Codex\\2026-09-09\\would-i-be-able-to-build\\pace-watch\\build\\verification\\platform\\finish-write\\1791523752643194200\\finish-write-error-page10.png": "90b64b82c87df6fd6e9bd5cad5ddf4e0a6488eff17e0d1447fde4ef21db2fc33",
+    "C:\\Users\\Wilson\\Documents\\Codex\\2026-09-09\\would-i-be-able-to-build\\pace-watch\\build\\verification\\platform\\finish-write\\1791523752643194200\\finish-write-error-page11.png": "d463e8e16b57b1dbd8e78ed898c329212b06fe05ddd5ddc54f9e49c87b4973b3",
+    "C:\\Users\\Wilson\\Documents\\Codex\\2026-09-09\\would-i-be-able-to-build\\pace-watch\\build\\verification\\platform\\finish-write\\1791523752643194200\\finish-write-error-page12.png": "272642df2a5114d25d3c3b85b1bd362acb51e5ae0130e173ca7908b86a920d75",
+    "C:\\Users\\Wilson\\Documents\\Codex\\2026-09-09\\would-i-be-able-to-build\\pace-watch\\build\\verification\\platform\\finish-write\\1791523752643194200\\finish-write-error-page13.png": "f629ddaa768c974e4ac63792864e2213d98d533c5a20d1eef6700ba7dabfaa26",
+    "C:\\Users\\Wilson\\Documents\\Codex\\2026-09-09\\would-i-be-able-to-build\\pace-watch\\build\\verification\\platform\\finish-write\\1791523752643194200\\finish-write-error-page2.png": "6af017ba3ffbb40e8f758f47072f9a327a4ad4027db6ae727aefdb2de0952156",
+    "C:\\Users\\Wilson\\Documents\\Codex\\2026-09-09\\would-i-be-able-to-build\\pace-watch\\build\\verification\\platform\\finish-write\\1791523752643194200\\finish-write-error-page3.png": "7dcba5cced408302856a859cfb8de6c4ce08be68f6bacfde3439228823aabcf8",
+    "C:\\Users\\Wilson\\Documents\\Codex\\2026-09-09\\would-i-be-able-to-build\\pace-watch\\build\\verification\\platform\\finish-write\\1791523752643194200\\finish-write-error-page4.png": "9b83dedfd10b9df866b853ba6836d8b1e4b3bae275ca56b82953e2726f0ac596",
+    "C:\\Users\\Wilson\\Documents\\Codex\\2026-09-09\\would-i-be-able-to-build\\pace-watch\\build\\verification\\platform\\finish-write\\1791523752643194200\\finish-write-error-page5.png": "72344613fefc864631f1e4e65a519f41fea05ba8ee666fbda2fa138fe8c417b5",
+    "C:\\Users\\Wilson\\Documents\\Codex\\2026-09-09\\would-i-be-able-to-build\\pace-watch\\build\\verification\\platform\\finish-write\\1791523752643194200\\finish-write-error-page6.png": "0213dc49cfee5306d11f196abbda1b80ed705076e4ce7b695667990395b1b04d",
+    "C:\\Users\\Wilson\\Documents\\Codex\\2026-09-09\\would-i-be-able-to-build\\pace-watch\\build\\verification\\platform\\finish-write\\1791523752643194200\\finish-write-error-page7.png": "ff40eab94dfb4ed28a8507d132b73995144add4cd0b4ebeac5a061e8ba14a126",
+    "C:\\Users\\Wilson\\Documents\\Codex\\2026-09-09\\would-i-be-able-to-build\\pace-watch\\build\\verification\\platform\\finish-write\\1791523752643194200\\finish-write-error-page8.png": "fe788470dd772fedb74788e67f5856ff7702ef0c6f580ad1efd829c9aa030803",
+    "C:\\Users\\Wilson\\Documents\\Codex\\2026-09-09\\would-i-be-able-to-build\\pace-watch\\build\\verification\\platform\\finish-write\\1791523752643194200\\finish-write-error-page9.png": "de7602cc6dafdf2c6096afe25c4b3524bbaa07145fe596b590b4fb898ba6878a",
+    "C:\\Users\\Wilson\\Documents\\Codex\\2026-09-09\\would-i-be-able-to-build\\pace-watch\\build\\verification\\platform\\finish-write\\1791523752643194200\\finish-write-error.png": "c9c2ef8363c57ed89f0c2ef051371aedd240efef3ccfcff6abe35fa1dfec3320",
+    "C:\\Users\\Wilson\\Documents\\Codex\\2026-09-09\\would-i-be-able-to-build\\pace-watch\\build\\verification\\platform\\finish-write\\1791523752643194200\\finish-write-retry.json": "b73319a3b737dc15eb86a9af8eaafeaba5d38d93fb228e4538462d1322ded429",
+    "C:\\Users\\Wilson\\Documents\\Codex\\2026-09-09\\would-i-be-able-to-build\\pace-watch\\build\\verification\\platform\\finish-write\\1791523752643194200\\finish-write-retry.txt": "5664d38e314d3a8531e7d943e6900143a4ae9dd2491206ae78a2be9a9c5dd6c8"
+  },
+  "completedChecksUtc": "2026-10-09 05:34:31 UTC",
+  "elapsedMinutesAtDocumentation": 21.8,
+  "elapsedMinutesAtFinalReview": 23.5,
+  "finalReviewUtc": "2026-10-09 05:36:08 UTC"
+}

@@ -89,6 +89,48 @@ class PlatformFlowProbe {
         fail("Cannot reach $label; UI=${nodes().mapNotNull { it.text }}")
     }
 
+    private fun capture(name: String, pages: Boolean = true): Int {
+        val metrics = context.resources.displayMetrics
+        fun scrollNode(action: Int) =
+            nodes().lastOrNull { node ->
+                node.isScrollable && node.isVisibleToUser && node.actionList.any { it.id == action }
+            }
+        fun swipe(up: Boolean) {
+            val x = metrics.widthPixels / 2
+            val top = metrics.heightPixels * 45 / 100
+            val bottom = metrics.heightPixels * 65 / 100
+            shell("input swipe $x ${if (up) bottom else top} $x ${if (up) top else bottom} 800")
+            SystemClock.sleep(350)
+        }
+        var finished = !pages
+        var count = 0
+        for (page in 0 until if (pages) 24 else 2) {
+            SystemClock.sleep(300)
+            val bitmap = requireNotNull(automation.takeScreenshot())
+            val suffix = if (page == 0) "" else "-page$page"
+            File(context.filesDir, "platform-probe/$name$suffix.png").outputStream().use {
+                bitmap.compress(android.graphics.Bitmap.CompressFormat.PNG, 100, it)
+            }
+            bitmap.recycle()
+            count = page + 1
+            if (!pages && page == 1) break
+            if (scrollNode(AccessibilityNodeInfo.ACTION_SCROLL_FORWARD) == null) {
+                finished = true
+                break
+            }
+            swipe(true)
+        }
+        check(finished) { "Scroll capture did not reach the end: $name" }
+        for (page in 0 until 24) {
+            val scroller = scrollNode(AccessibilityNodeInfo.ACTION_SCROLL_BACKWARD) ?: return count
+            check(scroller.performAction(AccessibilityNodeInfo.ACTION_SCROLL_BACKWARD)) {
+                "Could not restore scroll position: $name"
+            }
+            SystemClock.sleep(500)
+        }
+        error("Scroll capture did not restore the top: $name")
+    }
+
     @Test
     fun requiredPermissionDenialExplainsRecovery() {
         check(android.os.Build.HARDWARE in setOf("ranchu", "goldfish"))
@@ -676,6 +718,7 @@ class PlatformFlowProbe {
                     var triggerCreated = true
                     try {
                         tap("Finish & save")
+                        val confirmationPages = capture("finish-confirm")
                         tap("Cancel")
                         assertFalse(live.ended)
                         assertEquals(id, live.id)
@@ -699,13 +742,7 @@ class PlatformFlowProbe {
                             nodes().any { it.text?.toString() == "STOPPED" }
                         }
                         assertFalse(nodes().any { it.text?.toString() == "Resume" })
-                        val bitmap = requireNotNull(automation.takeScreenshot())
-                        File(context.filesDir, "platform-probe/finish-write-error.png")
-                            .outputStream()
-                            .use {
-                                bitmap.compress(android.graphics.Bitmap.CompressFormat.PNG, 100, it)
-                            }
-                        bitmap.recycle()
+                        val errorPages = capture("finish-write-error")
                         database.openHelper.writableDatabase.execSQL(
                             "DROP TRIGGER pace_finish_probe"
                         )
@@ -738,6 +775,16 @@ class PlatformFlowProbe {
                             .writeText(
                                 JSONObject()
                                     .put("passed", true)
+                                    .put("fontScale", context.resources.configuration.fontScale)
+                                    .put("runId", id)
+                                    .put("retainedPointCount", retained.pointCount)
+                                    .put("savedPointCount", saved.pointCount)
+                                    .put(
+                                        "captureCounts",
+                                        JSONObject()
+                                            .put("finish-confirm", confirmationPages)
+                                            .put("finish-write-error", errorPages),
+                                    )
                                     .put("sameRecordingPreserved", true)
                                     .put("cancelPreservesRun", true)
                                     .put("plainLanguageError", true)
@@ -754,58 +801,6 @@ class PlatformFlowProbe {
                     return
                 }
                 if (it == "outage") {
-                    fun capture(name: String, pages: Boolean = true) {
-                        val metrics = context.resources.displayMetrics
-                        fun scrollNode(action: Int) =
-                            nodes().lastOrNull { node ->
-                                node.isScrollable &&
-                                    node.isVisibleToUser &&
-                                    node.actionList.any { it.id == action }
-                            }
-                        fun swipe(up: Boolean) {
-                            val x = metrics.widthPixels / 2
-                            val top = metrics.heightPixels * 45 / 100
-                            val bottom = metrics.heightPixels * 65 / 100
-                            shell(
-                                "input swipe $x ${if (up) bottom else top} $x ${if (up) top else bottom} 800"
-                            )
-                            SystemClock.sleep(350)
-                        }
-                        var finished = !pages
-                        for (page in 0 until if (pages) 24 else 2) {
-                            SystemClock.sleep(300)
-                            val bitmap = requireNotNull(automation.takeScreenshot())
-                            val suffix = if (page == 0) "" else "-page$page"
-                            File(context.filesDir, "platform-probe/$name$suffix.png")
-                                .outputStream()
-                                .use {
-                                    bitmap.compress(
-                                        android.graphics.Bitmap.CompressFormat.PNG,
-                                        100,
-                                        it,
-                                    )
-                                }
-                            bitmap.recycle()
-                            if (!pages && page == 1) break
-                            if (scrollNode(AccessibilityNodeInfo.ACTION_SCROLL_FORWARD) == null) {
-                                finished = true
-                                break
-                            }
-                            swipe(true)
-                        }
-                        check(finished) { "Scroll capture did not reach the end: $name" }
-                        for (page in 0 until 24) {
-                            val scroller =
-                                scrollNode(AccessibilityNodeInfo.ACTION_SCROLL_BACKWARD) ?: return
-                            check(
-                                scroller.performAction(AccessibilityNodeInfo.ACTION_SCROLL_BACKWARD)
-                            ) {
-                                "Could not restore scroll position: $name"
-                            }
-                            SystemClock.sleep(500)
-                        }
-                        error("Scroll capture did not restore the top: $name")
-                    }
                     exerciseSustainedOutage(
                         context,
                         runId!!,

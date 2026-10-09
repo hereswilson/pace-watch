@@ -1013,6 +1013,47 @@ class PresentationTest {
     }
 
     @Test
+    fun recordingConsentCannotControlAReplacementOrBusyRun() {
+        for (action in listOf(Action.Finish, Action.Discard, Action.Skip)) {
+            for (replaced in listOf(false, true)) {
+                val recorder = Recorder()
+                recorder.state.value =
+                    recorder.state.value.copy(paused = action != Action.Skip, hasStep = true)
+                val model = RunViewModel(recorder, Store(), Account())
+                model.dispatch(action)
+                assertNotNull(model.state.value.confirmation)
+                recorder.state.value =
+                    recorder.state.value.copy(
+                        id = if (replaced) "replacement" else "active",
+                        busy = !replaced,
+                    )
+                model.dispatch(Action.Confirm)
+                assertTrue("Old or busy consent must not send $action", recorder.calls.isEmpty())
+                assertNull(model.state.value.confirmation)
+            }
+        }
+    }
+
+    @Test
+    fun recordingConsentCancelAndDuplicateConfirmSendNoExtraCommands() {
+        for ((action, command) in
+            listOf(Action.Finish to "finish", Action.Discard to "discard", Action.Skip to "lap")) {
+            val recorder = Recorder()
+            recorder.state.value =
+                recorder.state.value.copy(paused = action != Action.Skip, hasStep = true)
+            val model = RunViewModel(recorder, Store(), Account())
+            model.dispatch(action)
+            model.dispatch(Action.Cancel)
+            model.dispatch(Action.Confirm)
+            assertTrue(recorder.calls.isEmpty())
+            model.dispatch(action)
+            model.dispatch(Action.Confirm)
+            model.dispatch(Action.Confirm)
+            assertEquals(listOf(command), recorder.calls)
+        }
+    }
+
+    @Test
     fun browsingHistoryNeverDeletesAndCancelIsSafe() {
         val r = Recorder()
         r.state.value = RecordingSnapshot()

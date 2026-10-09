@@ -27,6 +27,7 @@ python tools/platform_probe.py --serial emulator-5554 --mode permissions
 python tools/platform_probe.py --serial emulator-5554 --mode capabilities
 python tools/platform_probe.py --serial emulator-5554 --mode matrix
 python tools/platform_probe.py --serial emulator-5554 --mode design
+python tools/platform_probe.py --serial emulator-5554 --mode finish-write --font-scale 2.0
 ```
 
 The normal workout and capability probes expect required and optional permissions granted. The capability probe requires an empty/default synthetic configuration, changes only heart capability, and restores that empty configuration afterward; it refuses to overwrite existing overrides. The permissions driver controls and restores runtime grants and denial flags. The matrix restores display overrides, font size and accessibility settings in a finally block. Do not run two device suites concurrently on the same emulator. The tests restore the downloaded plan and delete only recordings they created. Raw logs, JSON reports and screenshots are under `build/verification/platform` and remain local. Instrumentation's process exit code alone is not success: the driver requires its explicit JUnit pass result. Intentional permission-revocation process termination is checked separately.
@@ -106,3 +107,7 @@ This is a bounded emulator compatibility contract. Noninteractive continuity is 
 ## Ordinary finish/save failure regression
 
 `python tools/platform_probe.py --serial emulator-5554 --mode finish-write` uses the existing real-workout fixture and production UI. It rejects only the synthetic run's SQLite transition to ready, verifies readable failure guidance and retained samples, then removes the trigger and retries Finish & save. The fixture cleans up its trigger/run and restores the plan. Build/install the debug app and test APKs on an idle Wear emulator first; ADB selects the executable. [Executed normal-font result and limitations](verification/finish-write-retry.json).
+
+## Ordinary finish-write recovery, 2026-10-09
+
+The existing real-workout probe now captures the complete ordinary finish confirmation and stopped save-error page across bounded scroll positions. `finish-write --font-scale 1.3` and `2.0` restore the original font and write separate execution directories under `build/verification/platform/finish-write`. The native result reports the exact capture count for each scene; the driver fetches only those files and validates PNG signatures. No full matrix is implied by one mode. Read [B03 evidence](verification/b03-recording-controls.json) for the consent safety fix, final debug APK, enlarged UI inspection and still-open variants.

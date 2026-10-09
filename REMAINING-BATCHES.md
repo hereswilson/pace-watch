@@ -26,7 +26,7 @@ The up-front [acceptance-test specification](ACCEPTANCE-TESTS.md) defines scenar
 |---|---|---|---|---|
 | B01 | Watch account failure preservation and optimized lifecycle feasibility | S1, U2 CONNECTION | Idle disposable Wear emulator; synthetic account only | Offline failure path verified at 100%; remaining account visuals and successful renewal/replacement stay open ([evidence](verification/account-offline-release.json)) |
 | B02 | Optimized watch install-over preservation | D1 | Identified older-version baseline, current candidate, same test signing key; supported inspection path | Scoped release install-over verified at 100%; subsequent private inspection is debug-only ([evidence](verification/watch-release-upgrade.json)) |
-| B03 | Recording controls and recovery UI gaps | U2 RUNNING/PAUSED | Reconcile R1 and finish-write evidence | Ready |
+| B03 | Recording controls and recovery UI gaps | U2 RUNNING/PAUSED | Reconcile R1 and finish-write evidence | Scoped consent fix and enlarged finish recovery verified; remaining visual variants stay open ([evidence](verification/b03-recording-controls.json)) |
 | B04 | Offline plans, readiness and preview transitions | U2 READY/READINESS/PLANS/PREVIEW | Existing synthetic plan/controller fixtures | Ready; live retrieval belongs to X01 |
 | B05 | Saved-run review, upload uncertainty and phone-transfer feedback | U2 HISTORY/SUMMARY/REVIEW/ROUTE | Existing storage/queue/transfer fixtures | Ready; real delivery/Pace Insights belongs to X01 |
 | B06 | Settings, zones, targets and cues | U2 SETTINGS/ZONES/TARGET/CUES | Existing keyboard/design fixtures; preserve user settings | Ready; enlarged keyboard driver must be checked first |
@@ -71,6 +71,8 @@ Default order is B01-B07, B08 only if ready, B09-B11, then B12-B13. Skip a block
 **Check:** reconcile current/in-range/fast/slow/stale pace, section/total values, poor/missing GPS, absent sensors, section changes, storage warning, totals/music paging and lock/ambient controls. Then target the missing ordinary finish failure at 130/200%, other command-error/busy variants, and cancellation/double-submit guards. Keep domain combinations in unit tests; use the existing native real-service failure mode only when a UI/control path is not established.
 
 **Exit:** name each covered RUNNING/PAUSED variant, readable/reachable recovery actions, preserved run identity, sealed-state no-Resume, and the remaining variants if the cap is reached. Touch-lock and synthetic media controls are included; real other-player compatibility/cue audibility remains H1. No new performance capture here; P1 owns it.
+
+**B03 result (2026-10-09):** fixed unsafe Finish/Discard/Skip confirmation dispatch by binding consent to the original idle recording. Independent controller red/green and cancel/double-confirm checks pass. Ordinary finish sealing failure, full-message scrolling, Cancel and actual same-run retry pass at 130/200%; final fixed debug APK reruns 200%. Full required gate passes with 180 fresh app JVM tests and 56 unchanged module results; five tooling tests pass. One app defect fixed, no layout/dependency/schema change. Original emulator APKs/settings restored and emulator stopped. [One batch record](verification/b03-recording-controls.json) retains general command/busy, RUNNING status and enlarged lock/music gaps; this does not close all B03/U2. Next independent ready batch B04; no automatic continuation.
 
 ### B04 — Pre-run and offline training flows
 

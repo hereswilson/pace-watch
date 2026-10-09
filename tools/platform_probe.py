@@ -15,12 +15,15 @@ root = Path(__file__).resolve().parents[1]
 parser = argparse.ArgumentParser()
 parser.add_argument('--serial', required=True)
 parser.add_argument('--mode', choices=['workout', 'api30', 'pressure', 'rejection', 'lost-response', 'stalled-response', 'stalled-request', 'hidden-completion', 'distance-goal', 'sustained-outage', 'finish-write', 'preparation-failure', 'start-failure', 'matrix', 'permissions', 'capabilities', 'design'], required=True)
+parser.add_argument('--font-scale', choices=['1.0', '1.3', '2.0'], help='Ordinary finish-write layout only')
 args = parser.parse_args()
+if args.font_scale and args.mode != 'finish-write': parser.error('--font-scale is for finish-write')
 adb = os.environ.get('ADB') or shutil.which('adb')
 if not adb: raise SystemExit('Set ADB or put adb on PATH')
 package = 'dev.wilson.pacewatch'
 out = root / 'build/verification/platform'
 if args.mode == 'api30': out = out / 'api30' / str(time.time_ns())
+if args.mode == 'finish-write': out = out / 'finish-write' / str(time.time_ns())
 out.mkdir(parents=True, exist_ok=True)
 (out / (args.mode + ".json")).unlink(missing_ok=True)
 
@@ -45,6 +48,7 @@ def instrument(method, test_class='PlatformFlowProbe', **extras):
 
 def fetch(name):
     data = call('exec-out','run-as',package,'cat','files/platform-probe/'+name,binary=True)
+    if name.endswith('.png'): assert data.startswith(b'\x89PNG\r\n\x1a\n'), 'Invalid screenshot: '+name
     (out/name).write_bytes(data)
     return data
 
@@ -63,9 +67,17 @@ elif args.mode == 'start-failure':
                    loseResponse=lost, matrixLabel='start-'+label)
         fetch('start-'+label+'.json')
 elif args.mode == 'finish-write':
-    instrument('realWorkoutSurvivesAmbientBackgroundAndRecreation', pressureAction='save-write', matrixLabel='finish-write-retry')
-    fetch('finish-write-retry.json')
-    fetch('finish-write-error.png')
+    original_font = setting('system', 'font_scale')
+    try:
+        if args.font_scale: setting('system', 'font_scale', args.font_scale)
+        instrument('realWorkoutSurvivesAmbientBackgroundAndRecreation', pressureAction='save-write', matrixLabel='finish-write-retry')
+        report = json.loads(fetch('finish-write-retry.json'))
+        for scene, count in report['captureCounts'].items():
+            assert scene in ('finish-confirm', 'finish-write-error') and 1 <= count <= 24
+            for page in range(count): fetch(scene + ('' if page == 0 else '-page'+str(page)) + '.png')
+        print('Finish-write evidence: '+str(out), flush=True)
+    finally:
+        setting('system', 'font_scale', original_font)
 elif args.mode == 'sustained-outage':
     instrument('realWorkoutSurvivesAmbientBackgroundAndRecreation', pressureAction='outage', matrixLabel='sustained-outage')
     fetch('sustained-outage.json')
