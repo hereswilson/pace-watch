@@ -35,7 +35,7 @@ For each behavior change:
    counts and coverage percentages are measurements, not completion criteria.
 
 Keep changes within the bounded execution policy in IMPROVEMENT-TRACKER.md:
-30 elapsed minutes per batch, 20 minutes/two hypotheses per investigation, and
+30 elapsed minutes per batch, two hypotheses per investigation, and
 no automatic continuation into another batch. The broader A+ goal remains
 paused unless the user resumes it. Physical-watch/live-service acceptance stays
 separate and is never inferred from emulator or synthetic results.
