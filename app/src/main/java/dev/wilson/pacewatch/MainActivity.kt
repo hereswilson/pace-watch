@@ -14,6 +14,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.wear.ambient.AmbientLifecycleObserver
+import dev.wilson.pacewatch.platform.heartRatePermission
 import dev.wilson.pacewatch.presentation.*
 import dev.wilson.pacewatch.ui.PaceApp
 import java.text.SimpleDateFormat
@@ -92,7 +93,7 @@ open class MainActivity : ComponentActivity() {
                             )
                     } ->
                         "Run permissions denied. Precise Location and Physical activity are required. Tap Start run to try again or open app settings."
-                    Manifest.permission.BODY_SENSORS in denied ->
+                    heartRatePermission() in denied ->
                         "Heart rate access denied. You can still record your run. Tap Start run."
                     Manifest.permission.POST_NOTIFICATIONS in denied ->
                         "Notifications denied. You can still record your run. Tap Start run."
@@ -123,8 +124,9 @@ open class MainActivity : ComponentActivity() {
                     Manifest.permission.ACCESS_COARSE_LOCATION,
                     Manifest.permission.ACTIVITY_RECOGNITION,
                 )
-            val missing =
-                needed.filter { checkSelfPermission(it) != PackageManager.PERMISSION_GRANTED }
+            val missing = needed.filter {
+                checkSelfPermission(it) != PackageManager.PERMISSION_GRANTED
+            }
             if (missing.isNotEmpty()) {
                 val history = getSharedPreferences("required-permissions", MODE_PRIVATE)
                 val denied = history.getStringSet("denied", emptySet()).orEmpty()
@@ -146,12 +148,17 @@ open class MainActivity : ComponentActivity() {
                 return
             }
             val prompt = getSharedPreferences("optional-permissions", MODE_PRIVATE)
+            val heartPermission = heartRatePermission()
+            // A prior legacy denial must not suppress the new API 36 permission prompt.
+            val heartPromptKey =
+                if (heartPermission == Manifest.permission.BODY_SENSORS) "heartAsked"
+                else "heartRateAsked"
             if (
-                checkSelfPermission(Manifest.permission.BODY_SENSORS) !=
-                    PackageManager.PERMISSION_GRANTED && !prompt.getBoolean("heartAsked", false)
+                checkSelfPermission(heartPermission) != PackageManager.PERMISSION_GRANTED &&
+                    !prompt.getBoolean(heartPromptKey, false)
             ) {
-                prompt.edit().putBoolean("heartAsked", true).apply()
-                permissions.launch(arrayOf(Manifest.permission.BODY_SENSORS))
+                prompt.edit().putBoolean(heartPromptKey, true).apply()
+                permissions.launch(arrayOf(heartPermission))
                 return
             }
         }

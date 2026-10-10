@@ -10,7 +10,7 @@ class ArchitectureTest {
     private val production by lazy {
         ClassFileImporter()
             .importPaths(
-                Paths.get("build/tmp/kotlin-classes/debug"),
+                Paths.get("build/intermediates/built_in_kotlinc/debug/compileDebugKotlin/classes"),
                 Paths.get("../core/build/classes/kotlin/main"),
             )
     }

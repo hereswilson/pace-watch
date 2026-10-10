@@ -340,43 +340,41 @@ class RunViewModel(
         )
             return
         val revision = ++cueRevision
-        cueJob =
-            viewModelScope.launch {
-                mutable.update {
-                    it.copy(
-                        cueTesting = true,
-                        cueTestStatus = "Testing cues...",
-                        cueTestResults = emptyList(),
-                    )
-                }
-                try {
-                    val result =
-                        readiness?.testCue()
-                            ?: listOf(ReadinessCheck("Cue test", "Unavailable", false))
-                    currentCoroutineContext().ensureActive()
-                    if (revision == cueRevision)
-                        mutable.update { it.copy(cueTestStatus = "", cueTestResults = result) }
-                } catch (e: CancellationException) {
-                    throw e
-                } catch (_: Exception) {
-                    if (revision == cueRevision)
-                        mutable.update {
-                            it.copy(
-                                cueTestStatus = "",
-                                cueTestResults =
-                                    listOf(
-                                        ReadinessCheck(
-                                            "Cue test",
-                                            "Failed. Check sound and speech settings.",
-                                            false,
-                                        )
-                                    ),
-                            )
-                        }
-                } finally {
-                    if (revision == cueRevision) mutable.update { it.copy(cueTesting = false) }
-                }
+        cueJob = viewModelScope.launch {
+            mutable.update {
+                it.copy(
+                    cueTesting = true,
+                    cueTestStatus = "Testing cues...",
+                    cueTestResults = emptyList(),
+                )
             }
+            try {
+                val result =
+                    readiness?.testCue() ?: listOf(ReadinessCheck("Cue test", "Unavailable", false))
+                currentCoroutineContext().ensureActive()
+                if (revision == cueRevision)
+                    mutable.update { it.copy(cueTestStatus = "", cueTestResults = result) }
+            } catch (e: CancellationException) {
+                throw e
+            } catch (_: Exception) {
+                if (revision == cueRevision)
+                    mutable.update {
+                        it.copy(
+                            cueTestStatus = "",
+                            cueTestResults =
+                                listOf(
+                                    ReadinessCheck(
+                                        "Cue test",
+                                        "Failed. Check sound and speech settings.",
+                                        false,
+                                    )
+                                ),
+                        )
+                    }
+            } finally {
+                if (revision == cueRevision) mutable.update { it.copy(cueTesting = false) }
+            }
+        }
     }
 
     private fun reviewStart() {
@@ -417,16 +415,15 @@ class RunViewModel(
 
     private fun resumeUploads() {
         if (resumeUploadJob?.isActive == true) return
-        resumeUploadJob =
-            viewModelScope.launch {
-                try {
-                    repository.resumeUploads()
-                } catch (e: CancellationException) {
-                    throw e
-                } catch (_: Exception) {
-                    notice("Could not resume uploads. Open a saved run to retry.")
-                }
+        resumeUploadJob = viewModelScope.launch {
+            try {
+                repository.resumeUploads()
+            } catch (e: CancellationException) {
+                throw e
+            } catch (_: Exception) {
+                notice("Could not resume uploads. Open a saved run to retry.")
             }
+        }
     }
 
     private fun cancelUploadView() {
@@ -445,29 +442,28 @@ class RunViewModel(
         val saved = mutable.value.summary ?: return
         if (!saved.readable || saved.recoveryAvailable) return
         val revision = uploadRevision
-        uploadObserver =
-            viewModelScope.launch {
-                try {
-                    repository.uploadStatus(saved.id).collect { status ->
-                        if (revision == uploadRevision)
-                            mutable.update { it.copy(uploadStatus = status) }
-                    }
-                } catch (e: CancellationException) {
-                    throw e
-                } catch (_: Exception) {
+        uploadObserver = viewModelScope.launch {
+            try {
+                repository.uploadStatus(saved.id).collect { status ->
                     if (revision == uploadRevision)
-                        mutable.update {
-                            it.copy(
-                                uploadStatus =
-                                    UploadStatus(
-                                        "Could not read upload status",
-                                        "Reopen this recording to try again.",
-                                        false,
-                                    )
-                            )
-                        }
+                        mutable.update { it.copy(uploadStatus = status) }
                 }
+            } catch (e: CancellationException) {
+                throw e
+            } catch (_: Exception) {
+                if (revision == uploadRevision)
+                    mutable.update {
+                        it.copy(
+                            uploadStatus =
+                                UploadStatus(
+                                    "Could not read upload status",
+                                    "Reopen this recording to try again.",
+                                    false,
+                                )
+                        )
+                    }
             }
+        }
     }
 
     private fun uploadWork(id: String, send: Boolean) {
@@ -482,23 +478,21 @@ class RunViewModel(
         )
             return
         val revision = uploadRevision
-        uploadJob =
-            viewModelScope.launch {
-                mutable.update { it.copy(uploadWorking = true, message = "") }
-                try {
-                    if (send) repository.uploadRun(id) else repository.checkUpload(id)
-                } catch (e: CancellationException) {
-                    throw e
-                } catch (_: Exception) {
-                    if (revision == uploadRevision)
-                        notice(
-                            "Could not schedule upload. Check your Runna connection; the recording stays on watch."
-                        )
-                } finally {
-                    if (revision == uploadRevision)
-                        mutable.update { it.copy(uploadWorking = false) }
-                }
+        uploadJob = viewModelScope.launch {
+            mutable.update { it.copy(uploadWorking = true, message = "") }
+            try {
+                if (send) repository.uploadRun(id) else repository.checkUpload(id)
+            } catch (e: CancellationException) {
+                throw e
+            } catch (_: Exception) {
+                if (revision == uploadRevision)
+                    notice(
+                        "Could not schedule upload. Check your Runna connection; the recording stays on watch."
+                    )
+            } finally {
+                if (revision == uploadRevision) mutable.update { it.copy(uploadWorking = false) }
             }
+        }
     }
 
     private fun cancelPhoneWork() {
@@ -518,29 +512,28 @@ class RunViewModel(
         )
             return
         val revision = ++phoneRevision
-        phoneJob =
-            viewModelScope.launch {
-                mutable.update { it.copy(phoneWorking = true) }
-                try {
-                    val result =
-                        if (send) repository.sendToPhone(saved.id)
-                        else repository.phoneBackupStatus(saved.id)
-                    currentCoroutineContext().ensureActive()
-                    if (revision == phoneRevision) mutable.update { it.copy(phoneStatus = result) }
-                } catch (e: CancellationException) {
-                    throw e
-                } catch (_: Exception) {
-                    if (revision == phoneRevision)
-                        mutable.update {
-                            it.copy(
-                                phoneStatus =
-                                    "Could not ${if(send)"send backup" else "check receipt"}. Recording remains on watch; retry when paired."
-                            )
-                        }
-                } finally {
-                    if (revision == phoneRevision) mutable.update { it.copy(phoneWorking = false) }
-                }
+        phoneJob = viewModelScope.launch {
+            mutable.update { it.copy(phoneWorking = true) }
+            try {
+                val result =
+                    if (send) repository.sendToPhone(saved.id)
+                    else repository.phoneBackupStatus(saved.id)
+                currentCoroutineContext().ensureActive()
+                if (revision == phoneRevision) mutable.update { it.copy(phoneStatus = result) }
+            } catch (e: CancellationException) {
+                throw e
+            } catch (_: Exception) {
+                if (revision == phoneRevision)
+                    mutable.update {
+                        it.copy(
+                            phoneStatus =
+                                "Could not ${if(send)"send backup" else "check receipt"}. Recording remains on watch; retry when paired."
+                        )
+                    }
+            } finally {
+                if (revision == phoneRevision) mutable.update { it.copy(phoneWorking = false) }
             }
+        }
     }
 
     private fun cancelPlanRefresh() {
@@ -564,45 +557,41 @@ class RunViewModel(
         if (mutable.value.live.id != null || planJob?.isActive == true) return
         val revision = ++planRevision
         lastPlanAttempt = System.currentTimeMillis()
-        planJob =
-            viewModelScope.launch {
-                mutable.update { it.copy(plansRefreshing = true, message = "") }
-                try {
-                    val catalog = repository.refreshPlans()
-                    currentCoroutineContext().ensureActive()
-                    if (revision == planRevision) setCatalog(catalog)
-                } catch (e: CancellationException) {
-                    throw e
-                } catch (_: Exception) {
-                    if (revision == planRevision)
-                        notice(
-                            "Could not refresh. Downloaded workouts are still available; check your Runna connection."
-                        )
-                } finally {
-                    if (revision == planRevision)
-                        mutable.update { it.copy(plansRefreshing = false) }
-                }
+        planJob = viewModelScope.launch {
+            mutable.update { it.copy(plansRefreshing = true, message = "") }
+            try {
+                val catalog = repository.refreshPlans()
+                currentCoroutineContext().ensureActive()
+                if (revision == planRevision) setCatalog(catalog)
+            } catch (e: CancellationException) {
+                throw e
+            } catch (_: Exception) {
+                if (revision == planRevision)
+                    notice(
+                        "Could not refresh. Downloaded workouts are still available; check your Runna connection."
+                    )
+            } finally {
+                if (revision == planRevision) mutable.update { it.copy(plansRefreshing = false) }
             }
+        }
     }
 
     private fun accountWork(block: suspend () -> String) {
         accountJob?.cancel()
         val revision = ++accountRevision
-        accountJob =
-            viewModelScope.launch {
-                mutable.update { it.copy(accountWorking = true, message = "") }
-                try {
-                    val result = block()
-                    if (revision == accountRevision) mutable.update { it.copy(connection = result) }
-                } catch (e: CancellationException) {
-                    throw e
-                } catch (e: Exception) {
-                    if (revision == accountRevision) notice(e.message ?: "Connection failed")
-                } finally {
-                    if (revision == accountRevision)
-                        mutable.update { it.copy(accountWorking = false) }
-                }
+        accountJob = viewModelScope.launch {
+            mutable.update { it.copy(accountWorking = true, message = "") }
+            try {
+                val result = block()
+                if (revision == accountRevision) mutable.update { it.copy(connection = result) }
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                if (revision == accountRevision) notice(e.message ?: "Connection failed")
+            } finally {
+                if (revision == accountRevision) mutable.update { it.copy(accountWorking = false) }
             }
+        }
     }
 
     private fun ask(

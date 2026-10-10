@@ -60,3 +60,7 @@ fun recordingDataTypes(supported: Set<DataType<*, *>>, heartGranted: Boolean): S
         )
         .filter { it in supported && (it != DataType.HEART_RATE_BPM || heartGranted) }
         .toSet()
+
+fun heartRatePermission(apiLevel: Int = android.os.Build.VERSION.SDK_INT): String =
+    if (apiLevel >= 36) "android.permission.health.READ_HEART_RATE"
+    else android.Manifest.permission.BODY_SENSORS

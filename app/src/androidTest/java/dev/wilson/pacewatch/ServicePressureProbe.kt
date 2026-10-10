@@ -127,7 +127,10 @@ internal fun exerciseServicePressure(
             registered.get(10, TimeUnit.SECONDS)
             assertEquals(
                 ExerciseTrackedStatus.OWNED_EXERCISE_IN_PROGRESS,
-                client.getCurrentExerciseInfoAsync().get(10, TimeUnit.SECONDS).exerciseTrackedStatus,
+                client
+                    .getCurrentExerciseInfoAsync()
+                    .get(10, TimeUnit.SECONDS)
+                    .exerciseTrackedStatus,
             )
         }
         onOwner { delegateField.set(service, lazyOf(proxy)) }
@@ -186,7 +189,10 @@ internal fun exerciseServicePressure(
                 if (loseResponse && action in setOf("finish", "discard"))
                     ExerciseTrackedStatus.NO_EXERCISE_IN_PROGRESS
                 else ExerciseTrackedStatus.OWNED_EXERCISE_IN_PROGRESS,
-                client.getCurrentExerciseInfoAsync().get(10, TimeUnit.SECONDS).exerciseTrackedStatus,
+                client
+                    .getCurrentExerciseInfoAsync()
+                    .get(10, TimeUnit.SECONDS)
+                    .exerciseTrackedStatus,
             )
             // Restore real responses for retry; no held-completion or pressure injection here.
             onOwner { delegateField.set(service, original) }
@@ -213,7 +219,10 @@ internal fun exerciseServicePressure(
             }
             assertNotEquals(
                 ExerciseTrackedStatus.OWNED_EXERCISE_IN_PROGRESS,
-                client.getCurrentExerciseInfoAsync().get(10, TimeUnit.SECONDS).exerciseTrackedStatus,
+                client
+                    .getCurrentExerciseInfoAsync()
+                    .get(10, TimeUnit.SECONDS)
+                    .exerciseTrackedStatus,
             )
             File(context.filesDir, "platform-probe")
                 .apply { mkdirs() }

@@ -50,19 +50,18 @@ class JournalPersistence(
                 storageFailed = true
                 throw e
             }
-        pending =
-            scope.launch {
-                try {
-                    commit {
-                        withContext(io) { archive.append(batch) }
-                        acknowledge(batch)
-                    }
-                } catch (e: CancellationException) {
-                    throw e
-                } catch (e: Exception) {
-                    onError(e)
+        pending = scope.launch {
+            try {
+                commit {
+                    withContext(io) { archive.append(batch) }
+                    acknowledge(batch)
                 }
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                onError(e)
             }
+        }
         return true
     }
 

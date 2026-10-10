@@ -34,19 +34,18 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         window.setDecorFitsSystemWindows(false)
-        pending =
-            savedInstanceState?.let { bundle ->
-                bundle.getString("id")?.let { id ->
-                    PhoneBackup(
-                        id,
-                        bundle.getString("digest")!!,
-                        bundle.getString("title").orEmpty(),
-                        bundle.getLong("start"),
-                        bundle.getDouble("distance"),
-                        bundle.getLong("moving"),
-                    ) to BackupFormat.valueOf(bundle.getString("format")!!)
-                }
+        pending = savedInstanceState?.let { bundle ->
+            bundle.getString("id")?.let { id ->
+                PhoneBackup(
+                    id,
+                    bundle.getString("digest")!!,
+                    bundle.getString("title").orEmpty(),
+                    bundle.getLong("start"),
+                    bundle.getDouble("distance"),
+                    bundle.getLong("moving"),
+                ) to BackupFormat.valueOf(bundle.getString("format")!!)
             }
+        }
         model =
             ViewModelProvider(
                 this,

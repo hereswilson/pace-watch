@@ -5,6 +5,8 @@ Follow [TEST-STRATEGY.md](TEST-STRATEGY.md) for test design and
 trophy is the default: static checks, focused domain units, substantial real
 component/integration coverage, and a small critical UI/release layer.
 
+Dependency changes follow [DEPENDENCY-UPGRADES.md](DEPENDENCY-UPGRADES.md): pin verified stable releases, update compatible toolchain components together, and preserve regression/real-boundary evidence. Do not force every transitive dependency to a newer version independently of its owner. Record maintained-line exceptions and unavailable acceptance explicitly.
+
 For each behavior change:
 
 1. State the observable contract, a plausible failure, and the smallest test

@@ -24,17 +24,16 @@ class RecordingPersistence(
             return false
         val value = capture()
         lastRequested = at
-        pending =
-            scope.launch {
-                try {
-                    withContext(io) { files.checkpoint(value) }
-                } catch (e: CancellationException) {
-                    throw e
-                } catch (e: Exception) {
-                    lastRequested = null
-                    onError(e)
-                }
+        pending = scope.launch {
+            try {
+                withContext(io) { files.checkpoint(value) }
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                lastRequested = null
+                onError(e)
             }
+        }
         return true
     }
 

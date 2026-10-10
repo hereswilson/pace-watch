@@ -35,7 +35,9 @@ class RunnaPlanCatalogTest {
                                     .put(
                                         "weeks",
                                         JSONArray()
-                                            .put(JSONObject().put("days", JSONArray(days.toList()))),
+                                            .put(
+                                                JSONObject().put("days", JSONArray(days.toList()))
+                                            ),
                                     ),
                             ),
                     ),

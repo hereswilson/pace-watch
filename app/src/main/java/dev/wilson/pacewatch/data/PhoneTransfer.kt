@@ -45,64 +45,62 @@ internal class PhoneTransfer(context: Context, private val archive: RecordingArc
             throw java.io.IOException("Phone transfer timed out", e)
         }
 
-    suspend fun send(id: String): String =
-        lock.withLock {
-            withContext(Dispatchers.IO) {
-                val context = currentCoroutineContext()
-                val (zip, digest) = archive.prepareBackup(id) { context.ensureActive() }
-                val state = JSONObject().put("digest", digest).put("stage", "prepared")
-                save(id, state)
-                val request = PutDataMapRequest.create(BackupBundle.OFFER + id + "/" + digest)
-                request.dataMap.putLong("requestedAt", System.currentTimeMillis())
-                android.os.ParcelFileDescriptor.open(
-                        zip,
-                        android.os.ParcelFileDescriptor.MODE_READ_ONLY,
-                    )
-                    .use { fd ->
-                        request.dataMap.putAsset("backup", Asset.createFromFd(fd))
-                        timed(30000) {
-                            client.putDataItem(request.asPutDataRequest().setUrgent()).await()
-                        }
+    suspend fun send(id: String): String = lock.withLock {
+        withContext(Dispatchers.IO) {
+            val context = currentCoroutineContext()
+            val (zip, digest) = archive.prepareBackup(id) { context.ensureActive() }
+            val state = JSONObject().put("digest", digest).put("stage", "prepared")
+            save(id, state)
+            val request = PutDataMapRequest.create(BackupBundle.OFFER + id + "/" + digest)
+            request.dataMap.putLong("requestedAt", System.currentTimeMillis())
+            android.os.ParcelFileDescriptor.open(
+                    zip,
+                    android.os.ParcelFileDescriptor.MODE_READ_ONLY,
+                )
+                .use { fd ->
+                    request.dataMap.putAsset("backup", Asset.createFromFd(fd))
+                    timed(30000) {
+                        client.putDataItem(request.asPutDataRequest().setUrgent()).await()
                     }
-                state.put("stage", "queued")
-                save(id, state)
-                "Queued for phone. Open Pace Watch on your paired phone, then check receipt."
-            }
-        }
-
-    suspend fun status(id: String): String =
-        lock.withLock {
-            withContext(Dispatchers.IO) {
-                val file = file(id)
-                if (!file.baseFile.exists()) return@withContext "Not sent to phone"
-                val state = JSONObject(String(file.readFully()))
-                val digest = state.getString("digest")
-                BackupBundle.hash(digest)
-                if (state.optLong("receivedAt") > 0) return@withContext "Phone received this backup"
-                val buffer =
-                    timed(15000) {
-                        client
-                            .getDataItems(
-                                Uri.parse("wear://*" + BackupBundle.RECEIPT + id + "/" + digest),
-                                DataClient.FILTER_LITERAL,
-                            )
-                            .await()
-                    }
-                try {
-                    for (item in buffer) {
-                        val received = DataMapItem.fromDataItem(item).dataMap.getLong("receivedAt")
-                        if (received > 0) {
-                            state.put("receivedAt", received)
-                            save(id, state)
-                            return@withContext "Phone received this backup"
-                        }
-                    }
-                } finally {
-                    buffer.release()
                 }
-                if (state.getString("stage") == "queued")
-                    "Waiting for phone receipt. Both apps must be installed and paired."
-                else "Send interrupted. Send again to retry; recording is safe."
-            }
+            state.put("stage", "queued")
+            save(id, state)
+            "Queued for phone. Open Pace Watch on your paired phone, then check receipt."
         }
+    }
+
+    suspend fun status(id: String): String = lock.withLock {
+        withContext(Dispatchers.IO) {
+            val file = file(id)
+            if (!file.baseFile.exists()) return@withContext "Not sent to phone"
+            val state = JSONObject(String(file.readFully()))
+            val digest = state.getString("digest")
+            BackupBundle.hash(digest)
+            if (state.optLong("receivedAt") > 0) return@withContext "Phone received this backup"
+            val buffer =
+                timed(15000) {
+                    client
+                        .getDataItems(
+                            Uri.parse("wear://*" + BackupBundle.RECEIPT + id + "/" + digest),
+                            DataClient.FILTER_LITERAL,
+                        )
+                        .await()
+                }
+            try {
+                for (item in buffer) {
+                    val received = DataMapItem.fromDataItem(item).dataMap.getLong("receivedAt")
+                    if (received > 0) {
+                        state.put("receivedAt", received)
+                        save(id, state)
+                        return@withContext "Phone received this backup"
+                    }
+                }
+            } finally {
+                buffer.release()
+            }
+            if (state.getString("stage") == "queued")
+                "Waiting for phone receipt. Both apps must be installed and paired."
+            else "Send interrupted. Send again to retry; recording is safe."
+        }
+    }
 }

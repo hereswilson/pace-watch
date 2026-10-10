@@ -39,19 +39,19 @@ internal class WatchAccountReceiver(context: Context) {
                             return null
                         val answer = TaskCompletionSource<ByteArray>()
                         launch {
-                                try {
-                                    val reply = handler.reply(nodeId, path, request)
-                                    answer.trySetResult(reply)
-                                    if (path == AccountLinkWire.OFFER) finished.complete(Unit)
-                                } catch (e: CancellationException) {
-                                    answer.trySetResult(AccountLinkWire.failure())
-                                    throw e
-                                } catch (_: Exception) {
-                                    answer.trySetResult(AccountLinkWire.failure())
-                                } finally {
-                                    request.fill(0)
-                                }
+                            try {
+                                val reply = handler.reply(nodeId, path, request)
+                                answer.trySetResult(reply)
+                                if (path == AccountLinkWire.OFFER) finished.complete(Unit)
+                            } catch (e: CancellationException) {
+                                answer.trySetResult(AccountLinkWire.failure())
+                                throw e
+                            } catch (_: Exception) {
+                                answer.trySetResult(AccountLinkWire.failure())
+                            } finally {
+                                request.fill(0)
                             }
+                        }
                             .invokeOnCompletion { answer.trySetResult(AccountLinkWire.failure()) }
                         return answer.task
                     }

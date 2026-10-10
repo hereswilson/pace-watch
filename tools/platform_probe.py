@@ -196,11 +196,12 @@ elif args.mode == 'capabilities':
         call('shell','content','delete','--uri',uri)
         assert call('shell','content','query','--uri',uri).strip() == original
 elif args.mode == 'permissions':
-    permissions = ['ACCESS_FINE_LOCATION','ACCESS_COARSE_LOCATION','ACTIVITY_RECOGNITION','BODY_SENSORS','POST_NOTIFICATIONS']
+    heart_permission = 'health.READ_HEART_RATE' if int(call('shell','getprop','ro.build.version.sdk').strip()) >= 36 else 'BODY_SENSORS'
+    permissions = ['ACCESS_FINE_LOCATION','ACCESS_COARSE_LOCATION','ACTIVITY_RECOGNITION',heart_permission,'POST_NOTIFICATIONS']
     dump = call('shell','dumpsys','package',package)
     original = {}
     for permission in permissions:
-        match = re.search(r'android.permission.'+permission+r': granted=(true|false)(?:, flags=\[([^\]]*)\])?',dump)
+        match = re.search(re.escape('android.permission.'+permission)+r': granted=(true|false)(?:, flags=\[([^\]]*)\])?',dump)
         if not match: raise RuntimeError('Cannot snapshot '+permission)
         original[permission] = (match.group(1)=='true',match.group(2) or '')
     try:
@@ -215,7 +216,7 @@ elif args.mode == 'permissions':
         instrument('permanentDenialProvidesSystemSettingsRecovery')
         for permission in permissions[:2]: call('shell','pm','grant',package,'android.permission.'+permission)
         instrument('disabledSystemLocationDoesNotStartRecording')
-        call('shell','pm','revoke',package,'android.permission.BODY_SENSORS')
+        call('shell','pm','revoke',package,'android.permission.'+heart_permission)
         call('shell','pm','revoke',package,'android.permission.POST_NOTIFICATIONS')
         instrument('realWorkoutSurvivesAmbientBackgroundAndRecreation',noHeart='true')
         (out/'workout-without-heart.json').write_bytes(fetch('workout.json'))

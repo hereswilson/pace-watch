@@ -55,7 +55,8 @@ fun splitReview(header: JSONObject, metrics: JSONObject): RunReview {
             val row = automatic!!.getJSONObject(i)
             split(
                 row,
-                if (row.getString("trigger") == "Distance") "Auto lap ${i+1}" else "Final remainder",
+                if (row.getString("trigger") == "Distance") "Auto lap ${i+1}"
+                else "Final remainder",
             )
         }
     return RunReview(

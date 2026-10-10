@@ -1,0 +1,554 @@
+{
+  "date": "2026-10-09",
+  "completedUtc": "2026-10-10 05:01:52 UTC",
+  "baselineSource": "9b8ed98",
+  "scope": "Current stable direct dependencies, Android build/SDK tools and CI pins; testing trophy and upgrade policy; local acceptance only",
+  "versions": {
+    "application": {
+      "versionCode": 3,
+      "versionName": "0.2.0",
+      "minSdk": 30,
+      "compileSdk": "37.2",
+      "targetSdk": 37
+    },
+    "gradle": "9.8.1",
+    "agp": "9.4.1",
+    "kotlinJvmAndCompose": "2.4.21",
+    "androidKotlin": "AGP built-in",
+    "ksp": "2.3.12",
+    "spotless": "8.10.4",
+    "ktfmt": "0.64",
+    "jacoco": "0.8.15",
+    "jdk": "17.0.20.1+1",
+    "javaTarget": 17,
+    "sdkBuildTools": "37.0.0",
+    "sdkCommandLineTools": "23.0",
+    "emulator": "37.2.12",
+    "platformTools": "37.0.1"
+  },
+  "directArtifacts": [
+    {
+      "coordinate": "androidx.fragment:fragment",
+      "pinned": "1.9.1",
+      "latestStable": "1.9.1",
+      "current": true,
+      "source": "https://dl.google.com/dl/android/maven2/androidx/fragment/fragment/maven-metadata.xml"
+    },
+    {
+      "coordinate": "androidx.work:work-runtime-ktx",
+      "pinned": "2.12.0",
+      "latestStable": "2.12.0",
+      "current": true,
+      "source": "https://dl.google.com/dl/android/maven2/androidx/work/work-runtime-ktx/maven-metadata.xml"
+    },
+    {
+      "coordinate": "com.google.android.gms:play-services-wearable",
+      "pinned": "20.0.1",
+      "latestStable": "20.0.1",
+      "current": true,
+      "source": "https://dl.google.com/dl/android/maven2/com/google/android/gms/play-services-wearable/maven-metadata.xml"
+    },
+    {
+      "coordinate": "org.jetbrains.kotlinx:kotlinx-coroutines-play-services",
+      "pinned": "1.11.0",
+      "latestStable": "1.11.0",
+      "current": true,
+      "source": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlinx/kotlinx-coroutines-play-services/maven-metadata.xml"
+    },
+    {
+      "coordinate": "com.squareup.okhttp3:okhttp",
+      "pinned": "5.5.0",
+      "latestStable": "5.5.0",
+      "current": true,
+      "source": "https://repo.maven.apache.org/maven2/com/squareup/okhttp3/okhttp/maven-metadata.xml"
+    },
+    {
+      "coordinate": "com.squareup.okhttp3:mockwebserver",
+      "pinned": "5.5.0",
+      "latestStable": "5.5.0",
+      "current": true,
+      "source": "https://repo.maven.apache.org/maven2/com/squareup/okhttp3/mockwebserver/maven-metadata.xml"
+    },
+    {
+      "coordinate": "androidx.room:room-runtime",
+      "pinned": "2.8.5",
+      "latestStable": "2.8.5",
+      "current": true,
+      "source": "https://dl.google.com/dl/android/maven2/androidx/room/room-runtime/maven-metadata.xml"
+    },
+    {
+      "coordinate": "androidx.room:room-compiler",
+      "pinned": "2.8.5",
+      "latestStable": "2.8.5",
+      "current": true,
+      "source": "https://dl.google.com/dl/android/maven2/androidx/room/room-compiler/maven-metadata.xml"
+    },
+    {
+      "coordinate": "androidx.test:runner",
+      "pinned": "1.7.0",
+      "latestStable": "1.7.0",
+      "current": true,
+      "source": "https://dl.google.com/dl/android/maven2/androidx/test/runner/maven-metadata.xml"
+    },
+    {
+      "coordinate": "org.jetbrains.kotlinx:kotlinx-coroutines-test",
+      "pinned": "1.11.0",
+      "latestStable": "1.11.0",
+      "current": true,
+      "source": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlinx/kotlinx-coroutines-test/maven-metadata.xml"
+    },
+    {
+      "coordinate": "androidx.test.ext:junit",
+      "pinned": "1.3.0",
+      "latestStable": "1.3.0",
+      "current": true,
+      "source": "https://dl.google.com/dl/android/maven2/androidx/test/ext/junit/maven-metadata.xml"
+    },
+    {
+      "coordinate": "androidx.wear.compose:compose-material3",
+      "pinned": "1.7.1",
+      "latestStable": "1.7.1",
+      "current": true,
+      "source": "https://dl.google.com/dl/android/maven2/androidx/wear/compose/compose-material3/maven-metadata.xml"
+    },
+    {
+      "coordinate": "androidx.activity:activity-compose",
+      "pinned": "1.13.0",
+      "latestStable": "1.13.0",
+      "current": true,
+      "source": "https://dl.google.com/dl/android/maven2/androidx/activity/activity-compose/maven-metadata.xml"
+    },
+    {
+      "coordinate": "androidx.lifecycle:lifecycle-viewmodel-compose",
+      "pinned": "2.11.0",
+      "latestStable": "2.11.0",
+      "current": true,
+      "source": "https://dl.google.com/dl/android/maven2/androidx/lifecycle/lifecycle-viewmodel-compose/maven-metadata.xml"
+    },
+    {
+      "coordinate": "androidx.lifecycle:lifecycle-runtime-compose",
+      "pinned": "2.11.0",
+      "latestStable": "2.11.0",
+      "current": true,
+      "source": "https://dl.google.com/dl/android/maven2/androidx/lifecycle/lifecycle-runtime-compose/maven-metadata.xml"
+    },
+    {
+      "coordinate": "com.tngtech.archunit:archunit",
+      "pinned": "1.5.1",
+      "latestStable": "1.5.1",
+      "current": true,
+      "source": "https://repo.maven.apache.org/maven2/com/tngtech/archunit/archunit/maven-metadata.xml"
+    },
+    {
+      "coordinate": "androidx.wear:wear-ongoing",
+      "pinned": "1.1.0",
+      "latestStable": "1.1.0",
+      "current": true,
+      "source": "https://dl.google.com/dl/android/maven2/androidx/wear/wear-ongoing/maven-metadata.xml"
+    },
+    {
+      "coordinate": "androidx.wear:wear",
+      "pinned": "1.4.0",
+      "latestStable": "1.4.0",
+      "current": true,
+      "source": "https://dl.google.com/dl/android/maven2/androidx/wear/wear/maven-metadata.xml"
+    },
+    {
+      "coordinate": "androidx.activity:activity-ktx",
+      "pinned": "1.13.0",
+      "latestStable": "1.13.0",
+      "current": true,
+      "source": "https://dl.google.com/dl/android/maven2/androidx/activity/activity-ktx/maven-metadata.xml"
+    },
+    {
+      "coordinate": "androidx.core:core-ktx",
+      "pinned": "1.19.1",
+      "latestStable": "1.19.1",
+      "current": true,
+      "source": "https://dl.google.com/dl/android/maven2/androidx/core/core-ktx/maven-metadata.xml"
+    },
+    {
+      "coordinate": "androidx.health:health-services-client",
+      "pinned": "1.1.0",
+      "latestStable": "1.1.0",
+      "current": true,
+      "source": "https://dl.google.com/dl/android/maven2/androidx/health/health-services-client/maven-metadata.xml"
+    },
+    {
+      "coordinate": "org.jetbrains.kotlinx:kotlinx-coroutines-android",
+      "pinned": "1.11.0",
+      "latestStable": "1.11.0",
+      "current": true,
+      "source": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlinx/kotlinx-coroutines-android/maven-metadata.xml"
+    },
+    {
+      "coordinate": "org.jetbrains.kotlinx:kotlinx-coroutines-guava",
+      "pinned": "1.11.0",
+      "latestStable": "1.11.0",
+      "current": true,
+      "source": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlinx/kotlinx-coroutines-guava/maven-metadata.xml"
+    },
+    {
+      "coordinate": "junit:junit",
+      "pinned": "4.13.2",
+      "latestStable": "4.13.2",
+      "current": true,
+      "source": "https://repo.maven.apache.org/maven2/junit/junit/maven-metadata.xml"
+    },
+    {
+      "coordinate": "org.json:json",
+      "pinned": "20260814",
+      "latestStable": "20260814",
+      "current": true,
+      "source": "https://repo.maven.apache.org/maven2/org/json/json/maven-metadata.xml"
+    },
+    {
+      "coordinate": "org.jetbrains.kotlinx:kotlinx-coroutines-core",
+      "pinned": "1.11.0",
+      "latestStable": "1.11.0",
+      "current": true,
+      "source": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlinx/kotlinx-coroutines-core/maven-metadata.xml"
+    },
+    {
+      "coordinate": "androidx.lifecycle:lifecycle-viewmodel-ktx",
+      "pinned": "2.11.0",
+      "latestStable": "2.11.0",
+      "current": true,
+      "source": "https://dl.google.com/dl/android/maven2/androidx/lifecycle/lifecycle-viewmodel-ktx/maven-metadata.xml"
+    },
+    {
+      "coordinate": "androidx.lifecycle:lifecycle-runtime-ktx",
+      "pinned": "2.11.0",
+      "latestStable": "2.11.0",
+      "current": true,
+      "source": "https://dl.google.com/dl/android/maven2/androidx/lifecycle/lifecycle-runtime-ktx/maven-metadata.xml"
+    },
+    {
+      "coordinate": "androidx.compose.ui:ui",
+      "pinned": "1.12.1",
+      "latestStable": "1.12.1",
+      "current": true,
+      "source": "https://dl.google.com/dl/android/maven2/androidx/compose/ui/ui/maven-metadata.xml"
+    },
+    {
+      "coordinate": "androidx.compose.foundation:foundation",
+      "pinned": "1.12.1",
+      "latestStable": "1.12.1",
+      "current": true,
+      "source": "https://dl.google.com/dl/android/maven2/androidx/compose/foundation/foundation/maven-metadata.xml"
+    },
+    {
+      "coordinate": "androidx.compose.runtime:runtime",
+      "pinned": "1.12.1",
+      "latestStable": "1.12.1",
+      "current": true,
+      "source": "https://dl.google.com/dl/android/maven2/androidx/compose/runtime/runtime/maven-metadata.xml"
+    }
+  ],
+  "wrapperChecksums": {
+    "distribution": "dce76f55f8e251a3a1f130eb120f30b3d271de2b76c9b0729d316b5a1b6dc01f",
+    "jar": "3b8a25775a69158b5ad2b1d17a80a88dc7b40a352a73eb27d06c612a7ce68e98"
+  },
+  "ciActions": {
+    "actions/checkout": {
+      "tag": "v7.0.1",
+      "sha": "3d3c42e5aac5ba805825da76410c181273ba90b1"
+    },
+    "actions/setup-java": {
+      "tag": "v6.0.1",
+      "sha": "de7274f081f381c8f8158605e0321c36c376e2e6"
+    },
+    "actions/upload-artifact": {
+      "tag": "v7.0.2",
+      "sha": "cf430e030ddbb5b0abf93d22962f4752f3646cd9"
+    },
+    "android-actions/setup-android": {
+      "tag": "v4.0.4",
+      "sha": "be39fa834029ff78f1a44aa3bb0819b8fc2bd8fd"
+    }
+  },
+  "compatibilityChanges": [
+    "API <=35 uses BODY_SENSORS; API >=36 uses health.READ_HEART_RATE in manifest, request, readiness, recorder and native probes; distinct prompt history preserves legacy behavior.",
+    "Architecture and coverage read built_in_kotlinc output; phone architecture rules reject empty imports.",
+    "Password copied with TextUtils.getChars into the existing zeroized CharArray; no immutable password String introduced.",
+    "History and plan dates observe Compose LocalLocale; explicitly imported common Compose libraries aligned at 1.12.1.",
+    "Upgrade driver verifies installed APKs by device SHA-256 and uses baseline-matched preparation/current verification runners.",
+    "ktfmt 0.64 reflows were reviewed; recording schema and Runna upload formats are unchanged."
+  ],
+  "verification": {
+    "moduleClean": ":app:clean :phone:clean :core:clean :backup:clean :release-probe:clean; root build evidence retained",
+    "fullGateCommand": "./build.ps1 -Tasks 'spotlessApply','verify',':app:assembleDebugAndroidTest',':phone:assembleDebugAndroidTest',':app:assembleRelease',':phone:assembleRelease',':release-probe:assembleDebug',':release-probe:assembleDebugAndroidTest','-PreleaseAcceptance'",
+    "fullGate": {
+      "passed": true,
+      "log": "build/verification/dependency-upgrade/full-gate.log",
+      "duration": "10m 29s",
+      "tasks": {
+        "executed": 60,
+        "upToDate": 273
+      },
+      "jvm": {
+        "core": {
+          "tests": 24,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        "backup": {
+          "tests": 11,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        "app": {
+          "tests": 182,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        "phone": {
+          "tests": 21,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        }
+      },
+      "jvmTotal": 238,
+      "coverageReportValidatorPassed": true,
+      "lint": {
+        "app": {
+          "errors": 0,
+          "warnings": 11
+        },
+        "phone": {
+          "errors": 0,
+          "warnings": 6
+        }
+      },
+      "scope": "Final gate reused unchanged outputs after compatibility fixes; module outputs were cleaned initially."
+    },
+    "tooling": {
+      "tests": 5,
+      "command": "python -m unittest discover -s tools -p 'test_*.py'",
+      "scope": "Includes the actual startup-contract oracle-independence fault check; not whole-repository mutation coverage.",
+      "passed": true,
+      "changedPythonModulesCompile": true
+    },
+    "native": {
+      "watch": {
+        "tests": 87,
+        "serial": "emulator-5562",
+        "os": "Wear OS 7 / API 37",
+        "log": "build/verification/dependency-upgrade/watch-native.log"
+      },
+      "phone": {
+        "tests": 21,
+        "serial": "emulator-5564",
+        "os": "API 35",
+        "log": "build/verification/dependency-upgrade/phone-native.log"
+      },
+      "total": 108,
+      "ordinarySuitesExcludeOptInProbes": true
+    },
+    "permissions": {
+      "passed": true,
+      "journeys": [
+        "requiredPermissionDenialExplainsRecovery",
+        "permanentDenialProvidesSystemSettingsRecovery",
+        "disabledSystemLocationDoesNotStartRecording",
+        "realWorkoutSurvivesAmbientBackgroundAndRecreation (optional HR denied)",
+        "recoverAfterPermissionRevocation"
+      ],
+      "log": "build/verification/dependency-upgrade/watch-permissions.log",
+      "scope": "Real emulator Health Services with synthetic movement; settings/permission states restored."
+    },
+    "materialUi": {
+      "passed": true,
+      "matrix": [
+        {
+          "passed": true,
+          "widthDp": 192,
+          "fontScale": 1.3,
+          "scenes": [
+            "metric-target",
+            "settings",
+            "cues",
+            "cue-options",
+            "zones",
+            "account-working",
+            "anchored-pause",
+            "music-empty",
+            "music-controls",
+            "music-next"
+          ],
+          "label": "design-round-192-font-1-3"
+        },
+        {
+          "passed": true,
+          "widthDp": 227,
+          "fontScale": 1.3,
+          "scenes": [
+            "metric-target",
+            "settings",
+            "cues",
+            "cue-options",
+            "zones",
+            "account-working",
+            "anchored-pause",
+            "music-empty",
+            "music-controls",
+            "music-next"
+          ],
+          "label": "design-round-227-font-1-3"
+        }
+      ],
+      "rawReport": "build/verification/platform/design.json",
+      "visuallyReviewed": [
+        "optimized recording/current and average pace",
+        "saved summary reopened after process restart",
+        "retained target and interrupted recording recovery",
+        "192dp enlarged target and anchored Pause"
+      ]
+    },
+    "optimizedRecording": {
+      "report": "build/verification/release-instrumentation/1791607870565099300/report.json",
+      "passed": true,
+      "targetDebuggable": false,
+      "renamedProductionTypes": 292,
+      "installedSha256": {
+        "dev.wilson.pacewatch": "1829c8f4aae5cdbe90b70ba3aadeb295a4f1fed5f571de82cdef28bc5f2f02bc",
+        "dev.wilson.pacewatch.releaseprobe": "de1523bada4e196d5090d9cf6fc327512a9bd82ee629ddb9cd6185f076188ace",
+        "dev.wilson.pacewatch.releaseprobe.test": "6da13c88dafd3c7cd35f41a498bda625ff2099f864bb4a316e583be776333f07"
+      },
+      "mappingSha256": "bd8ccaa9290841009e062a0e3cb1a2106ccbc9ce418b01f0234be34e85d42762",
+      "reopenedAfterProcessRestart": true,
+      "savedDistance": "0.04 km",
+      "savedMovingTime": "0:14",
+      "savedAveragePace": "6:12 /km",
+      "recordingServiceStopped": true,
+      "scope": "Independent UI-less host drives non-debuggable R8 watch app: start, pause/resume, positive current pace/distance, save, stop and reopen."
+    },
+    "phoneInstallOver": {
+      "passed": true,
+      "versions": [
+        2,
+        3
+      ],
+      "flavors": [
+        "debug",
+        "debug"
+      ],
+      "baselineSha256": "4f543b5be7c2a76a4918760b643af9c67d6ea020b68db96e6201f64f56e93bbd",
+      "candidateSha256": "91cae56d83a592fe06b55e95b7703ab625b2f7c1758c2a3b43e31189ac95adb3",
+      "preparationTestSha256": "0562a1b236ad74f5d92797677c5b9d5b7ec33d11fd76c62215c62d721dd36b8a",
+      "verificationTestSha256": "31e236db33b60a74e7b17882bf2cf6d9350efe65afb463b18de6fca3f9fb13aa",
+      "rawReport": "build/verification/dependency-upgrade/phone-install-over.json",
+      "contracts": "Account ciphertext/decryption/fake renewal and 5000m backup listing/recording bytes retained across install -r and fresh instrumentation."
+    },
+    "watchInstallOver": {
+      "passed": true,
+      "versions": [
+        2,
+        3
+      ],
+      "flavors": [
+        "debug",
+        "optimized release"
+      ],
+      "baselineSha256": "05d826f4372efcd19c9741937b3fb6f9beab21b547a61b8f9327fb52a5e15d21",
+      "candidateSha256": "1829c8f4aae5cdbe90b70ba3aadeb295a4f1fed5f571de82cdef28bc5f2f02bc",
+      "preparationTestSha256": "e7a230856064fc1aefbdd91da8b5577608b6e9bae8da7143b294b32dbbb721e2",
+      "verificationTestSha256": "a3745ae9db142ad22ffca90bd0791a84707d5abfb8a09824f6c159fa6d001cd0",
+      "inspectionSha256": "7aad976cd6b07fad42064657c41a183e10c93a7acaa38c08853da1d500ef4a7f",
+      "rawReport": "build/verification/dependency-upgrade/watch-install-over.json",
+      "optimizedUiPassed": true,
+      "syntheticAccountRemoved": true,
+      "optimizedCandidateRestored": true,
+      "networkSettingsRestored": true,
+      "contracts": "Public target/history/interrupted recovery first; separate same-version debug inspection preserves IDs/samples/targets/preferences/encrypted account/export and upload snapshot/uncertain counters.",
+      "scope": "Preserved v2 baseline is debug, not release. No private instrumentation inside the optimized candidate."
+    },
+    "artifactSha256": {
+      "app/build/outputs/apk/debug/app-debug.apk": "7aad976cd6b07fad42064657c41a183e10c93a7acaa38c08853da1d500ef4a7f",
+      "app/build/outputs/apk/release/app-release-unsigned.apk": "01ace18c588f494d777dc482fe0cdb7348971b9bb65034bea9edd48094d5d00c",
+      "app/build/outputs/apk/release/app-release.apk": "1829c8f4aae5cdbe90b70ba3aadeb295a4f1fed5f571de82cdef28bc5f2f02bc",
+      "phone/build/outputs/apk/debug/phone-debug.apk": "91cae56d83a592fe06b55e95b7703ab625b2f7c1758c2a3b43e31189ac95adb3",
+      "phone/build/outputs/apk/release/phone-release-unsigned.apk": "13c866294a28cad48d686b384a723f2d0d7f374f678954ece831f080150b535a"
+    },
+    "localReleaseSigning": {
+      "certificateSha256": "9f96585c0ec8446a68609ba6bcaca9ce0dcf182ea6a907febbdb9e443cec51a7",
+      "originalUnsignedZipEntriesPreserved": true,
+      "apksignerVerifyPassed": true,
+      "scope": "Test-key-signed watch release copy; not production signing or publishing."
+    },
+    "repositoryGuards": {
+      "staged": {
+        "passed": true,
+        "files": 57
+      },
+      "tracked": {
+        "passed": true,
+        "files": 401
+      },
+      "scope": "Tracked/staged path, encoding, credential-pattern and official wrapper hash checks; not a comprehensive secret audit."
+    },
+    "compiledReleasePolicy": {
+      "backupExclusions": {
+        "passed": true,
+        "artifacts": 2,
+        "report": "build/verification/dependency-upgrade/release-backup-policy.json"
+      },
+      "exportedComponentBoundaries": {
+        "passed": true,
+        "artifacts": 2,
+        "report": "build/verification/dependency-upgrade/release-surfaces.json"
+      },
+      "scope": "Actual watch/phone compiled release manifests/resources, not a cloud restore or unauthorized-caller runtime test."
+    }
+  },
+  "redEvidence": [
+    {
+      "log": "build/verification/dependency-upgrade/permission-red.log",
+      "finding": "Independent API36 test failed expected READ_HEART_RATE versus legacy BODY_SENSORS before the shared fix."
+    },
+    {
+      "log": "build/verification/dependency-upgrade/full-gate-sdk-failure.log",
+      "finding": "SDK compile rejected Editable.getChars; existing password UI integration passes with TextUtils."
+    },
+    {
+      "log": "build/verification/dependency-upgrade/full-gate-locale-lint-failure.log",
+      "finding": "NonObservableLocale lint failed; both date callers now read observable locale."
+    },
+    {
+      "log": "build/verification/dependency-upgrade/full-gate-compose-api-failure.log",
+      "finding": "Older resolved UI lacked LocalLocale; directly imported Compose families updated coherently."
+    },
+    {
+      "logs": [
+        "build/verification/dependency-upgrade/phone-install-over-pull-failure.json",
+        "build/verification/dependency-upgrade/phone-install-over-abi-failure.json"
+      ],
+      "finding": "Preparation did not run before ADB-pull/runtime-ABI harness failures. Absence of fixture/account files confirmed before retry with device digest and matched runners."
+    }
+  ],
+  "limits": [
+    "Room 2.8.5 is current for the maintained Room 2 coordinates. Room 3 is a separate SQLiteDriver/storage API migration, not performed.",
+    "Kotlin's published fully tested range ends at Gradle 9.7 and AGP 9.3.1; this newer stable set passes the recorded local gates but is beyond that published matrix.",
+    "Transitive versions are selected by their owners; no claim that every transitive artifact or newer major family is migrated.",
+    "JDK 17 is the supported baseline, not a move to the latest Java major.",
+    "Physical Samsung watch, live Runna authentication/upload/Pace Insights, physical pairing/media, battery/thermal and measured outdoor GPS remain untested here.",
+    "Phone native acceptance is API35; no API37 phone, full TalkBack/font200% or all-device matrix claim.",
+    "Hosted CI has not run; no remote/publishing/deployment or physical-device install.",
+    "Installed prerequisite/dependency caches were reused; no clean-machine/network provisioning repeat.",
+    "Same Room schema version1; no schema migration or Android installer power-loss claim.",
+    "Gradle10 deprecations and 11 watch / 6 phone lint warnings remain informational; zero lint errors.",
+    "Emulator passes and counts do not establish A+ certification; broader paused goal/batches were not resumed."
+  ],
+  "review": {
+    "checklist": ".github/pull_request_template.md",
+    "independentApi36PermissionExpectation": true,
+    "existingRealStorageKeystoreRecordingAndAccountTestsRetained": true,
+    "platformAndOptimizedReleaseChecksPassed": true,
+    "noTestsRemovedOrWeakened": true,
+    "physicalAndLiveAcceptanceExplicitlySeparate": true
+  }
+}

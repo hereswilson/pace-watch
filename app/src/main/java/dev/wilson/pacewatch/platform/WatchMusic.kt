@@ -29,8 +29,9 @@ class WatchMusic(private val activity: Activity) {
     val state = mutable.asStateFlow()
     private var controller: MediaController? = null
     private var listening = false
-    private val changes =
-        MediaSessionManager.OnActiveSessionsChangedListener { refresh(it.orEmpty()) }
+    private val changes = MediaSessionManager.OnActiveSessionsChangedListener {
+        refresh(it.orEmpty())
+    }
     private val callback =
         object : MediaController.Callback() {
             override fun onPlaybackStateChanged(state: PlaybackState?) = publish()

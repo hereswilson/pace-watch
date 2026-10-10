@@ -17,6 +17,8 @@ python tools/upgrade_probe.py --serial emulator-5554 --module app --baseline-apk
 python tools/upgrade_probe.py --serial emulator-5556 --module phone --baseline-apk PATH/TO/BASELINE/phone-debug.apk --candidate-apk phone/build/outputs/apk/debug/phone-debug.apk --test-apk phone/build/outputs/apk/androidTest/debug/phone-debug-androidTest.apk --report build/local-upgrade/phone-result.json
 ```
 
+For a runtime-library upgrade, supply `--baseline-test-apk` compiled for the baseline libraries. Preparation uses that runner; verification always installs the current runner after the candidate. A new coroutine runner cannot execute against an older runtime with a different ABI. Installed APK identity is checked with on-device SHA-256 against the supplied file.
+
 A failed prepare/verify intentionally retains its state for diagnosis. Do not blindly rerun against an existing fixture or real account. The runner is for a controlled upgrade, not a downgrade utility; after success the installed version is newer than the baseline.
 
 ## Evidence limits
@@ -48,3 +50,15 @@ python tools/upgrade_probe.py --serial emulator-5560 --module app --optimized-wa
 This mode refuses an emulator with existing Pace Watch packages, disables networking before synthetic account preparation, and requires no networks during public UI checks. It restores the candidate release and original settings only after private verification removes the synthetic account. A failure leaves the disposable emulator offline for diagnosis. Never blindly repeat preparation or downgrade an existing fixture.
 
 The recorded run continued in stages after a typography expectation and Windows UTF-8 log-decoding failure. The actual upgrade was performed once; the corrected UI ran on that same upgraded release before any debug inspection. The raw failed report remains alongside passing native and continuation results. The final corrected driver was not rerun end-to-end on a second fresh emulator. No app defect was found, no full-suite rerun was needed, and no physical/live-service or clean-prerequisite claim is made.
+
+## Toolchain upgrade result, 2026-10-09
+
+Version 2 (0.1.1) -> version 3 (0.2.0) passes on fresh disposable Wear OS 7 / API 37 and API 35 phone emulators using the existing same-schema fixtures. Exact artifact hashes, baseline runner provenance and retained raw reports are in [verification/dependency-upgrade.json](verification/dependency-upgrade.json).
+
+The preserved watch baseline is the version 2 **debug APK**, replaced directly by the locally test-key-signed version 3 **optimized release APK**. The external host first verifies public target/history/interrupted recovery against that release. Only then does a same-version debug inspection verify original IDs/sample counts/targets/preferences, encrypted account/export/upload-snapshot bytes and uncertain-send state. It removes the synthetic account, restores the optimized candidate and restores network/screen settings. This result does not claim version 2 release -> version 3 release or private tests executing in an obfuscated process.
+
+The phone uses debug -> debug and separate baseline-matched preparation/current verification runners. Its account ciphertext/decryption/fake renewal and 5000m backup listing/recording bytes survive. The old phone runner was rebuilt from isolated baseline source 9b8ed98; no app data was cleared or package uninstalled.
+
+Two preliminary phone harness failures occurred before preparation: current ADB could not pull the installed APK, then the current coroutine runner could not initialize against the old runtime ABI. Absence of synthetic fixture/account files was verified before continuing. Device SHA-256 replaces the pull; --baseline-test-apk now applies to ordinary mode too, and the current runner is always installed before verification. Both corrected drivers pass end-to-end.
+
+The full local upgrade gate, ordinary native suites and independent optimized recording/save/reopen check also pass. Physical watch, production signing, live Runna, schema migration, installer power loss and clean-machine provisioning remain untested by this result.

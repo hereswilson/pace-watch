@@ -10,6 +10,8 @@ What observable contract changes, and what plausible failure must be caught?
 - [ ] Android or UI/release checks cover platform-dependent behavior where needed; explain if not applicable or deferred.
 - [ ] Removed/replaced tests retain unique protection, or explain why the contract no longer applies.
 
+- [ ] Dependency/SDK changes pin publisher-verified stable versions or document a maintained-line exception, cover changed platform contracts, and retain real-boundary/release evidence.
+
 ## Verification
 
 List commands and outcomes, any pre-fix failure or deliberate fault, reused evidence,

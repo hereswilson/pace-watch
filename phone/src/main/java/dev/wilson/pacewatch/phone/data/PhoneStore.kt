@@ -27,19 +27,19 @@ class PhoneStore(private val context: Context) : PhoneBackupRepository {
                 .take(50)
                 .mapNotNull { folder ->
                     runCatching {
-                            val info = BackupBundle.manifest(folder)
-                            BackupBundle.identity(folder.parentFile!!.name)
-                            BackupBundle.hash(folder.name)
-                            require(info.id == folder.parentFile!!.name)
-                            PhoneBackup(
-                                info.id,
-                                folder.name,
-                                info.title,
-                                info.start,
-                                info.distance,
-                                info.moving,
-                            )
-                        }
+                        val info = BackupBundle.manifest(folder)
+                        BackupBundle.identity(folder.parentFile!!.name)
+                        BackupBundle.hash(folder.name)
+                        require(info.id == folder.parentFile!!.name)
+                        PhoneBackup(
+                            info.id,
+                            folder.name,
+                            info.title,
+                            info.start,
+                            info.distance,
+                            info.moving,
+                        )
+                    }
                         .getOrNull()
                 }
         }

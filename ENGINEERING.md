@@ -33,7 +33,7 @@ Small UI edits: build and local UI review. Isolated logic: targeted tests then r
 
 ## Reproduce locally
 
-Install JDK 17, Android SDK platform 35 / build-tools 35.0.0 / platform-tools, Git and Python 3. Set JAVA_HOME and ANDROID_HOME (or use standard Android local.properties for sdk.dir). PowerShell 7 runs verify.ps1 on Windows. PACE_PYTHON optionally selects the Python executable. UI scripts accept ADB or use adb on PATH / ANDROID_HOME. No Codex-specific runtime location is required by tracked build scripts.
+Install JDK 17, Android SDK platform 37.2 / build-tools 37.0.0 / platform-tools, Git and Python 3. Set JAVA_HOME and ANDROID_HOME (or use standard Android local.properties for sdk.dir). PowerShell 7 runs verify.ps1 on Windows. PACE_PYTHON optionally selects the Python executable. UI scripts accept ADB or use adb on PATH / ANDROID_HOME. No Codex-specific runtime location is required by tracked build scripts.
 
 - `./verify.ps1`: repository/wrapper guard, tooling tests (including the startup oracle mutation guard), formatter check, JVM tests and architecture rules, coverage, both debug APK builds, lint and JSON test summary.
 - `python -m unittest discover -s tools -p 'test_*.py'`: fast tooling/oracle checks without Gradle or a device.
@@ -104,3 +104,13 @@ At d4cdd2b, a fresh local clone with an initially empty GRADLE_USER_HOME passes 
 A separate empty SDK directory receives platforms;android-35, build-tools;35.0.0 and platform-tools via sdkmanager --sdk_root. A second fresh clone builds both debug APKs against that SDK; all 73 tasks execute. Set ANDROID_HOME and ANDROID_SDK_ROOT to the isolated directory, JAVA_HOME to JDK 17, and GRADLE_USER_HOME to the cache populated by the first check before invoking build.ps1 -Tasks ':app:assembleDebug',':phone:assembleDebug'. Use new named directories rather than clearing an existing checkout or cache.
 
 [Exact results and artifact identities](verification/fresh-cache-build.json) retain both build logs and SDK package revisions. Existing JDK/SDK command-line tools and previously accepted licenses are reused. These checks do not prove fresh OS/JDK installation, release/runtime acceptance or hosted CI. SDK CLI deprecation and XML compatibility warnings remain recorded; both commands succeed.
+
+## Stable dependency/toolchain upgrade (2026-10-09)
+
+The current build uses Gradle 9.8.1, AGP 9.4.1 built-in Android Kotlin, JVM/Compose compiler 2.4.21 and Android compile SDK 37.2 / target SDK 37; product version is 0.2.0/code 3. [DEPENDENCY-UPGRADES.md](DEPENDENCY-UPGRADES.md) is the official scope, inventory and upgrade policy; [verification/dependency-upgrade.json](verification/dependency-upgrade.json) supersedes historical counts for this build.
+
+The full gate passes 238 JVM tests plus formatting, architecture, coverage-report validation, watch/phone debug and release builds and lint (zero errors; 11 watch/6 phone warnings). Five Python tooling tests include the independent startup-oracle fault check. Native suites pass 87 watch and 21 phone tests. Five permission/real emulator Health Services journeys, two enlarged round-screen Material matrices and the independent optimized recording/save/process-restart journey pass. Modules were cleaned before the upgrade gate; later fix iterations reuse unchanged outputs. Existing prerequisite/dependency caches were retained.
+
+Version 2 -> 3 replacement preserves synthetic watch and phone data. The watch baseline is debug, followed by optimized release public checks and explicitly separate debug private inspection. The phone result is debug -> debug on API 35. Matching baseline/current test runners avoid a coroutine ABI setup failure; device SHA-256 preserves installed artifact identity without pulling the full APK. See UPGRADE-TESTING.md.
+
+The heart-rate SDK transition has an observed pre-fix assertion failure and shared API-dependent permission selection. SDK password copying, observable Compose locale and AGP output-path compatibility are fixed without changing persisted formats or upload contracts. Current Kotlin's published fully tested range trails this stable Gradle/AGP set; the recorded local checks pass, not a publisher certification. Physical step 9, live services, battery/outdoor accuracy, hosted CI and clean-machine provisioning remain separate. The broader A+ goal stays paused.

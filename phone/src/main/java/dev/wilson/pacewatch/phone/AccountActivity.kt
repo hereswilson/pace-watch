@@ -110,7 +110,7 @@ open class AccountActivity : ComponentActivity() {
         signIn =
             button("Sign in") {
                 val secret = CharArray(password.length())
-                password.text.getChars(0, password.length(), secret, 0)
+                android.text.TextUtils.getChars(password.text, 0, password.length(), secret, 0)
                 val username = email.text.toString()
                 password.text.clear()
                 password.clearFocus()

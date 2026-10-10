@@ -4,28 +4,27 @@ import org.gradle.testing.jacoco.tasks.JacocoReport
 
 plugins {
     jacoco
-    id("com.diffplug.spotless") version "7.0.2"
-    id("com.google.devtools.ksp") version "2.1.20-2.0.1" apply false
-    id("com.android.application") version "8.9.2" apply false
-    id("org.jetbrains.kotlin.jvm") version "2.1.20" apply false
-    id("org.jetbrains.kotlin.plugin.compose") version "2.1.20" apply false
-    id("org.jetbrains.kotlin.android") version "2.1.20" apply false
+    id("com.diffplug.spotless") version "8.10.4"
+    id("com.google.devtools.ksp") version "2.3.12" apply false
+    id("com.android.application") version "9.4.1" apply false
+    id("org.jetbrains.kotlin.jvm") version "2.4.21" apply false
+    id("org.jetbrains.kotlin.plugin.compose") version "2.4.21" apply false
 }
 
 spotless {
     kotlin {
         target("*/src/**/*.kt")
-        ktfmt("0.54").kotlinlangStyle()
+        ktfmt("0.64").kotlinlangStyle()
     }
     kotlinGradle {
         target("*.gradle.kts", "*/build.gradle.kts")
-        ktfmt("0.54").kotlinlangStyle()
+        ktfmt("0.64").kotlinlangStyle()
     }
 }
 
 subprojects {
     apply(plugin = "jacoco")
-    extensions.configure<JacocoPluginExtension> { toolVersion = "0.8.13" }
+    extensions.configure<JacocoPluginExtension> { toolVersion = "0.8.15" }
     tasks.withType<Test>().configureEach {
         testLogging {
             events("failed", "skipped")
@@ -36,7 +35,7 @@ subprojects {
     }
 }
 
-jacoco { toolVersion = "0.8.13" }
+jacoco { toolVersion = "0.8.15" }
 
 tasks.register<JacocoReport>("coverageReport") {
     dependsOn(":core:test", ":backup:test", ":app:testDebugUnitTest", ":phone:testDebugUnitTest")
@@ -60,10 +59,12 @@ tasks.register<JacocoReport>("coverageReport") {
         files(
             fileTree("core/build/classes/kotlin/main"),
             fileTree("backup/build/classes/kotlin/main"),
-            fileTree("app/build/tmp/kotlin-classes/debug") {
+            fileTree("app/build/intermediates/built_in_kotlinc/debug/compileDebugKotlin/classes") {
                 exclude("**/PreviewActivity*", "**/R.class", "**/R$*.class", "**/BuildConfig.class")
             },
-            fileTree("phone/build/tmp/kotlin-classes/debug") {
+            fileTree(
+                "phone/build/intermediates/built_in_kotlinc/debug/compileDebugKotlin/classes"
+            ) {
                 exclude("**/PreviewActivity*", "**/R.class", "**/R$*.class", "**/BuildConfig.class")
             },
         )

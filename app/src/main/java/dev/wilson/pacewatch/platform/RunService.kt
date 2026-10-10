@@ -258,11 +258,10 @@ class RunService : Service() {
                 val previous = preparationJob
                 busy = true
                 publish()
-                preparationJob =
-                    scope.launch {
-                        previous?.join()
-                        if (session == null) start(target, prepare, revision)
-                    }
+                preparationJob = scope.launch {
+                    previous?.join()
+                    if (session == null) start(target, prepare, revision)
+                }
             }
         }
         return START_NOT_STICKY
@@ -303,7 +302,7 @@ class RunService : Service() {
             val types =
                 recordingDataTypes(
                     supported,
-                    checkSelfPermission(android.Manifest.permission.BODY_SENSORS) ==
+                    checkSelfPermission(heartRatePermission()) ==
                         android.content.pm.PackageManager.PERMISSION_GRANTED,
                 )
             if (
@@ -463,32 +462,31 @@ class RunService : Service() {
         scope.launch {
             if (destroyed) return@launch
             val previous = preparationJob
-            preparationJob =
-                scope.launch {
-                    previous?.join()
-                    // Only idle preparation is stopped here; replacement awaits cancellation
-                    // directly.
-                    if (session == null) {
-                        busy = true
-                        try {
-                            if (preparing) client.endExerciseAsync().awaitSensorResponse()
-                            preparing = false
+            preparationJob = scope.launch {
+                previous?.join()
+                // Only idle preparation is stopped here; replacement awaits cancellation
+                // directly.
+                if (session == null) {
+                    busy = true
+                    try {
+                        if (preparing) client.endExerciseAsync().awaitSensorResponse()
+                        preparing = false
+                        status = "Ready"
+                        stopSelf()
+                    } catch (e: CancellationException) {
+                        throw e
+                    } catch (e: Exception) {
+                        if (preparing) status = "Could not stop GPS check"
+                        else {
                             status = "Ready"
                             stopSelf()
-                        } catch (e: CancellationException) {
-                            throw e
-                        } catch (e: Exception) {
-                            if (preparing) status = "Could not stop GPS check"
-                            else {
-                                status = "Ready"
-                                stopSelf()
-                            }
-                        } finally {
-                            busy = false
-                            publish()
                         }
+                    } finally {
+                        busy = false
+                        publish()
                     }
                 }
+            }
         }
     }
 

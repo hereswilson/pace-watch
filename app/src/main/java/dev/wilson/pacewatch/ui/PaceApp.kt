@@ -32,6 +32,7 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.rotary.onRotaryScrollEvent
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalLocale
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.liveRegion
@@ -49,7 +50,6 @@ import dev.wilson.pacewatch.contracts.*
 import dev.wilson.pacewatch.presentation.*
 import java.text.SimpleDateFormat
 import java.util.Date
-import java.util.Locale
 import kotlinx.coroutines.launch
 
 private val Lime: Color
@@ -1202,6 +1202,7 @@ private fun ColumnScope.Summary(state: UiState, onAction: (Action) -> Unit) {
 
 @Composable
 private fun History(state: UiState, onAction: (Action) -> Unit) {
+    val locale = LocalLocale.current.platformLocale
     val list = rememberLazyListState()
     val clearance = with(LocalDensity.current) { FeedbackClearance.roundToPx() }
     LaunchedEffect(state.message) {
@@ -1235,8 +1236,7 @@ private fun History(state: UiState, onAction: (Action) -> Unit) {
             items(state.runs, key = { it.id }, contentType = { "recording" }) { run ->
                 val date =
                     if (run.start > 0)
-                        SimpleDateFormat("MMM d, HH:mm", Locale.getDefault())
-                            .format(Date(run.start))
+                        SimpleDateFormat("MMM d, HH:mm", locale).format(Date(run.start))
                     else "Unknown date"
                 ActionButton(
                     "$date\n${run.title}" + if (run.recoveryAvailable) " (interrupted)" else ""
@@ -1381,6 +1381,7 @@ private fun MusicButton(label: String, enabled: Boolean, modifier: Modifier, cli
 
 @Composable
 private fun Plans(state: UiState, onAction: (Action) -> Unit) {
+    val locale = LocalLocale.current.platformLocale
     val list = rememberLazyListState()
     val scope = rememberCoroutineScope()
     val focus = remember { FocusRequester() }
@@ -1403,8 +1404,7 @@ private fun Plans(state: UiState, onAction: (Action) -> Unit) {
                 Metric("UPCOMING WORKOUTS", MaterialTheme.typography.titleMedium, height = 32)
                 Metric(
                     state.planFetchedAt?.let {
-                        "Downloaded " +
-                            SimpleDateFormat("MMM d, HH:mm", Locale.getDefault()).format(Date(it))
+                        "Downloaded " + SimpleDateFormat("MMM d, HH:mm", locale).format(Date(it))
                     } ?: "Download freshness unknown",
                     MaterialTheme.typography.bodySmall,
                     Muted,

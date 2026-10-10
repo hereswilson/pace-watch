@@ -1,6 +1,6 @@
 # Testing strategy and oracle review
 
-Reviewed 2026-09-25. This is a bounded review of test value, not a new certification or an A+ claim.
+Reviewed 2026-09-25; policy reaffirmed 2026-10-09. This is a bounded review of test value, not a new certification or an A+ claim.
 
 ## Strategy for this app
 
@@ -15,6 +15,14 @@ Use a testing trophy, adapted for a sensor-driven Android app. The [web.dev comp
 | Physical/manual acceptance | Measured outdoor distance/pace, ambient return, battery/thermal, audio/haptics, wet-hand usability and a real linked Runna journey | Explicitly authorized device/service session; remains separate from emulator passes |
 
 Do not turn every arithmetic or error-case combination into an emulator journey. Conversely, a mocked repository result is not evidence that Room, Android permissions, the keyboard, or Runna itself works. Pure numeric running logic still deserves strong fast tests even though the overall emphasis is integration. Avoid a UI-heavy crab/ice-cone approach as the default; the recent keyboard and profiling work demonstrates its cost in this project. Honeycomb's microservice emphasis does not match this app's architecture.
+
+## Platform guidance and dependency upgrades
+
+Our trophy adapts the [Android testing guidance](https://developer.android.com/training/testing/fundamentals/strategies): select the lowest layer that provides sufficient feedback, keep component/feature checks fast, and use optimized release binaries for critical release journeys. Google describes a pyramid by test size; our integration emphasis does not mean a majority of slow end-to-end emulator tests.
+
+Adversarial cases belong at the boundary they exercise: duplicate/stale commands, cancellation, malformed inputs, partial writes and uncertain network delivery. Independently assert retained data, identity, timing or explicit failure. No fixed test ratio, blanket coverage target, or implementation-derived expectation establishes quality.
+
+Dependency upgrades follow [DEPENDENCY-UPGRADES.md](DEPENDENCY-UPGRADES.md). Existing contracts are the regression baseline; add a test only for a missing changed-platform contract. Major build/runtime upgrades require the full local gate, relevant real Android integration and the optimized recording journey. Physical Samsung and live Runna results remain separate.
 
 ## Up-front contracts, incremental executable tests
 

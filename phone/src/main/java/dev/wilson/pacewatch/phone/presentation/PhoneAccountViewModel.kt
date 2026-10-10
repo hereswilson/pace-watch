@@ -31,23 +31,22 @@ class PhoneAccountViewModel(private val repository: PhoneAccountRepository) : Vi
         val generation = ++revision
         if (replace) previous?.cancel()
         mutable.update { it.copy(busy = true, problem = null, message = "") }
-        job =
-            viewModelScope.launch {
-                try {
-                    if (replace) previous?.join()
-                    mutable.update { it.copy(busy = true) }
-                    action()
-                } catch (e: CancellationException) {
-                    throw e
-                } catch (e: PhoneAccountFailure) {
-                    if (generation == revision) mutable.update { it.copy(problem = e.problem) }
-                } catch (_: Exception) {
-                    if (generation == revision)
-                        mutable.update { it.copy(problem = PhoneAccountProblem.SERVICE) }
-                } finally {
-                    if (generation == revision) mutable.update { it.copy(busy = false) }
-                }
+        job = viewModelScope.launch {
+            try {
+                if (replace) previous?.join()
+                mutable.update { it.copy(busy = true) }
+                action()
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: PhoneAccountFailure) {
+                if (generation == revision) mutable.update { it.copy(problem = e.problem) }
+            } catch (_: Exception) {
+                if (generation == revision)
+                    mutable.update { it.copy(problem = PhoneAccountProblem.SERVICE) }
+            } finally {
+                if (generation == revision) mutable.update { it.copy(busy = false) }
             }
+        }
     }
 
     /**

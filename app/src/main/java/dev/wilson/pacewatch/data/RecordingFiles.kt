@@ -239,20 +239,19 @@ class RecordingFiles(private val directory: File) {
         }
     }
 
-    private fun planInfos(rows: List<JSONObject>) =
-        rows.map { row ->
-            PlanInfo(
-                row.getString("id"),
-                row.optString("runTitle"),
-                row.optString("scheduleDate").takeUnless { it.isBlank() || it == "null" }
-                    ?: row.optString("date"),
-                row.optJSONObject("plan")?.let {
-                    runCatching { WorkoutPlan(it).steps.size }.getOrDefault(0)
-                } ?: 0,
-                row.optBoolean("available"),
-                row.optString("reason", "Workout details need downloading"),
-            )
-        }
+    private fun planInfos(rows: List<JSONObject>) = rows.map { row ->
+        PlanInfo(
+            row.getString("id"),
+            row.optString("runTitle"),
+            row.optString("scheduleDate").takeUnless { it.isBlank() || it == "null" }
+                ?: row.optString("date"),
+            row.optJSONObject("plan")?.let {
+                runCatching { WorkoutPlan(it).steps.size }.getOrDefault(0)
+            } ?: 0,
+            row.optBoolean("available"),
+            row.optString("reason", "Workout details need downloading"),
+        )
+    }
 
     fun plans() = planInfos(planRows())
 

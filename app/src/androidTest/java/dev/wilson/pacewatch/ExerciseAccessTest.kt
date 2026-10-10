@@ -128,12 +128,10 @@ class ExerciseAccessTest {
         for (status in listOf(ExerciseTrackedStatus.UNKNOWN, Int.MIN_VALUE)) {
             val c = client(status) { error("Unknown ownership must never end an exercise") }
             for (cleanup in listOf(false, true)) {
-                val failure =
-                    runCatching {
-                            if (cleanup) releaseOwnedExercise(c)
-                            else ensureExerciseAvailable(c, false)
-                        }
-                        .exceptionOrNull()
+                val failure = runCatching {
+                    if (cleanup) releaseOwnedExercise(c) else ensureExerciseAvailable(c, false)
+                }
+                    .exceptionOrNull()
                 assertTrue("Unknown ownership must be rejected", failure is IllegalStateException)
                 assertEquals("Watch exercise ownership is unknown. Try again.", failure?.message)
             }

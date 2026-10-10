@@ -26,7 +26,7 @@ for name in paths:
     for pattern in [rb"eyJ[A-Za-z0-9_-]{35,}\.[A-Za-z0-9_-]{35,}\.[A-Za-z0-9_-]{20,}", rb"AKIA[0-9A-Z]{16}", rb"-----BEGIN [A-Z ]*PRIVATE KEY-----"]:
         if re.search(pattern, data): errors.append(name + ": credential pattern")
 jar = root / "gradle/wrapper/gradle-wrapper.jar"
-if hashlib.sha256(jar.read_bytes()).hexdigest() != "2db75c40782f5e8ba1fc278a5574bab070adccb2d21ca5a6e5ed840888448046":
+if hashlib.sha256(jar.read_bytes()).hexdigest() != "3b8a25775a69158b5ad2b1d17a80a88dc7b40a352a73eb27d06c612a7ce68e98":
     errors.append("Gradle wrapper checksum mismatch")
 if errors: raise SystemExit("\n".join(errors))
 print(f"Repository guard passed ({len(paths)} files); pattern scan is not a complete secret audit.")

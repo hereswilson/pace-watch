@@ -353,11 +353,12 @@ class RecordingArchive(private val files: RecordingFiles, val database: Recordin
             val old = known[id]
             val signature = "${file.length()}:${file.lastModified()}"
             if (old != null && (!old.legacy || old.signature == signature)) continue
-            val saved =
-                runCatching { legacySummary(file) }
-                    .getOrElse {
-                        SavedRun(id, "Unreadable recording", 0, 0.0, 0, 0.0, readable = false)
-                    }
+            val saved = runCatching {
+                legacySummary(file)
+            }
+                .getOrElse {
+                    SavedRun(id, "Unreadable recording", 0, 0.0, 0, 0.0, readable = false)
+                }
             val row =
                 RecordedRun(
                     id,

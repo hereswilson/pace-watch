@@ -72,12 +72,9 @@ def installed_digest():
                 raise
         time.sleep(0.5)
     assert location.startswith("package:") and "\n" not in location
-    pulled = args.report.parent / "installed-probe.apk"
-    try:
-        call("pull", location.removeprefix("package:"), pulled)
-        return digest(pulled)
-    finally:
-        pulled.unlink(missing_ok=True)
+    value = call("shell", "sha256sum", location.removeprefix("package:")).split()[0]
+    assert re.fullmatch(r"[0-9a-f]{64}", value), "Invalid installed APK digest"
+    return value
 
 
 def phase(value):
@@ -110,7 +107,7 @@ try:
     assert "Success" in call("install", *baseline_flags, args.baseline_apk)
     assert installed_digest() == report["baselineSha256"]
     report["baselineVersion"] = version()
-    preparation_test = args.baseline_test_apk if args.optimized_watch else args.test_apk
+    preparation_test = args.baseline_test_apk or args.test_apk
     assert "Success" in call("install", "-r", preparation_test)
     report["preparationTestSha256"] = digest(preparation_test)
     phase("prepare")
@@ -158,7 +155,7 @@ try:
         assert "Success" in call("install", "-r", args.inspection_apk)
         assert installed_digest() == digest(args.inspection_apk)
         report["inspectionSha256"] = digest(args.inspection_apk)
-        assert "Success" in call("install", "-r", args.test_apk)
+    assert "Success" in call("install", "-r", args.test_apk)
     phase("verify")
     if args.optimized_watch:
         for path in ("no_backup/runna-session.enc", "files/upgrade-fixture.json"):

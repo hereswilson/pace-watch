@@ -118,17 +118,14 @@ class RouteReducer(
         val width = (maxLon - minLon) * scale
         val height = maxLat - minLat
         val span = max(width, height)
-        val normalized =
-            points.map {
-                RoutePoint(
-                    if (span > 0)
-                        (((it.lon - minLon) * scale + (span - width) / 2) / span).toFloat()
-                    else .5f,
-                    if (span > 0) ((maxLat - it.lat + (span - height) / 2) / span).toFloat()
-                    else .5f,
-                    it.breakBefore,
-                )
-            }
+        val normalized = points.map {
+            RoutePoint(
+                if (span > 0) (((it.lon - minLon) * scale + (span - width) / 2) / span).toFloat()
+                else .5f,
+                if (span > 0) ((maxLat - it.lat + (span - height) / 2) / span).toFloat() else .5f,
+                it.breakBefore,
+            )
+        }
         val absent = discarded + expectedPoints - seen
         val notice =
             listOfNotNull(

@@ -98,17 +98,16 @@ internal class LocalWorkoutRepository(
             files.catalog().copy(canRefresh = session?.hasSession() == true)
         }
 
-    override suspend fun refreshPlans(): PlanCatalog =
-        refreshLock.withLock {
-            withContext(Dispatchers.IO) {
-                val connection = session ?: error("Connect Runna to download workouts")
-                check(connection.hasSession()) { "Connect Runna to download workouts" }
-                val downloaded = connection.downloadPlans()
-                currentCoroutineContext().ensureActive()
-                files.replaceTrainingPlan(downloaded)
-                files.catalog().copy(canRefresh = true)
-            }
+    override suspend fun refreshPlans(): PlanCatalog = refreshLock.withLock {
+        withContext(Dispatchers.IO) {
+            val connection = session ?: error("Connect Runna to download workouts")
+            check(connection.hasSession()) { "Connect Runna to download workouts" }
+            val downloaded = connection.downloadPlans()
+            currentCoroutineContext().ensureActive()
+            files.replaceTrainingPlan(downloaded)
+            files.catalog().copy(canRefresh = true)
         }
+    }
 
     override suspend fun readiness() = withContext(Dispatchers.IO) { files.readiness() }
 

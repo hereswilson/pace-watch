@@ -208,26 +208,22 @@ internal class RunnaPasswordAuth(
                     }
 
                     override fun onResponse(call: Call, response: Response) {
-                        val result =
-                            runCatching {
-                                    response.use {
-                                        val body =
-                                            it.body
-                                                ?: throw SignInFailure(
-                                                    SignInProblem.INVALID_RESPONSE
-                                                )
-                                        if (body.contentLength() > MAX_RESPONSE)
-                                            throw SignInFailure(SignInProblem.INVALID_RESPONSE)
-                                        val source = body.source()
-                                        if (source.request(MAX_RESPONSE + 1))
-                                            throw SignInFailure(SignInProblem.INVALID_RESPONSE)
-                                        it.code to source.readUtf8()
-                                    }
-                                }
-                                .recoverCatching { e ->
-                                    if (e is SignInFailure || e is CancellationException) throw e
-                                    throw SignInFailure(SignInProblem.NETWORK)
-                                }
+                        val result = runCatching {
+                            response.use {
+                                val body =
+                                    it.body ?: throw SignInFailure(SignInProblem.INVALID_RESPONSE)
+                                if (body.contentLength() > MAX_RESPONSE)
+                                    throw SignInFailure(SignInProblem.INVALID_RESPONSE)
+                                val source = body.source()
+                                if (source.request(MAX_RESPONSE + 1))
+                                    throw SignInFailure(SignInProblem.INVALID_RESPONSE)
+                                it.code to source.readUtf8()
+                            }
+                        }
+                            .recoverCatching { e ->
+                                if (e is SignInFailure || e is CancellationException) throw e
+                                throw SignInFailure(SignInProblem.NETWORK)
+                            }
                         continuation.resumeWith(result)
                     }
                 }

@@ -7,7 +7,10 @@ import org.junit.Test
 
 class PhoneArchitectureTest {
     private val classes by lazy {
-        ClassFileImporter().importPaths(Paths.get("build/tmp/kotlin-classes/debug"))
+        ClassFileImporter()
+            .importPaths(
+                Paths.get("build/intermediates/built_in_kotlinc/debug/compileDebugKotlin/classes")
+            )
     }
 
     @Test
@@ -25,6 +28,7 @@ class PhoneArchitectureTest {
                 "..platform..",
                 "..backup..",
             )
+            .allowEmptyShould(false)
             .check(classes)
     }
 
@@ -36,6 +40,7 @@ class PhoneArchitectureTest {
             .should()
             .dependOnClassesThat()
             .resideInAnyPackage("..presentation..", "..platform..")
+            .allowEmptyShould(false)
             .check(classes)
     }
 }

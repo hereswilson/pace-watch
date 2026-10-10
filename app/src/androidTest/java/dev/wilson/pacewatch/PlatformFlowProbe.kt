@@ -602,7 +602,7 @@ class PlatformFlowProbe {
         if (noSensor) {
             assertEquals(
                 android.content.pm.PackageManager.PERMISSION_GRANTED,
-                context.checkSelfPermission(android.Manifest.permission.BODY_SENSORS),
+                context.checkSelfPermission(heartRatePermission()),
             )
             val supported =
                 HealthServices.getClient(context)
@@ -619,16 +619,18 @@ class PlatformFlowProbe {
             )
         }
         val prompts = context.getSharedPreferences("optional-permissions", 0)
-        val previouslyAsked = prompts.getBoolean("heartAsked", false)
+        val heartPromptKey =
+            if (android.os.Build.VERSION.SDK_INT >= 36) "heartRateAsked" else "heartAsked"
+        val previouslyAsked = prompts.getBoolean(heartPromptKey, false)
         val coaching = context.getSharedPreferences("coaching", 0)
         val notificationAsked = coaching.getBoolean("notificationAsked", false)
         try {
             if (noHeart) {
                 assertNotEquals(
                     android.content.pm.PackageManager.PERMISSION_GRANTED,
-                    context.checkSelfPermission(android.Manifest.permission.BODY_SENSORS),
+                    context.checkSelfPermission(heartRatePermission()),
                 )
-                prompts.edit().putBoolean("heartAsked", true).commit()
+                prompts.edit().putBoolean(heartPromptKey, true).commit()
                 coaching.edit().putBoolean("notificationAsked", true).commit()
             }
             val cooldownMeters =
@@ -1062,7 +1064,7 @@ class PlatformFlowProbe {
                 .resolve("workout.json")
                 .writeText(report.toString())
         } finally {
-            if (noHeart) prompts.edit().putBoolean("heartAsked", previouslyAsked).commit()
+            if (noHeart) prompts.edit().putBoolean(heartPromptKey, previouslyAsked).commit()
             if (noHeart) coaching.edit().putBoolean("notificationAsked", notificationAsked).commit()
             if (live.id == runId && runId != null) {
                 RunService.current?.command("discard")

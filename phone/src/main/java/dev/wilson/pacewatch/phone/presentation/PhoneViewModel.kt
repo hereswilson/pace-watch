@@ -21,25 +21,24 @@ class PhoneViewModel(private val repository: PhoneBackupRepository) : ViewModel(
 
     fun refresh(more: Boolean = false) {
         if (job?.isActive == true) return
-        job =
-            viewModelScope.launch {
-                mutable.update { it.copy(busy = true) }
-                try {
-                    val page = repository.list(if (more) mutable.value.backups.size else 0)
-                    mutable.update {
-                        it.copy(
-                            backups = if (more) it.backups + page else page,
-                            more = page.size == 50,
-                        )
-                    }
-                } catch (e: CancellationException) {
-                    throw e
-                } catch (_: Exception) {
-                    notice("Could not read phone backups")
-                } finally {
-                    mutable.update { it.copy(busy = false) }
+        job = viewModelScope.launch {
+            mutable.update { it.copy(busy = true) }
+            try {
+                val page = repository.list(if (more) mutable.value.backups.size else 0)
+                mutable.update {
+                    it.copy(
+                        backups = if (more) it.backups + page else page,
+                        more = page.size == 50,
+                    )
                 }
+            } catch (e: CancellationException) {
+                throw e
+            } catch (_: Exception) {
+                notice("Could not read phone backups")
+            } finally {
+                mutable.update { it.copy(busy = false) }
             }
+        }
     }
 
     fun notice(message: String) {
@@ -50,24 +49,23 @@ class PhoneViewModel(private val repository: PhoneBackupRepository) : ViewModel(
         if (saving) return
         saving = true
         val previous = job
-        job =
-            viewModelScope.launch {
-                try {
-                    // A restored picker result can arrive during the initial backup refresh.
-                    previous?.join()
-                    mutable.update { it.copy(busy = true, message = "Saving document...") }
-                    repository.save(backup, format, destination)
-                    notice("Document saved. Your phone backup is retained.")
-                } catch (e: CancellationException) {
-                    throw e
-                } catch (_: Exception) {
-                    notice(
-                        "Could not finish saving. The destination may be incomplete; your phone backup is safe."
-                    )
-                } finally {
-                    saving = false
-                    mutable.update { it.copy(busy = false) }
-                }
+        job = viewModelScope.launch {
+            try {
+                // A restored picker result can arrive during the initial backup refresh.
+                previous?.join()
+                mutable.update { it.copy(busy = true, message = "Saving document...") }
+                repository.save(backup, format, destination)
+                notice("Document saved. Your phone backup is retained.")
+            } catch (e: CancellationException) {
+                throw e
+            } catch (_: Exception) {
+                notice(
+                    "Could not finish saving. The destination may be incomplete; your phone backup is safe."
+                )
+            } finally {
+                saving = false
+                mutable.update { it.copy(busy = false) }
             }
+        }
     }
 }

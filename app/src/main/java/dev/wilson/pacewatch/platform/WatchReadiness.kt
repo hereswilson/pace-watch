@@ -72,7 +72,7 @@ class WatchReadiness(context: Context) : ReadinessController {
                             gps,
                         )
                     val heart = DataType.HEART_RATE_BPM in types
-                    val allowed = granted(Manifest.permission.BODY_SENSORS)
+                    val allowed = granted(heartRatePermission())
                     checks +=
                         ReadinessCheck(
                             "Heart rate",

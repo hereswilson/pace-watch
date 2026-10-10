@@ -70,15 +70,14 @@ internal class RunUploadTransport(private val calls: Call.Factory = http) {
                     }
 
                     override fun onResponse(call: Call, response: Response) {
-                        val result =
-                            response.use {
-                                when {
-                                    it.isSuccessful -> UploadPost.ACCEPTED
-                                    it.code in setOf(401, 403, 429) -> UploadPost.SAFE_RETRY
-                                    it.code in 400..499 -> UploadPost.REJECTED
-                                    else -> UploadPost.UNKNOWN
-                                }
+                        val result = response.use {
+                            when {
+                                it.isSuccessful -> UploadPost.ACCEPTED
+                                it.code in setOf(401, 403, 429) -> UploadPost.SAFE_RETRY
+                                it.code in 400..499 -> UploadPost.REJECTED
+                                else -> UploadPost.UNKNOWN
                             }
+                        }
                         continuation.resumeWith(Result.success(result))
                     }
                 }

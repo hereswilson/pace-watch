@@ -91,16 +91,13 @@ class RunSession(
     val currentStep
         get() = plan?.steps?.getOrNull(stepIndex)
 
-    fun remainingStepMeters() =
-        currentStep?.let {
-            if (it.meters > 0) max(0.0, it.meters - (distance - stepStartDistance)) else null
-        }
+    fun remainingStepMeters() = currentStep?.let {
+        if (it.meters > 0) max(0.0, it.meters - (distance - stepStartDistance)) else null
+    }
 
-    fun remainingStepSeconds(at: Long) =
-        currentStep?.let {
-            if (it.seconds > 0) max(0.0, it.seconds - (moving(at) - stepStartMoving) / 1000.0)
-            else null
-        }
+    fun remainingStepSeconds(at: Long) = currentStep?.let {
+        if (it.seconds > 0) max(0.0, it.seconds - (moving(at) - stepStartMoving) / 1000.0) else null
+    }
 
     private var sectionStartedAt = start
     // Timestamped measurements are retained until their section has been resolved. GPS can

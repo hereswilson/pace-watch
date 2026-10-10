@@ -124,10 +124,9 @@ internal class RunnaSession(context: Context, private val calls: okhttp3.Call.Fa
     fun hasSession() = storage.baseFile.exists()
 
     /** Retire old developer provisioning without ever parsing or accepting its credentials. */
-    suspend fun removeLegacySetup() =
-        sessionLock.withLock {
-            if (pending.exists()) check(pending.delete()) { "Could not remove obsolete setup file" }
-        }
+    suspend fun removeLegacySetup() = sessionLock.withLock {
+        if (pending.exists()) check(pending.delete()) { "Could not remove obsolete setup file" }
+    }
 
     suspend fun acceptPhoneSession(incoming: JSONObject, allowed: () -> Boolean) =
         sessionLock.withLock {
@@ -159,15 +158,14 @@ internal class RunnaSession(context: Context, private val calls: okhttp3.Call.Fa
             save(value)
         }
 
-    suspend fun signOut() =
-        sessionLock.withLock {
-            if (pending.exists()) check(pending.delete())
-            storage.delete()
-            KeyStore.getInstance("AndroidKeyStore").apply {
-                load(null)
-                deleteEntry(alias)
-            }
+    suspend fun signOut() = sessionLock.withLock {
+        if (pending.exists()) check(pending.delete())
+        storage.delete()
+        KeyStore.getInstance("AndroidKeyStore").apply {
+            load(null)
+            deleteEntry(alias)
         }
+    }
 
     private suspend fun post(
         url: String,
@@ -228,15 +226,14 @@ internal class RunnaSession(context: Context, private val calls: okhttp3.Call.Fa
         return session.getString("idToken")
     }
 
-    suspend fun uploadOwner(): String =
-        sessionLock.withLock {
-            if (!hasSession()) throw RunnaAuthRequired()
-            try {
-                RunnaContract.claims(load().getString("idToken")).getString("sub")
-            } catch (_: Exception) {
-                throw RunnaAuthRequired()
-            }
+    suspend fun uploadOwner(): String = sessionLock.withLock {
+        if (!hasSession()) throw RunnaAuthRequired()
+        try {
+            RunnaContract.claims(load().getString("idToken")).getString("sub")
+        } catch (_: Exception) {
+            throw RunnaAuthRequired()
         }
+    }
 
     suspend fun uploadApi(subject: String, query: String, variables: JSONObject): JSONObject =
         sessionLock.withLock {
@@ -269,41 +266,39 @@ internal class RunnaSession(context: Context, private val calls: okhttp3.Call.Fa
             }
         }
 
-    suspend fun downloadPlans(): JSONObject =
-        sessionLock.withLock {
-            val token = idToken()
-            RunnaPlanCatalog.download(
-                { query ->
-                    post(
-                        RunnaContract.API,
-                        JSONObject().put("query", query).put("variables", JSONObject()),
-                        mapOf("Content-Type" to "application/json", "Authorization" to token),
-                        4 * 1024 * 1024,
-                    )
-                },
-                System::currentTimeMillis,
-            )
-        }
-
-    suspend fun checkConnection(): String =
-        sessionLock.withLock {
-            val token = idToken(forceRefresh = true)
-            val response =
+    suspend fun downloadPlans(): JSONObject = sessionLock.withLock {
+        val token = idToken()
+        RunnaPlanCatalog.download(
+            { query ->
                 post(
                     RunnaContract.API,
-                    JSONObject()
-                        .put(
-                            "query",
-                            "query WatchSessionCheck { userProfile { id } getActiveOrderForAppleWatch { id } }",
-                        )
-                        .put("variables", JSONObject()),
+                    JSONObject().put("query", query).put("variables", JSONObject()),
                     mapOf("Content-Type" to "application/json", "Authorization" to token),
+                    4 * 1024 * 1024,
                 )
-            check(!response.has("errors"))
-            val data = response.getJSONObject("data")
-            check(data.optJSONObject("userProfile")?.optString("id")?.isNotBlank() == true)
-            if (data.optJSONObject("getActiveOrderForAppleWatch") != null)
-                "Connected to Runna\nSession renewed\nActive plan available"
-            else "Connected to Runna\nSession renewed\nNo active plan found"
-        }
+            },
+            System::currentTimeMillis,
+        )
+    }
+
+    suspend fun checkConnection(): String = sessionLock.withLock {
+        val token = idToken(forceRefresh = true)
+        val response =
+            post(
+                RunnaContract.API,
+                JSONObject()
+                    .put(
+                        "query",
+                        "query WatchSessionCheck { userProfile { id } getActiveOrderForAppleWatch { id } }",
+                    )
+                    .put("variables", JSONObject()),
+                mapOf("Content-Type" to "application/json", "Authorization" to token),
+            )
+        check(!response.has("errors"))
+        val data = response.getJSONObject("data")
+        check(data.optJSONObject("userProfile")?.optString("id")?.isNotBlank() == true)
+        if (data.optJSONObject("getActiveOrderForAppleWatch") != null)
+            "Connected to Runna\nSession renewed\nActive plan available"
+        else "Connected to Runna\nSession renewed\nNo active plan found"
+    }
 }

@@ -107,7 +107,7 @@ class ReleaseFlowTest {
             context.packageManager.getApplicationInfo(app, 0).flags and
                 ApplicationInfo.FLAG_DEBUGGABLE,
         )
-        assertEquals(2L, context.packageManager.getPackageInfo(app, 0).longVersionCode)
+        assertEquals(3L, context.packageManager.getPackageInfo(app, 0).longVersionCode)
         val network = context.getSystemService(android.net.ConnectivityManager::class.java)
         assertEquals("Synthetic upgrade account must remain offline", 0, network.allNetworks.size)
         assertFalse(shell("dumpsys activity services $app").contains("RunService"))
@@ -278,8 +278,9 @@ class ReleaseFlowTest {
             tap("Save")
             waitFor("Durable save summary") { "SAVED ON WATCH" in labels() }
             val summary = labels()
-            val distance =
-                summary.firstOrNull { Regex("[0-9]+(?:[.][0-9]+)? (?:mi|km)").matches(it) }
+            val distance = summary.firstOrNull {
+                Regex("[0-9]+(?:[.][0-9]+)? (?:mi|km)").matches(it)
+            }
             assertNotNull("Saved distance must be shown", distance)
             assertTrue(
                 "Saved distance must be positive",
@@ -312,11 +313,11 @@ class ReleaseFlowTest {
                 started && !saved && shell("dumpsys activity services $app").contains("RunService")
             ) {
                 runCatching {
-                        shell("input keyevent KEYCODE_WAKEUP")
-                        if ("Pause" in labels()) tap("Pause")
-                        tap("Discard recording")
-                        tap("Discard")
-                    }
+                    shell("input keyevent KEYCODE_WAKEUP")
+                    if ("Pause" in labels()) tap("Pause")
+                    tap("Discard recording")
+                    tap("Discard")
+                }
                     .onFailure { report.put("cleanupFailure", it.javaClass.simpleName) }
             }
             if (screenTimeout == "null") shell("settings delete system screen_off_timeout")
