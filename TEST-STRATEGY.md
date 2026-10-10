@@ -87,3 +87,11 @@ Before keeping a test, identify the user-visible or boundary contract and a plau
 Replace an assertion with a stronger one before deleting its unique protection. Remove duplicate implementation checks only when another check demonstrably covers the same contract. Use a small deliberate mutation when an oracle is suspect; do not introduce a large mutation-testing framework or require whole-repository mutation runs. Do not chase test counts or a blanket coverage percentage.
 
 The initial oracle review changed tests only. No new test dependency, device session, live authentication, application feature or production behavior is introduced. Remaining API/physical acceptance and unrelated tracker items stay open. See verification/test-oracle-review.json for this batch's verification outcome.
+
+## Auth fixture follow-up (2026-10-10)
+
+RunnaContractTest and RunnaPasswordAuthTest now pin synthetic token issuer/client values independently of production constants. The phone request ClientId expectation is also fixed independently. A positive identity/subject assertion reports rejection of the known synthetic identity directly; existing expiry, invalid-token, challenge, cancellation and response/error checks remain.
+
+Before the fix, all ten tests passed with both incorrect identity constants when their production-derived values moved with the fixtures. After the fix, all ten pass normally and four isolated production-only faults (client and issuer in each module) fail at the intended acceptance assertion. Test fixtures and original compiled artifacts remain unchanged during those probes. This is targeted oracle evidence, not a whole-suite mutation score.
+
+[verification/auth-oracle-fix.json](verification/auth-oracle-fix.json) records the commands, assertion locations and retained raw logs. No production behavior, dependency, storage format or live Runna interaction changed. The broader upgrade evidence remains applicable; the full application/device suites were not repeated for this test-only correction.

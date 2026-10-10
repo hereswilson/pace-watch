@@ -1,0 +1,103 @@
+{
+  "date": "2026-10-10",
+  "sourceBefore": "ec543bc",
+  "scope": "Independent auth fixtures and expected request ClientId in two existing JVM suites",
+  "productionChanged": false,
+  "contracts": [
+    "Fixed synthetic tokens use the previously observed Runna issuer/client without reading production constants.",
+    "Accepted token subjects and the outgoing authentication ClientId have independent fixed expectations.",
+    "Existing expiry, wrong-token, challenge, cancellation, response-limit and error/redaction checks remain."
+  ],
+  "beforeFix": {
+    "normalTests": 10,
+    "faultsSurvived": 4,
+    "report": "build/verification/test-oracle-followup/result.json",
+    "scope": "Incorrect issuer/client constants moved with previously inlined production-derived fixture/expectation values."
+  },
+  "afterFix": {
+    "normalTests": {
+      "app": {
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "phone": {
+        "tests": 9,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    },
+    "command": "./build.ps1 -Tasks 'spotlessApply',':app:testDebugUnitTest',':phone:testDebugUnitTest','--tests','*RunnaContractTest','--tests','*RunnaPasswordAuthTest'",
+    "gradleLog": "build/verification/test-oracle-followup/auth-fix-targeted.log",
+    "faultsCaught": 4,
+    "mutations": [
+      {
+        "module": "app",
+        "fault": "wrong-client",
+        "tests": 1,
+        "failures": 1,
+        "killedByExpectedAssertion": true,
+        "method": "renewsBeforeExpiryAndRejectsWrongIssuerClientOrTokenType",
+        "fixturesUnmodified": true,
+        "log": "build/verification/auth-oracle-fix/app-wrong-client.txt"
+      },
+      {
+        "module": "app",
+        "fault": "wrong-issuer",
+        "tests": 1,
+        "failures": 1,
+        "killedByExpectedAssertion": true,
+        "method": "renewsBeforeExpiryAndRejectsWrongIssuerClientOrTokenType",
+        "fixturesUnmodified": true,
+        "log": "build/verification/auth-oracle-fix/app-wrong-issuer.txt"
+      },
+      {
+        "module": "phone",
+        "fault": "wrong-client",
+        "tests": 9,
+        "failures": 1,
+        "killedByExpectedAssertion": true,
+        "method": "sendsObservedFlowAndReturnsOnlyValidatedSession",
+        "fixturesUnmodified": true,
+        "log": "build/verification/auth-oracle-fix/phone-wrong-client.txt"
+      },
+      {
+        "module": "phone",
+        "fault": "wrong-issuer",
+        "tests": 9,
+        "failures": 1,
+        "killedByExpectedAssertion": true,
+        "method": "sendsObservedFlowAndReturnsOnlyValidatedSession",
+        "fixturesUnmodified": true,
+        "log": "build/verification/auth-oracle-fix/phone-wrong-issuer.txt"
+      }
+    ],
+    "probeReport": "build/verification/auth-oracle-fix/result.json",
+    "assertion": "The observed Runna token identity must be accepted; expected fixed subject, actual null",
+    "scope": "Production-only class overlays; no fixture or original compiled artifact changes. Each fault produces exactly one named acceptance assertion failure rather than an initialization/runtime-exception test failure.",
+    "formatCheck": {
+      "passed": true,
+      "command": "./build.ps1 -Tasks spotlessCheck",
+      "log": "build/verification/auth-oracle-fix/format-check.log"
+    }
+  },
+  "testSources": [
+    {
+      "path": "app/src/test/java/dev/wilson/pacewatch/RunnaContractTest.kt",
+      "sha256": "19d07930da59bd2b21de9ae0add61e2fc9628f8c40a7d1a19781ab983f21501e"
+    },
+    {
+      "path": "phone/src/test/java/dev/wilson/pacewatch/phone/RunnaPasswordAuthTest.kt",
+      "sha256": "a0020708ddbe0e5be389f7eeb93f4d06951c330751d9ff4f57bfb7eda06ffa7a"
+    }
+  ],
+  "limits": [
+    "Two classes and four focused faults; no whole-suite oracle certification or mutation score.",
+    "Publisher identity is a frozen regression fixture, not fresh live Runna API verification.",
+    "Application/storage/upload behavior and dependency pins are unchanged; prior broader acceptance is reused.",
+    "No emulator, physical watch, live credentials or service request; full suite not repeated for test-only changes.",
+    "Plain JUnit phone controls and faults emit the same caught OkHttp Android-stub fallback diagnostic; it is not the assertion failure or a failing initialization. Actual Gradle suites also pass."
+  ]
+}

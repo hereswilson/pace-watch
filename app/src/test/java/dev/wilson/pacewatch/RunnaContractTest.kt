@@ -8,9 +8,10 @@ import org.junit.Assert.*
 import org.junit.Test
 
 class RunnaContractTest {
+    // Pin the observed auth identity independently of production constants.
     private fun token(
-        issuer: String = RunnaContract.ISSUER,
-        client: String = RunnaContract.CLIENT,
+        issuer: String = "https://cognito-idp.eu-west-1.amazonaws.com/eu-west-1_JnmTqFzZt",
+        client: String = "2lfq5ub9movh0sfr47g1dff0nd",
         use: String = "id",
     ): String {
         val claims =
@@ -30,6 +31,11 @@ class RunnaContractTest {
 
     @Test
     fun renewsBeforeExpiryAndRejectsWrongIssuerClientOrTokenType() {
+        assertEquals(
+            "The observed Runna token identity must be accepted",
+            "test-account",
+            runCatching { RunnaContract.claims(token()).getString("sub") }.getOrNull(),
+        )
         assertFalse(RunnaContract.needsRefresh(token(), 1699))
         assertTrue(RunnaContract.needsRefresh(token(), 1700))
         for (bad in

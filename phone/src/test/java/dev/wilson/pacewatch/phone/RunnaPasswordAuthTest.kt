@@ -16,11 +16,12 @@ import org.junit.Assert.*
 import org.junit.Test
 
 class RunnaPasswordAuthTest {
+    // Pin the observed auth identity independently of production constants.
     private fun token(
-        issuer: String = RunnaPasswordAuth.ISSUER,
+        issuer: String = "https://cognito-idp.eu-west-1.amazonaws.com/eu-west-1_JnmTqFzZt",
         expires: Long = 2000,
         use: String = "id",
-        client: String = RunnaPasswordAuth.CLIENT,
+        client: String = "2lfq5ub9movh0sfr47g1dff0nd",
     ): String {
         val claims =
             JSONObject()
@@ -76,6 +77,14 @@ class RunnaPasswordAuthTest {
 
     @Test
     fun sendsObservedFlowAndReturnsOnlyValidatedSession() = runBlocking {
+        assertEquals(
+            "The observed Runna token identity must be accepted",
+            "synthetic-account",
+            runCatching {
+                RunnaPasswordAuth.session(token(), "synthetic-refresh", 1000).subject
+            }
+                .getOrNull(),
+        )
         var calls = 0
         val auth =
             RunnaPasswordAuth(
@@ -94,7 +103,7 @@ class RunnaPasswordAuthTest {
                     request.body!!.writeTo(buffer)
                     val body = JSONObject(buffer.readUtf8())
                     assertEquals("USER_PASSWORD_AUTH", body.getString("AuthFlow"))
-                    assertEquals(RunnaPasswordAuth.CLIENT, body.getString("ClientId"))
+                    assertEquals("2lfq5ub9movh0sfr47g1dff0nd", body.getString("ClientId"))
                     assertEquals(
                         "me@example.com",
                         body.getJSONObject("AuthParameters").getString("USERNAME"),
